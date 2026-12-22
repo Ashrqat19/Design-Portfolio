@@ -1,0 +1,111 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLang } from '@/i18n/useLang'
+import { EMAIL, SOCIALS, mailto } from '@/content/links'
+import ArrowSwap from '@/components/ui/ArrowSwap'
+import Cta from '@/components/ui/Cta'
+import LineReveal from '@/components/ui/LineReveal'
+import Magnetic from '@/components/ui/Magnetic'
+import Reveal from '@/components/ui/Reveal'
+import RollText from '@/components/ui/RollText'
+import SectionLabel from '@/components/ui/SectionLabel'
+
+export default function Contact() {
+  const { t } = useLang()
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<number>(0)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      window.clearTimeout(timer.current)
+      timer.current = window.setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.location.href = mailto()
+    }
+  }
+
+  return (
+    <section
+      id="contact"
+      data-theme="light"
+      data-nav="contact"
+      aria-labelledby="contact-title"
+      className="relative z-10 -mt-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:-mt-14 md:rounded-t-[48px]"
+    >
+      <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.09]" />
+      <div className="relative mx-auto max-w-[1680px] px-5 pb-20 pt-20 md:px-10 md:pb-28 md:pt-32">
+        <SectionLabel index="08" className="text-white/70">
+          {t.contact.label}
+        </SectionLabel>
+        <LineReveal
+          id="contact-title"
+          lines={t.contact.headline}
+          accentFrom={1}
+          accentClass="text-lime"
+          className="mt-10 text-[clamp(2.9rem,10.6vw,12.5rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-14 rtl:font-bold rtl:leading-[1.25]"
+        />
+
+        <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:items-end">
+          <Reveal className="md:col-span-6 lg:col-span-5">
+            <p className="text-[clamp(1.25rem,1.9vw,1.8rem)] font-medium leading-[1.3] tracking-[-0.01em] rtl:leading-[1.7]">
+              {t.contact.statement[0]}
+            </p>
+            <p className="mt-4 text-[clamp(1.25rem,1.9vw,1.8rem)] leading-[1.3] tracking-[-0.01em] text-white/70 rtl:leading-[1.7]">
+              {t.contact.statement[1]}
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="md:col-span-6 md:flex md:justify-end lg:col-start-7">
+            <Magnetic strength={0.22}>
+              <Cta href={mailto(t.contact.ctaSubject)} variant="light" size="xl">
+                {t.contact.cta}
+              </Cta>
+            </Magnetic>
+          </Reveal>
+        </div>
+
+        <div className="mt-20 grid gap-12 border-t border-white/20 pt-10 md:mt-28 md:grid-cols-12 md:gap-6">
+          <div className="md:col-span-7">
+            <p className="mono-label text-white/60">{t.contact.email}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <a
+                href={mailto()}
+                dir="ltr"
+                className="break-all text-[clamp(1.45rem,3.4vw,3.4rem)] font-semibold leading-none tracking-[-0.015em] underline decoration-white/30 decoration-1 underline-offset-[0.2em] transition-colors duration-300 hover:text-white/70 hover:decoration-white/70"
+              >
+                {EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="mono-label min-h-11 rounded-full border border-white/35 px-4 transition-colors duration-300 hover:bg-white hover:text-acid"
+              >
+                <span aria-live="polite">{copied ? t.contact.copied : t.contact.copy}</span>
+              </button>
+            </div>
+          </div>
+          <div className="md:col-span-4 md:col-start-9">
+            <p className="mono-label text-white/60">{t.contact.social}</p>
+            <ul className="mt-4 border-t border-white/20">
+              {SOCIALS.map((social) => (
+                <li key={social.label} className="border-b border-white/20">
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex min-h-14 items-center justify-between text-[18px] font-medium tracking-normal"
+                  >
+                    <RollText>{social.label}</RollText>
+                    <ArrowSwap direction="up-right" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

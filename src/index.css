@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens — Ashrqat Maher® identity
+   ------------------------------------------------------------------ */
+@theme {
+  --color-electric: #4F10FD;
+  --color-card: #B3F401;
+  --color-lime: #B3F401;
+  --color-vivid: #4F10FD;
+  --color-deep: #4F10FD;
+  --color-paper: #f8f5f0;
+  --color-ink: #111111;
+  --color-chrome: #c8cdd5;
+  --color-acid: #4F10FD;
+  --color-mist: #e3fba5;
+
+  /* Latin glyphs use Inter Tight; Arabic glyphs fall back to IBM Plex Sans Arabic. */
+  --font-sans: 'Inter Tight', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'IBM Plex Sans Arabic', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-spin-slow: spin 32s linear infinite;
+  --animate-spin-slower: spin 60s linear infinite;
+  --animate-dash: dash 2.2s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s var(--ease-expo) infinite;
+  --animate-float: float-y 6s ease-in-out infinite;
+  --animate-travel: travel 3.2s var(--ease-quart) infinite;
+  --animate-scroll-cue: scroll-cue 2.4s var(--ease-quart) infinite;
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -56;
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(217 244 90 / 0.75);
+    }
+    70% {
+      box-shadow: 0 0 0 9px rgb(217 244 90 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(217 244 90 / 0);
+    }
+  }
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes travel {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -434;
+    }
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Subtle print grain used on saturated surfaces. */
+@utility noise {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-acid);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Arabic is a connected script: tracking would break letter joins. */
+html[lang='ar'] * {
+  letter-spacing: normal !important;
+}
+
+@media (hover: none) {
+  .portrait-tone {
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
