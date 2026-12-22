@@ -123,17 +123,17 @@ const en: Content = {
       medar: {
         name: 'Medar Solutions',
         category: 'Multi-sector ERP ecosystem',
-        role: 'Product Designer / Product Builder / Brand Identity',
+        role: 'Design Engineer — Senior UI/UX Designer',
         description:
-          'Building a multi-sector ERP ecosystem from the ground up, connecting business operations through a unified digital platform.',
+          'Current role (Nov 2026 – Present): the design system behind a multi-sector ERP — 20+ modules across six sectors, Arabic RTL and English LTR.',
         sectors: ['Food', 'Retail', 'Education', 'Pharmacy', 'Hospital', 'Hotel'],
         highlights: [
           'Product Architecture',
           'Multi-Module ERP Ecosystem',
           'UX Strategy',
           'Design Systems',
-          'Dashboard Experiences',
-          'Brand Identity',
+          'Arabic RTL / English LTR',
+          'AI-Assisted Design-to-Code',
         ],
       },
       karzoun: {
