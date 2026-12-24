@@ -363,6 +363,7 @@ export default function MedarCaseStudy({
   const { lang } = useLang()
   const c = medarCaseStudyContent[lang]
   const [zoomTarget, setZoomTarget] = useState<ZoomTarget | null>(null)
+  const [activeScreen, setActiveScreen] = useState(0)
 
   return (
     <div className="bg-paper text-ink">
@@ -682,11 +683,50 @@ export default function MedarCaseStudy({
             lines={c.screens.headline}
             accentFrom={1}
             accentClass="text-[#4F10FD]"
-            className="mt-8 text-[clamp(2.6rem,7vw,7.8rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
+            className="mt-8 text-[clamp(2.4rem,5.4vw,5.6rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
           />
 
-          <div className="mt-16 space-y-20 md:space-y-28">
-            {c.screens.categories.map((cat) => {
+          <div className="mt-12 grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10">
+            {/* Side vertical tags */}
+            <div
+              role="tablist"
+              aria-label={c.screens.label}
+              className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+            >
+              {c.screens.categories.map((cat, i) => {
+                const active = i === activeScreen
+                return (
+                  <button
+                    key={cat.code}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveScreen(i)}
+                    className={cn(
+                      'group flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2.5 text-start transition-all duration-300 lg:min-h-[148px] lg:flex-col lg:justify-between lg:rounded-[20px] lg:px-3 lg:py-4',
+                      active
+                        ? 'border-ink bg-ink text-white shadow-[0_16px_40px_-18px_rgba(17,17,17,0.55)]'
+                        : 'border-ink/15 bg-white text-ink/60 hover:border-ink/40 hover:text-ink',
+                    )}
+                  >
+                    <span dir="ltr" className={cn('mono-label', active ? 'text-[#C6F135]' : 'text-electric')}>
+                      {cat.code}
+                    </span>
+                    <span className="whitespace-nowrap text-[13px] font-semibold tracking-[-0.01em] lg:[writing-mode:vertical-rl] lg:rotate-180">
+                      {cat.title}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={cn('size-1.5 shrink-0 rounded-full', active ? 'bg-[#C6F135]' : 'bg-ink/20 group-hover:bg-ink/40')}
+                    />
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Active screen */}
+            {(() => {
+              const cat = c.screens.categories[activeScreen]
               const openZoom = () =>
                 setZoomTarget({
                   title: `${cat.code}. ${cat.title}`,
@@ -695,87 +735,45 @@ export default function MedarCaseStudy({
                   image: MEDAR_SCREENS[cat.code]?.src,
                   elements: cat.elements,
                 })
-
-              if (cat.layout === 'full') {
-                return (
-                  <Reveal key={cat.code} className="space-y-8 border-t border-ink/15 pt-10">
-                    <div className="grid gap-8 lg:grid-cols-12">
-                      <div className="lg:col-span-5">
-                        <p dir="ltr" className="mono-label text-electric">
-                          {cat.code} — {c.screens.label}
-                        </p>
-                        <h3 className="mt-3 text-[clamp(1.8rem,3.2vw,3.2rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em]">
-                          {cat.title}
-                        </h3>
-                      </div>
-                      <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-                        <div>
-                          <p className="mono-label text-ink/45">{c.screens.purposeLabel}</p>
-                          <p className="mt-2 text-[15px] leading-[1.6] text-ink/75">{cat.purpose}</p>
-                        </div>
-                        <div>
-                          <p className="mono-label text-ink/45">{c.screens.decisionLabel}</p>
-                          <p className="mt-2 text-[15px] leading-[1.6] text-ink/75">{cat.uxDecision}</p>
-                        </div>
-                      </div>
-                    </div>
+              return (
+                <div key={cat.code} className="min-w-0">
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <h3 className="text-[clamp(1.7rem,3vw,2.8rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em]">
+                      {cat.title}
+                    </h3>
+                    <p dir="ltr" className="mono-label text-ink/45">
+                      {cat.code} / {pad(c.screens.categories.length)}
+                    </p>
+                  </div>
+                  <div className="mt-5">
                     <ScreenPlaceholderFrame
                       category={cat}
                       image={MEDAR_SCREENS[cat.code]}
                       zoomLabel={c.screens.zoomLabel}
                       onZoom={openZoom}
                     />
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="mono-label me-2 text-ink/45">{c.screens.elementsLabel}:</span>
-                      {cat.elements.map((el) => (
-                        <span key={el} className="rounded-full bg-paper px-3.5 py-1.5 text-[12.5px] font-medium ring-1 ring-ink/10">
-                          {el}
-                        </span>
-                      ))}
-                    </div>
-                  </Reveal>
-                )
-              }
-
-              const textFirst = cat.layout === 'split-left'
-              return (
-                <Reveal key={cat.code} className="grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-12 lg:items-center">
-                  <div className={cn('space-y-6 lg:col-span-5', !textFirst && 'lg:order-2')}>
-                    <div>
-                      <p dir="ltr" className="mono-label text-electric">
-                        {cat.code} — {c.screens.label}
-                      </p>
-                      <h3 className="mt-3 text-[clamp(1.8rem,3vw,3rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.02em]">
-                        {cat.title}
-                      </h3>
-                    </div>
+                  </div>
+                  <div className="mt-6 grid gap-6 md:grid-cols-2">
                     <div>
                       <p className="mono-label text-ink/45">{c.screens.purposeLabel}</p>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-ink/75">{cat.purpose}</p>
+                      <p className="mt-2 text-[15px] leading-[1.6] text-ink/75 rtl:leading-[1.85]">{cat.purpose}</p>
                     </div>
                     <div>
                       <p className="mono-label text-ink/45">{c.screens.decisionLabel}</p>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-ink/75">{cat.uxDecision}</p>
+                      <p className="mt-2 text-[15px] leading-[1.6] text-ink/75 rtl:leading-[1.85]">{cat.uxDecision}</p>
                     </div>
-                    <ul className="flex flex-wrap gap-2 pt-2">
-                      {cat.elements.map((el) => (
-                        <li key={el} className="rounded-full bg-paper px-3.5 py-1.5 text-[12.5px] font-medium ring-1 ring-ink/10">
-                          {el}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
-                  <div className={cn('lg:col-span-7', !textFirst && 'lg:order-1')}>
-                    <ScreenPlaceholderFrame
-                      category={cat}
-                      image={MEDAR_SCREENS[cat.code]}
-                      zoomLabel={c.screens.zoomLabel}
-                      onZoom={openZoom}
-                    />
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    <span className="mono-label me-2 text-ink/45">{c.screens.elementsLabel}:</span>
+                    {cat.elements.map((el) => (
+                      <span key={el} className="rounded-full bg-paper px-3.5 py-1.5 text-[12.5px] font-medium ring-1 ring-ink/10">
+                        {el}
+                      </span>
+                    ))}
                   </div>
-                </Reveal>
+                </div>
               )
-            })}
+            })()}
           </div>
         </div>
       </section>

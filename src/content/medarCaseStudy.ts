@@ -340,8 +340,8 @@ export const medarCaseStudyContent: Record<Lang, MedarCaseStudyContent> = {
     },
     screens: {
       index: '08',
-      label: 'Inside the Product',
-      headline: ['Inside the', 'Product.'],
+      label: 'Screen Variety',
+      headline: ['Not just', 'dashboards.'],
       purposeLabel: 'Purpose',
       decisionLabel: 'UX Decision',
       elementsLabel: 'Key Elements',
@@ -672,8 +672,8 @@ export const medarCaseStudyContent: Record<Lang, MedarCaseStudyContent> = {
     },
     screens: {
       index: '08',
-      label: 'من داخل المنتج',
-      headline: ['من داخل', 'المنتج.'],
+      label: 'تنوّع الشاشات',
+      headline: ['مش مجرد', 'لوحات تحكم.'],
       purposeLabel: 'الهدف',
       decisionLabel: 'قرار تجربة المستخدم',
       elementsLabel: 'عناصر الواجهة',
