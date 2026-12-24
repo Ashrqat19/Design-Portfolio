@@ -465,12 +465,12 @@ export default function MedarCaseStudy({
               <Reveal
                 key={item.num}
                 delay={i * 0.08}
-                className="flex min-h-[260px] flex-col justify-between rounded-[24px] border border-white/15 bg-white/[0.03] p-7 md:p-8"
+                className="flex min-h-[260px] flex-col rounded-[24px] border border-white/15 bg-white/[0.03] p-7 md:p-8"
               >
                 <span dir="ltr" className="mono-label text-lime">
                   {item.num} —
                 </span>
-                <div className="mt-8">
+                <div className="mt-16">
                   <h3 className="text-2xl font-bold uppercase tracking-[-0.02em]">{item.title}</h3>
                   <p className="mt-3 text-[15px] leading-[1.6] text-white/70 rtl:leading-[1.85]">{item.text}</p>
                 </div>
