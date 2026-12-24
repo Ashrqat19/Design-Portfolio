@@ -13,17 +13,48 @@ import Reveal from '@/components/ui/Reveal'
 import SectionLabel from '@/components/ui/SectionLabel'
 import dashboardRetail from '@/assets/medar/dashboard-retail.avif'
 import inventoryItems from '@/assets/medar/inventory-items.avif'
+import hospitalDashboard from '@/assets/medar/hospital-dashboard.png'
+import retailDashboard from '@/assets/medar/retail-pos.png'
+import foodDashboard from '@/assets/medar/food portal.png'
 
 /** Real product screens. Add more entries here as screenshots arrive; any code
  *  without an entry keeps its placeholder frame. */
 const MEDAR_SCREENS: Record<string, { src: string; alt: string }> = {
   A: {
-    src: dashboardRetail,
-    alt: 'MEDAR retail dashboard showing today sales, branch stock value, stock alerts, sales performance by department and the latest POS invoices',
+    src: hospitalDashboard,
+    alt: 'MEDAR Hospital executive dashboard with occupancy, available beds, admissions, emergency cases and revenue cards beside the module navigation',
+  },
+  B: {
+    src: foodDashboard,
+    alt: 'MEDAR Food operations dashboard in Arabic RTL showing the right-hand module navigation, KPI cards and sales performance chart',
   },
   C: {
     src: inventoryItems,
     alt: 'MEDAR items and inventory table with SKU, brand, category, branch, purchase and sale price, stock on hand and item status',
+  },
+  D: {
+    src: retailDashboard,
+    alt: 'MEDAR Retail dashboard in Arabic RTL with branch sales, stock value, sales performance by department and the latest POS invoices',
+  },
+  E: {
+    src: dashboardRetail,
+    alt: 'MEDAR Retail dashboard on a tablet in Arabic RTL with KPI cards, sales chart and POS invoice overview',
+  },
+}
+
+/** Real sector screens. Sectors without an entry keep their placeholder frame. */
+const MEDAR_SECTOR_SCREENS: Record<string, { src: string; alt: string }> = {
+  food: {
+    src: foodDashboard,
+    alt: 'MEDAR Food operations dashboard in Arabic RTL with kitchen and operations KPIs and sales performance',
+  },
+  retail: {
+    src: retailDashboard,
+    alt: 'MEDAR Retail dashboard in Arabic RTL with branch sales, stock value and POS invoice overview',
+  },
+  hospital: {
+    src: hospitalDashboard,
+    alt: 'MEDAR Hospital executive dashboard with occupancy and admissions overview',
   },
 }
 
@@ -686,12 +717,22 @@ export default function MedarCaseStudy({
                       placeholder: `${c.ecosystem.sectorScreenPlaceholder} (${sector.name})`,
                       accent: sector.accent,
                       elements: sector.focusAreas,
+                      image: MEDAR_SECTOR_SCREENS[sector.id]?.src,
                     })
                   }
-                  className="group mt-7 flex aspect-[16/9] w-full flex-col items-center justify-center rounded-[18px] border border-dashed border-ink/20 p-5 text-center transition-colors hover:border-ink/45"
+                  className="group relative mt-7 flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-[18px] border border-dashed border-ink/20 p-5 text-center transition-colors hover:border-ink/45"
                   style={{ backgroundColor: sector.surface }}
                 >
-                  <PlaceholderTag>{c.ecosystem.sectorScreenPlaceholder}</PlaceholderTag>
+                  {MEDAR_SECTOR_SCREENS[sector.id] ? (
+                    <img
+                      src={MEDAR_SECTOR_SCREENS[sector.id].src}
+                      alt={MEDAR_SECTOR_SCREENS[sector.id].alt}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-expo group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <PlaceholderTag>{c.ecosystem.sectorScreenPlaceholder}</PlaceholderTag>
+                  )}
                   <span className="mono-label mt-3 inline-flex items-center gap-1.5 text-ink/60 group-hover:text-ink">
                     {c.screens.zoomLabel}
                     <Arrow direction="up-right" />
