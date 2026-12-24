@@ -152,135 +152,6 @@ function Lightbox({ target, closeLabel, onClose }: { target: ZoomTarget | null; 
   )
 }
 
-function InteractiveEcosystemDiagram({
-  sectors,
-  hint,
-}: {
-  sectors: MedarSector[]
-  hint: string
-}) {
-  const [selectedId, setSelectedId] = useState<string>(sectors[0]?.id ?? 'food')
-  const selected = sectors.find((s) => s.id === selectedId) ?? sectors[0]
-
-  return (
-    <div className="grid gap-8 rounded-[28px] border border-ink/10 bg-white p-6 md:p-10 lg:grid-cols-12 lg:items-center">
-      <div className="lg:col-span-7">
-        <div className="relative mx-auto aspect-[4/3] w-full max-w-[680px] overflow-hidden rounded-[22px] bg-[#f4f5f6] bg-[radial-gradient(rgba(17,17,17,0.1)_1px,transparent_1px)] [background-size:20px_20px] p-4">
-          <svg viewBox="0 0 680 480" className="h-full w-full">
-            {sectors.map((sector, i) => {
-              const angle = ((-90 + i * 60) * Math.PI) / 180
-              const x = 340 + Math.cos(angle) * 215
-              const y = 240 + Math.sin(angle) * 165
-              const isActive = sector.id === selected.id
-              return (
-                <g key={sector.id}>
-                  <line
-                    x1={340}
-                    y1={240}
-                    x2={x}
-                    y2={y}
-                    stroke={isActive ? sector.accent : '#111111'}
-                    strokeOpacity={isActive ? 0.85 : 0.16}
-                    strokeWidth={isActive ? 2.5 : 1.25}
-                    strokeDasharray={isActive ? undefined : '4 5'}
-                  />
-                </g>
-              )
-            })}
-            <circle cx={340} cy={240} r={82} fill="none" stroke="#4F10FD" strokeOpacity={0.22} />
-            <circle cx={340} cy={240} r={66} fill="#4F10FD" />
-            <text x={340} y={238} textAnchor="middle" fill="#FFFFFF" fontSize="22" fontWeight="800">
-              MEDAR
-            </text>
-            <text x={340} y={258} textAnchor="middle" fill="#D9F45A" fontSize="10" letterSpacing="2">
-              CORE ERP
-            </text>
-
-            {sectors.map((sector, i) => {
-              const angle = ((-90 + i * 60) * Math.PI) / 180
-              const x = 340 + Math.cos(angle) * 215
-              const y = 240 + Math.sin(angle) * 165
-              const isActive = sector.id === selected.id
-              return (
-                <g
-                  key={sector.id}
-                  transform={`translate(${x} ${y})`}
-                  onClick={() => setSelectedId(sector.id)}
-                  className="cursor-pointer"
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      setSelectedId(sector.id)
-                    }
-                  }}
-                  aria-label={sector.name}
-                >
-                  <rect
-                    x={-72}
-                    y={-24}
-                    width={144}
-                    height={48}
-                    rx={24}
-                    fill={isActive ? sector.accent : '#FFFFFF'}
-                    stroke={isActive ? sector.accent : '#111111'}
-                    strokeOpacity={isActive ? 1 : 0.16}
-                  />
-                  <text
-                    x={0}
-                    y={5}
-                    textAnchor="middle"
-                    fill={isActive ? '#FFFFFF' : '#111111'}
-                    fontSize="12"
-                    fontWeight="700"
-                  >
-                    {sector.name}
-                  </text>
-                </g>
-              )
-            })}
-          </svg>
-        </div>
-      </div>
-
-      <div className="lg:col-span-5">
-        <p className="mono-label text-ink/45">{hint}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {sectors.map((sector) => (
-            <button
-              key={sector.id}
-              type="button"
-              onClick={() => setSelectedId(sector.id)}
-              className={cn(
-                'mono-label rounded-full px-3.5 py-2 transition-colors duration-300',
-                selected.id === sector.id ? 'bg-ink text-white' : 'bg-paper text-ink/70 hover:bg-ink/10',
-              )}
-            >
-              {sector.name}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8 rounded-[22px] p-6 transition-colors duration-500" style={{ backgroundColor: selected.surface }}>
-          <p className="mono-label" style={{ color: selected.accent }}>
-            {selected.tagline}
-          </p>
-          <h3 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-ink">{selected.name}</h3>
-          <p className="mt-3 text-[15px] leading-[1.6] text-ink/75">{selected.description}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {selected.focusAreas.map((area) => (
-              <li key={area} className="rounded-full bg-white/85 px-3 py-1.5 text-[12.5px] font-medium text-ink ring-1 ring-ink/10">
-                {area}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function DesignSystemShowcase({
   content,
   sectors,
@@ -317,7 +188,7 @@ function DesignSystemShowcase({
             <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink/70">{content.identityNote}</p>
             <div className="grid gap-4 md:grid-cols-12">
               <div className="flex min-h-[220px] flex-col justify-between rounded-[22px] bg-[#4F10FD] p-6 text-white md:col-span-5">
-                <PlaceholderTag tone="dark">{content.logoPlaceholder}</PlaceholderTag>
+                <span className="mono-label text-lime">MEDAR®</span>
                 <div>
                   <p className="text-4xl font-extrabold tracking-[-0.02em]">MEDAR</p>
                   <p className="mono-label mt-2 text-white/65">CORE PLATFORM IDENTITY</p>
@@ -327,13 +198,13 @@ function DesignSystemShowcase({
                 {sectors.map((s) => (
                   <div
                     key={s.id}
-                    className="flex min-h-[140px] flex-col justify-between rounded-[20px] border border-dashed border-ink/20 p-4"
+                    className="flex min-h-[140px] flex-col justify-between rounded-[20px] p-4 ring-1 ring-ink/10"
                     style={{ backgroundColor: s.surface }}
                   >
                     <span className="size-3 rounded-full" style={{ backgroundColor: s.accent }} />
                     <div>
                       <p className="font-bold tracking-[-0.015em] text-ink">{s.name}</p>
-                      <p className="mono-label mt-1 text-[10px] text-ink/50">{content.logoPlaceholder}</p>
+                      <p className="mono-label mt-1 text-[10px] text-ink/50">{s.tagline}</p>
                     </div>
                   </div>
                 ))}
@@ -574,9 +445,6 @@ export default function MedarCaseStudy({
               <p className="text-[17px] leading-[1.65] text-ink/75 rtl:leading-[1.9]">{c.overview.body}</p>
             </Reveal>
           </div>
-          <div className="mt-14">
-            <InteractiveEcosystemDiagram sectors={c.ecosystem.sectors} hint={c.overview.ecosystemHint} />
-          </div>
         </div>
       </section>
 
@@ -693,8 +561,11 @@ export default function MedarCaseStudy({
                       <span className="size-2.5 rounded-full" style={{ backgroundColor: sector.accent }} />
                       {pad(i + 1)} — {sector.tagline}
                     </span>
-                    <span className="mono-label rounded-full border border-dashed border-ink/25 px-3 py-1 text-[10px] text-ink/55">
-                      {c.ecosystem.sectorLogoPlaceholder}
+                    <span
+                      className="mono-label rounded-full px-3 py-1 text-[10px] text-white"
+                      style={{ backgroundColor: sector.accent }}
+                    >
+                      MEDAR
                     </span>
                   </div>
                   <h3 className="mt-5 text-3xl font-extrabold uppercase tracking-[-0.02em] md:text-4xl">{sector.name}</h3>
@@ -773,9 +644,6 @@ export default function MedarCaseStudy({
                   </div>
                   <h3 className="mt-5 text-2xl font-bold uppercase tracking-[-0.02em]">{stage.title}</h3>
                   <p className="mt-3 text-[15px] leading-[1.6] text-ink/70 rtl:leading-[1.85]">{stage.text}</p>
-                </div>
-                <div className="mt-7 rounded-[14px] border border-dashed border-ink/20 bg-paper px-4 py-5 text-center">
-                  <span className="mono-label text-[10px] text-ink/50">{c.process.evidencePlaceholder}</span>
                 </div>
               </Reveal>
             ))}
