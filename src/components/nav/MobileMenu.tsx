@@ -80,7 +80,7 @@ export default function MobileMenu({
                       e.preventDefault()
                       onNavigate(key)
                     }}
-                    className="flex items-baseline justify-between py-3 text-[clamp(2.11rem,10.69vw,4.62rem)] font-[800] uppercase leading-[0.95] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.35]"
+                    className="flex items-baseline justify-between py-3 text-[clamp(1.86rem,9.41vw,4.07rem)] font-[800] uppercase leading-[0.95] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.35]"
                     initial={{ y: '105%' }}
                     animate={{ y: '0%' }}
                     exit={{ y: '105%' }}

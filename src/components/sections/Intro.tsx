@@ -31,7 +31,7 @@ export default function Intro() {
           lines={t.intro.headline}
           accentFrom={2}
           accentClass="text-vivid"
-          className="mt-[56px] mr-0 mb-0 ml-0 text-[clamp(1.86rem,5.99vw,6.97rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.2]"
+          className="mt-[56px] mr-0 mb-0 ml-0 text-[clamp(1.64rem,5.27vw,6.13rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.2]"
         />
 
         <div className="mt-14 grid gap-10 md:mt-24 md:grid-cols-12 md:gap-6">

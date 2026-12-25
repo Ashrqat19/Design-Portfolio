@@ -97,7 +97,7 @@ export default function Testimonials() {
             <LineReveal
               id="testimonials-title"
               lines={t.testimonials.headline}
-              className="mt-8 text-[clamp(2.02rem,6.4vw,7.13rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.25]"
+              className="mt-8 text-[clamp(1.78rem,5.63vw,6.27rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.25]"
             />
           </div>
           <Reveal className="flex flex-col items-start gap-6 md:col-span-4 md:items-end">
