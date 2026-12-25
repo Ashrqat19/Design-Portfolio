@@ -12,6 +12,7 @@ import Reveal from '@/components/ui/Reveal'
 export default function Archive() {
   const { t } = useLang()
   const [hovered, setHovered] = useState<ArchiveId | null>(null)
+  const [expanded, setExpanded] = useState<ArchiveId | null>(null)
   const list = useRef<HTMLUListElement>(null)
   const preview = useRef<HTMLDivElement>(null)
 
@@ -22,11 +23,13 @@ export default function Archive() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const xTo = gsap.quickTo(card, 'x', { duration: 0.7, ease: 'power3.out' })
     const yTo = gsap.quickTo(card, 'y', { duration: 0.7, ease: 'power3.out' })
+    const clampX = (x: number) => Math.min(Math.max(x, 190), window.innerWidth - 190)
+    const clampY = (y: number) => Math.min(Math.max(y, 150), window.innerHeight - 150)
     const onMove = (e: PointerEvent) => {
-      xTo(e.clientX)
-      yTo(e.clientY)
+      xTo(clampX(e.clientX))
+      yTo(clampY(e.clientY))
     }
-    const onEnter = (e: PointerEvent) => gsap.set(card, { x: e.clientX, y: e.clientY })
+    const onEnter = (e: PointerEvent) => gsap.set(card, { x: clampX(e.clientX), y: clampY(e.clientY) })
     area.addEventListener('pointermove', onMove)
     area.addEventListener('pointerenter', onEnter)
     return () => {
@@ -34,6 +37,20 @@ export default function Archive() {
       area.removeEventListener('pointerenter', onEnter)
     }
   }, [])
+
+  const onRowFocus = (id: ArchiveId, el: HTMLElement) => {
+    setHovered(id)
+    const card = preview.current
+    if (!card || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const r = el.getBoundingClientRect()
+    const rtl = document.documentElement.dir === 'rtl'
+    gsap.to(card, {
+      x: Math.min(Math.max(rtl ? r.left + 220 : r.right - 220, 190), window.innerWidth - 190),
+      y: Math.min(Math.max(r.top + r.height / 2, 150), window.innerHeight - 150),
+      duration: 0.5,
+      ease: 'power3.out',
+    })
+  }
 
   return (
     <div className="mt-28 md:mt-44">
@@ -67,10 +84,20 @@ export default function Archive() {
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
+                aria-expanded={expanded === item.id}
                 onPointerEnter={() => setHovered(item.id)}
-                onFocus={() => setHovered(item.id)}
+                onFocus={(e) => onRowFocus(item.id, e.currentTarget)}
                 onBlur={() => setHovered(null)}
-                className="group grid grid-cols-[4rem_1fr_auto] items-center gap-4 py-4 md:grid-cols-[4rem_1fr_1fr_auto] md:gap-6 md:py-6"
+                onClick={(e) => {
+                  if (window.matchMedia('(hover: none)').matches && expanded !== item.id) {
+                    e.preventDefault()
+                    setExpanded(item.id)
+                  }
+                }}
+                className={cn(
+                  'group grid grid-cols-[4rem_1fr_auto] items-center gap-4 px-2 py-4 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vivid md:grid-cols-[4rem_1fr_1fr_auto] md:gap-6 md:py-6',
+                  (hovered === item.id || expanded === item.id) && 'bg-vivid/[0.04]',
+                )}
               >
                 <img
                   src={item.image}
@@ -93,6 +120,22 @@ export default function Archive() {
                   <ArrowSwap direction="up-right" />
                 </span>
               </a>
+              <div
+                className={cn(
+                  'grid transition-[grid-template-rows] duration-500 ease-expo md:hidden',
+                  expanded === item.id ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+                )}
+              >
+                <div className="overflow-hidden">
+                  <a href={item.href} target="_blank" rel="noreferrer" tabIndex={expanded === item.id ? 0 : -1} className="block px-2 pb-5">
+                    <img src={item.image} alt={copy.name} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[20px] object-cover" />
+                    <span className="mono-label mt-3 inline-flex items-center gap-2 text-vivid">
+                      {copy.discipline}
+                      <ArrowSwap direction="up-right" />
+                    </span>
+                  </a>
+                </div>
+              </div>
             </li>
           )
         })}
