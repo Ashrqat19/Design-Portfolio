@@ -1,356 +1,467 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { useLang } from '@/i18n/useLang'
-import { medarCaseStudyContent, type MedarScreenCategory, type MedarSector } from '@/content/medarCaseStudy'
 import type { ProjectId } from '@/content/types'
-import { EASE_EXPO } from '@/lib/gsap'
 import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import ArrowSwap from '@/components/ui/ArrowSwap'
-import LineReveal from '@/components/ui/LineReveal'
-import PlaceholderTag from '@/components/ui/PlaceholderTag'
 import Reveal from '@/components/ui/Reveal'
-import SectionLabel from '@/components/ui/SectionLabel'
-import dashboardRetail from '@/assets/medar/dashboard-retail.avif'
-import inventoryItems from '@/assets/medar/inventory-items.avif'
 import hospitalDashboard from '@/assets/medar/hospital-dashboard.png'
 import retailDashboard from '@/assets/medar/retail-pos.png'
 import foodDashboard from '@/assets/medar/food portal.png'
+import dashboardRetail from '@/assets/medar/dashboard-retail.avif'
+import inventoryItems from '@/assets/medar/inventory-items.avif'
 
-/** Real product screens. Add more entries here as screenshots arrive; any code
- *  without an entry keeps its placeholder frame. */
-const MEDAR_SCREENS: Record<string, { src: string; alt: string }> = {
-  A: {
-    src: hospitalDashboard,
-    alt: 'MEDAR Hospital executive dashboard with occupancy, available beds, admissions, emergency cases and revenue cards beside the module navigation',
-  },
-  B: {
-    src: foodDashboard,
-    alt: 'MEDAR Food operations dashboard in Arabic RTL showing the right-hand module navigation, KPI cards and sales performance chart',
-  },
-  C: {
-    src: inventoryItems,
-    alt: 'MEDAR items and inventory table with SKU, brand, category, branch, purchase and sale price, stock on hand and item status',
-  },
-  D: {
-    src: retailDashboard,
-    alt: 'MEDAR Retail dashboard in Arabic RTL with branch sales, stock value, sales performance by department and the latest POS invoices',
-  },
-  E: {
-    src: dashboardRetail,
-    alt: 'MEDAR Retail dashboard on a tablet in Arabic RTL with KPI cards, sales chart and POS invoice overview',
-  },
-}
+/* Approved MEDAR Draft 1 (2026-12-25): About the Project opener, story in
+   30 seconds, sector tabs with continuous loader + Challenge/Solution
+   overlay, screen-variety accordion, system, process, current status.
+   Education/pharmacy screens are not in the repo yet, so those sectors
+   keep an honest placeholder panel; Hotel is disabled (Coming soon). */
 
-/** Real sector screens. Sectors without an entry keep their placeholder frame. */
-const MEDAR_SECTOR_SCREENS: Record<string, { src: string; alt: string }> = {
-  food: {
-    src: foodDashboard,
-    alt: 'MEDAR Food operations dashboard in Arabic RTL with kitchen and operations KPIs and sales performance',
-  },
-  retail: {
-    src: retailDashboard,
-    alt: 'MEDAR Retail dashboard in Arabic RTL with branch sales, stock value and POS invoice overview',
-  },
-  hospital: {
-    src: hospitalDashboard,
-    alt: 'MEDAR Hospital executive dashboard with occupancy and admissions overview',
-  },
-}
-
-interface ZoomTarget {
-  title: string
-  subtitle: string
-  placeholder: string
+interface Sector {
+  id: string
+  name: string
+  desc: string
+  accent: string
+  soft: string
+  descriptor: string
+  challenge: string
+  solutionLead: string
+  solution: string
   image?: string
-  accent?: string
-  elements?: string[]
+  alt?: string
+  disabled?: boolean
 }
 
-function Lightbox({ target, closeLabel, onClose }: { target: ZoomTarget | null; closeLabel: string; onClose: () => void }) {
-  useEffect(() => {
-    if (!target) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation()
-        onClose()
-      }
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
-  }, [target, onClose])
+interface Variety {
+  title: string
+  text: string
+  chips: string[]
+  image: string
+  alt: string
+}
 
+const SECTOR_MS = 6000
+const VARIETY_MS = 6000
+
+const CONTENT = {
+  en: {
+    aboutEyebrow: 'About the project · Multi-sector ERP ecosystem',
+    aboutLead:
+      'One design system for six sectors — flexible enough for each workflow, consistent enough to feel like one product.',
+    aboutStatus: 'Ongoing — five sector workspaces designed, hotels next.',
+    meta: [
+      ['Role', 'Design Engineer'],
+      ['Timeline', 'Nov 2026 — Present'],
+      ['Scope', '6 sectors · 20+ modules'],
+      ['Focus', 'Design system · Arabic RTL · AI-assisted design-to-code'],
+      ['Status', 'Ongoing'],
+    ],
+    whatLabel: 'What it is',
+    what1:
+      'MEDAR is a multi-sector ERP ecosystem for food, retail, education, pharmacy, hospitals and hotels. The sectors share core operations — HR, finance, inventory and more — but their daily work is completely different, so each workspace is shaped around its own workflow on a shared foundation of 20+ modules.',
+    what2:
+      'As Design Engineer, I build that foundation first: tokens, components and patterns, with Arabic RTL and English LTR treated as equal directions. My React is academic, carried into product through AI-assisted design-to-code — so design decisions are made to survive the build, not just the mockup.',
+    storyEyebrow: '01 · The story in 30 seconds',
+    storyTitle: 'Start here.',
+    storyIntro:
+      'The whole case in three moves: why MEDAR exists, what makes it difficult, and the system I am building to solve it.',
+    story: [
+      {
+        metric: '6',
+        badge: 'Sectors',
+        num: '01 — The idea',
+        title: 'Many sectors. One ecosystem.',
+        text: 'Food, retail, education, pharmacy, hospitals and hotels share core operations — HR, finance, inventory and more — but their daily work is completely different. MEDAR brings them into one connected ERP ecosystem.',
+        cls: 'bg-[#5d3fd3] text-white',
+        badgeCls: 'bg-lime text-ink',
+        numCls: 'text-lime',
+        textCls: 'text-white/90',
+      },
+      {
+        metric: '20+',
+        badge: 'Modules',
+        num: '02 — The challenge',
+        title: 'Consistency without sameness.',
+        text: 'ERP products fragment when every module invents its own patterns. Across six sectors, that risk multiplies — while Arabic RTL and English LTR must both feel native, not translated.',
+        cls: 'bg-lime text-ink',
+        badgeCls: 'bg-white text-ink',
+        numCls: 'text-[#3d0bb8]',
+        textCls: 'text-ink/80',
+      },
+      {
+        metric: '1',
+        badge: 'System',
+        num: '03 — The solution',
+        title: 'A system, not screens.',
+        text: 'I design the shared foundation first: tokens, components and patterns for 20+ modules, then shape each sector around its own workflow. Academic React, carried into product through AI-assisted design-to-code.',
+        cls: 'bg-[#17171c] text-white ring-1 ring-white/15',
+        badgeCls: 'bg-lime text-ink',
+        numCls: 'text-lime',
+        textCls: 'text-white/80',
+      },
+    ],
+    sectorsEyebrow: '02 · The work, sector by sector',
+    sectorsTitle: ['Same system.', 'Different work.'],
+    sectorsIntro: 'Five sector workspaces on one foundation — pick a sector to see how the work changes.',
+    challengeLabel: 'The challenge',
+    solutionLabel: 'The solution',
+    directionLabel: 'The direction',
+    nextSector: 'Next sector',
+    placeholder: 'Screen coming with the sector upload',
+    sectors: [
+      {
+        id: 'food', name: 'Food', desc: 'Kitchens & inventory', accent: '#147a3a', soft: '#e2f1e3',
+        descriptor: 'Kitchens, inventory and orders in one flow.',
+        challenge: 'Stock, orders and kitchen work move at different speeds. In disconnected views, teams lose the thread between ordered, available and being prepared.',
+        solutionLead: 'One connected workspace for inventory, order flow and suppliers.',
+        solution: 'The next action is visible, not hunted for.',
+        image: foodDashboard,
+        alt: 'MEDAR Food operations dashboard in Arabic RTL with kitchen and operations KPIs and sales performance',
+      },
+      {
+        id: 'retail', name: 'Retail', desc: 'Stores & POS', accent: '#0b6fa8', soft: '#dfeef7',
+        descriptor: 'Checkout, stock and sales, connected at the counter.',
+        challenge: 'Checkout needs speed; stock and sales need accuracy. Teams should not have to choose between the customer in front of them and the numbers behind them.',
+        solutionLead: 'POS, store stock and sales share one data language.',
+        solution: 'Fast transactions stay connected to the wider operation.',
+        image: retailDashboard,
+        alt: 'MEDAR Retail dashboard in Arabic RTL with branch sales, stock value and POS invoice overview',
+      },
+      {
+        id: 'education', name: 'Education', desc: 'Academies', accent: '#6d28d9', soft: '#ece4fb',
+        descriptor: 'Students, schedules and fees in one academic view.',
+        challenge: 'Records, schedules, attendance and fees usually live as separate lists — repeated work, and a fragmented view of the academic day.',
+        solutionLead: 'People, time and payments in one workspace.',
+        solution: 'Records stay consistent; scheduling, attendance and fee collection sit together.',
+      },
+      {
+        id: 'pharmacy', name: 'Pharmacy', desc: 'Batches & dispensing', accent: '#0b7a6e', soft: '#dcf2ed',
+        descriptor: 'Batches, expiry and dispensing with no ambiguity.',
+        challenge: 'Batches, expiry dates and dispensing steps must be exact. Small interface ambiguities become operational risk.',
+        solutionLead: 'Clear inventory states, visible batch and expiry tracking.',
+        solution: 'Guided dispensing makes the safe path the obvious path.',
+      },
+      {
+        id: 'hospital', name: 'Hospital', desc: 'Clinics & departments', accent: '#144a73', soft: '#e0ecf5',
+        descriptor: 'Departments, patients and appointments in one view.',
+        challenge: 'Departments, patients, appointments and clinical work intersect constantly. Siloed views leave coordination to memory and manual follow-up.',
+        solutionLead: 'A shared operational view of departments, patients and appointments.',
+        solution: 'Clinical work stays structured and readable.',
+        image: hospitalDashboard,
+        alt: 'MEDAR Hospital executive dashboard with occupancy, available beds, admissions and emergency cases',
+      },
+      {
+        id: 'hotel', name: 'Hotel', desc: 'Coming soon', accent: '#b45309', soft: '#f7ecd9',
+        descriptor: 'Reservations, rooms and housekeeping in one rhythm.',
+        challenge: 'Reservations, room status, housekeeping and guest operations change all day. Every team needs the same current picture.',
+        solutionLead: 'Front-desk and back-of-house on the existing MEDAR system.',
+        solution: 'Same foundations, shaped around hospitality’s daily rhythm.',
+        disabled: true,
+      },
+    ] as Sector[],
+    varietyEyebrow: '03 · Screen variety',
+    varietyTitle: ['Not just', 'dashboards.'],
+    varietyIntro:
+      'Dashboards are the front door, not the whole house. Five screen types carry the daily work — pick one to see how it is designed.',
+    variety: [
+      {
+        title: 'Main Dashboard',
+        text: 'The first screen answers one question: what needs attention now? KPI cards sit above recent activity, so status reads before detail — no hunting through modules to start the day.',
+        chips: ['KPI cards', 'Recent activity', 'Status first'],
+        image: hospitalDashboard,
+        alt: 'MEDAR main dashboard with KPI cards above recent operational activity',
+      },
+      {
+        title: 'Navigation & IA',
+        text: 'A persistent shell keeps sectors and modules in the same place everywhere. Spatial memory carries across the ecosystem, so switching context never means relearning the interface.',
+        chips: ['Persistent shell', 'Shared IA', 'Sector switcher'],
+        image: foodDashboard,
+        alt: 'MEDAR workspace showing the persistent navigation shell and module structure',
+      },
+      {
+        title: 'Operational Interfaces',
+        text: 'Tables, forms and detail views follow standardized patterns for density, actions and states. The work changes per sector; the way you operate it does not.',
+        chips: ['Data tables', 'Forms', 'Detail views'],
+        image: inventoryItems,
+        alt: 'MEDAR items and inventory table with SKU, stock on hand and item status',
+      },
+      {
+        title: 'Data & Analytics',
+        text: 'Reports turn daily operations into performance summaries managers can act on — the same visual language as the operational screens, tuned for comparison over data entry.',
+        chips: ['Reports', 'Trends', 'Performance summaries'],
+        image: retailDashboard,
+        alt: 'MEDAR retail sales performance and reporting screen',
+      },
+      {
+        title: 'Responsive / Mobile',
+        text: 'The same system adapts to smaller screens instead of shrinking: priorities reorder, touch targets grow, and the core flows stay intact.',
+        chips: ['Adaptive layout', 'Touch targets', 'Core flows'],
+        image: dashboardRetail,
+        alt: 'MEDAR Retail dashboard adapted to a tablet screen in Arabic RTL',
+      },
+    ] as Variety[],
+    systemEyebrow: '04 · The system underneath',
+    systemTitle: ['Built once.', 'Used everywhere.'],
+    systemIntro:
+      'The sectors look different because their work is different. Underneath, shared modules and patterns keep MEDAR coherent as it grows.',
+    stats: [
+      ['20+', 'Shared modules — HR, CRM, Finance, POS, Inventory, Projects, Fleet and more.'],
+      ['06', 'Sectors in one ecosystem, from food and retail to hospitals and hotels.'],
+      ['RTL', 'Arabic-first design, with English LTR treated as an equal direction — not a mirror.'],
+      ['DS', 'Tokens, components and patterns that let new modules start from a foundation.'],
+    ],
+    processEyebrow: '05 · Process, compressed',
+    processTitle: 'How it moves.',
+    processIntro: 'Six steps, repeated sector by sector. Architecture and system decisions come before individual screens.',
+    steps: [
+      ['Discover', 'Understand the sector’s real daily workflow.'],
+      ['Architect', 'Map modules, entities and shared patterns.'],
+      ['System', 'Define tokens, components and RTL rules.'],
+      ['Design', 'Shape each workspace around its own work.'],
+      ['Prototype', 'Test flows against real operational density.'],
+      ['Ship & learn', 'Carry design into build, then refine.'],
+    ],
+    statusEyebrow: '06 · Current status',
+    statusTitle: ['Still building.', 'Five sectors in.'],
+    statusBody:
+      'MEDAR is ongoing: five sector workspaces designed on one system, hotels next. I am happy to walk through the architecture, the design system and the sector decisions in detail.',
+    walkthrough: 'Request a full walkthrough',
+    prevLabel: 'Previous case',
+    backLabel: 'Back to work',
+    nextLabel: 'Next case',
+  },
+  ar: {
+    aboutEyebrow: 'عن المشروع · منظومة ERP متعددة القطاعات',
+    aboutLead: 'نظام تصميم واحد لستة قطاعات — مرن بما يكفي لكل workflow، ومتماسك بما يكفي ليُحسّ كمنتج واحد.',
+    aboutStatus: 'قيد التنفيذ — خمس مساحات قطاعية مصممة، والفنادق تاليًا.',
+    meta: [
+      ['الدور', 'Design Engineer'],
+      ['المدة', 'Nov 2026 — حتى الآن'],
+      ['النطاق', '6 قطاعات · أكثر من 20 module'],
+      ['التركيز', 'Design system · Arabic RTL · AI-assisted design-to-code'],
+      ['الحالة', 'قيد التنفيذ'],
+    ],
+    whatLabel: 'ما هو المشروع',
+    what1:
+      'MEDAR منظومة ERP متعددة القطاعات: أغذية، تجزئة، تعليم، صيدليات، مستشفيات وفنادق. القطاعات تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا، لذلك تُشكَّل كل مساحة حول الـ workflow الخاص بها على أساس مشترك من أكثر من 20 module.',
+    what2:
+      'كـ Design Engineer أبني هذا الأساس أولًا: tokens وcomponents وpatterns، مع معاملة Arabic RTL وEnglish LTR كاتجاهين متساويين. معرفتي بـ React أكاديمية، وتدخل المنتج عبر AI-assisted design-to-code — لتكون قرارات التصميم مصممة لتصمد في البناء، لا في الـ mockup فقط.',
+    storyEyebrow: '01 · القصة في 30 ثانية',
+    storyTitle: 'ابدأ هنا.',
+    storyIntro: 'الحالة كلها في ثلاث خطوات: لماذا يوجد MEDAR، وما الذي يجعله صعبًا، والنظام الذي أبنيه لحل ذلك.',
+    story: [
+      {
+        metric: '6', badge: 'قطاعات', num: '01 — الفكرة', title: 'قطاعات كثيرة. منظومة واحدة.',
+        text: 'الأغذية والتجزئة والتعليم والصيدليات والمستشفيات والفنادق تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا. MEDAR يجمعها في منظومة ERP واحدة متصلة.',
+        cls: 'bg-[#5d3fd3] text-white', badgeCls: 'bg-lime text-ink', numCls: 'text-lime', textCls: 'text-white/90',
+      },
+      {
+        metric: '20+', badge: 'Modules', num: '02 — التحدي', title: 'اتساق دون تشابه.',
+        text: 'منتجات ERP تتفتت عندما يخترع كل module أنماطه الخاصة. عبر ستة قطاعات يتضاعف هذا الخطر — بينما يجب أن يشعر Arabic RTL وEnglish LTR كلاهما بالأصالة، لا بالترجمة.',
+        cls: 'bg-lime text-ink', badgeCls: 'bg-white text-ink', numCls: 'text-[#3d0bb8]', textCls: 'text-ink/80',
+      },
+      {
+        metric: '1', badge: 'نظام', num: '03 — الحل', title: 'نظام، لا شاشات.',
+        text: 'أصمم الأساس المشترك أولًا: tokens وcomponents وpatterns لأكثر من 20 module، ثم أشكّل كل قطاع حول عمله. React أكاديمية تدخل المنتج عبر AI-assisted design-to-code.',
+        cls: 'bg-[#17171c] text-white ring-1 ring-white/15', badgeCls: 'bg-lime text-ink', numCls: 'text-lime', textCls: 'text-white/80',
+      },
+    ],
+    sectorsEyebrow: '02 · العمل، قطاعًا بقطاع',
+    sectorsTitle: ['نفس النظام.', 'عمل مختلف.'],
+    sectorsIntro: 'خمس مساحات قطاعية على أساس واحد — اختر قطاعًا لترى كيف يتغير العمل.',
+    challengeLabel: 'التحدي',
+    solutionLabel: 'الحل',
+    directionLabel: 'الاتجاه',
+    nextSector: 'القطاع التالي',
+    placeholder: 'الشاشة تأتي مع رفع صور القطاع',
+    sectors: [
+      {
+        id: 'food', name: 'Food', desc: 'المطابخ والمخزون', accent: '#147a3a', soft: '#e2f1e3',
+        descriptor: 'المطابخ والمخزون والطلبات في تدفق واحد.',
+        challenge: 'المخزون والطلبات وعمل المطبخ تتحرك بسرعات مختلفة. في عروض منفصلة، تفقد الفرق الخيط بين المطلوب والمتاح وما يُجهَّز.',
+        solutionLead: 'مساحة واحدة متصلة للمخزون وتدفق الطلبات والموردين.',
+        solution: 'الخطوة التالية ظاهرة، لا يُبحث عنها.',
+        image: foodDashboard, alt: 'لوحة عمليات MEDAR للأغذية بالعربية RTL',
+      },
+      {
+        id: 'retail', name: 'Retail', desc: 'المتاجر وPOS', accent: '#0b6fa8', soft: '#dfeef7',
+        descriptor: 'الدفع والمخزون والمبيعات، متصلة عند الكاشير.',
+        challenge: 'الدفع يحتاج سرعة؛ والمخزون والمبيعات يحتاجان دقة. لا ينبغي أن تختار الفرق بين العميل أمامها والأرقام خلفها.',
+        solutionLead: 'POS ومخزون المتجر والمبيعات تتشارك لغة بيانات واحدة.',
+        solution: 'المعاملات السريعة تبقى متصلة بالعملية الأوسع.',
+        image: retailDashboard, alt: 'لوحة MEDAR للتجزئة بالعربية RTL',
+      },
+      {
+        id: 'education', name: 'Education', desc: 'الأكاديميات', accent: '#6d28d9', soft: '#ece4fb',
+        descriptor: 'الطلاب والجداول والرسوم في عرض أكاديمي واحد.',
+        challenge: 'السجلات والجداول والحضور والرسوم تعيش عادة كقوائم منفصلة — عمل مكرر، وعرض مجزأ لليوم الأكاديمي.',
+        solutionLead: 'الأشخاص والوقت والمدفوعات في مساحة واحدة.',
+        solution: 'السجلات تبقى متسقة؛ والجدولة والحضور وتحصيل الرسوم معًا.',
+      },
+      {
+        id: 'pharmacy', name: 'Pharmacy', desc: 'الدفعات والصرف', accent: '#0b7a6e', soft: '#dcf2ed',
+        descriptor: 'الدفعات والصلاحية والصرف دون أي غموض.',
+        challenge: 'الدفعات وتواريخ الصلاحية وخطوات الصرف يجب أن تكون دقيقة. غموض صغير في الواجهة يصبح خطرًا تشغيليًا.',
+        solutionLead: 'حالات مخزون واضحة، وتتبع ظاهر للدفعات والصلاحية.',
+        solution: 'الصرف الموجَّه يجعل الطريق الآمن هو الطريق الواضح.',
+      },
+      {
+        id: 'hospital', name: 'Hospital', desc: 'العيادات والأقسام', accent: '#144a73', soft: '#e0ecf5',
+        descriptor: 'الأقسام والمرضى والمواعيد في عرض واحد.',
+        challenge: 'الأقسام والمرضى والمواعيد والعمل السريري تتقاطع باستمرار. العروض المنعزلة تترك التنسيق للذاكرة والمتابعة اليدوية.',
+        solutionLead: 'عرض تشغيلي مشترك للأقسام والمرضى والمواعيد.',
+        solution: 'العمل السريري يبقى منظمًا ومقروءًا.',
+        image: hospitalDashboard, alt: 'لوحة MEDAR التنفيذية للمستشفى',
+      },
+      {
+        id: 'hotel', name: 'Hotel', desc: 'قريبًا', accent: '#b45309', soft: '#f7ecd9',
+        descriptor: 'الحجوزات والغرف وخدمة الغرف في إيقاع واحد.',
+        challenge: 'الحجوزات وحالة الغرف وخدمة الغرف وعمليات الضيوف تتغير طوال اليوم. كل فريق يحتاج الصورة الحالية نفسها.',
+        solutionLead: 'الاستقبال والعمليات الخلفية على نظام MEDAR الحالي.',
+        solution: 'نفس الأسس، مشكّلة حول إيقاع الضيافة اليومي.',
+        disabled: true,
+      },
+    ] as Sector[],
+    varietyEyebrow: '03 · تنوع الشاشات',
+    varietyTitle: ['ليست مجرد', 'dashboards.'],
+    varietyIntro: 'الـ dashboards هي الباب الأمامي، لا البيت كله. خمسة أنواع شاشات تحمل العمل اليومي — اختر واحدًا لترى كيف صُمم.',
+    variety: [
+      {
+        title: 'Main Dashboard',
+        text: 'الشاشة الأولى تجيب عن سؤال واحد: ما الذي يحتاج انتباهًا الآن؟ بطاقات KPI فوق النشاط الأخير، لتُقرأ الحالة قبل التفاصيل.',
+        chips: ['KPI cards', 'النشاط الأخير', 'الحالة أولًا'],
+        image: hospitalDashboard, alt: 'لوحة MEDAR الرئيسية',
+      },
+      {
+        title: 'Navigation & IA',
+        text: 'هيكل ثابت يبقي القطاعات والـ modules في المكان نفسه في كل مكان. الذاكرة المكانية تنتقل عبر المنظومة، فتبديل السياق لا يعني إعادة تعلم الواجهة.',
+        chips: ['هيكل ثابت', 'IA مشتركة', 'مبدّل القطاعات'],
+        image: foodDashboard, alt: 'مساحة MEDAR بهيكل التنقل الثابت',
+      },
+      {
+        title: 'Operational Interfaces',
+        text: 'الجداول والنماذج وعروض التفاصيل تتبع أنماطًا موحدة للكثافة والإجراءات والحالات. العمل يتغير بكل قطاع؛ وطريقة تشغيله لا تتغير.',
+        chips: ['جداول بيانات', 'نماذج', 'عروض تفاصيل'],
+        image: inventoryItems, alt: 'جدول أصناف ومخزون MEDAR',
+      },
+      {
+        title: 'Data & Analytics',
+        text: 'التقارير تحوّل العمليات اليومية إلى ملخصات أداء يمكن للمديرين التصرف بناءً عليها — نفس اللغة البصرية للشاشات التشغيلية، مضبوطة للمقارنة.',
+        chips: ['تقارير', 'اتجاهات', 'ملخصات أداء'],
+        image: retailDashboard, alt: 'شاشة أداء مبيعات وتقارير MEDAR للتجزئة',
+      },
+      {
+        title: 'Responsive / Mobile',
+        text: 'النظام نفسه يتكيف مع الشاشات الأصغر بدل أن ينكمش: الأولويات تترتب من جديد، وأهداف اللمس تكبر، والتدفقات الأساسية تبقى سليمة.',
+        chips: ['تخطيط متكيف', 'أهداف لمس', 'تدفقات أساسية'],
+        image: dashboardRetail, alt: 'لوحة MEDAR للتجزئة على شاشة لوحية بالعربية RTL',
+      },
+    ] as Variety[],
+    systemEyebrow: '04 · النظام في الأسفل',
+    systemTitle: ['يُبنى مرة.', 'يُستخدم في كل مكان.'],
+    systemIntro: 'القطاعات تبدو مختلفة لأن عملها مختلف. في الأسفل، modules وأنماط مشتركة تبقي MEDAR متماسكًا وهو ينمو.',
+    stats: [
+      ['20+', 'modules مشتركة — HR وCRM وFinance وPOS وInventory وProjects وFleet وغيرها.'],
+      ['06', 'قطاعات في منظومة واحدة، من الأغذية والتجزئة إلى المستشفيات والفنادق.'],
+      ['RTL', 'تصميم عربي أولًا، مع English LTR كاتجاه مساوٍ — لا مرآة.'],
+      ['DS', 'tokens وcomponents وpatterns تتيح للـ modules الجديدة أن تبدأ من أساس.'],
+    ],
+    processEyebrow: '05 · العملية، مضغوطة',
+    processTitle: 'كيف يتحرك.',
+    processIntro: 'ست خطوات، تتكرر قطاعًا بقطاع. قرارات المعمارية والنظام تأتي قبل الشاشات الفردية.',
+    steps: [
+      ['Discover', 'فهم الـ workflow اليومي الحقيقي للقطاع.'],
+      ['Architect', 'رسم الـ modules والكيانات والأنماط المشتركة.'],
+      ['System', 'تعريف الـ tokens والـ components وقواعد RTL.'],
+      ['Design', 'تشكيل كل مساحة حول عملها.'],
+      ['Prototype', 'اختبار التدفقات أمام كثافة تشغيلية حقيقية.'],
+      ['Ship & learn', 'نقل التصميم إلى البناء، ثم التحسين.'],
+    ],
+    statusEyebrow: '06 · الحالة الحالية',
+    statusTitle: ['ما زال يُبنى.', 'خمسة قطاعات اكتملت.'],
+    statusBody:
+      'MEDAR قيد التنفيذ: خمس مساحات قطاعية مصممة على نظام واحد، والفنادق تاليًا. يسعدني أن أستعرض المعمارية ونظام التصميم وقرارات القطاعات بالتفصيل.',
+    walkthrough: 'طلب استعراض كامل',
+    prevLabel: 'الحالة السابقة',
+    backLabel: 'العودة للأعمال',
+    nextLabel: 'الحالة التالية',
+  },
+} as const
+
+function Eyebrow({ children, dark }: { children: string; dark?: boolean }) {
   return (
-    <AnimatePresence>
-      {target && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label={target.title}
-          onClick={onClose}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.28 }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/90 p-4 backdrop-blur-md md:p-10"
-        >
-          <motion.div
-            onClick={(e) => e.stopPropagation()}
-            initial={{ scale: 0.96, opacity: 0, y: 16 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.96, opacity: 0, y: 16 }}
-            transition={{ duration: 0.35, ease: EASE_EXPO }}
-            className="w-full max-w-[1240px] overflow-hidden rounded-[24px] bg-paper text-ink shadow-2xl md:rounded-[32px]"
-          >
-            <div className="flex items-center justify-between gap-4 border-b border-ink/10 px-5 py-4 md:px-8">
-              <div>
-                <p className="mono-label text-ink/50">{target.subtitle}</p>
-                <h4 className="mt-1 text-xl font-bold tracking-[-0.02em] md:text-2xl">{target.title}</h4>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="mono-label inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/20 px-4 transition-colors hover:bg-ink hover:text-white"
-              >
-                {closeLabel}
-              </button>
-            </div>
-
-            <div className="p-5 md:p-8">
-              <div
-                className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-[20px] border border-dashed border-ink/25 bg-white p-8 text-center"
-                style={target.accent ? { borderColor: `${target.accent}45` } : undefined}
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(17,17,17,0.08)_1px,transparent_1px)] [background-size:20px_20px]"
-                />
-                {target.image ? (
-                  <img
-                    src={target.image}
-                    alt={target.title}
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                ) : (
-                  <PlaceholderTag className="relative">{target.placeholder}</PlaceholderTag>
-                )}
-                {!target.image && target.elements && target.elements.length > 0 && (
-                  <ul className="relative mt-6 flex flex-wrap justify-center gap-2">
-                    {target.elements.map((el) => (
-                      <li key={el} className="mono-label rounded-full bg-paper px-3.5 py-2 text-ink/75 ring-1 ring-ink/10">
-                        {el}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <p className={cn('mono-label flex items-center gap-2.5 font-medium', dark ? 'text-white/60' : 'text-ink/55')}>
+      <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full bg-electric" />
+      {children}
+    </p>
   )
 }
 
-function DesignSystemShowcase({
-  content,
-  sectors,
+function SectionHead({
+  eyebrow,
+  title,
+  intro,
+  dark,
 }: {
-  content: (typeof medarCaseStudyContent)['en']['designSystem']
-  sectors: MedarSector[]
+  eyebrow: string
+  title: string | readonly string[]
+  intro: string
+  dark?: boolean
 }) {
-  const [tab, setTab] = useState<'identity' | 'colors' | 'type' | 'components'>('identity')
-  const [sampleToggle, setSampleToggle] = useState(true)
-
+  const lines = Array.isArray(title) ? title : [title]
   return (
-    <div className="mt-12">
-      <div role="tablist" aria-label={content.label} className="flex flex-wrap gap-2 border-b border-ink/15 pb-6">
-        {content.tabs.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === item.id}
-            onClick={() => setTab(item.id)}
-            className={cn(
-              'mono-label min-h-11 rounded-full px-5 transition-colors duration-300',
-              tab === item.id ? 'bg-electric text-white' : 'bg-white text-ink/70 ring-1 ring-ink/15 hover:text-ink',
-            )}
-          >
-            {item.label}
-          </button>
-        ))}
+    <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:gap-10">
+      <div>
+        <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
+        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:leading-[1.25]">
+          {lines.map((l) => (
+            <span key={l} className="block">
+              {l}
+            </span>
+          ))}
+        </h3>
       </div>
-
-      <div className="mt-8 rounded-[28px] bg-white p-6 ring-1 ring-ink/10 md:p-10">
-        {tab === 'identity' && (
-          <div className="grid gap-8">
-            <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink/70">{content.identityNote}</p>
-            <div className="grid gap-4 md:grid-cols-12">
-              <div className="flex min-h-[220px] flex-col justify-between rounded-[22px] bg-[#4F10FD] p-6 text-white md:col-span-5">
-                <span className="mono-label text-lime">MEDAR®</span>
-                <div>
-                  <p className="text-4xl font-extrabold tracking-[-0.02em]">MEDAR</p>
-                  <p className="mono-label mt-2 text-white/65">CORE PLATFORM IDENTITY</p>
-                </div>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2 md:col-span-7 lg:grid-cols-3">
-                {sectors.map((s) => (
-                  <div
-                    key={s.id}
-                    className="flex min-h-[140px] flex-col justify-between rounded-[20px] p-4 ring-1 ring-ink/10"
-                    style={{ backgroundColor: s.surface }}
-                  >
-                    <span className="size-3 rounded-full" style={{ backgroundColor: s.accent }} />
-                    <div>
-                      <p className="font-bold tracking-[-0.015em] text-ink">{s.name}</p>
-                      <p className="mono-label mt-1 text-[10px] text-ink/50">{s.tagline}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {tab === 'colors' && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {content.colorGroups.map((color) => (
-              <div key={color.name} className="overflow-hidden rounded-[20px] ring-1 ring-ink/10">
-                <div className="h-36 w-full" style={{ backgroundColor: color.hex }} />
-                <div className="p-4">
-                  <p className="font-bold tracking-[-0.015em]">{color.name}</p>
-                  <p dir="ltr" className="mono-label mt-1 text-ink/55">
-                    {color.hex}
-                  </p>
-                  <p className="mt-2.5 text-[13px] leading-[1.45] text-ink/65">{color.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {tab === 'type' && (
-          <div className="divide-y divide-ink/10">
-            {content.typeSpecimens.map((spec) => (
-              <div key={spec.role} className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline">
-                <div className="md:col-span-4">
-                  <p className="mono-label text-ink/55">{spec.role}</p>
-                  <p dir="ltr" className="mono-label mt-1 text-electric">
-                    {spec.meta}
-                  </p>
-                </div>
-                <p className="text-[clamp(1.4rem,2.8vw,2.6rem)] font-bold tracking-[-0.02em] md:col-span-8">{spec.sample}</p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {tab === 'components' && (
-          <div className="grid gap-8">
-            <p className="max-w-[60ch] text-[15px] leading-[1.6] text-ink/70">{content.componentNote}</p>
-            <div className="grid gap-6 lg:grid-cols-2">
-              {/* Buttons & Controls */}
-              <div className="rounded-[20px] bg-paper p-6 ring-1 ring-ink/10">
-                <p className="mono-label text-ink/50">Buttons, Status & Controls</p>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-[#4F10FD] px-5 py-2.5 text-sm font-semibold text-white">Primary Action</span>
-                  <span className="rounded-full bg-electric px-5 py-2.5 text-sm font-semibold text-white">Module Action</span>
-                  <span className="rounded-full border border-ink/25 bg-white px-5 py-2.5 text-sm font-semibold text-ink">Secondary</span>
-                  <button
-                    type="button"
-                    onClick={() => setSampleToggle((v) => !v)}
-                    aria-pressed={sampleToggle}
-                    className={cn(
-                      'inline-flex h-8 w-14 items-center rounded-full p-1 transition-colors',
-                      sampleToggle ? 'bg-[#4F10FD]' : 'bg-ink/20',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'size-6 rounded-full bg-white transition-transform',
-                        sampleToggle ? 'translate-x-6 rtl:-translate-x-6' : 'translate-x-0',
-                      )}
-                    />
-                  </button>
-                </div>
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink/50">Search module records...</div>
-                  <div className="rounded-xl border border-[#4F10FD]/40 bg-white px-3.5 py-2.5 text-sm font-medium text-ink">Sector: Food ERP</div>
-                </div>
-              </div>
-
-              {/* Table & Card Pattern */}
-              <div className="rounded-[20px] bg-paper p-6 ring-1 ring-ink/10">
-                <p className="mono-label text-ink/50">Dashboard Card & Table Pattern</p>
-                <div className="mt-5 rounded-xl bg-white p-4 ring-1 ring-ink/10">
-                  <div className="flex items-center justify-between border-b border-ink/10 pb-3">
-                    <span className="text-sm font-semibold">Module Operations Shell</span>
-                    <span className="mono-label rounded-full bg-[#EDE9FE] px-2.5 py-1 text-[10px] text-[#4F10FD]">Active Pattern</span>
-                  </div>
-                  <div className="mt-3 space-y-2.5">
-                    {['Inventory Flow', 'Supplier Orders', 'Branch Sync'].map((row, idx) => (
-                      <div key={row} className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-ink/80">{row}</span>
-                        <span className="mono-label text-[10px] text-ink/45">0{idx + 1}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+      <p className={cn('max-w-[52ch] text-[16px] font-medium leading-[1.55] rtl:leading-[1.85]', dark ? 'text-white/65' : 'text-ink/60')}>
+        {intro}
+      </p>
     </div>
   )
 }
 
-function ScreenPlaceholderFrame({
-  category,
-  image,
-  zoomLabel,
-  onZoom,
-}: {
-  category: MedarScreenCategory
-  image?: { src: string; alt: string }
-  zoomLabel: string
-  onZoom: () => void
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onZoom}
-      className={cn(
-        'group relative flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 text-center transition-[border-color,transform] duration-500 ease-expo md:rounded-[30px]',
-        image ? 'border border-ink/10' : 'border border-dashed border-ink/25 hover:border-electric',
-      )}
-    >
-      {image ? (
-        <img
-          src={image.src}
-          alt={image.alt}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-expo group-hover:scale-[1.03]"
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(17,17,17,0.08)_1px,transparent_1px)] [background-size:20px_20px] transition-transform duration-700 ease-expo group-hover:scale-[1.03]"
-        />
-      )}
-      {!image && <PlaceholderTag className="relative">{category.placeholderLabel}</PlaceholderTag>}
-      <span
-        className={cn(
-          'mono-label relative mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-white transition-colors duration-300 group-hover:bg-electric',
-          image && 'absolute bottom-4 end-4 mt-0 bg-ink/85 backdrop-blur-sm',
-        )}
-      >
-        {zoomLabel}
-        <Arrow direction="up-right" />
-      </span>
-    </button>
-  )
+/** Auto-advance timer that pauses on hover/focus and when off-screen. */
+function useAutoAdvance(active: number, count: number, skip: (i: number) => boolean, advance: (i: number) => void) {
+  const [paused, setPaused] = useState(false)
+  const [cycle, setCycle] = useState(0)
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(true)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.15 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const running = !paused && visible
+  const next = () => {
+    let i = active
+    do {
+      i = (i + 1) % count
+    } while (skip(i))
+    advance(i)
+    setCycle((c) => c + 1)
+  }
+  const select = (i: number) => {
+    advance(i)
+    setCycle((c) => c + 1)
+  }
+  return { ref, running, cycle, next, select, pauseProps: {
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+  } }
 }
 
 export default function MedarCaseStudy({
@@ -361,528 +472,371 @@ export default function MedarCaseStudy({
   onNavigate: (id: ProjectId) => void
 }) {
   const { lang } = useLang()
-  const c = medarCaseStudyContent[lang]
-  const [zoomTarget, setZoomTarget] = useState<ZoomTarget | null>(null)
-  const [activeScreen, setActiveScreen] = useState(0)
+  const c = CONTENT[lang]
+  const [sector, setSector] = useState(0)
+  const [variety, setVariety] = useState(0)
+  const sectorAuto = useAutoAdvance(sector, c.sectors.length, (i) => !!c.sectors[i].disabled, setSector)
+  const varietyAuto = useAutoAdvance(variety, c.variety.length, () => false, setVariety)
+  const active = c.sectors[sector]
+  const nextIdx = (() => {
+    let i = sector
+    do {
+      i = (i + 1) % c.sectors.length
+    } while (c.sectors[i].disabled)
+    return i
+  })()
 
   return (
-    <div className="bg-paper text-ink">
-      {/* 01 — PROJECT COVER / HERO */}
-      <header className="mx-auto max-w-[1680px] px-5 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="mono-label text-[#4F10FD]">{c.cover.eyebrow}</p>
-          <p className="mono-label flex items-center gap-2 text-ink/55">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-electric" />
-            {c.cover.scrollCue}
-          </p>
+    <div className="bg-paper font-medium text-ink">
+      <style>{`@keyframes medar-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
+
+      {/* About the project */}
+      <header className="mx-auto max-w-[1440px] px-5 pb-4 pt-12 md:px-10 md:pt-20 lg:px-16">
+        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
+          <div>
+            <Eyebrow>{c.aboutEyebrow}</Eyebrow>
+            <h2 id="case-title" dir="ltr" className="mt-6 text-start text-[clamp(3.9rem,8.6vw,8rem)] font-[850] uppercase leading-[0.86] tracking-[-0.045em]">
+              MEDAR<span className="text-electric">.</span>
+            </h2>
+          </div>
+          <div>
+            <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:leading-[1.6]">{c.aboutLead}</p>
+            <p className="mt-6 flex items-center gap-2.5 text-[13.5px] text-ink/60">
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#58b51f]" />
+              {c.aboutStatus}
+            </p>
+          </div>
         </div>
 
-        <h2
-          id="case-title"
-          className="mt-6 text-[clamp(3.8rem,13.5vw,14rem)] font-[800] uppercase leading-[0.82] tracking-[-0.03em] text-ink rtl:font-bold rtl:leading-[1.15]"
-        >
-          {c.cover.title}
-        </h2>
+        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_1.05fr_1.55fr_0.75fr]">
+          {c.meta.map(([label, value], i) => (
+            <div
+              key={label}
+              className={cn(
+                'border-ink/15 px-[18px] py-5',
+                i > 0 && 'border-s',
+                i === 0 && 'ps-0',
+                i === 4 && 'col-span-2 border-t lg:col-span-1 lg:border-t-0',
+                i === 2 && 'border-s-0 ps-0 lg:border-s lg:ps-[18px]',
+              )}
+            >
+              <dt className="mono-label font-medium text-ink/55">{label}</dt>
+              <dd className="mt-3 flex items-center gap-2.5 text-[clamp(1rem,1.25vw,1.125rem)] font-medium leading-[1.35]">
+                {i === 4 && <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#58b51f]" />}
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-        <LineReveal
-          as="p"
-          disableInView
-          lines={c.cover.headline}
-          accentFrom={1}
-          accentClass="text-[#4F10FD]"
-          className="mt-6 text-[clamp(2rem,4.5vw,4.6rem)] font-[750] uppercase leading-[0.94] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-        />
-
-        <div className="mt-10 grid gap-10 border-t border-ink/15 pt-8 md:mt-14 md:grid-cols-12">
-          <p className="text-[clamp(1.2rem,2vw,1.9rem)] font-medium leading-[1.3] tracking-[-0.01em] text-ink/85 md:col-span-5 rtl:leading-[1.7]">
-            {c.cover.description}
-          </p>
-          <dl className="mono-label grid gap-6 sm:grid-cols-2 md:col-span-6 md:col-start-7">
-            <div>
-              <dt className="text-ink/45">{c.cover.meta.roleLabel}</dt>
-              <dd className="mt-2 text-ink">{c.cover.meta.role}</dd>
-            </div>
-            <div>
-              <dt className="text-ink/45">{c.cover.meta.industryLabel}</dt>
-              <dd className="mt-2 text-ink">{c.cover.meta.industry}</dd>
-            </div>
-            <div>
-              <dt className="text-ink/45">{c.cover.meta.scopeLabel}</dt>
-              <dd className="mt-2 text-ink">{c.cover.meta.scope}</dd>
-            </div>
-            <div>
-              <dt className="text-ink/45">{c.cover.meta.projectLabel}</dt>
-              <dd className="mt-2 text-ink">{c.cover.meta.project}</dd>
-            </div>
-          </dl>
-        </div>
-
-        {/* Hero visual composition */}
-        <div className="mt-12 md:mt-16">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] sm:aspect-[16/9] md:rounded-[36px]">
-            <img
-              src={MEDAR_SCREENS.A.src}
-              alt={MEDAR_SCREENS.A.alt}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+        <div className="mt-12 md:mt-14">
+          <p className="mono-label font-medium text-electric">{c.whatLabel}</p>
+          <div className="mt-5 grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
+            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.what1}</p>
+            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.what2}</p>
           </div>
         </div>
       </header>
 
-      {/* 02 — PROJECT OVERVIEW */}
-      <section className="border-t border-ink/10 bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.overview.index} className="text-ink/60">
-            {c.overview.label}
-          </SectionLabel>
-          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
-            <LineReveal
-              lines={c.overview.headline}
-              accentFrom={2}
-              accentClass="text-electric"
-              className="text-[clamp(2.2rem,5.4vw,5.8rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] lg:col-span-7 rtl:font-bold rtl:leading-[1.25]"
-            />
-            <Reveal className="lg:col-span-5">
-              <p className="text-[17px] leading-[1.65] text-ink/75 rtl:leading-[1.9]">{c.overview.body}</p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* 03 — THE CHALLENGE */}
-      <section className="bg-ink py-20 text-white md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.challenge.index} className="text-white/65">
-            {c.challenge.label}
-          </SectionLabel>
-          <LineReveal
-            lines={c.challenge.headline}
-            accentFrom={2}
-            accentClass="text-lime"
-            className="mt-8 text-[clamp(2.2rem,5.6vw,6rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-          />
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {c.challenge.items.map((item, i) => (
-              <Reveal
-                key={item.num}
-                delay={i * 0.08}
-                className="flex min-h-[260px] flex-col rounded-[24px] border border-white/15 bg-white/[0.03] p-7 md:p-8"
-              >
-                <span dir="ltr" className="mono-label text-lime">
-                  {item.num} —
-                </span>
-                <div className="mt-16">
-                  <h3 className="text-2xl font-bold uppercase tracking-[-0.02em]">{item.title}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.6] text-white/70 rtl:leading-[1.85]">{item.text}</p>
+      {/* 01 — Story in 30 seconds */}
+      <section className="mx-2 mt-20 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6 md:mt-[132px]">
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+          <SectionHead eyebrow={c.storyEyebrow} title={c.storyTitle} intro={c.storyIntro} dark />
+          <div className="mt-14 grid gap-4 lg:grid-cols-3">
+            {c.story.map((card, i) => (
+              <Reveal key={card.num} delay={i * 0.08} className={cn('flex min-h-[440px] flex-col rounded-[36px] p-8 lg:min-h-[540px]', card.cls)}>
+                <div className="flex items-start justify-between gap-4">
+                  <span dir="ltr" className="text-[clamp(3.2rem,4.4vw,4.25rem)] font-[650] leading-[0.92] tracking-[-0.045em]">
+                    {card.metric}
+                  </span>
+                  <span className={cn('mono-label mt-2 shrink-0 rounded-full px-3.5 py-2 font-medium', card.badgeCls)}>{card.badge}</span>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 04 — PRODUCT VISION & STRATEGY / ARCHITECTURE */}
-      <section className="bg-paper py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.strategy.index} className="text-ink/60">
-            {c.strategy.label}
-          </SectionLabel>
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <LineReveal
-              lines={c.strategy.headline}
-              accentFrom={1}
-              accentClass="text-[#4F10FD]"
-              className="text-[clamp(2.2rem,5.4vw,5.8rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] lg:col-span-7 rtl:font-bold rtl:leading-[1.25]"
-            />
-            <Reveal className="lg:col-span-5">
-              <p className="text-[17px] leading-[1.65] text-ink/75 rtl:leading-[1.9]">{c.strategy.body}</p>
-            </Reveal>
-          </div>
-
-          <div className="mt-14 grid gap-4">
-            {c.strategy.layers.map((layer, idx) => (
-              <Reveal
-                key={layer.step}
-                delay={idx * 0.08}
-                className={cn(
-                  'grid gap-6 rounded-[24px] p-6 md:grid-cols-12 md:items-center md:p-8',
-                  idx === 1 ? 'bg-[#4F10FD] text-white' : 'bg-white text-ink ring-1 ring-ink/10',
-                )}
-              >
-                <div className="md:col-span-4">
-                  <p dir="ltr" className={cn('mono-label', idx === 1 ? 'text-lime' : 'text-electric')}>
-                    {layer.step}
+                <div className="mt-auto pt-24">
+                  <p dir="ltr" className={cn('mono-label text-start font-medium', card.numCls)}>
+                    {card.num}
                   </p>
-                  <h3 className="mt-2 text-2xl font-bold tracking-[-0.02em]">{layer.title}</h3>
-                  <p className={cn('mt-2 text-sm leading-[1.55]', idx === 1 ? 'text-white/75' : 'text-ink/65')}>{layer.subtitle}</p>
+                  <h4 className="mt-3.5 flex min-h-[2.1em] items-end text-[clamp(1.2rem,1.7vw,1.55rem)] font-bold uppercase leading-[1.06] tracking-[-0.018em] rtl:leading-[1.4]">
+                    {card.title}
+                  </h4>
+                  <p className={cn('mt-3.5 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', card.textCls)}>{card.text}</p>
                 </div>
-                <ul className="flex flex-wrap gap-2 md:col-span-8 md:justify-end">
-                  {layer.items.map((item) => (
-                    <li
-                      key={item}
-                      className={cn(
-                        'rounded-full px-4 py-2 text-[13px] font-medium',
-                        idx === 1 ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-paper text-ink ring-1 ring-ink/10',
-                      )}
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 05 — PRODUCT ECOSYSTEM (6 SECTORS) */}
-      <section className="border-t border-ink/10 bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.ecosystem.index} className="text-ink/60">
-            {c.ecosystem.label}
-          </SectionLabel>
-          <LineReveal
-            lines={c.ecosystem.headline}
-            accentFrom={1}
-            accentClass="text-electric"
-            className="mt-8 text-[clamp(2.2rem,5.6vw,6rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-          />
-
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            {c.ecosystem.sectors.map((sector, i) => (
-              <Reveal
-                key={sector.id}
-                delay={(i % 2) * 0.08}
-                className="flex flex-col justify-between overflow-hidden rounded-[26px] border border-ink/10 p-6 md:p-8"
-                // Alternating subtle surface tint per sector
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="mono-label inline-flex items-center gap-2" style={{ color: sector.accent }}>
-                      <span className="size-2.5 rounded-full" style={{ backgroundColor: sector.accent }} />
-                      {pad(i + 1)} — {sector.tagline}
-                    </span>
-                    <span
-                      className="mono-label rounded-full px-3 py-1 text-[10px] text-white"
-                      style={{ backgroundColor: sector.accent }}
-                    >
-                      MEDAR
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-3xl font-extrabold uppercase tracking-[-0.02em] md:text-4xl">{sector.name}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.55] text-ink/70">{sector.description}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {sector.focusAreas.map((area) => (
-                      <li key={area} className="rounded-full px-3 py-1.5 text-[12.5px] font-medium" style={{ backgroundColor: sector.surface, color: sector.accent }}>
-                        {area}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
+      {/* 02 — Sector by sector */}
+      <section className="mx-auto max-w-[1440px] px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+        <SectionHead eyebrow={c.sectorsEyebrow} title={c.sectorsTitle} intro={c.sectorsIntro} />
+        <div ref={sectorAuto.ref} {...sectorAuto.pauseProps} className="mt-12">
+          <div role="tablist" aria-label={c.sectorsEyebrow} className="scrollbar-none flex overflow-x-auto border-y border-ink/15">
+            {c.sectors.map((s, i) => {
+              const isActive = i === sector
+              const isDone = i < sector
+              return (
                 <button
+                  key={s.id}
                   type="button"
-                  onClick={() =>
-                    setZoomTarget({
-                      title: sector.name,
-                      subtitle: sector.tagline,
-                      placeholder: `${c.ecosystem.sectorScreenPlaceholder} (${sector.name})`,
-                      accent: sector.accent,
-                      elements: sector.focusAreas,
-                      image: MEDAR_SECTOR_SCREENS[sector.id]?.src,
-                    })
-                  }
-                  className="group relative mt-7 flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-[18px] border border-dashed border-ink/20 p-5 text-center transition-colors hover:border-ink/45"
-                  style={{ backgroundColor: sector.surface }}
-                >
-                  {MEDAR_SECTOR_SCREENS[sector.id] ? (
-                    <img
-                      src={MEDAR_SECTOR_SCREENS[sector.id].src}
-                      alt={MEDAR_SECTOR_SCREENS[sector.id].alt}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-expo group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <PlaceholderTag>{c.ecosystem.sectorScreenPlaceholder}</PlaceholderTag>
+                  role="tab"
+                  aria-selected={isActive}
+                  disabled={s.disabled}
+                  onClick={() => sectorAuto.select(i)}
+                  style={{ ['--tab-accent' as string]: s.accent }}
+                  className={cn(
+                    'group relative min-w-[168px] flex-1 px-4 pb-6 pt-5 text-start transition-colors duration-300 lg:min-w-0',
+                    i > 0 && 'border-s border-ink/15',
+                    s.disabled ? 'cursor-not-allowed opacity-45' : 'hover:bg-white hover:text-ink',
+                    isActive && 'bg-white text-ink',
+                    isDone && !isActive && 'text-ink/45',
                   )}
-                  <span className="mono-label mt-3 inline-flex items-center gap-1.5 text-ink/60 group-hover:text-ink">
-                    {c.screens.zoomLabel}
-                    <Arrow direction="up-right" />
+                >
+                  <span
+                    dir="ltr"
+                    className={cn('mono-label block text-start font-medium', !isActive && 'text-ink/45 group-hover:text-[var(--tab-accent)]')}
+                    style={isActive ? { color: s.accent } : undefined}
+                  >
+                    {pad(i + 1)}
+                  </span>
+                  <span
+                    className={cn(
+                      'mt-7 block text-[clamp(1rem,1.4vw,1.2rem)] font-medium tracking-[-0.01em] transition-transform duration-300',
+                      (isActive || !s.disabled) && 'group-hover:translate-x-[3px] rtl:group-hover:-translate-x-[3px]',
+                      isActive && 'translate-x-[3px] rtl:-translate-x-[3px]',
+                    )}
+                  >
+                    {s.name}
+                  </span>
+                  <span className={cn('mt-1 block text-[12.5px] font-medium', isActive ? 'text-ink/60' : 'text-ink/45')}>{s.desc}</span>
+                  {/* continuous loader segment */}
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
+                    {isDone && (
+                      <span className="absolute inset-0 origin-left bg-[#b9b7b0] transition-colors group-hover:bg-[var(--tab-accent)] rtl:origin-right" />
+                    )}
+                    {isActive && (
+                      <span
+                        key={sectorAuto.cycle}
+                        onAnimationEnd={sectorAuto.next}
+                        className="absolute inset-0 origin-left rtl:origin-right"
+                        style={{
+                          backgroundColor: s.accent,
+                          animation: `medar-fill ${SECTOR_MS}ms linear forwards`,
+                          animationPlayState: sectorAuto.running ? 'running' : 'paused',
+                        }}
+                      />
+                    )}
+                    {!isDone && !isActive && !s.disabled && (
+                      <span className="absolute inset-0 bg-[var(--tab-accent)] opacity-0 transition-opacity group-hover:opacity-55" />
+                    )}
                   </span>
                 </button>
-              </Reveal>
-            ))}
+              )
+            })}
+          </div>
+
+          <div key={active.id} className="relative mt-8 overflow-hidden rounded-[28px] ring-1 ring-ink/10">
+            <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8]">
+              {active.image ? (
+                <img src={active.image} alt={active.alt} className="absolute inset-0 h-full w-full object-cover" />
+              ) : (
+                <div className="absolute inset-0 flex items-start justify-center pt-16" style={{ backgroundColor: active.soft }}>
+                  <span className="mono-label rounded-full bg-white/80 px-4 py-2 font-medium text-ink/60">{c.placeholder}</span>
+                </div>
+              )}
+              <div className="absolute inset-x-4 bottom-4 grid gap-5 rounded-[24px] border border-white/15 bg-[linear-gradient(135deg,rgba(14,14,20,0.88),rgba(14,14,20,0.76))] p-6 text-white backdrop-blur-xl md:inset-x-8 md:bottom-8 md:grid-cols-[minmax(220px,0.85fr)_1fr_1fr] md:gap-12 md:p-8">
+                <p className="text-[clamp(1.15rem,1.8vw,1.5rem)] font-medium leading-[1.25] rtl:leading-[1.6]">{active.descriptor}</p>
+                <div>
+                  <p className="mono-label font-medium text-lime">{c.challengeLabel}</p>
+                  <p className="mt-2.5 text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">{active.challenge}</p>
+                </div>
+                <div>
+                  <p className="mono-label font-medium text-lime">{c.solutionLabel}</p>
+                  <p className="mt-2.5 text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">
+                    <strong className="font-medium text-white">{active.solutionLead}</strong> {active.solution}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => sectorAuto.select(nextIdx)}
+            className="group mt-6 inline-flex items-center gap-3 text-[15px] font-medium text-ink/70 transition-colors hover:text-ink"
+          >
+            {c.nextSector}
+            <span className="font-medium text-ink">{c.sectors[nextIdx].name}</span>
+            <Arrow className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+          </button>
+        </div>
+      </section>
+
+      {/* 03 — Screen variety */}
+      <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+          <SectionHead eyebrow={c.varietyEyebrow} title={c.varietyTitle} intro={c.varietyIntro} />
+          <div ref={varietyAuto.ref} {...varietyAuto.pauseProps} className="mt-14 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+            <div>
+              {c.variety.map((v, i) => {
+                const open = i === variety
+                return (
+                  <div key={v.title} className={cn('relative border-t border-ink/15', i === c.variety.length - 1 && 'border-b')}>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => varietyAuto.select(i)}
+                      className="flex w-full items-center gap-4 py-5 text-start"
+                    >
+                      <span
+                        dir="ltr"
+                        className={cn(
+                          'flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium',
+                          open ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60',
+                        )}
+                      >
+                        {pad(i + 1)}
+                      </span>
+                      <span className={cn('text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em]', open ? 'text-ink' : 'text-ink/55')}>
+                        {v.title}
+                      </span>
+                    </button>
+                    <div
+                      className="grid transition-[grid-template-rows] duration-500 ease-expo"
+                      style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="pb-6 ps-10">
+                          <p className="max-w-[52ch] text-[15px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.85]">{v.text}</p>
+                          <ul className="mt-4 flex flex-wrap gap-2">
+                            {v.chips.map((chip) => (
+                              <li key={chip} className="rounded-full bg-paper px-3.5 py-1.5 text-[12.5px] font-medium ring-1 ring-ink/10">
+                                {chip}
+                              </li>
+                            ))}
+                          </ul>
+                          {/* mobile image inside accordion */}
+                          <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
+                            <img src={v.image} alt={v.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    {open && (
+                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
+                        <span
+                          key={varietyAuto.cycle}
+                          onAnimationEnd={varietyAuto.next}
+                          className="absolute inset-0 origin-left bg-electric rtl:origin-right"
+                          style={{
+                            animation: `medar-fill ${VARIETY_MS}ms linear forwards`,
+                            animationPlayState: varietyAuto.running ? 'running' : 'paused',
+                          }}
+                        />
+                      </span>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+            <div className="relative hidden aspect-[16/11] overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block">
+              {c.variety.map((v, i) => (
+                <img
+                  key={v.title}
+                  src={v.image}
+                  alt={v.alt}
+                  loading="lazy"
+                  className={cn(
+                    'absolute inset-0 h-full w-full object-cover transition-opacity duration-700',
+                    i === variety ? 'opacity-100' : 'opacity-0',
+                  )}
+                />
+              ))}
+              <span dir="ltr" className="mono-label absolute bottom-5 start-5 rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">
+                {pad(variety + 1)} · {c.variety[variety].title}
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 06 — UX & PRODUCT DESIGN PROCESS */}
-      <section className="bg-paper py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.process.index} className="text-ink/60">
-            {c.process.label}
-          </SectionLabel>
-          <LineReveal
-            lines={c.process.headline}
-            accentFrom={1}
-            accentClass="text-[#4F10FD]"
-            className="mt-8 text-[clamp(2.2rem,5.4vw,5.8rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-          />
-          <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {c.process.stages.map((stage, i) => (
-              <Reveal
-                as="li"
-                key={stage.num}
-                delay={(i % 3) * 0.08}
-                className="flex flex-col justify-between rounded-[24px] bg-white p-6 ring-1 ring-ink/10 md:p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span dir="ltr" className="mono-label text-electric">
-                      {stage.num} —
-                    </span>
-                    <span className="mono-label text-[10px] text-ink/45">{stage.deliverable}</span>
-                  </div>
-                  <h3 className="mt-5 text-2xl font-bold uppercase tracking-[-0.02em]">{stage.title}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.6] text-ink/70 rtl:leading-[1.85]">{stage.text}</p>
-                </div>
-              </Reveal>
+      {/* 04 — System underneath */}
+      <section className="mx-auto max-w-[1440px] px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+        <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+          {c.stats.map(([metric, text]) => (
+            <div key={metric} className="bg-paper p-8">
+              <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[650] leading-none tracking-[-0.04em] text-electric">
+                {metric}
+              </p>
+              <p className="mt-5 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 05 — Process */}
+      <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+          <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
+          <ol className="mt-14 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
+            {c.steps.map(([title, text], i) => (
+              <li key={title} className="border-t border-ink/15 py-7">
+                <span dir="ltr" className="mono-label font-medium text-electric">
+                  {pad(i + 1)}
+                </span>
+                <h4 className="mt-4 text-[1.35rem] font-medium tracking-[-0.015em]">{title}</h4>
+                <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
+              </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 07 — DESIGN SYSTEM & BRAND IDENTITY */}
-      <section className="border-t border-ink/10 bg-paper py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.designSystem.index} className="text-ink/60">
-            {c.designSystem.label}
-          </SectionLabel>
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <LineReveal
-              lines={c.designSystem.headline}
-              accentFrom={1}
-              accentClass="text-electric"
-              className="text-[clamp(2.2rem,5.4vw,5.8rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] lg:col-span-7 rtl:font-bold rtl:leading-[1.25]"
-            />
-            <Reveal className="lg:col-span-5">
-              <p className="text-[17px] leading-[1.65] text-ink/75 rtl:leading-[1.9]">{c.designSystem.body}</p>
-            </Reveal>
-          </div>
-          <DesignSystemShowcase content={c.designSystem} sectors={c.ecosystem.sectors} />
-        </div>
-      </section>
-
-      {/* 08 — INSIDE THE PRODUCT (SCREEN SHOWCASE + LIGHTBOX) */}
-      <section className="border-t border-ink/10 bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.screens.index} className="text-ink/60">
-            {c.screens.label}
-          </SectionLabel>
-          <LineReveal
-            lines={c.screens.headline}
-            accentFrom={1}
-            accentClass="text-[#4F10FD]"
-            className="mt-8 text-[clamp(2.4rem,5.4vw,5.6rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-          />
-
-          <div className="mt-12 grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10">
-            {/* Side vertical tags */}
-            <div
-              role="tablist"
-              aria-label={c.screens.label}
-              className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
-            >
-              {c.screens.categories.map((cat, i) => {
-                const active = i === activeScreen
-                return (
-                  <button
-                    key={cat.code}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveScreen(i)}
-                    className={cn(
-                      'group flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2.5 text-start transition-all duration-300 lg:min-h-[148px] lg:flex-col lg:justify-between lg:rounded-[20px] lg:px-3 lg:py-4',
-                      active
-                        ? 'border-ink bg-ink text-white shadow-[0_16px_40px_-18px_rgba(17,17,17,0.55)]'
-                        : 'border-ink/15 bg-white text-ink/60 hover:border-ink/40 hover:text-ink',
-                    )}
-                  >
-                    <span dir="ltr" className={cn('mono-label', active ? 'text-[#C6F135]' : 'text-electric')}>
-                      {cat.code}
-                    </span>
-                    <span className="whitespace-nowrap text-[13px] font-semibold tracking-[-0.01em] lg:[writing-mode:vertical-rl] lg:rotate-180">
-                      {cat.title}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn('size-1.5 shrink-0 rounded-full', active ? 'bg-[#C6F135]' : 'bg-ink/20 group-hover:bg-ink/40')}
-                    />
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Active screen */}
-            {(() => {
-              const cat = c.screens.categories[activeScreen]
-              const openZoom = () =>
-                setZoomTarget({
-                  title: `${cat.code}. ${cat.title}`,
-                  subtitle: c.screens.label,
-                  placeholder: cat.placeholderLabel,
-                  image: MEDAR_SCREENS[cat.code]?.src,
-                  elements: cat.elements,
-                })
-              return (
-                <div key={cat.code} className="min-w-0">
-                  <div className="flex flex-wrap items-end justify-between gap-3">
-                    <h3 className="text-[clamp(1.7rem,3vw,2.8rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em]">
-                      {cat.title}
-                    </h3>
-                    <p dir="ltr" className="mono-label text-ink/45">
-                      {cat.code} / {pad(c.screens.categories.length)}
-                    </p>
-                  </div>
-                  <div className="mt-5">
-                    <ScreenPlaceholderFrame
-                      category={cat}
-                      image={MEDAR_SCREENS[cat.code]}
-                      zoomLabel={c.screens.zoomLabel}
-                      onZoom={openZoom}
-                    />
-                  </div>
-                  <div className="mt-6 grid gap-6 md:grid-cols-2">
-                    <div>
-                      <p className="mono-label text-ink/45">{c.screens.purposeLabel}</p>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-ink/75 rtl:leading-[1.85]">{cat.purpose}</p>
-                    </div>
-                    <div>
-                      <p className="mono-label text-ink/45">{c.screens.decisionLabel}</p>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-ink/75 rtl:leading-[1.85]">{cat.uxDecision}</p>
-                    </div>
-                  </div>
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <span className="mono-label me-2 text-ink/45">{c.screens.elementsLabel}:</span>
-                    {cat.elements.map((el) => (
-                      <span key={el} className="rounded-full bg-paper px-3.5 py-1.5 text-[12.5px] font-medium ring-1 ring-ink/10">
-                        {el}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )
-            })()}
-          </div>
-        </div>
-      </section>
-
-      {/* 09 — DESIGN DECISIONS */}
-      <section className="bg-paper py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.decisions.index} className="text-ink/60">
-            {c.decisions.label}
-          </SectionLabel>
-          <LineReveal
-            lines={c.decisions.headline}
-            accentFrom={1}
-            accentClass="text-electric"
-            className="mt-8 text-[clamp(2.2rem,5.4vw,5.8rem)] font-[800] uppercase leading-[0.9] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-          />
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {c.decisions.items.map((item, i) => (
-              <Reveal key={item.num} delay={(i % 3) * 0.06} className="rounded-[24px] bg-white p-6 ring-1 ring-ink/10 md:p-8">
-                <span dir="ltr" className="mono-label text-[#4F10FD]">
-                  {item.num}
-                </span>
-                <h3 className="mt-4 text-xl font-bold tracking-[-0.015em]">{item.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.6] text-ink/70 rtl:leading-[1.85]">{item.reasoning}</p>
-              </Reveal>
+      {/* 06 — Current status + navigation */}
+      <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+          <Eyebrow dark>{c.statusEyebrow}</Eyebrow>
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:leading-[1.3]">
+            {c.statusTitle.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10 — FINAL EXPERIENCE */}
-      <section className="relative overflow-hidden bg-[#4F10FD] py-20 text-white md:py-32">
-        <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.08]" />
-        <div className="relative mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.finalShowcase.index} className="text-white/70">
-            {c.finalShowcase.label}
-          </SectionLabel>
-          <LineReveal
-            lines={c.finalShowcase.headline}
-            accentFrom={2}
-            accentClass="text-lime"
-            className="mt-8 text-[clamp(2.4rem,6.5vw,7.4rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-          />
-          <p className="mt-8 max-w-[52ch] text-[17px] leading-[1.6] text-white/80">{c.finalShowcase.caption}</p>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            {c.ecosystem.sectors.map((s) => (
-              <div key={s.id} className="rounded-[20px] border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
-                <span className="mono-label text-lime">{s.tagline}</span>
-                <p className="mt-3 text-lg font-bold">{s.name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 11 — REFLECTION / CLOSING & NAVIGATION */}
-      <section className="bg-ink py-20 text-white md:py-28">
-        <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-          <SectionLabel index={c.reflection.index} className="text-white/60">
-            {c.reflection.label}
-          </SectionLabel>
-          <LineReveal
-            lines={c.reflection.headline}
-            accentFrom={1}
-            accentClass="text-lime"
-            className="mt-8 text-[clamp(2.4rem,5.8vw,6.4rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.25]"
-          />
-          <p className="mt-8 max-w-[60ch] text-[clamp(1.15rem,1.8vw,1.6rem)] leading-[1.45] text-white/80 rtl:leading-[1.8]">
-            {c.reflection.body}
-          </p>
-
-          <div className="mt-16 border-t border-white/15 pt-12">
-            <p className="text-[clamp(2.8rem,7vw,6.5rem)] font-[800] uppercase leading-none tracking-[-0.03em] text-white">
-              {c.reflection.signatureTitle}
-            </p>
-            <p className="mono-label mt-3 text-lime">{c.reflection.signatureSub}</p>
-          </div>
-
-          <nav
-            aria-label="Case study navigation"
-            className="mt-16 grid gap-4 border-t border-white/15 pt-10 sm:grid-cols-3"
+          </h3>
+          <p className="mt-8 max-w-[60ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{c.statusBody}</p>
+          <a
+            href="mailto:ashrqat.m19@gmail.com?subject=MEDAR%20walkthrough"
+            className="mt-10 inline-flex items-center gap-3 rounded-full bg-lime px-7 py-3.5 text-[15px] font-medium text-ink transition-transform hover:-translate-y-0.5"
           >
+            {c.walkthrough}
+            <Arrow direction="up-right" />
+          </a>
+
+          <nav aria-label="Case study navigation" className="mt-20 grid gap-4 border-t border-white/15 pt-10 sm:grid-cols-3">
             <button
               type="button"
               onClick={() => onNavigate('vlt')}
               className="group flex flex-col items-start rounded-[20px] border border-white/15 p-6 text-start transition-colors hover:border-lime"
             >
-              <span className="mono-label text-white/50">{c.reflection.prevLabel}</span>
+              <span className="mono-label font-medium text-white/50">{c.prevLabel}</span>
               <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
-                <Arrow className="rotate-180" />
+                <Arrow className="rotate-180 rtl:rotate-0" />
                 VLT Brand
               </span>
             </button>
-
             <button
               type="button"
               onClick={onClose}
               className="flex flex-col items-center justify-center rounded-[20px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink"
             >
-              <span className="mono-label">{c.reflection.backLabel}</span>
+              <span className="mono-label font-medium">{c.backLabel}</span>
             </button>
-
             <button
               type="button"
               onClick={() => onNavigate('karzoun')}
               className="group flex flex-col items-end rounded-[20px] border border-white/15 p-6 text-end transition-colors hover:border-lime"
             >
-              <span className="mono-label text-white/50">{c.reflection.nextLabel}</span>
+              <span className="mono-label font-medium text-white/50">{c.nextLabel}</span>
               <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
                 Karzoun
                 <ArrowSwap />
@@ -891,8 +845,6 @@ export default function MedarCaseStudy({
           </nav>
         </div>
       </section>
-
-      <Lightbox target={zoomTarget} closeLabel={c.screens.closeZoom} onClose={() => setZoomTarget(null)} />
     </div>
   )
 }
