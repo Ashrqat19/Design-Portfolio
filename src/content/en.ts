@@ -35,14 +35,6 @@ const en: Content = {
       'From early product discovery to design systems, interactive prototypes, and functional digital experiences, I approach every project with a product-first mindset.',
     ],
     signature: 'Ashrqat Maher — Product Design Engineer',
-    cards: [
-      { title: 'Think', text: 'Understanding users, business challenges, and product opportunities.' },
-      { title: 'Design', text: 'Creating intuitive interfaces, scalable systems, and meaningful experiences.' },
-      {
-        title: 'Build',
-        text: 'Turning concepts into functional products through design, technology, and AI-assisted workflows.',
-      },
-    ],
   },
   services: {
     label: 'Services',

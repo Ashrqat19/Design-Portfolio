@@ -28,9 +28,9 @@ function Site() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Intro />
+        <Achievements />
         <Services />
         <Work onOpen={caseStudy.open} />
-        <Achievements />
         <About />
         <Approach />
         <Testimonials />

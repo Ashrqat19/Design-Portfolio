@@ -60,7 +60,6 @@ export interface Content {
     lead: string
     paragraphs: string[]
     signature: string
-    cards: { title: string; text: string }[]
   }
   services: {
     label: string
