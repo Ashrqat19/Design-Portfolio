@@ -22,12 +22,12 @@ export default function Work({ onOpen }: { onOpen: (id: ProjectId) => void }) {
             <LineReveal
               id="work-title"
               lines={t.work.headline}
-              className="mt-8 text-[clamp(4.2rem,15vw,17.5rem)] font-[800] uppercase leading-[0.82] tracking-[-0.03em] md:mt-10 rtl:font-bold rtl:leading-[1.15]"
+              className="mt-8 text-[clamp(3.7rem,13.2vw,15.4rem)] font-[800] uppercase leading-[0.82] tracking-[-0.03em] md:mt-10 rtl:font-bold rtl:leading-[1.15]"
             />
           </div>
           <Reveal className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-end lg:text-end">
             <p className="mono-label max-w-[30ch] text-ink/60 lg:ms-auto">{t.work.sub}</p>
-            <p dir="ltr" className="mt-4 text-[clamp(3rem,6vw,6.5rem)] font-[800] leading-none tracking-[-0.025em] text-electric">
+            <p dir="ltr" className="mt-4 text-[clamp(2.6rem,5.3vw,5.7rem)] font-[800] leading-none tracking-[-0.025em] text-electric">
               ({pad(PROJECT_ORDER.length)})
             </p>
           </Reveal>

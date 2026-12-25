@@ -95,7 +95,7 @@ export default function Approach() {
             <LineReveal
               id="approach-title"
               lines={t.approach.headline}
-              className="mt-6 text-[clamp(3rem,min(9vw,14vh),10rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-8 rtl:font-bold rtl:leading-[1.25]"
+              className="mt-6 text-[clamp(2.6rem,min(7.9vw,12.3vh),8.8rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-8 rtl:font-bold rtl:leading-[1.25]"
             />
           </div>
           <p className="mono-label text-ink/55 md:col-span-4 md:text-end">{t.approach.sub}</p>
@@ -136,7 +136,7 @@ export default function Approach() {
                     {pad(i + 1)} —
                   </span>
                   <div>
-                    <h3 className="text-[clamp(2.6rem,min(5.4vw,9vh),6.2rem)] font-[800] uppercase leading-[0.88] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.3]">
+                    <h3 className="text-[clamp(2.3rem,min(4.8vw,7.9vh),5.5rem)] font-[800] uppercase leading-[0.88] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.3]">
                       {step.title}
                     </h3>
                     <p className="mt-4 max-w-[34ch] text-[16px] leading-[1.55] opacity-80 rtl:leading-[1.85]">{step.text}</p>
