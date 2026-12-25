@@ -117,7 +117,7 @@ export default function Services() {
       <div className="mx-auto max-w-[1680px] px-5 py-20 md:px-10 md:py-28">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-9">
-            <SectionLabel index="03" className="text-white/70">
+            <SectionLabel index="04" className="text-white/70">
               {t.services.label}
             </SectionLabel>
             <LineReveal

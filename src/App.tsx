@@ -29,8 +29,8 @@ function Site() {
         <Hero />
         <Intro />
         <Achievements />
-        <Services />
         <Work onOpen={caseStudy.open} />
+        <Services />
         <About />
         <Approach />
         <Testimonials />
