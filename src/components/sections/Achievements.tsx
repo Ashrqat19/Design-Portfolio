@@ -45,7 +45,7 @@ export default function Achievements() {
                 CELL[i],
               )}
             >
-              <dt className="order-2 max-w-[26ch] text-[16px] leading-[1.5] text-ink/65 rtl:leading-[1.8]">{metric.text}</dt>
+              <dt className="order-2 max-w-[26ch] text-[14.08px] leading-[1.5] text-ink/65 rtl:leading-[1.8]">{metric.text}</dt>
               <dd className="order-1 flex items-start gap-2.5">
                 {metric.lead && <span className="mono-label mt-[0.55em] text-ink/60">{metric.lead}</span>}
                 <CountUp
@@ -54,7 +54,7 @@ export default function Achievements() {
                   prefix={metric.prefix}
                   suffix={metric.suffix}
                   delay={i * 0.12}
-                  className="text-[clamp(4rem,8vw,10rem)] font-medium leading-[0.82] tracking-[-0.025em] text-electric"
+                  className="text-[clamp(3.52rem,7.04vw,8.8rem)] font-medium leading-[0.82] tracking-[-0.025em] text-electric"
                 />
                 {metric.trail && <span className="mono-label mt-[0.55em] text-ink/60">{metric.trail}</span>}
               </dd>

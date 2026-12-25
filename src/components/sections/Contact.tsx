@@ -50,10 +50,10 @@ export default function Contact() {
 
         <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-6 lg:col-span-5">
-            <p className="text-[clamp(1.25rem,1.9vw,1.8rem)] font-medium leading-[1.3] tracking-[-0.01em] rtl:leading-[1.7]">
+            <p className="text-[clamp(1.1rem,1.67vw,1.58rem)] font-medium leading-[1.3] tracking-[-0.01em] rtl:leading-[1.7]">
               {t.contact.statement[0]}
             </p>
-            <p className="mt-4 text-[clamp(1.25rem,1.9vw,1.8rem)] leading-[1.3] tracking-[-0.01em] text-white/70 rtl:leading-[1.7]">
+            <p className="mt-4 text-[clamp(1.1rem,1.67vw,1.58rem)] leading-[1.3] tracking-[-0.01em] text-white/70 rtl:leading-[1.7]">
               {t.contact.statement[1]}
             </p>
           </Reveal>
@@ -95,7 +95,7 @@ export default function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex min-h-14 items-center justify-between text-[18px] font-medium tracking-normal"
+                    className="group flex min-h-14 items-center justify-between text-[15.84px] font-medium tracking-normal"
                   >
                     <RollText>{social.label}</RollText>
                     <ArrowSwap direction="up-right" />

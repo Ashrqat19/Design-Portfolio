@@ -99,7 +99,7 @@ export default function ProjectCard({
               <p className="mono-label text-white/50">{t.work.highlights}</p>
               <ul className="mt-3 flex flex-wrap gap-1.5">
                 {project.highlights.map((highlight) => (
-                  <li key={highlight} className="rounded-full border border-white/20 px-3 py-1 text-[12.5px]">
+                  <li key={highlight} className="rounded-full border border-white/20 px-3 py-1 text-[11px]">
                     {highlight}
                   </li>
                 ))}
@@ -110,7 +110,7 @@ export default function ProjectCard({
           <div
             ref={cursor}
             aria-hidden="true"
-            className="mono-label pointer-events-none absolute left-0 top-0 z-20 -ml-12 -mt-12 hidden size-24 place-items-center rounded-full bg-acid text-[12px] font-medium text-white opacity-0 md:grid"
+            className="mono-label pointer-events-none absolute left-0 top-0 z-20 -ml-12 -mt-12 hidden size-24 place-items-center rounded-full bg-acid text-[10.56px] font-medium text-white opacity-0 md:grid"
           >
             {t.work.view}
           </div>
@@ -129,13 +129,13 @@ export default function ProjectCard({
           </div>
           <span
             aria-hidden="true"
-            className="grid size-12 shrink-0 place-items-center rounded-full border border-ink/20 text-[20px] transition-[background-color,border-color,color,rotate] duration-500 ease-expo group-hover:rotate-45 group-hover:border-electric group-hover:bg-electric group-hover:text-white md:size-16 md:text-[24px] rtl:group-hover:-rotate-45"
+            className="grid size-12 shrink-0 place-items-center rounded-full border border-ink/20 text-[17.6px] transition-[background-color,border-color,color,rotate] duration-500 ease-expo group-hover:rotate-45 group-hover:border-electric group-hover:bg-electric group-hover:text-white md:size-16 md:text-[21.12px] rtl:group-hover:-rotate-45"
           >
             <Arrow direction="up-right" />
           </span>
         </div>
 
-        <p className="mt-4 max-w-[56ch] text-[15px] leading-[1.6] text-ink/65 rtl:leading-[1.85]">{project.description}</p>
+        <p className="mt-4 max-w-[56ch] text-[13.2px] leading-[1.6] text-ink/65 rtl:leading-[1.85]">{project.description}</p>
         {project.sectors && (
           <p className="mono-label mt-4 text-ink/50">
             <span className="text-ink/35">{t.work.sectors} — </span>

@@ -78,7 +78,7 @@ export default function Testimonials() {
   }
 
   const controlClass =
-    'grid size-12 place-items-center rounded-full border border-ink/25 text-[18px] transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30 md:size-14'
+    'grid size-12 place-items-center rounded-full border border-ink/25 text-[15.84px] transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30 md:size-14'
 
   return (
     <section
@@ -148,7 +148,7 @@ export default function Testimonials() {
               </span>
               <PlaceholderTag>{t.testimonials.placeholder}</PlaceholderTag>
             </div>
-            <blockquote className="mt-4 text-[clamp(1.45rem,2.5vw,2.5rem)] font-medium leading-[1.2] tracking-[-0.01em] text-ink/45 rtl:leading-[1.65]">
+            <blockquote className="mt-4 text-[clamp(1.28rem,2.2vw,2.2rem)] font-medium leading-[1.2] tracking-[-0.01em] text-ink/45 rtl:leading-[1.65]">
               <p>{slot.quote}</p>
             </blockquote>
             <figcaption className="mt-10 flex items-center gap-4 border-t border-dashed border-ink/20 pt-6">
@@ -171,7 +171,7 @@ export default function Testimonials() {
           />
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-          <p className="max-w-[40ch] text-[clamp(1.1rem,1.6vw,1.5rem)] font-medium tracking-[-0.005em]">{t.testimonials.share}</p>
+          <p className="max-w-[40ch] text-[clamp(0.97rem,1.41vw,1.32rem)] font-medium tracking-[-0.005em]">{t.testimonials.share}</p>
           <Magnetic>
             <Cta href={mailto(t.testimonials.shareSubject)} variant="dark" size="lg">
               {t.testimonials.shareCta}

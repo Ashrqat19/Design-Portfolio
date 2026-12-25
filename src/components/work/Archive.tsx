@@ -45,7 +45,7 @@ export default function Archive() {
           <h3 className="mt-3 text-[clamp(1.21rem,2.28vw,2.14rem)] font-[800] uppercase leading-[0.94] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.3]">
             {t.work.archive.title}
           </h3>
-          <p className="mt-3 text-[15px] text-ink/60">{t.work.archive.note}</p>
+          <p className="mt-3 text-[13.2px] text-ink/60">{t.work.archive.note}</p>
         </div>
         <a
           href={`${PREVIOUS_PORTFOLIO}/projects`}

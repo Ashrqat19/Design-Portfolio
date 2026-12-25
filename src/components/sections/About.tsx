@@ -58,7 +58,7 @@ function Portrait() {
 
         <span
           aria-hidden="true"
-          className="absolute z-10 -top-[2.8%] end-[3.9%] grid size-[16.4%] rotate-[-12deg] place-items-center rounded-full bg-lime text-[clamp(20px,4.6vw,30px)] font-[800] tracking-[-0.02em] text-ink transition-[rotate,scale] duration-700 ease-expo group-hover:rotate-[10deg] group-hover:scale-110"
+          className="absolute z-10 -top-[2.8%] end-[3.9%] grid size-[16.4%] rotate-[-12deg] place-items-center rounded-full bg-lime text-[clamp(17.6px,4.05vw,26.4px)] font-[800] tracking-[-0.02em] text-ink transition-[rotate,scale] duration-700 ease-expo group-hover:rotate-[10deg] group-hover:scale-110"
         >
           {t.about.hi}
         </span>
@@ -95,11 +95,11 @@ export default function About() {
             className="mt-8 text-[clamp(1.64rem,4.42vw,5.13rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.25]"
           />
           <Reveal>
-            <p className="mt-12 text-[clamp(1.4rem,2.2vw,2.3rem)] font-medium leading-[1.2] tracking-[-0.01em] md:mt-16 rtl:leading-[1.6]">
+            <p className="mt-12 text-[clamp(1.23rem,1.94vw,2.02rem)] font-medium leading-[1.2] tracking-[-0.01em] md:mt-16 rtl:leading-[1.6]">
               {t.about.lead}
             </p>
           </Reveal>
-          <div className="mt-8 grid gap-5 text-[16px] leading-[1.65] text-white/65 md:grid-cols-2 rtl:leading-[1.9]">
+          <div className="mt-8 grid gap-5 text-[14.08px] leading-[1.65] text-white/65 md:grid-cols-2 rtl:leading-[1.9]">
             {t.about.paragraphs.map((paragraph, i) => (
               <Reveal key={paragraph} delay={0.06 * i} className={i === 2 ? 'md:col-span-2' : undefined}>
                 <p>{paragraph}</p>
@@ -119,7 +119,7 @@ export default function About() {
                   <dt className="mono-label text-white/50">
                     <span dir="ltr">{pad(gi + 1)}</span> / {group.category}
                   </dt>
-                  <dd className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(2rem,3.8vw,3.8rem)] font-[750] leading-[1.05] tracking-[-0.02em]">
+                  <dd className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.76rem,3.34vw,3.34rem)] font-[750] leading-[1.05] tracking-[-0.02em]">
                     {group.items.map((tool, ti) => (
                       <span key={tool} className="inline-flex items-baseline gap-3">
                         <span className="transition-colors duration-300 hover:text-acid">{tool}</span>

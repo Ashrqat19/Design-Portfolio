@@ -84,7 +84,7 @@ function ServiceRow({
           >
             <span aria-hidden="true" className="hidden md:block" />
             <div className="grid gap-6 lg:grid-cols-12 lg:gap-5">
-              <p className="text-[clamp(0.95rem,1.35vw,1.25rem)] leading-[1.35] text-white/80 lg:col-span-5 rtl:leading-[1.8]">
+              <p className="text-[clamp(0.84rem,1.19vw,1.1rem)] leading-[1.35] text-white/80 lg:col-span-5 rtl:leading-[1.8]">
                 {description}
               </p>
               <div className="lg:col-span-6 lg:col-start-7">
@@ -93,7 +93,7 @@ function ServiceRow({
                   {capabilities.map((capability) => (
                     <li
                       key={capability}
-                      className="rounded-full border border-white/20 px-3 py-1.5 text-[13px] transition-colors duration-300 hover:border-lime hover:text-lime"
+                      className="rounded-full border border-white/20 px-3 py-1.5 text-[11.44px] transition-colors duration-300 hover:border-lime hover:text-lime"
                     >
                       {capability}
                     </li>

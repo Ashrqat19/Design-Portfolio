@@ -19,10 +19,10 @@ const VARIANTS: Record<Variant, { base: string; fill: string; hover: string }> =
 }
 
 const SIZES: Record<Size, string> = {
-  md: 'h-12 gap-3 px-6 text-[12.5px]',
-  hero: 'h-12 gap-2.5 px-5 text-[11.5px] md:h-16 md:gap-3 md:px-8 md:text-[13px]',
-  lg: 'h-14 gap-3 px-7 text-[13px] md:h-16 md:px-8',
-  xl: 'h-16 gap-4 px-8 text-[14px] md:h-24 md:gap-6 md:px-12 md:text-[17px]',
+  md: 'h-12 gap-3 px-6 text-[11px]',
+  hero: 'h-12 gap-2.5 px-5 text-[10.12px] md:h-16 md:gap-3 md:px-8 md:text-[11.44px]',
+  lg: 'h-14 gap-3 px-7 text-[11.44px] md:h-16 md:px-8',
+  xl: 'h-16 gap-4 px-8 text-[12.32px] md:h-24 md:gap-6 md:px-12 md:text-[14.96px]',
 }
 
 /** Pill call-to-action with a fill sweep and an animated arrow. */

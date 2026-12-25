@@ -10,7 +10,7 @@ const OPTIONS: { code: Lang; label: string }[] = [
 export default function LangToggle({ className }: { className?: string }) {
   const { lang, setLang, t } = useLang()
   return (
-    <div role="group" aria-label={t.nav.language} dir="ltr" className={cn('mono-label flex items-center gap-1.5 text-[12px]', className)}>
+    <div role="group" aria-label={t.nav.language} dir="ltr" className={cn('mono-label flex items-center gap-1.5 text-[10.56px]', className)}>
       {OPTIONS.map((option, i) => (
         <span key={option.code} className="flex items-center gap-1.5">
           {i > 0 && (

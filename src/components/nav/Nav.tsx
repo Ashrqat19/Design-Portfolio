@@ -63,7 +63,7 @@ export default function Nav() {
               scrollToTarget(0)
             }}
             className={cn(
-              'group pointer-events-auto rounded-full text-[15px] font-semibold tracking-normal transition-[padding,background-color,box-shadow] duration-500',
+              'group pointer-events-auto rounded-full text-[13.2px] font-semibold tracking-normal transition-[padding,background-color,box-shadow] duration-500',
               pill,
             )}
           >
@@ -84,7 +84,7 @@ export default function Nav() {
                     href={`#${key}`}
                     onClick={onLinkClick(key)}
                     aria-current={active === key ? 'location' : undefined}
-                    className="group mono-label flex items-center gap-2 text-[12px]"
+                    className="group mono-label flex items-center gap-2 text-[10.56px]"
                   >
                     <span aria-hidden="true" className="relative size-1.5">
                       {active === key && (
@@ -116,7 +116,7 @@ export default function Nav() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="mono-label flex min-h-6 items-center gap-2 text-[12px]"
+              className="mono-label flex min-h-6 items-center gap-2 text-[10.56px]"
             >
               <span aria-hidden="true" className="flex flex-col gap-[3px]">
                 <span className="h-px w-4 bg-current" />

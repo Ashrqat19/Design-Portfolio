@@ -53,14 +53,14 @@ export default function MobileMenu({
         >
           <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.08]" />
           <div className="relative flex items-center justify-between px-4 pt-4">
-            <span dir="ltr" className="px-1 py-2.5 text-[15px] font-semibold tracking-normal">
+            <span dir="ltr" className="px-1 py-2.5 text-[13.2px] font-semibold tracking-normal">
               ASHRQAT MAHER®
             </span>
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="mono-label flex min-h-11 items-center gap-2.5 px-1 text-[12px]"
+              className="mono-label flex min-h-11 items-center gap-2.5 px-1 text-[10.56px]"
             >
               {t.nav.close}
               <span aria-hidden="true" className="relative size-3.5">
@@ -105,7 +105,7 @@ export default function MobileMenu({
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <div>
                   <p className="mono-label text-white/55">{t.contact.email}</p>
-                  <a href={mailto()} className="mt-1.5 block text-lg font-semibold tracking-normal">
+                  <a href={mailto()} className="mt-1.5 block text-[15.84px] font-semibold tracking-normal">
                     {EMAIL}
                   </a>
                 </div>

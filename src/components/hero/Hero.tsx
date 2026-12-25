@@ -237,7 +237,7 @@ export default function Hero() {
             </p>
             <p
               data-hero-fade
-              className="max-w-[40ch] text-[14px] leading-[1.5] text-white/70 md:col-span-4 md:col-start-6 md:text-[15px] max-md:[@media(max-height:720px)]:hidden"
+              className="max-w-[40ch] text-[12.32px] leading-[1.5] text-white/70 md:col-span-4 md:col-start-6 md:text-[13.2px] max-md:[@media(max-height:720px)]:hidden"
             >
               {t.hero.statement}
             </p>
@@ -259,7 +259,7 @@ export default function Hero() {
                 data-hero-fade
                 href="/Ashrqat-Maher-CV.pdf"
                 download="Ashrqat-Maher-CV.pdf"
-                className="mono-label inline-flex items-center justify-center gap-2 border-b border-white/40 pb-1.5 text-[11px] uppercase tracking-[0.08em] text-white/80 transition-colors hover:border-lime hover:text-lime md:self-end"
+                className="mono-label inline-flex items-center justify-center gap-2 border-b border-white/40 pb-1.5 text-[9.68px] uppercase tracking-[0.08em] text-white/80 transition-colors hover:border-lime hover:text-lime md:self-end"
               >
                 {t.hero.ctaCv}
                 <span aria-hidden="true">↓</span>

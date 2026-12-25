@@ -45,11 +45,11 @@ export default function Intro() {
           </Reveal>
           <div className="md:col-span-8 lg:col-span-7 lg:col-start-6">
             <Reveal>
-              <p className="text-[clamp(1.4rem,2.4vw,2.5rem)] font-medium leading-[1.18] tracking-[-0.01em] rtl:leading-[1.55]">
+              <p className="text-[clamp(1.23rem,2.11vw,2.2rem)] font-medium leading-[1.18] tracking-[-0.01em] rtl:leading-[1.55]">
                 {t.intro.lead}
               </p>
             </Reveal>
-            <div className="mt-10 grid gap-6 text-[16px] leading-[1.65] text-ink/65 sm:grid-cols-2 md:mt-14 rtl:leading-[1.9]">
+            <div className="mt-10 grid gap-6 text-[14.08px] leading-[1.65] text-ink/65 sm:grid-cols-2 md:mt-14 rtl:leading-[1.9]">
               {t.intro.paragraphs.map((paragraph, i) => (
                 <Reveal key={paragraph} delay={0.08 * i}>
                   <p>{paragraph}</p>

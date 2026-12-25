@@ -139,7 +139,7 @@ export default function Approach() {
                     <h3 className="text-[clamp(1.64rem,min(3.42vw,5.63vh),3.92rem)] font-[800] uppercase leading-[0.88] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.3]">
                       {step.title}
                     </h3>
-                    <p className="mt-4 max-w-[34ch] text-[16px] leading-[1.55] opacity-80 rtl:leading-[1.85]">{step.text}</p>
+                    <p className="mt-4 max-w-[34ch] text-[14.08px] leading-[1.55] opacity-80 rtl:leading-[1.85]">{step.text}</p>
                   </div>
                 </div>
               </li>
