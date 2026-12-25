@@ -63,6 +63,11 @@
       stroke-dashoffset: -434;
     }
   }
+  @keyframes worked-with-ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
   @keyframes scroll-cue {
     0% {
       transform: scaleY(0);

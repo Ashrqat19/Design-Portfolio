@@ -9,6 +9,7 @@ import Intro from '@/components/sections/Intro'
 import Services from '@/components/sections/Services'
 import Work from '@/components/sections/Work'
 import Achievements from '@/components/sections/Achievements'
+import WorkedWith from '@/components/sections/WorkedWith'
 import About from '@/components/sections/About'
 import Approach from '@/components/sections/Approach'
 import Testimonials from '@/components/sections/Testimonials'
@@ -29,6 +30,7 @@ function Site() {
         <Hero />
         <Intro />
         <Achievements />
+        <WorkedWith />
         <Work onOpen={caseStudy.open} />
         <Services />
         <About />
