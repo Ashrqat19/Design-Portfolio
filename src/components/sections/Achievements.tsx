@@ -17,7 +17,7 @@ export default function Achievements() {
   const { t } = useLang()
 
   return (
-    <section id="achievements" data-theme="light" data-nav="about" aria-labelledby="achievements-title" className="relative bg-paper text-ink">
+    <section id="achievements" data-theme="light" data-nav="about" aria-labelledby="achievements-title" className="relative z-20 bg-paper text-ink">
       <div className="mx-auto max-w-[1680px] px-5 py-24 md:px-10 md:py-32">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLabel as="h2" id="achievements-title" index="02" className="text-ink/70">
