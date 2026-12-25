@@ -187,7 +187,7 @@ const ar: Content = {
     items: [
       { from: 0, to: 6, suffix: '+', trail: 'سنوات', text: 'من الخبرة المهنية في التصميم.' },
       { from: 0, to: 20, suffix: '+', trail: 'مشروعًا', text: 'عبر المنتجات الرقمية والتجارب الإبداعية.' },
-      { lead: 'ضمن أفضل', from: 99, to: 10, suffix: '%', text: 'في تصنيف تقييم المصممين العالمي على Uxcel.' },
+      { from: 99, to: 10, suffix: '%', text: 'في تصنيف تقييم المصممين العالمي على Uxcel.' },
       { from: 12, to: 2, prefix: '#', trail: 'عالميًا', text: 'تميّز التصميم على Uxcel — تصميم الواجهات.' },
     ],
     profile: 'عرض الملف على Uxcel',

@@ -202,7 +202,7 @@ const en: Content = {
     items: [
       { from: 0, to: 6, suffix: '+', trail: 'Years', text: 'Professional design experience.' },
       { from: 0, to: 20, suffix: '+', trail: 'Projects', text: 'Across digital products and creative experiences.' },
-      { lead: 'Top', from: 99, to: 10, suffix: '%', text: 'Uxcel Global Designer Assessment Ranking.' },
+      { from: 99, to: 10, suffix: '%', text: 'Uxcel Global Designer Assessment Ranking.' },
       { from: 12, to: 2, prefix: '#', trail: 'Globally', text: 'Uxcel Design Excellence — UI Design.' },
     ],
     profile: 'View Uxcel profile',
