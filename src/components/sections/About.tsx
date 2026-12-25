@@ -92,7 +92,7 @@ export default function About() {
             accentFrom={1}
             accentClass="text-lime"
             disableInView
-            className="mt-8 text-[clamp(2.3rem,6.2vw,7.2rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.25]"
+            className="mt-8 text-[clamp(2.07rem,5.58vw,6.48rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.25]"
           />
           <Reveal>
             <p className="mt-12 text-[clamp(1.4rem,2.2vw,2.3rem)] font-medium leading-[1.2] tracking-[-0.01em] md:mt-16 rtl:leading-[1.6]">
