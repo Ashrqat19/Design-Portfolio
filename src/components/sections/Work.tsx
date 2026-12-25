@@ -16,7 +16,7 @@ export default function Work({ onOpen }: { onOpen: (id: ProjectId) => void }) {
       <div className="mx-auto max-w-[1680px] px-5 py-24 md:px-10 md:py-36">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-12 lg:col-start-1 lg:row-start-1">
-            <SectionLabel index="03" className="text-ink/70">
+            <SectionLabel index="04" className="text-ink/70">
               {t.work.label}
             </SectionLabel>
             <LineReveal

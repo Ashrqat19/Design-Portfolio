@@ -9,12 +9,14 @@ export default function Reveal({
   delay = 0,
   y = 28,
   as = 'div',
+  viewportMargin = '0px 0px -8% 0px',
 }: {
   children: ReactNode
   className?: string
   delay?: number
   y?: number
   as?: 'div' | 'li'
+  viewportMargin?: string
 }) {
   const reduced = useReducedMotion()
   const Component = as === 'li' ? motion.li : motion.div
@@ -23,7 +25,7 @@ export default function Reveal({
       className={className}
       initial={reduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      viewport={{ once: true, margin: viewportMargin as never }}
       transition={{ duration: 1, ease: EASE_EXPO, delay }}
     >
       {children}

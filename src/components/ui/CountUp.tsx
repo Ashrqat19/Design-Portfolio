@@ -21,11 +21,16 @@ export default function CountUp({
   className?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
+  const inView = useInView(ref, { once: true, margin: '0px 0px -25% 0px' })
   const reduced = useReducedMotion()
   const [value, setValue] = useState(from)
 
   useEffect(() => {
+    const el = ref.current
+    if (el && el.getBoundingClientRect().bottom < 0) {
+      setValue(to)
+      return
+    }
     if (!inView) return
     if (reduced) {
       setValue(to)
