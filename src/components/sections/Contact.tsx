@@ -45,7 +45,7 @@ export default function Contact() {
           lines={t.contact.headline}
           accentFrom={1}
           accentClass="text-lime"
-          className="mt-10 text-[clamp(2.34rem,8.37vw,9.9rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-14 rtl:font-bold rtl:leading-[1.25]"
+          className="mt-10 text-[clamp(2.11rem,7.53vw,8.91rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-14 rtl:font-bold rtl:leading-[1.25]"
         />
 
         <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:items-end">
@@ -73,7 +73,7 @@ export default function Contact() {
               <a
                 href={mailto()}
                 dir="ltr"
-                className="break-all text-[clamp(1.3rem,3.06vw,3.06rem)] font-semibold leading-none tracking-[-0.015em] underline decoration-white/30 decoration-1 underline-offset-[0.2em] transition-colors duration-300 hover:text-white/70 hover:decoration-white/70"
+                className="break-all text-[clamp(1.17rem,2.75vw,2.75rem)] font-semibold leading-none tracking-[-0.015em] underline decoration-white/30 decoration-1 underline-offset-[0.2em] transition-colors duration-300 hover:text-white/70 hover:decoration-white/70"
               >
                 {EMAIL}
               </a>

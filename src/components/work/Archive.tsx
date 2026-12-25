@@ -42,7 +42,7 @@ export default function Archive() {
           <p className="mono-label text-ink/50">
             {t.work.archive.label} — <span dir="ltr">{pad(ARCHIVE.length)}</span>
           </p>
-          <h3 className="mt-3 text-[clamp(1.53rem,2.88vw,2.7rem)] font-[800] uppercase leading-[0.94] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.3]">
+          <h3 className="mt-3 text-[clamp(1.38rem,2.59vw,2.43rem)] font-[800] uppercase leading-[0.94] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.3]">
             {t.work.archive.title}
           </h3>
           <p className="mt-3 text-[15px] text-ink/60">{t.work.archive.note}</p>

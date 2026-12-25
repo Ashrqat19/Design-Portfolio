@@ -50,7 +50,7 @@ function ServiceRow({
           >
             {pad(index + 1)}
           </span>
-          <span className="relative text-[clamp(1.17rem,3.24vw,3.51rem)] font-[750] uppercase leading-[0.95] tracking-[-0.02em] transition-transform duration-700 ease-expo group-hover:translate-x-3 rtl:font-bold rtl:leading-[1.35] rtl:group-hover:-translate-x-3">
+          <span className="relative text-[clamp(1.05rem,2.92vw,3.16rem)] font-[750] uppercase leading-[0.95] tracking-[-0.02em] transition-transform duration-700 ease-expo group-hover:translate-x-3 rtl:font-bold rtl:leading-[1.35] rtl:group-hover:-translate-x-3">
             {title}
           </span>
           <span
@@ -125,7 +125,7 @@ export default function Services() {
               lines={t.services.headline}
               accentFrom={1}
               accentClass="text-chrome"
-              className="mt-8 text-[clamp(2.07rem,6.84vw,7.92rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.2]"
+              className="mt-8 text-[clamp(1.86rem,6.16vw,7.13rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.2]"
             />
           </div>
           <Reveal className="md:col-span-3 md:text-end">
