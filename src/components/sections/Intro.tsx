@@ -16,7 +16,7 @@ export default function Intro() {
       aria-labelledby="intro-title"
       className="relative z-10 -mt-[100svh] rounded-t-[28px] bg-paper text-ink shadow-[0_-30px_90px_-20px_rgba(10,30,16,0.55)] md:rounded-t-[48px]"
     >
-      <div className="mx-auto max-w-[1680px] px-5 pb-20 pt-16 md:px-10 md:pb-28 md:pt-28">
+      <div className="mx-auto max-w-[1680px] px-5 pb-12 pt-16 md:px-10 md:pb-16 md:pt-24">
         <div className="flex items-center justify-between gap-6">
           <SectionLabel index="01" className="text-ink/70">
             {t.intro.label}

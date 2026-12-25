@@ -18,7 +18,7 @@ export default function Achievements() {
 
   return (
     <section id="achievements" data-theme="light" data-nav="about" aria-labelledby="achievements-title" className="relative z-20 bg-paper text-ink">
-      <div className="mx-auto max-w-[1680px] px-5 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-[1680px] px-5 pt-10 pb-14 md:px-10 md:pt-14 md:pb-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLabel as="h2" id="achievements-title" index="02" className="text-ink/70">
             {t.achievements.label}
@@ -34,14 +34,14 @@ export default function Achievements() {
           </a>
         </div>
 
-        <dl className="mt-12 grid border-t border-ink/15 sm:grid-cols-2 xl:grid-cols-4">
+        <dl className="mt-7 grid border-t border-ink/15 sm:grid-cols-2 xl:grid-cols-4">
           {t.achievements.items.map((metric, i) => (
             <Reveal
               key={metric.text}
               delay={i * 0.08}
               viewportMargin="0px 0px -25% 0px"
               className={cn(
-                'flex flex-col justify-between gap-10 border-b border-ink/15 border-s-ink/15 py-10 md:py-14 xl:min-h-[400px] xl:border-b-0',
+                'flex flex-col justify-between gap-6 border-b border-ink/15 border-s-ink/15 py-7 md:py-9 xl:min-h-[240px] xl:border-b-0',
                 CELL[i],
               )}
             >
@@ -54,7 +54,7 @@ export default function Achievements() {
                   prefix={metric.prefix}
                   suffix={metric.suffix}
                   delay={i * 0.12}
-                  className="text-[clamp(3.52rem,7.04vw,8.8rem)] font-medium leading-[0.82] tracking-[-0.025em] text-electric"
+                  className="text-[clamp(2.6rem,4.8vw,5.4rem)] font-medium leading-[0.9] tracking-[-0.025em] text-electric"
                 />
                 {metric.trail && <span className="mono-label mt-[0.55em] text-ink/60">{metric.trail}</span>}
               </dd>
