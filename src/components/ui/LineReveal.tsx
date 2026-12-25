@@ -11,6 +11,7 @@ export default function LineReveal({
   id,
   className,
   lineClassName,
+  lineClassNames,
   accentFrom,
   accentClass,
   delay = 0,
@@ -22,6 +23,7 @@ export default function LineReveal({
   id?: string
   className?: string
   lineClassName?: string
+  lineClassNames?: (string | undefined)[]
   accentFrom?: number
   accentClass?: string
   delay?: number
@@ -39,6 +41,7 @@ export default function LineReveal({
             className={cn(
               'block origin-bottom-left will-change-transform rtl:origin-bottom-right',
               lineClassName,
+              lineClassNames?.[i],
               accentFrom !== undefined && i >= accentFrom && accentClass,
             )}
             initial={skipReveal ? false : { y: '108%', rotate: 2.5 }}

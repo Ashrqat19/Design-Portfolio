@@ -28,7 +28,7 @@ const en: Content = {
   },
   intro: {
     label: 'Introduction',
-    headline: ["I don't just", 'design screens.', 'I build digital', 'experiences.'],
+    headline: ["I don't just", 'design screens.', 'I build digital experiences.'],
     lead: "I'm Ashrqat, a Product Design Engineer with 6 years of experience turning complex ideas into scalable digital products — design systems, design-to-code, and bilingual Arabic/English interfaces.",
     paragraphs: [
       'My work sits at the intersection of product strategy, user experience, visual design, technology, and AI-powered development.',

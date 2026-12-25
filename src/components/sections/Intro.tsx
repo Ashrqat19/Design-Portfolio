@@ -5,7 +5,7 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import Monogram from '@/components/ui/Monogram'
 
 export default function Intro() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const year = new Date().getFullYear()
 
   return (
@@ -29,6 +29,13 @@ export default function Intro() {
         <LineReveal
           id="intro-title"
           lines={t.intro.headline}
+          lineClassNames={[
+            undefined,
+            undefined,
+            lang === 'en'
+              ? 'whitespace-nowrap text-[clamp(0.98rem,4.85vw,5.65rem)]'
+              : 'whitespace-nowrap',
+          ]}
           accentFrom={2}
           accentClass="text-vivid"
           className="mt-[56px] mr-0 mb-0 ml-0 text-[clamp(1.64rem,5.27vw,6.13rem)] font-[800] uppercase leading-[0.88] tracking-[-0.025em] rtl:font-bold rtl:leading-[1.2]"
