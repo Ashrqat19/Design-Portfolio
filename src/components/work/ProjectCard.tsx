@@ -65,7 +65,7 @@ export default function ProjectCard({
   return (
     <Reveal as="li" className={layout.column} y={48}>
       <a
-        href={`#case/${id}`}
+        href={`/work/${id}`}
         onClick={(e) => {
           e.preventDefault()
           onOpen(id)
