@@ -15,6 +15,7 @@ import PlaceholderTag from '@/components/ui/PlaceholderTag'
 import ProjectVisual from './ProjectVisual'
 import { PROJECT_LAYOUT } from './projectLayout'
 import MedarCaseStudy from './MedarCaseStudy'
+import KarzounCaseStudy from './KarzounCaseStudy'
 import Contact from '@/components/sections/Contact'
 import SiteFooter from '@/components/sections/SiteFooter'
 
@@ -110,6 +111,8 @@ function CaseStudyPanel({
         >
           {id === 'medar' ? (
             <MedarCaseStudy onClose={onClose} onNavigate={onNavigate} />
+          ) : id === 'karzoun' ? (
+            <KarzounCaseStudy onClose={onClose} onNavigate={onNavigate} />
           ) : (
             <>
               <header className="mx-auto max-w-[1680px] px-5 pt-10 md:px-10 md:pt-16">
