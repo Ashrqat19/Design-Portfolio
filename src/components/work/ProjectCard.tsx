@@ -81,7 +81,11 @@ export default function ProjectCard({
           </div>
 
           <div className="absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3 md:inset-x-5 md:top-5">
-            <PlaceholderTag tone={layout.tone} className="max-w-[calc(100%-6.5rem)]">{t.work.placeholder}</PlaceholderTag>
+            {id === 'karzoun' ? (
+              <span aria-hidden="true" />
+            ) : (
+              <PlaceholderTag tone={layout.tone} className="max-w-[calc(100%-6.5rem)]">{t.work.placeholder}</PlaceholderTag>
+            )}
             <span
               dir="ltr"
               className={cn(
