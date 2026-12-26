@@ -39,7 +39,7 @@ export default function FitText({ text, className }: { text: string; className?:
             className="inline-block whitespace-pre will-change-transform"
             initial={reduced ? false : { y: '110%' }}
             whileInView={{ y: '0%' }}
-            viewport={{ once: true, margin: '0px 0px -5% 0px' }}
+            viewport={{ once: true, margin: '0px 0px 0px 0px' }}
             transition={{ duration: 1.2, ease: EASE_EXPO, delay: i * 0.035 }}
           >
             {char}

@@ -34,7 +34,7 @@ export default function Contact({ embedded = false }: { embedded?: boolean }) {
       data-nav="contact"
       aria-labelledby={embedded ? undefined : 'contact-title'}
       aria-label={embedded ? t.contact.label : undefined}
-      className={`relative z-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:rounded-t-[48px] ${embedded ? '' : '-mt-10 md:-mt-14'}`}
+      className="relative isolate z-10 -mt-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:-mt-14 md:rounded-t-[48px]"
     >
       <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.09]" />
       <div className="relative mx-auto max-w-[1680px] px-5 pb-10 pt-16 md:px-10 md:pb-12 md:pt-24">
@@ -46,11 +46,12 @@ export default function Contact({ embedded = false }: { embedded?: boolean }) {
           lines={t.contact.headline}
           accentFrom={1}
           accentClass="text-lime"
+          viewportMargin={embedded ? '0px 0px 0px 0px' : undefined}
           className="mt-8 text-[clamp(1.86rem,6.63vw,7.84rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.25]"
         />
 
         <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:items-end">
-          <Reveal className="md:col-span-6 lg:col-span-5">
+          <Reveal viewportMargin={embedded ? '0px 0px 0px 0px' : undefined} className="md:col-span-6 lg:col-span-5">
             <p className="text-[clamp(1.1rem,1.67vw,1.58rem)] font-medium leading-[1.3] tracking-[-0.01em] rtl:leading-[1.7]">
               {t.contact.statement[0]}
             </p>
@@ -58,7 +59,7 @@ export default function Contact({ embedded = false }: { embedded?: boolean }) {
               {t.contact.statement[1]}
             </p>
           </Reveal>
-          <Reveal delay={0.1} className="md:col-span-6 md:flex md:justify-end lg:col-start-7">
+          <Reveal delay={0.1} viewportMargin={embedded ? '0px 0px 0px 0px' : undefined} className="md:col-span-6 md:flex md:justify-end lg:col-start-7">
             <Magnetic strength={0.22}>
               <Cta href={mailto(t.contact.ctaSubject)} variant="light" size="lg">
                 {t.contact.cta}

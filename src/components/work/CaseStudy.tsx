@@ -79,7 +79,7 @@ function CaseStudyPanel({
         animate={{ clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 0.8, ease: EASE_QUART, delay: 0.2 } }}
         exit={{ clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.6, ease: EASE_QUART } }}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-paper/85 px-4 py-3 backdrop-blur-md md:px-8 md:py-4">
+        <div className="sticky top-0 z-30 flex items-center justify-between gap-4 bg-paper/85 px-4 py-3 backdrop-blur-md md:px-8 md:py-4">
           <button
             ref={closeRef}
             type="button"

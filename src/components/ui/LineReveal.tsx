@@ -17,6 +17,7 @@ export default function LineReveal({
   delay = 0,
   stagger = 0.09,
   disableInView = false,
+  viewportMargin = '0px 0px -10% 0px',
 }: {
   lines: string[]
   as?: Tag
@@ -29,6 +30,7 @@ export default function LineReveal({
   delay?: number
   stagger?: number
   disableInView?: boolean
+  viewportMargin?: string
 }) {
   const reduced = useReducedMotion()
   const Component = as
@@ -46,7 +48,7 @@ export default function LineReveal({
             )}
             initial={skipReveal ? false : { y: '108%', rotate: 2.5 }}
             whileInView={{ y: '0%', rotate: 0 }}
-            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            viewport={{ once: true, margin: viewportMargin as never }}
             transition={{ duration: 1.15, ease: EASE_EXPO, delay: delay + i * stagger }}
           >
             {line}{' '}
