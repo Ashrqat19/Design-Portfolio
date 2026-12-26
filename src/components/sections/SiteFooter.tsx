@@ -5,7 +5,7 @@ import ArrowSwap from '@/components/ui/ArrowSwap'
 import FitText from '@/components/ui/FitText'
 import Magnetic from '@/components/ui/Magnetic'
 
-export default function SiteFooter() {
+export default function SiteFooter({ onBackToTop }: { onBackToTop?: () => void }) {
   const { t } = useLang()
   const time = useLocalTime('Africa/Cairo')
   const year = new Date().getFullYear()
@@ -33,7 +33,7 @@ export default function SiteFooter() {
         <Magnetic>
           <button
             type="button"
-            onClick={() => scrollToTarget(0)}
+            onClick={() => (onBackToTop ? onBackToTop() : scrollToTarget(0))}
             className="group mono-label inline-flex min-h-11 items-center gap-3 whitespace-nowrap rounded-full border border-white/35 px-5 transition-colors duration-300 hover:bg-white hover:text-electric"
           >
             {t.contact.backToTop}

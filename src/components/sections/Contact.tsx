@@ -9,7 +9,7 @@ import Reveal from '@/components/ui/Reveal'
 import RollText from '@/components/ui/RollText'
 import SectionLabel from '@/components/ui/SectionLabel'
 
-export default function Contact() {
+export default function Contact({ embedded = false }: { embedded?: boolean }) {
   const { t } = useLang()
   const [copied, setCopied] = useState(false)
   const timer = useRef<number>(0)
@@ -29,11 +29,12 @@ export default function Contact() {
 
   return (
     <section
-      id="contact"
+      id={embedded ? undefined : 'contact'}
       data-theme="light"
       data-nav="contact"
-      aria-labelledby="contact-title"
-      className="relative z-10 -mt-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:-mt-14 md:rounded-t-[48px]"
+      aria-labelledby={embedded ? undefined : 'contact-title'}
+      aria-label={embedded ? t.contact.label : undefined}
+      className={`relative z-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:rounded-t-[48px] ${embedded ? '' : '-mt-10 md:-mt-14'}`}
     >
       <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.09]" />
       <div className="relative mx-auto max-w-[1680px] px-5 pb-10 pt-16 md:px-10 md:pb-12 md:pt-24">
@@ -41,7 +42,7 @@ export default function Contact() {
           {t.contact.label}
         </SectionLabel>
         <LineReveal
-          id="contact-title"
+          id={embedded ? undefined : 'contact-title'}
           lines={t.contact.headline}
           accentFrom={1}
           accentClass="text-lime"

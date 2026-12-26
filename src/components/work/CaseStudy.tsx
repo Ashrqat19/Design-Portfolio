@@ -15,6 +15,8 @@ import PlaceholderTag from '@/components/ui/PlaceholderTag'
 import ProjectVisual from './ProjectVisual'
 import { PROJECT_LAYOUT } from './projectLayout'
 import MedarCaseStudy from './MedarCaseStudy'
+import Contact from '@/components/sections/Contact'
+import SiteFooter from '@/components/sections/SiteFooter'
 
 function CaseStudyPanel({
   id,
@@ -214,6 +216,10 @@ function CaseStudyPanel({
             </>
           )}
         </motion.article>
+
+        {/* Same Contact + footer as the home page, on every case study. */}
+        <Contact embedded />
+        <SiteFooter onBackToTop={() => scroller.current?.scrollTo({ top: 0, behavior: 'smooth' })} />
       </motion.div>
     </motion.div>
   )
