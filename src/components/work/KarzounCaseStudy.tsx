@@ -77,7 +77,7 @@ const CONTENT = {
         num: '01 — The starting point',
         title: 'A complex product, a long road.',
         text: 'Complex requirements, multiple workflows, and a delivery roadmap estimated at more than twelve months.',
-        cls: 'bg-gradient-to-br from-[#5d3fd3] to-[#3b5bff] text-white shadow-[0_24px_50px_rgba(79,16,253,0.28)]',
+        cls: 'bg-[#5d3fd3] text-white',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/90',
@@ -88,7 +88,7 @@ const CONTENT = {
         num: '02 — The challenge',
         title: 'Structure it, simplify it, ship it sooner.',
         text: 'Translate complexity into an intuitive product: clear architecture, simpler navigation, one consistent experience across every workflow.',
-        cls: 'bg-gradient-to-br from-lime to-[#e6ffb0] text-ink shadow-[0_24px_50px_rgba(179,244,1,0.35)]',
+        cls: 'bg-lime text-ink',
         badgeCls: 'bg-white text-ink',
         numCls: 'text-[#3d0bb8]',
         textCls: 'text-ink/80',
@@ -99,7 +99,7 @@ const CONTENT = {
         num: '03 — The foundation',
         title: 'A system, not screens.',
         text: 'An MVP design system built from scratch, so every new workflow inherited consistency instead of starting from zero.',
-        cls: 'bg-[#17171c] text-white shadow-[0_24px_50px_rgba(23,23,28,0.28)]',
+        cls: 'bg-[#17171c] text-white ring-1 ring-white/15',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/80',
@@ -257,7 +257,7 @@ const CONTENT = {
         num: '01 — The starting point',
         title: 'منتج معقد، وطريق طويل.',
         text: 'متطلبات معقدة، وسير عمل متعدد، وخارطة طريق تسليم مقدرة بأكثر من اثني عشر شهرًا.',
-        cls: 'bg-gradient-to-br from-[#5d3fd3] to-[#3b5bff] text-white shadow-[0_24px_50px_rgba(79,16,253,0.28)]',
+        cls: 'bg-[#5d3fd3] text-white',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/90',
@@ -268,7 +268,7 @@ const CONTENT = {
         num: '02 — The challenge',
         title: 'نظّمه، بسّطه، وسلّمه أسرع.',
         text: 'تحويل التعقيد لمنتج بديهي: معمارية واضحة، تنقل أبسط، وتجربة واحدة متسقة عبر كل سير عمل.',
-        cls: 'bg-gradient-to-br from-lime to-[#e6ffb0] text-ink shadow-[0_24px_50px_rgba(179,244,1,0.35)]',
+        cls: 'bg-lime text-ink',
         badgeCls: 'bg-white text-ink',
         numCls: 'text-[#3d0bb8]',
         textCls: 'text-ink/80',
@@ -279,7 +279,7 @@ const CONTENT = {
         num: '03 — The foundation',
         title: 'نظام، مش شاشات.',
         text: 'نظام تصميم MVP اتبنى من الصفر، فكل سير عمل جديد ورث الاتساق بدل ما يبدأ من الصفر.',
-        cls: 'bg-[#17171c] text-white shadow-[0_24px_50px_rgba(23,23,28,0.28)]',
+        cls: 'bg-[#17171c] text-white ring-1 ring-white/15',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/80',
@@ -385,8 +385,8 @@ const CONTENT = {
 
 function Eyebrow({ children, dark }: { children: string; dark?: boolean }) {
   return (
-    <p className={cn('mono-label inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2 font-medium ring-1', dark ? 'bg-white/10 text-white/70 ring-white/15' : 'bg-white text-ink/60 ring-ink/10 shadow-[0_8px_24px_rgba(59,91,255,0.08)]')}>
-      <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full bg-lime ring-1 ring-ink/20" />
+    <p className={cn('mono-label flex items-center gap-2.5 font-medium', dark ? 'text-white/60' : 'text-ink/55')}>
+      <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full bg-electric" />
       <span className="min-w-0">{children}</span>
     </p>
   )
@@ -408,9 +408,9 @@ function SectionHead({
     <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:gap-10">
       <div className="min-w-0">
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        <h3 className="mt-5 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.025em] [overflow-wrap:anywhere] rtl:leading-[1.35]">
-          {lines.map((l, i) => (
-            <span key={l} className={cn('block', i === lines.length - 1 && lines.length > 1 && 'text-electric')}>
+        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.25]">
+          {lines.map((l) => (
+            <span key={l} className="block">
               {l}
             </span>
           ))}
@@ -437,7 +437,7 @@ function ScreenPlaceholder({
   className?: string
 }) {
   return (
-    <figure className={cn('min-w-0 overflow-hidden rounded-[32px] shadow-[0_24px_60px_rgba(59,91,255,0.12)] ring-1', dark ? 'bg-white/5 ring-white/15' : 'bg-white ring-ink/10', className)}>
+    <figure className={cn('min-w-0 overflow-hidden rounded-[28px] ring-1', dark ? 'bg-white/5 ring-white/15' : 'bg-white ring-ink/10', className)}>
       <div aria-hidden="true" className={cn('flex items-center gap-2 border-b px-5 py-3.5', dark ? 'border-white/10' : 'border-ink/10')}>
         <span className="size-2.5 rounded-full bg-electric" />
         <span className={cn('size-2.5 rounded-full', dark ? 'bg-white/25' : 'bg-ink/15')} />
@@ -448,11 +448,11 @@ function ScreenPlaceholder({
       </div>
       <div
         className={cn(
-          'flex aspect-[16/10] flex-col items-center justify-center gap-3 border border-dashed bg-gradient-to-br from-[#e8f1ff] via-white to-[#f2ffd9] p-6 text-center',
-          dark ? 'border-white/20' : 'border-[#b9ccff]',
+          'flex aspect-[16/10] flex-col items-center justify-center gap-3 border border-dashed p-6 text-center',
+          dark ? 'border-white/20' : 'border-ink/20',
         )}
       >
-        <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-lime text-[18px] text-ink shadow-[0_10px_24px_rgba(179,244,1,0.45)]">
+        <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-electric text-[18px] text-white">
           ✦
         </span>
         <span className={cn('max-w-[34ch] text-[16px] font-medium leading-snug', dark ? 'text-white/85' : 'text-ink/75')}>{label}</span>
@@ -477,16 +477,16 @@ export default function KarzounCaseStudy({
   }
 
   return (
-    <div className="overflow-x-clip bg-[#f3f7ff] font-medium text-ink">
+    <div className="overflow-x-clip bg-paper font-medium text-ink">
       {/* 01 — Hero / project introduction, same opening rhythm as MEDAR */}
-      <header className="mx-2 mt-2 rounded-[clamp(28px,4vw,48px)] bg-gradient-to-br from-[#cfe4ff] via-[#eaf3ff] to-[#f7ffe8] px-5 pb-10 pt-12 shadow-[0_30px_80px_rgba(59,91,255,0.14)] md:mx-6 md:px-10 md:pt-16 lg:px-16"><div className="mx-auto max-w-[1440px]">
+      <header className="mx-auto max-w-[1440px] px-5 pb-4 pt-12 md:px-10 md:pt-20 lg:px-16">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
           <div className="min-w-0">
             <Eyebrow>{c.heroEyebrow}</Eyebrow>
             <h2
               id="case-title"
               dir="ltr"
-              className="mt-6 text-start text-[clamp(2.8rem,6.8vw,6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.045em]"
+              className="mt-6 text-start text-[clamp(3.2rem,8.6vw,8rem)] font-[850] uppercase leading-[0.92] tracking-[-0.045em]"
             >
               KARZOUN<span className="text-electric">.</span>
             </h2>
@@ -496,20 +496,23 @@ export default function KarzounCaseStudy({
           </div>
           <div className="min-w-0">
             <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.25] tracking-[-0.015em] rtl:leading-[1.6]">{c.heroLead}</p>
-            <p className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-lime px-4 py-2 text-[13.5px] font-medium leading-snug text-ink shadow-[0_10px_24px_rgba(179,244,1,0.4)]">
+            <p className="mt-6 flex items-center gap-2.5 text-[13.5px] leading-snug text-ink/60">
               <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#58b51f]" />
               <span className="min-w-0">{c.heroStatus}</span>
             </p>
           </div>
         </div>
 
-        <dl className="mt-12 grid grid-cols-2 gap-3 md:mt-16 lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]">
+        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]">
           {c.meta.map(([label, value], i) => (
             <div
               key={label}
               className={cn(
-                'min-w-0 rounded-[24px] bg-white/85 px-5 py-5 shadow-[0_16px_40px_rgba(59,91,255,0.10)] ring-1 ring-white backdrop-blur',
-                i === 4 && 'col-span-2 lg:col-span-1',
+                'min-w-0 border-ink/15 px-[18px] py-5',
+                i > 0 && 'border-s',
+                i === 0 && 'ps-0',
+                i === 4 && 'col-span-2 border-t lg:col-span-1 lg:border-t-0',
+                i === 2 && 'border-s-0 ps-0 lg:border-s lg:ps-[18px]',
               )}
             >
               <dt className="mono-label font-medium text-ink/55">{label}</dt>
@@ -522,13 +525,12 @@ export default function KarzounCaseStudy({
           <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} />
           <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{c.heroCaption}</figcaption>
         </Reveal>
-        </div>
       </header>
 
       {/* Sticky section navigation */}
       <nav
         aria-label="Karzoun sections"
-        className="sticky top-[68px] z-20 mx-2 mt-6 rounded-full bg-white/85 shadow-[0_18px_44px_rgba(59,91,255,0.14)] ring-1 ring-ink/5 backdrop-blur-md md:top-[76px] md:mx-6"
+        className="sticky top-[68px] z-20 mt-14 border-y border-ink/10 bg-paper/90 backdrop-blur-md md:top-[76px]"
       >
         <div className="scrollbar-none mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-5 py-2.5 md:px-10 lg:px-16">
           {c.nav.map(([id, label]) => (
@@ -536,7 +538,7 @@ export default function KarzounCaseStudy({
               key={id}
               type="button"
               onClick={() => jump(id)}
-              className="mono-label min-h-10 shrink-0 rounded-full px-4 font-medium text-ink/60 transition-colors hover:bg-lime hover:text-ink"
+              className="mono-label min-h-10 shrink-0 rounded-full px-4 font-medium text-ink/60 transition-colors hover:bg-ink hover:text-white"
             >
               {label}
             </button>
@@ -554,9 +556,9 @@ export default function KarzounCaseStudy({
           </div>
           <div className="min-w-0">
             <p className="mono-label font-medium text-electric">{c.respLabel}</p>
-            <ul className="mt-5 space-y-2.5">
+            <ul className="mt-5 border-t border-ink/15">
               {c.responsibilities.map((r, i) => (
-                <li key={r} className="flex min-w-0 items-baseline gap-4 rounded-[20px] bg-white px-5 py-4 shadow-[0_12px_32px_rgba(59,91,255,0.08)] ring-1 ring-ink/5">
+                <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-ink/15 py-3.5">
                   <span dir="ltr" className="mono-label shrink-0 font-medium text-electric">
                     {pad(i + 1)}
                   </span>
@@ -569,9 +571,9 @@ export default function KarzounCaseStudy({
       </section>
 
       {/* 02 — The challenge */}
-      <section id="kz-challenge" className="mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-white py-[clamp(72px,9vw,120px)] shadow-[0_30px_80px_rgba(59,91,255,0.10)] md:mx-6">
+      <section id="kz-challenge" className="mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
-          <SectionHead eyebrow={c.challengeEyebrow} title={c.challengeTitle} intro={c.challengeIntro} />
+          <SectionHead eyebrow={c.challengeEyebrow} title={c.challengeTitle} intro={c.challengeIntro} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {c.story.map((card, i) => (
               <Reveal
@@ -599,14 +601,14 @@ export default function KarzounCaseStudy({
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {c.challengePoints.map(([title, text], i) => (
-              <div key={title} className="min-w-0 rounded-[28px] bg-[#f3f7ff] p-7 ring-1 ring-ink/5">
-                <span dir="ltr" className="mono-label inline-grid size-9 place-items-center rounded-full bg-lime font-medium text-ink">
+              <div key={title} className="min-w-0 border-t border-white/15 py-7">
+                <span dir="ltr" className="mono-label font-medium text-lime">
                   {pad(i + 1)}
                 </span>
                 <h4 className="mt-4 text-[1.35rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
-                <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
+                <p className="mt-2 text-[15px] font-medium leading-[1.55] text-white/65 rtl:leading-[1.85]">{text}</p>
               </div>
             ))}
           </div>
@@ -622,8 +624,8 @@ export default function KarzounCaseStudy({
             <li key={step} className="flex min-w-0 items-stretch gap-2.5">
               <span
                 className={cn(
-                  'flex min-h-[64px] items-center rounded-full px-6 py-3 text-[15px] font-medium leading-snug shadow-[0_14px_34px_rgba(59,91,255,0.10)] ring-1',
-                  i === c.flow.length - 1 ? 'bg-lime text-ink ring-lime' : 'bg-white text-ink ring-ink/5',
+                  'flex min-h-[64px] items-center rounded-[18px] px-5 py-3 text-[15px] font-medium leading-snug ring-1',
+                  i === c.flow.length - 1 ? 'bg-electric text-white ring-electric' : 'bg-white text-ink ring-ink/10',
                 )}
               >
                 {step}
@@ -637,18 +639,18 @@ export default function KarzounCaseStudy({
           ))}
         </ol>
         <p className="mono-label mt-14 font-medium text-electric">{c.iaLabel}</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
           {c.ia.map(([title, text]) => (
-            <div key={title} className="min-w-0 rounded-[28px] bg-white p-6 shadow-[0_18px_44px_rgba(59,91,255,0.09)] ring-1 ring-ink/5 sm:p-8">
+            <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
               <h4 className="text-[1.2rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
               <p className="mt-3 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
             </div>
           ))}
         </div>
         <p className="mono-label mt-14 font-medium text-electric">{c.decisionsLabel}</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {c.decisions.map(([title, text], i) => (
-            <div key={title} className="min-w-0 rounded-[28px] bg-white p-7 shadow-[0_18px_44px_rgba(59,91,255,0.09)] ring-1 ring-ink/5">
+            <div key={title} className="min-w-0 border-t border-ink/15 py-7">
               <span dir="ltr" className="mono-label font-medium text-electric">
                 {pad(i + 1)}
               </span>
@@ -660,14 +662,14 @@ export default function KarzounCaseStudy({
       </section>
 
       {/* 04 — Designing the product */}
-      <section id="kz-product" className="mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-gradient-to-br from-[#eaf3ff] via-white to-[#f7ffe8] py-[clamp(72px,9vw,120px)] shadow-[0_30px_80px_rgba(59,91,255,0.10)] md:mx-6">
+      <section id="kz-product" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
           <SectionHead eyebrow={c.productEyebrow} title={c.productTitle} intro={c.productIntro} />
           <div className="mt-16 space-y-20 md:space-y-24">
             {c.screens.map((screen, i) => (
               <div key={screen.name} className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.8fr)] lg:gap-16">
                 <Reveal className={cn('min-w-0', i % 2 === 1 && 'lg:order-2')}>
-                  <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} className="bg-white" />
+                  <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} className="bg-paper" />
                 </Reveal>
                 <div className={cn('min-w-0', i % 2 === 1 && 'lg:order-1')}>
                   <span dir="ltr" className="mono-label font-medium text-electric">
@@ -676,13 +678,13 @@ export default function KarzounCaseStudy({
                   <h4 className="mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.12] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.4]">
                     {screen.name}
                   </h4>
-                  <dl className="mt-7 space-y-3">
+                  <dl className="mt-7 space-y-5">
                     {[
                       [c.purposeLabel, screen.purpose],
                       [c.problemLabel, screen.problem],
                       [c.decisionLabel, screen.decision],
                     ].map(([label, text]) => (
-                      <div key={label} className="min-w-0 rounded-[24px] bg-white/85 p-5 shadow-[0_14px_36px_rgba(59,91,255,0.08)] ring-1 ring-white">
+                      <div key={label} className="min-w-0 border-t border-ink/12 pt-4">
                         <dt className="mono-label font-medium text-ink/50">{label}</dt>
                         <dd className="mt-2 text-[15.5px] font-medium leading-[1.55] text-ink/75 rtl:leading-[1.85]">{text}</dd>
                       </div>
@@ -698,9 +700,9 @@ export default function KarzounCaseStudy({
       {/* 05 — Building the design system */}
       <section id="kz-system" className="mx-auto max-w-[1440px] scroll-mt-36 px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
         <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-3">
           {c.systemItems.map(([title, text], i) => (
-            <div key={title} className="min-w-0 rounded-[28px] bg-white p-6 shadow-[0_18px_44px_rgba(59,91,255,0.09)] ring-1 ring-ink/5 sm:p-8">
+            <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
               <span dir="ltr" className="mono-label font-medium text-electric">
                 {pad(i + 1)}
               </span>
@@ -715,7 +717,7 @@ export default function KarzounCaseStudy({
       </section>
 
       {/* 06 — AI-assisted product workflow */}
-      <section id="kz-ai" className="mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-gradient-to-br from-[#eaf3ff] via-white to-[#f7ffe8] py-[clamp(72px,9vw,120px)] shadow-[0_30px_80px_rgba(59,91,255,0.10)] md:mx-6">
+      <section id="kz-ai" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
           <SectionHead eyebrow={c.aiEyebrow} title={c.aiTitle} intro={c.aiIntro} />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -724,11 +726,11 @@ export default function KarzounCaseStudy({
                 key={tool}
                 delay={i * 0.07}
                 className={cn(
-                  'flex min-h-[260px] min-w-0 flex-col rounded-[32px] p-6 sm:p-7',
-                  i === 0 && 'bg-gradient-to-br from-[#5d3fd3] to-[#3b5bff] text-white shadow-[0_24px_50px_rgba(79,16,253,0.25)]',
-                  i === 1 && 'bg-gradient-to-br from-lime to-[#e6ffb0] text-ink shadow-[0_24px_50px_rgba(179,244,1,0.35)]',
-                  i === 2 && 'bg-[#17171c] text-white shadow-[0_24px_50px_rgba(23,23,28,0.25)]',
-                  i === 3 && 'bg-white text-ink shadow-[0_18px_44px_rgba(59,91,255,0.10)] ring-1 ring-ink/5',
+                  'flex min-h-[260px] min-w-0 flex-col rounded-[28px] p-6 sm:p-7',
+                  i === 0 && 'bg-[#5d3fd3] text-white',
+                  i === 1 && 'bg-lime text-ink',
+                  i === 2 && 'bg-[#17171c] text-white ring-1 ring-ink/15',
+                  i === 3 && 'bg-paper text-ink ring-1 ring-ink/12',
                 )}
               >
                 <span dir="ltr" className={cn('mono-label font-medium', i === 1 || i === 3 ? 'text-electric' : 'text-lime')}>
@@ -750,51 +752,51 @@ export default function KarzounCaseStudy({
       {/* 07 — Outcome & impact */}
       <section id="kz-outcome" className="mx-auto max-w-[1440px] scroll-mt-36 px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
         <SectionHead eyebrow={c.outcomeEyebrow} title={c.outcomeTitle} intro={c.outcomeIntro} />
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {c.outcomes.map(([title, text], i) => (
-            <div key={title} className={cn('min-w-0 rounded-[32px] p-6 shadow-[0_20px_48px_rgba(59,91,255,0.12)] ring-1 ring-ink/5 sm:p-8', i === 0 && 'bg-white', i === 1 && 'bg-gradient-to-br from-lime to-[#e6ffb0]', i === 2 && 'bg-gradient-to-br from-[#5d3fd3] to-[#3b5bff] text-white', i === 3 && 'bg-white')}>
-              <h4 className={cn('text-[clamp(1.25rem,1.8vw,1.6rem)] font-medium leading-snug tracking-[-0.02em] [overflow-wrap:anywhere]', i === 2 ? 'text-lime' : 'text-electric')}>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+          {c.outcomes.map(([title, text]) => (
+            <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
+              <h4 className="text-[clamp(1.25rem,1.8vw,1.6rem)] font-medium leading-snug tracking-[-0.02em] text-electric [overflow-wrap:anywhere]">
                 {title}
               </h4>
-              <p className={cn('mt-4 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', i === 2 ? 'text-white/85' : 'text-ink/70')}>{text}</p>
+              <p className="mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 08 — Final showcase + closing, same ink ending as MEDAR */}
-      <section className="mx-2 mb-2 rounded-[clamp(28px,4vw,48px)] bg-gradient-to-br from-[#d9eaff] via-[#eef6ff] to-[#f2ffd9] py-[clamp(72px,9vw,120px)] shadow-[0_30px_80px_rgba(59,91,255,0.14)] md:mx-6">
+      <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
-          <SectionHead eyebrow={c.showcaseEyebrow} title={c.showcaseTitle} intro={c.closing} />
+          <SectionHead eyebrow={c.showcaseEyebrow} title={c.showcaseTitle} intro={c.closing} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-2">
             <Reveal className="min-w-0">
-              <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} />
+              <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} dark />
             </Reveal>
             <Reveal delay={0.08} className="min-w-0">
-              <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} />
+              <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} dark />
             </Reveal>
           </div>
-          <p className="mt-12 max-w-[60ch] text-[clamp(1.25rem,2vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.015em] text-ink/85 rtl:leading-[1.7]">
+          <p className="mt-12 max-w-[60ch] text-[clamp(1.25rem,2vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.015em] text-white/90 rtl:leading-[1.7]">
             {c.closing}
           </p>
           <div>
             <a
               href="mailto:ashrqat.m19@gmail.com?subject=Karzoun%20walkthrough"
-              className="mt-10 inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-lime px-6 py-3.5 shadow-[0_16px_36px_rgba(179,244,1,0.45)] text-center text-[15px] font-medium leading-snug text-ink transition-transform hover:-translate-y-0.5 sm:px-7"
+              className="mt-10 inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-lime px-6 py-3.5 text-center text-[15px] font-medium leading-snug text-ink transition-transform hover:-translate-y-0.5 sm:px-7"
             >
               {c.walkthrough}
               <Arrow direction="up-right" />
             </a>
           </div>
 
-          <nav aria-label="Case study navigation" className="mt-20 grid gap-4 pt-2 sm:grid-cols-3">
+          <nav aria-label="Case study navigation" className="mt-20 grid gap-4 border-t border-white/15 pt-10 sm:grid-cols-3">
             <button
               type="button"
               onClick={() => onNavigate('medar')}
-              className="group flex min-w-0 flex-col items-start rounded-[28px] bg-white p-6 text-start shadow-[0_18px_44px_rgba(59,91,255,0.10)] ring-1 ring-ink/5 transition-transform hover:-translate-y-0.5"
+              className="group flex min-w-0 flex-col items-start rounded-[20px] border border-white/15 p-6 text-start transition-colors hover:border-lime"
             >
-              <span className="mono-label font-medium text-ink/50">{c.prevLabel}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-electric">
+              <span className="mono-label font-medium text-white/50">{c.prevLabel}</span>
+              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
                 <Arrow className="rotate-180 rtl:rotate-0" />
                 MEDAR
               </span>
@@ -802,17 +804,17 @@ export default function KarzounCaseStudy({
             <button
               type="button"
               onClick={onClose}
-              className="flex min-w-0 flex-col items-center justify-center rounded-[28px] bg-lime p-6 text-center text-ink shadow-[0_18px_44px_rgba(179,244,1,0.4)] transition-transform hover:-translate-y-0.5"
+              className="flex min-w-0 flex-col items-center justify-center rounded-[20px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink"
             >
               <span className="mono-label font-medium">{c.backLabel}</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('noto')}
-              className="group flex min-w-0 flex-col items-end rounded-[28px] bg-white p-6 text-end shadow-[0_18px_44px_rgba(59,91,255,0.10)] ring-1 ring-ink/5 transition-transform hover:-translate-y-0.5"
+              className="group flex min-w-0 flex-col items-end rounded-[20px] border border-white/15 p-6 text-end transition-colors hover:border-lime"
             >
-              <span className="mono-label font-medium text-ink/50">{c.nextLabel}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-electric">
+              <span className="mono-label font-medium text-white/50">{c.nextLabel}</span>
+              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
                 NOTO
                 <ArrowSwap />
               </span>
