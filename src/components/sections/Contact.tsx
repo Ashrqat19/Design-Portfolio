@@ -67,9 +67,9 @@ export default function Contact() {
         </div>
 
         <div className="mt-10 grid gap-10 border-t border-white/20 pt-7 md:mt-14 md:grid-cols-12 md:gap-6 md:pt-8">
-          <div className="md:col-span-7 md:flex md:flex-col">
+          <div className="md:col-span-7">
             <p className="mono-label text-white/60">{t.contact.email}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-auto md:pt-10">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
               <a
                 href={mailto()}
                 dir="ltr"
