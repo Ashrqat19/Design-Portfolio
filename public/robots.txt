@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashrqatmaher.vercel.app/sitemap.xml
