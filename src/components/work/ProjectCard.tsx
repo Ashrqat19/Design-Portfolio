@@ -66,26 +66,7 @@ export default function ProjectCard({
                 touched ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0 group-focus-visible:translate-y-0',
               )}
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <h3 className="text-[clamp(1.28rem,2.35vw,2.42rem)] font-[800] uppercase leading-[0.95] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.25]">
-                    {project.name}
-                  </h3>
-                  <p className="mono-label mt-2.5 text-white/60">{project.category}</p>
-                  <p className="mono-label mt-2 text-white/85">
-                    <span className="text-white/50">{t.work.role} — </span>
-                    {project.role}
-                  </p>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="grid size-12 shrink-0 place-items-center rounded-full border border-white/30 text-[17.6px] transition-[background-color,border-color,rotate] duration-500 ease-expo group-hover:rotate-45 group-hover:border-electric group-hover:bg-electric md:size-14 md:text-[19px] rtl:group-hover:-rotate-45"
-                >
-                  <Arrow direction="up-right" />
-                </span>
-              </div>
-
-              <p className="mt-4 hidden max-w-[56ch] text-[13.2px] leading-[1.6] text-white/75 sm:block rtl:leading-[1.85]">
+              <p className="hidden max-w-[56ch] text-[13.2px] leading-[1.6] text-white/75 sm:block rtl:leading-[1.85]">
                 {project.description}
               </p>
               {project.sectors && (
@@ -109,6 +90,26 @@ export default function ProjectCard({
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Title stays visible below the image; the rest is hover-only. */}
+        <div className="flex items-start justify-between gap-4 pt-5 md:pt-6">
+          <div className="min-w-0">
+            <h3 className="text-[clamp(1.28rem,2.35vw,2.42rem)] font-[800] uppercase leading-[0.95] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.25]">
+              {project.name}
+            </h3>
+            <p className="mono-label mt-2.5 opacity-60">{project.category}</p>
+            <p className="mono-label mt-2">
+              <span className="opacity-50">{t.work.role} — </span>
+              {project.role}
+            </p>
+          </div>
+          <span
+            aria-hidden="true"
+            className="grid size-12 shrink-0 place-items-center rounded-full bg-electric text-[17.6px] text-white transition-transform duration-500 ease-expo group-hover:rotate-45 md:size-14 md:text-[19px] rtl:group-hover:-rotate-45"
+          >
+            <Arrow direction="up-right" />
+          </span>
         </div>
       </a>
     </Reveal>
