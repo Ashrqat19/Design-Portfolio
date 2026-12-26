@@ -36,7 +36,7 @@ export default function Contact() {
       className="relative z-10 -mt-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:-mt-14 md:rounded-t-[48px]"
     >
       <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.09]" />
-      <div className="relative mx-auto max-w-[1680px] px-5 pb-20 pt-20 md:px-10 md:pb-28 md:pt-32">
+      <div className="relative mx-auto max-w-[1680px] px-5 pb-8 pt-20 md:px-10 md:pb-10 md:pt-32">
         <SectionLabel index="08" className="text-white/70">
           {t.contact.label}
         </SectionLabel>
@@ -66,7 +66,7 @@ export default function Contact() {
           </Reveal>
         </div>
 
-        <div className="mt-20 grid gap-12 border-t border-white/20 pt-10 md:mt-28 md:grid-cols-12 md:gap-6">
+        <div className="mt-12 grid gap-10 border-t border-white/20 pt-8 md:mt-16 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-7">
             <p className="mono-label text-white/60">{t.contact.email}</p>
             <div className="mt-4 flex flex-wrap items-center gap-4">
