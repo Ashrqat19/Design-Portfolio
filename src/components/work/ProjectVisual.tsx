@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { ProjectId } from '@/content/types'
 import karzounCover from '@/assets/karzoun-cover.webp'
+import medarCover from '@/assets/medar-cover.webp'
 
 function useSvgId(name: string) {
   return `${name}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
@@ -15,66 +16,14 @@ const SANS = 'Inter Tight, IBM Plex Sans Arabic, ui-sans-serif, sans-serif'
  * hosts them. Each SVG uses `meet` so it adapts to any card proportion.
  */
 
-function MedarVisual({ sectors }: { sectors: string[] }) {
-  const glow = useSvgId('medar-glow')
-  const cx = 400
-  const cy = 330
-  const rx = 270
-  const ry = 205
-  const nodes = sectors.map((label, i) => {
-    const a = ((-90 + i * 60) * Math.PI) / 180
-    return { label, x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry }
-  })
-
+function MedarVisual() {
   return (
-    <div className="absolute inset-0 bg-[#e9eaee] bg-[radial-gradient(rgba(17,17,17,0.13)_1.2px,transparent_1.3px)] [background-size:22px_22px]">
-      <svg viewBox="0 0 800 660" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full">
-        <defs>
-          <radialGradient id={glow}>
-            <stop offset="0" stopColor="#4F10FD" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#4F10FD" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx={cx} cy={cy} r="210" fill={`url(#${glow})`} />
-        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="#111" strokeOpacity="0.14" />
-        <ellipse cx={cx} cy={cy} rx={rx * 0.6} ry={ry * 0.6} fill="none" stroke="#111" strokeOpacity="0.12" strokeDasharray="3 7" />
-        <polygon points={nodes.map((n) => `${n.x},${n.y}`).join(' ')} fill="none" stroke="#111" strokeOpacity="0.1" />
-        {nodes.map((n, i) => (
-          <g key={`line-${n.label}`}>
-            <line x1={cx} y1={cy} x2={n.x} y2={n.y} stroke="#111" strokeOpacity="0.2" />
-            <line
-              x1={cx}
-              y1={cy}
-              x2={n.x}
-              y2={n.y}
-              stroke="#4F10FD"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray="14 420"
-              className="animate-travel"
-              style={{ animationDelay: `${i * -0.55}s` }}
-            />
-          </g>
-        ))}
-        <circle cx={cx} cy={cy} r="106" fill="none" stroke="#4F10FD" strokeOpacity="0.3" />
-        <circle cx={cx} cy={cy} r="86" fill="#4F10FD" />
-        <text x={cx} y={cy + 4} textAnchor="middle" fill="#fff" fontFamily={SANS} fontWeight="800" fontSize="30" letterSpacing="-1">
-          MEDAR
-        </text>
-        <text x={cx} y={cy + 30} textAnchor="middle" fill="#4F10FD" fontFamily={MONO} fontSize="12" letterSpacing="3">
-          ERP
-        </text>
-        {nodes.map((n, i) => (
-          <g key={`node-${n.label}`} transform={`translate(${n.x} ${n.y})`}>
-            <rect x="-78" y="-25" width="156" height="50" rx="25" fill="#fff" stroke="#111" strokeOpacity="0.12" />
-            <circle cx="-52" cy="0" r="6" fill={i % 2 ? '#4F10FD' : '#4F10FD'} stroke="#111" strokeOpacity="0.2" />
-            <text x="10" y="5" textAnchor="middle" fill="#111" fontFamily={MONO} fontSize="13" letterSpacing="1.4">
-              {n.label.toUpperCase()}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
+    <img
+      src={medarCover}
+      alt=""
+      loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover"
+    />
   )
 }
 
@@ -215,7 +164,7 @@ function VltVisual() {
 }
 
 export default function ProjectVisual({ id, sectors }: { id: ProjectId; sectors?: string[] }) {
-  if (id === 'medar') return <MedarVisual sectors={sectors ?? []} />
+  if (id === 'medar') return <MedarVisual />
   if (id === 'karzoun') return <KarzounVisual />
   if (id === 'noto') return <NotoVisual />
   return <VltVisual />
