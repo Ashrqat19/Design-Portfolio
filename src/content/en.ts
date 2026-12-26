@@ -103,7 +103,7 @@ const en: Content = {
   },
   work: {
     label: 'Selected work',
-    headline: ['Selected', 'work.'],
+    headline: ['Work.'],
     sub: 'A selection of ideas turned into experiences.',
     viewCase: 'View case study',
     view: 'View',

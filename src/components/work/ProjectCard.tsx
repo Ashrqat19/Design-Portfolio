@@ -65,7 +65,7 @@ export default function ProjectCard({
   return (
     <Reveal as="li" className={layout.column} y={48}>
       <a
-        href={`/work/${id}`}
+        href={`#case/${id}`}
         onClick={(e) => {
           e.preventDefault()
           onOpen(id)
@@ -116,13 +116,17 @@ export default function ProjectCard({
           </div>
         </div>
 
-        <div className="mt-6 flex items-start justify-between gap-6">
+        {/* Caption rhythm: muted number, indented title, category beneath. */}
+        <div className="mt-5 grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-4 md:mt-6">
+          <p dir="ltr" aria-hidden="true" className="mono-label pt-2 text-ink/40">
+            {pad(index + 1)}
+          </p>
           <div className="min-w-0">
-            <p className="mono-label text-ink/50">{project.category}</p>
-            <h3 className="mt-2.5 text-[clamp(1.28rem,2.35vw,2.42rem)] font-[800] uppercase leading-[0.9] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.25]">
+            <h3 className="text-[clamp(1.28rem,2.35vw,2.42rem)] font-[800] uppercase leading-[0.9] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.25]">
               {project.name}
             </h3>
-            <p className="mono-label mt-3 text-ink/70">
+            <p className="mono-label mt-2.5 text-ink/50">{project.category}</p>
+            <p className="mono-label mt-2 text-ink/70">
               <span className="text-ink/40">{t.work.role} — </span>
               {project.role}
             </p>
@@ -135,17 +139,19 @@ export default function ProjectCard({
           </span>
         </div>
 
-        <p className="mt-4 max-w-[56ch] text-[13.2px] leading-[1.6] text-ink/65 rtl:leading-[1.85]">{project.description}</p>
-        {project.sectors && (
-          <p className="mono-label mt-4 text-ink/50">
-            <span className="text-ink/35">{t.work.sectors} — </span>
-            {project.sectors.join(' | ')}
-          </p>
-        )}
-        <span className="mono-label mt-6 inline-flex items-center gap-3 border-b border-ink/30 pb-1.5 font-medium text-ink transition-colors duration-300 group-hover:border-electric group-hover:text-electric">
-          {t.work.viewCase}
-          <ArrowSwap />
-        </span>
+        <div className="ms-14">
+          <p className="mt-4 max-w-[56ch] text-[13.2px] leading-[1.6] text-ink/65 rtl:leading-[1.85]">{project.description}</p>
+          {project.sectors && (
+            <p className="mono-label mt-4 text-ink/50">
+              <span className="text-ink/35">{t.work.sectors} — </span>
+              {project.sectors.join(' | ')}
+            </p>
+          )}
+          <span className="mono-label mt-6 inline-flex items-center gap-3 border-b border-ink/30 pb-1.5 font-medium text-ink transition-colors duration-300 group-hover:border-electric group-hover:text-electric">
+            {t.work.viewCase}
+            <ArrowSwap />
+          </span>
+        </div>
       </a>
     </Reveal>
   )
