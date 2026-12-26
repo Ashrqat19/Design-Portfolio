@@ -1,18 +1,77 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ProjectId } from '@/content/types'
 import { isProjectId } from '@/content/projects'
+import en from '@/content/en'
 
-function parseHash(): ProjectId | null {
+const SITE = 'https://ashrqatmaher.vercel.app'
+
+const HOME_META = {
+  title: 'Ashrqat Maher — UI/UX Designer, Product Builder & Design Engineer',
+  description:
+    'Ashrqat Maher (اشرقت ماهر) is a UI/UX Designer, Product Builder and Design Engineer in Egypt, open to remote work. 6+ years designing SaaS, ERP and AI products — design systems, Arabic RTL, and AI-assisted design-to-code.',
+  url: `${SITE}/`,
+}
+
+function parsePath(): ProjectId | null {
+  const match = window.location.pathname.match(/^\/work\/([a-z]+)\/?$/)
+  return match && isProjectId(match[1]) ? match[1] : null
+}
+
+function parseLegacyHash(): ProjectId | null {
   const match = window.location.hash.match(/^#case\/([a-z]+)/)
   return match && isProjectId(match[1]) ? match[1] : null
 }
 
-/** Case studies open as an overlay addressed by `#case/<id>` so links and Back work. */
+function setMeta(selector: string, attr: string, value: string) {
+  document.querySelector(selector)?.setAttribute(attr, value)
+}
+
+/** Per-page title/meta/canonical/OG so each case study is its own indexable page. */
+function applySeo(id: ProjectId | null) {
+  const project = id ? en.work.projects[id] : null
+  const meta = project
+    ? {
+        title: `${project.name} — ${project.category} | Ashrqat Maher`,
+        description: project.description,
+        url: `${SITE}/work/${id}`,
+      }
+    : HOME_META
+
+  document.title = meta.title
+  setMeta('meta[name="description"]', 'content', meta.description)
+  setMeta('link[rel="canonical"]', 'href', meta.url)
+  setMeta('meta[property="og:title"]', 'content', meta.title)
+  setMeta('meta[property="og:description"]', 'content', meta.description)
+  setMeta('meta[property="og:url"]', 'content', meta.url)
+  setMeta('meta[name="twitter:title"]', 'content', meta.title)
+  setMeta('meta[name="twitter:description"]', 'content', meta.description)
+}
+
+/**
+ * Case studies live at real URLs (`/work/<id>`) so each one is its own
+ * indexable page. Legacy `#case/<id>` links are replaced with the new URL.
+ */
 export default function useCaseRoute() {
-  const [id, setId] = useState<ProjectId | null>(() => (typeof window === 'undefined' ? null : parseHash()))
+  const [id, setId] = useState<ProjectId | null>(() => {
+    if (typeof window === 'undefined') return null
+    const legacy = parseLegacyHash()
+    if (legacy) {
+      window.history.replaceState({ caseStudy: true }, '', `/work/${legacy}`)
+      return legacy
+    }
+    return parsePath()
+  })
 
   useEffect(() => {
-    const sync = () => setId(parseHash())
+    const sync = () => {
+      const legacy = parseLegacyHash()
+      if (legacy) {
+        window.history.replaceState({ caseStudy: true }, '', `/work/${legacy}`)
+        setId(legacy)
+        return
+      }
+      setId(parsePath())
+    }
     window.addEventListener('popstate', sync)
     window.addEventListener('hashchange', sync)
     return () => {
@@ -21,9 +80,13 @@ export default function useCaseRoute() {
     }
   }, [])
 
+  useEffect(() => {
+    applySeo(id)
+  }, [id])
+
   const open = useCallback((next: ProjectId) => {
-    const url = `#case/${next}`
-    if (parseHash()) window.history.replaceState({ caseStudy: true }, '', url)
+    const url = `/work/${next}`
+    if (parsePath()) window.history.replaceState({ caseStudy: true }, '', url)
     else window.history.pushState({ caseStudy: true }, '', url)
     setId(next)
   }, [])
@@ -33,7 +96,7 @@ export default function useCaseRoute() {
       window.history.back()
       return
     }
-    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    window.history.replaceState(null, '', '/')
     setId(null)
   }, [])
 
