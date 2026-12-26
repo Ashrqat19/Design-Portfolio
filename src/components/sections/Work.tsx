@@ -44,8 +44,8 @@ export default function Work({ onOpen }: { onOpen: (id: ProjectId) => void }) {
           </p>
         </Reveal>
 
-        {/* Gallery rhythm: wide opener, equal pair, wide closer. */}
-        <ul className="mt-20 grid gap-x-6 gap-y-24 md:mt-28 md:grid-cols-12 lg:gap-y-32">
+        {/* Even 2x2 grid: two equal projects per row. */}
+        <ul className="mt-20 grid gap-x-6 gap-y-20 md:mt-28 md:grid-cols-12 lg:gap-y-24">
           {PROJECT_ORDER.map((id, i) => (
             <ProjectCard key={id} id={id} index={i} total={PROJECT_ORDER.length} onOpen={onOpen} />
           ))}
