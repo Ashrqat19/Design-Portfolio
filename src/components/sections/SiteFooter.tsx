@@ -13,10 +13,10 @@ export default function SiteFooter() {
   return (
     <footer data-theme="light" data-nav="contact" className="relative -mt-px overflow-hidden bg-electric text-white">
       <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.09]" />
-      <div className="relative px-3 md:px-5">
+      <div className="relative px-3 pt-2 md:px-5 md:pt-3">
         <FitText text="ASHRQAT MAHER®" className="font-[800] uppercase leading-[0.82] tracking-[-0.025em]" />
       </div>
-      <div className="mono-label relative flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-white/20 px-5 py-6 text-white/75 md:px-10">
+      <div className="mono-label relative flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/20 px-5 py-5 text-white/75 md:px-10">
         <p>
           <span dir="ltr">© {year} Ashrqat Maher</span> — {t.contact.rights}
         </p>

@@ -36,7 +36,7 @@ export default function Contact() {
       className="relative z-10 -mt-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:-mt-14 md:rounded-t-[48px]"
     >
       <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.09]" />
-      <div className="relative mx-auto max-w-[1680px] px-5 pb-8 pt-20 md:px-10 md:pb-10 md:pt-32">
+      <div className="relative mx-auto max-w-[1680px] px-5 pb-10 pt-16 md:px-10 md:pb-12 md:pt-24">
         <SectionLabel index="08" className="text-white/70">
           {t.contact.label}
         </SectionLabel>
@@ -45,10 +45,10 @@ export default function Contact() {
           lines={t.contact.headline}
           accentFrom={1}
           accentClass="text-lime"
-          className="mt-10 text-[clamp(1.86rem,6.63vw,7.84rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-14 rtl:font-bold rtl:leading-[1.25]"
+          className="mt-8 text-[clamp(1.86rem,6.63vw,7.84rem)] font-[800] uppercase leading-[0.86] tracking-[-0.025em] md:mt-12 rtl:font-bold rtl:leading-[1.25]"
         />
 
-        <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:items-end">
+        <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-6 lg:col-span-5">
             <p className="text-[clamp(1.1rem,1.67vw,1.58rem)] font-medium leading-[1.3] tracking-[-0.01em] rtl:leading-[1.7]">
               {t.contact.statement[0]}
@@ -59,28 +59,28 @@ export default function Contact() {
           </Reveal>
           <Reveal delay={0.1} className="md:col-span-6 md:flex md:justify-end lg:col-start-7">
             <Magnetic strength={0.22}>
-              <Cta href={mailto(t.contact.ctaSubject)} variant="light" size="xl">
+              <Cta href={mailto(t.contact.ctaSubject)} variant="light" size="lg">
                 {t.contact.cta}
               </Cta>
             </Magnetic>
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-10 border-t border-white/20 pt-8 md:mt-16 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-7">
+        <div className="mt-10 grid gap-10 border-t border-white/20 pt-7 md:mt-14 md:grid-cols-12 md:gap-6 md:pt-8">
+          <div className="md:col-span-7 md:flex md:flex-col">
             <p className="mono-label text-white/60">{t.contact.email}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-auto md:pt-10">
               <a
                 href={mailto()}
                 dir="ltr"
-                className="break-all text-[clamp(1.03rem,2.42vw,2.42rem)] font-semibold leading-none tracking-[-0.015em] underline decoration-white/30 decoration-1 underline-offset-[0.2em] transition-colors duration-300 hover:text-white/70 hover:decoration-white/70"
+                className="break-all text-[clamp(1.03rem,2.2vw,2.25rem)] font-semibold leading-[1.08] tracking-[-0.015em] underline decoration-white/30 decoration-1 underline-offset-[0.18em] transition-colors duration-300 hover:text-white/70 hover:decoration-white/70"
               >
                 {EMAIL}
               </a>
               <button
                 type="button"
                 onClick={copyEmail}
-                className="mono-label min-h-11 rounded-full border border-white/35 px-4 transition-colors duration-300 hover:bg-white hover:text-acid"
+                className="mono-label min-h-11 rounded-full border border-white/35 px-5 transition-colors duration-300 hover:bg-white hover:text-acid"
               >
                 <span aria-live="polite">{copied ? t.contact.copied : t.contact.copy}</span>
               </button>
@@ -95,7 +95,7 @@ export default function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex min-h-14 items-center justify-between text-[15.84px] font-medium tracking-normal"
+                    className="group flex min-h-12 items-center justify-between text-[15px] font-medium tracking-normal"
                   >
                     <RollText>{social.label}</RollText>
                     <ArrowSwap direction="up-right" />
