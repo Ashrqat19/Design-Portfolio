@@ -1,8 +1,8 @@
 {
-  "title": "gggggggggggtytut",
-  "description": "Explore Ashrqat Maher's portfolio of digital products, design systems, and creative experiences, with project case studies and ways to collaborate.",
+  "title": "Ashrqat Maher — UI/UX Designer, Product Builder & Design Engineer",
+  "description": "Ashrqat Maher (اشرقت ماهر) is a UI/UX Designer, Product Builder and Design Engineer in Egypt, open to remote work. 6+ years designing SaaS, ERP and AI products — design systems, Arabic RTL, and AI-assisted design-to-code.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
