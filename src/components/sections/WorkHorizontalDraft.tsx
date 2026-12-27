@@ -6,9 +6,9 @@ import useMediaQuery from '@/hooks/useMediaQuery'
 import ProjectCard from '@/components/work/ProjectCard'
 
 /**
- * DRAFT (2026-12-27, awaiting Ashrqat's verdict — only rendered with
- * ?draft=work-horizontal): the Work cards exactly as they are, in one
- * horizontal row pinned with position: sticky. Vertical scroll drives the
+ * Live Work row (approved 2026-12-27, replacing the grid): the Work cards
+ * exactly as they are, in one horizontal row pinned with position: sticky.
+ * Vertical scroll drives the
  * row sideways 1:1 with scroll progress — linear, no spring, no stagger,
  * no scale/opacity/parallax — with a progress line under the row filling
  * at the same rate. Pin distance equals the row's travel distance, so the

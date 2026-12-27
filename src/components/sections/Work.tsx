@@ -5,17 +5,11 @@ import { pad } from '@/lib/cn'
 import LineReveal from '@/components/ui/LineReveal'
 import Reveal from '@/components/ui/Reveal'
 import SectionLabel from '@/components/ui/SectionLabel'
-import ProjectCard from '@/components/work/ProjectCard'
 import Archive from '@/components/work/Archive'
 import WorkHorizontalDraft from './WorkHorizontalDraft'
 
 export default function Work({ onOpen }: { onOpen: (id: ProjectId) => void }) {
   const { t, lang } = useLang()
-  // Draft only (2026-12-27): ?draft=work-horizontal swaps the grid for the
-  // pinned horizontal row. Without the flag the live section is unchanged.
-  const isHorizontalDraft =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('draft') === 'work-horizontal'
 
   return (
     <section id="work" data-theme="light" data-nav="work" aria-labelledby="work-title" className="relative bg-paper text-ink">
@@ -50,16 +44,9 @@ export default function Work({ onOpen }: { onOpen: (id: ProjectId) => void }) {
           </p>
         </Reveal>
 
-        {isHorizontalDraft ? (
-          <WorkHorizontalDraft onOpen={onOpen} />
-        ) : (
-          /* Even 2x2 grid: two equal projects per row. */
-          <ul className="mt-20 grid gap-6 md:mt-28 md:grid-cols-12">
-            {PROJECT_ORDER.map((id, i) => (
-              <ProjectCard key={id} id={id} index={i} total={PROJECT_ORDER.length} onOpen={onOpen} />
-            ))}
-          </ul>
-        )}
+        {/* Pinned horizontal row (approved live 2026-12-27); the component
+            falls back to the grid for prefers-reduced-motion. */}
+        <WorkHorizontalDraft onOpen={onOpen} />
 
         <Archive />
       </div>
