@@ -101,11 +101,40 @@ export default function ProjectCard({
               {project.role}
             </p>
           </div>
+          {/* Black disc, white arrow. On hover/focus/first tap the hero CTA's
+              fill sweep runs stronger: lime, then white, then electric mauve
+              sweep up in sequence while the arrow flips ink and back to white. */}
           <span
             aria-hidden="true"
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-electric text-[17.6px] text-white transition-transform duration-500 ease-expo group-hover:rotate-45 md:size-14 md:text-[19px] rtl:group-hover:-rotate-45"
+            className={cn(
+              'relative isolate grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-ink text-[17.6px] text-white transition-[transform,box-shadow] duration-500 ease-expo group-hover:rotate-45 group-hover:scale-110 group-hover:shadow-[0_12px_32px_rgb(79_16_253/0.5)] group-focus-visible:rotate-45 group-focus-visible:scale-110 group-focus-visible:shadow-[0_12px_32px_rgb(79_16_253/0.5)] md:size-14 md:text-[19px] rtl:group-hover:-rotate-45 rtl:group-focus-visible:-rotate-45',
+              touched && 'rotate-45 scale-110 shadow-[0_12px_32px_rgb(79_16_253/0.5)] rtl:-rotate-45',
+            )}
           >
-            <Arrow direction="up-right" />
+            {[
+              { fill: 'bg-lime', delay: 'group-hover:delay-0 group-focus-visible:delay-0', touchedDelay: 'delay-0' },
+              { fill: 'bg-white', delay: 'group-hover:delay-[140ms] group-focus-visible:delay-[140ms]', touchedDelay: 'delay-[140ms]' },
+              { fill: 'bg-electric', delay: 'group-hover:delay-[280ms] group-focus-visible:delay-[280ms]', touchedDelay: 'delay-[280ms]' },
+            ].map((layer) => (
+              <span
+                key={layer.fill}
+                className={cn(
+                  'absolute inset-0 -z-10 rounded-full transition-transform duration-[620ms] ease-expo',
+                  layer.fill,
+                  touched
+                    ? cn('translate-y-0', layer.touchedDelay)
+                    : cn('translate-y-[102%] group-hover:translate-y-0 group-focus-visible:translate-y-0', layer.delay),
+                )}
+              />
+            ))}
+            <span
+              className={cn(
+                'relative grid place-items-center',
+                touched ? 'animate-card-arrow' : 'group-hover:animate-card-arrow group-focus-visible:animate-card-arrow',
+              )}
+            >
+              <Arrow direction="up-right" />
+            </span>
           </span>
         </div>
       </a>
