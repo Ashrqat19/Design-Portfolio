@@ -4,7 +4,7 @@ import Reveal from '@/components/ui/Reveal'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Monogram from '@/components/ui/Monogram'
 
-export default function Intro() {
+export default function Intro({ flatTop = false }: { flatTop?: boolean }) {
   const { t, lang } = useLang()
   const year = new Date().getFullYear()
 
@@ -14,7 +14,11 @@ export default function Intro() {
       data-theme="light"
       data-nav="about"
       aria-labelledby="intro-title"
-      className="relative z-10 -mt-[100svh] rounded-t-[28px] bg-paper text-ink shadow-[0_-30px_90px_-20px_rgba(10,30,16,0.55)] md:rounded-t-[48px]"
+      className={`relative z-10 -mt-[100svh] rounded-t-[28px] bg-paper text-ink md:rounded-t-[48px] ${
+        // Draft hero-portrait: no upward shadow, so its solid electric
+        // background stays one flat colour right to the bottom edge.
+        flatTop ? '' : 'shadow-[0_-30px_90px_-20px_rgba(10,30,16,0.55)]'
+      }`}
     >
       <div className="mx-auto max-w-[1680px] px-6 pb-12 pt-16 md:px-14 lg:px-20 md:pb-16 md:pt-24">
         <div className="flex items-center justify-between gap-6">

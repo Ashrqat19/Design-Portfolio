@@ -33,7 +33,7 @@ function Site() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         {portraitDraftHero ? <HeroPortraitDraft /> : <Hero />}
-        <Intro />
+        <Intro flatTop={portraitDraftHero} />
         <Achievements />
         <WorkedWith />
         <Work onOpen={caseStudy.open} />

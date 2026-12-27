@@ -16,13 +16,14 @@ import portrait from '@/assets/portrait-ashrqat.png'
 /**
  * Draft hero behind ?draft=hero-portrait — portrait-centred composition
  * (available pill + role title on the start side, short intro + CTA on the
- * end side, giant name crossing over the portrait), in the site's own
- * ink / lime / electric identity. The live hero is untouched.
+ * end side, giant name crossing over the portrait) on a solid electric
+ * (#4F10FD) background with lime accents, per Ashrqat's direction — no
+ * gradient, glow, or noise. The live hero is untouched.
  *
  * Motion: staggered entrance (portrait scale-in, title lines and giant-name
  * letters rising out of masks, side copy settling in), gentle mouse
- * parallax on fine pointers (portrait and name drift against each other,
- * glow breathing behind), and scroll parallax as the Intro slides over.
+ * parallax on fine pointers (portrait and name drift against each other),
+ * and scroll parallax as the Intro slides over.
  * Everything stills under prefers-reduced-motion.
  */
 export default function HeroPortraitDraft() {
@@ -71,8 +72,6 @@ export default function HeroPortraitDraft() {
   const portraitMouseY = useTransform(driftY, (v) => v * 10)
   const nameMouseX = useTransform(driftX, (v) => v * -18)
   const nameMouseY = useTransform(driftY, (v) => v * -8)
-  const glowMouseX = useTransform(driftX, (v) => v * 26)
-  const glowMouseY = useTransform(driftY, (v) => v * 18)
 
   // Scroll parallax while the Intro slides over the sticky stage: the
   // portrait lags behind, the name lifts away, side copy fades back.
@@ -82,7 +81,6 @@ export default function HeroPortraitDraft() {
   })
   const portraitScrollY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 90])
   const nameScrollY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -72])
-  const glowScrollY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 48])
   const sideScrollY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -44])
   const sideOpacity = useTransform(scrollYProgress, [0, 0.75], [1, reduced ? 1 : 0.25])
 
@@ -118,31 +116,9 @@ export default function HeroPortraitDraft() {
       // The Intro section pulls itself up by 100svh to slide over the hero,
       // so this wrapper carries that extra viewport of scroll room (sticky
       // stage on desktop, compensating padding on mobile) like the live hero.
-      className="relative isolate bg-ink pb-[100svh] text-white lg:h-[200svh] lg:min-h-[1280px] lg:pb-0"
+      className="relative isolate bg-electric pb-[100svh] text-white lg:h-[200svh] lg:min-h-[1280px] lg:pb-0"
     >
       <div className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 md:px-14 lg:sticky lg:top-0 lg:h-[100svh] lg:min-h-[640px] lg:px-20">
-        <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.07]" />
-        {/* Soft electric glow behind the portrait, breathing slowly. */}
-        <motion.div
-          aria-hidden="true"
-          style={{ y: glowScrollY }}
-          className="pointer-events-none absolute inset-0"
-        >
-          <motion.div
-            style={reduced ? undefined : { x: glowMouseX, y: glowMouseY }}
-            animate={
-              reduced
-                ? { opacity: 0.3 }
-                : { opacity: [0.24, 0.36, 0.24], scale: [1, 1.09, 1] }
-            }
-            transition={
-              reduced
-                ? { duration: 0 }
-                : { duration: 7, repeat: Infinity, ease: 'easeInOut' }
-            }
-            className="absolute left-1/2 top-[44%] size-[min(72vw,640px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric blur-[130px]"
-          />
-        </motion.div>
         <div className="h-[92px] shrink-0 md:h-[104px]" />
 
         <div className="relative grid flex-1 content-start lg:grid-cols-12 lg:items-center">
@@ -152,7 +128,7 @@ export default function HeroPortraitDraft() {
             className="relative z-20 lg:col-span-4"
           >
             <motion.div {...rise(0.25)}>
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white/85">
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[11px] font-medium text-white ring-1 ring-white/25">
                 <span aria-hidden="true" className="size-1.5 shrink-0 animate-pulse-dot rounded-full bg-lime" />
                 {t.hero.available}
               </p>
@@ -212,7 +188,7 @@ export default function HeroPortraitDraft() {
             className="relative z-20 mt-9 lg:col-span-3 lg:col-start-10 lg:mt-0"
           >
             <motion.div {...rise(0.45)}>
-              <p className="max-w-[34ch] text-[15px] leading-[1.65] text-white/75">{draft.intro}</p>
+              <p className="max-w-[34ch] text-[15px] leading-[1.65] text-white/85">{draft.intro}</p>
               <a
                 href="#work"
                 onClick={goToWork}
