@@ -27,8 +27,9 @@ import characterDesigner from '@/assets/character-designer.webp'
  *
  * Variant "character": her big 3D character centre stage, cropped at the
  * torso by the bottom edge; on fine pointers her gaze follows the cursor
- * through a thirteen-frame video sequence (head-turn and gaze frames
- * interleaved from full-left to full-right) switched with hard cuts only
+ * through a twenty-four-frame sequence sampled evenly across the
+ * full 8s clip Ashrqat chose as-is (cursor scrubs start to end)
+ * switched with hard cuts only
  * — never crossfaded,
  * which made her eyes slide and distort. The image itself stays fixed
  * in place (Ashrqat: «الصورة كلها بتمشي من مكانها»): no cursor drift
@@ -65,14 +66,14 @@ export default function HeroCharacterDraft({
   const pointerY = useMotionValue(0)
   const driftX = useSpring(pointerX, { stiffness: 36, damping: 16, mass: 0.9 })
   const driftY = useSpring(pointerY, { stiffness: 36, damping: 16, mass: 0.9 })
-  // Gaze sequence (character variant): the sprung cursor value picks one
-  // of thirteen video frames — head-turn and gaze frames interleaved so
-  // her head and eyes travel together like the Fuzz reference. Hard cuts
-  // only — no opacity blending, so her eyes never slide or distort
-  // mid-transition. A small hysteresis band stops flicker when the
-  // cursor rests on a boundary.
-  const [lookFrame, setLookFrame] = useState(6)
-  const lookFrameRef = useRef(6)
+  // Full-clip sequence (character variant): the sprung cursor value
+  // scrubs twenty-four frames sampled evenly across Ashrqat's whole
+  // 8s clip, start at the left edge to end at the right. Hard cuts
+  // only — no opacity blending. A small hysteresis band stops flicker
+  // when the cursor rests on a boundary. Frame 19 (centre-looking,
+  // hand screen-left) is the resting / reduced-motion / touch frame.
+  const [lookFrame, setLookFrame] = useState(19)
+  const lookFrameRef = useRef(19)
   // Video frames load lazily, only for this flag variant; until they
   // arrive (and on reduced-motion / touch) the centre frame shows.
   const [videoFrames, setVideoFrames] = useState<string[] | null>(null)
@@ -88,13 +89,13 @@ export default function HeroCharacterDraft({
   }, [variant])
   useMotionValueEvent(driftX, 'change', (v) => {
     if (variant !== 'character' || reduced) return
-    const bounds = [-0.86, -0.72, -0.57, -0.43, -0.29, -0.14, 0.14, 0.29, 0.43, 0.57, 0.72, 0.86]
+    const bounds = [-0.843, -0.767, -0.69, -0.613, -0.537, -0.46, -0.383, -0.307, -0.23, -0.153, -0.077, 0, 0.077, 0.153, 0.23, 0.307, 0.383, 0.46, 0.537, 0.613, 0.69, 0.767, 0.843]
     let target = bounds.findIndex((b) => v < b)
-    if (target === -1) target = 12
+    if (target === -1) target = 23
     const current = lookFrameRef.current
     if (target === current) return
     const boundary = target > current ? bounds[current] : bounds[target]
-    if (Math.abs(v - boundary) < 0.03) return
+    if (Math.abs(v - boundary) < 0.015) return
     lookFrameRef.current = target
     setLookFrame(target)
   })
@@ -212,7 +213,7 @@ export default function HeroCharacterDraft({
         </motion.div>
       ) : (
         /* Big character: rise/scale entrance; gaze and head follow the
-           cursor through thirteen hard-cut video frames (never
+           cursor through twenty-four hard-cut full-clip frames (never
            crossfaded). Every frame shares the same aligned 1200×1050
            canvas and body anchor, so her body stays exactly in place
            and only her head/eyes turn. Mobile / reduced-motion: centre. */
@@ -226,11 +227,11 @@ export default function HeroCharacterDraft({
             <img
               key={videoFrames ? i : 'centre'}
               src={src}
-              alt={!videoFrames || i === 6 ? draft.characterAlt : ''}
-              aria-hidden={videoFrames ? i !== 6 : undefined}
+              alt={!videoFrames || i === 19 ? draft.characterAlt : ''}
+              aria-hidden={videoFrames ? i !== 19 : undefined}
               width={1200}
               height={1050}
-              fetchPriority={!videoFrames || i === 6 ? 'high' : 'low'}
+              fetchPriority={!videoFrames || i === 19 ? 'high' : 'low'}
               decoding="async"
               style={{
                 visibility: !videoFrames || lookFrame === i ? 'visible' : 'hidden',
