@@ -13,12 +13,12 @@ const HOME_META = {
 }
 
 function parsePath(): ProjectId | null {
-  const match = window.location.pathname.match(/^\/work\/([a-z]+)\/?$/)
+  const match = window.location.pathname.match(/^\/work\/([a-z-]+)\/?$/)
   return match && isProjectId(match[1]) ? match[1] : null
 }
 
 function parseLegacyHash(): ProjectId | null {
-  const match = window.location.hash.match(/^#case\/([a-z]+)/)
+  const match = window.location.hash.match(/^#case\/([a-z-]+)/)
   return match && isProjectId(match[1]) ? match[1] : null
 }
 

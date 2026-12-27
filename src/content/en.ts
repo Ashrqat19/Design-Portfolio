@@ -172,6 +172,14 @@ const en: Content = {
           'Interactions',
         ],
       },
+      'climate-transformation-partners': {
+        name: 'Climate Transformation Partners',
+        category: 'Brand identity · Sustainability',
+        role: 'Branding — Visual Identity',
+        description:
+          'A distinctive, credible visual identity for a GCC sustainability organization working in carbon management and climate solutions — corporate authority balanced with a forward-thinking environmental aesthetic.',
+        highlights: ['Visual Identity', 'Logo Concepts', 'Brand System', 'Sustainability', 'Carbon Markets', '2024'],
+      },
       vlt: {
         name: 'VLT Brand',
         category: 'Visual branding',
@@ -189,7 +197,6 @@ const en: Content = {
       items: {
         chatbot: { name: 'Chatbot Management System', discipline: 'UI / UX Design' },
         vitera: { name: 'Vitera Website', discipline: 'Web Design' },
-        ctp: { name: 'Climate Transformation Partners', discipline: 'Branding' },
         social: { name: 'Social Media Posters', discipline: 'Graphic Design' },
         benna: { name: 'Benna', discipline: 'Construction · Web App' },
         gadwala: { name: 'Gadwala', discipline: 'ERP System · Web App' },

@@ -9,6 +9,20 @@ import ProjectVisual from './ProjectVisual'
 /* Real NOTO screen mockup for inside the case study (the sofa shot
    is the cover; this tablet shot lives in the product/showcase). */
 import notoScreen from '@/assets/noto-cover.webp'
+/* Real CTP identity boards from Ashrqat's previous Framer portfolio. */
+import ctpConcepts from '@/assets/ctp-concepts.webp'
+import ctpApplications from '@/assets/ctp-applications.webp'
+
+/* Real imagery inside the case study, per project: product-section
+   boards in order, then the closing showcase image. Projects without
+   an entry keep labelled placeholders. */
+const CASE_IMAGES: Partial<
+  Record<ProjectId, { screens: (string | null)[]; showcase: string; fit: 'cover' | 'contain' }>
+> = {
+  noto: { screens: [notoScreen], showcase: notoScreen, fit: 'cover' },
+  // Identity boards are shown whole (contain), never cropped.
+  'climate-transformation-partners': { screens: [ctpConcepts, ctpApplications], showcase: ctpApplications, fit: 'contain' },
+}
 
 /* Shared case-study template — the exact MEDAR / Karzoun rhythm
    (paper hero, hairline meta strip, sticky section nav, numbered
@@ -191,6 +205,7 @@ export default function ProjectCaseStudy({
 }) {
   const { lang, t } = useLang()
   const c = content[lang]
+  const caseImages = CASE_IMAGES[id]
   const index = PROJECT_ORDER.indexOf(id)
   const prevId = PROJECT_ORDER[(index - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length]
   const nextId = PROJECT_ORDER[(index + 1) % PROJECT_ORDER.length]
@@ -387,13 +402,21 @@ export default function ProjectCaseStudy({
             {c.screens.map((screen, i) => (
               <div key={screen.name} className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.8fr)] lg:gap-16">
                 <Reveal className={cn('min-w-0', i % 2 === 1 && 'lg:order-2')}>
-                  {i === 0 ? (
+                  {caseImages?.screens[i] ? (
                     <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-ink/10">
-                      {id === 'noto' ? (
-                        <img src={notoScreen} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                      ) : (
-                        <ProjectVisual id={id} />
-                      )}
+                      <img
+                        src={caseImages.screens[i] as string}
+                        alt=""
+                        loading="lazy"
+                        className={cn(
+                          'absolute inset-0 h-full w-full',
+                          caseImages.fit === 'contain' ? 'bg-white object-contain' : 'object-cover',
+                        )}
+                      />
+                    </div>
+                  ) : i === 0 ? (
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-ink/10">
+                      <ProjectVisual id={id} />
                     </div>
                   ) : (
                     <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} slug={id} className="bg-paper" />
@@ -496,9 +519,17 @@ export default function ProjectCaseStudy({
               </div>
             </Reveal>
             <Reveal delay={0.08} className="min-w-0">
-              {id === 'noto' ? (
+              {caseImages ? (
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-white/15">
-                  <img src={notoScreen} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <img
+                    src={caseImages.showcase}
+                    alt=""
+                    loading="lazy"
+                    className={cn(
+                      'absolute inset-0 h-full w-full',
+                      caseImages.fit === 'contain' ? 'bg-white object-contain' : 'object-cover',
+                    )}
+                  />
                 </div>
               ) : (
                 <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} slug={id} dark />

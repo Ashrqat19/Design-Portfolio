@@ -1,8 +1,8 @@
 export type Lang = 'en' | 'ar'
 export type Direction = 'ltr' | 'rtl'
 export type NavKey = 'work' | 'about' | 'services' | 'contact'
-export type ProjectId = 'medar' | 'karzoun' | 'noto' | 'vlt' | 'easyprep'
-export type ArchiveId = 'chatbot' | 'vitera' | 'ctp' | 'social' | 'benna' | 'gadwala' | 'idsc' | 'biko'
+export type ProjectId = 'medar' | 'karzoun' | 'noto' | 'vlt' | 'easyprep' | 'climate-transformation-partners'
+export type ArchiveId = 'chatbot' | 'vitera' | 'social' | 'benna' | 'gadwala' | 'idsc' | 'biko'
 
 export interface Metric {
   /** Small word shown before the number, e.g. "Top". */

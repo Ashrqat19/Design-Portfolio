@@ -9,5 +9,6 @@ export const PROJECT_LAYOUT: Record<ProjectId, { column: string; aspect: string;
   karzoun: { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'dark' },
   noto: { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'light' },
   vlt: { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'dark' },
+  'climate-transformation-partners': { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'dark' },
   easyprep: { column: 'md:col-span-12', aspect: 'aspect-[4/3] md:aspect-[21/9]', tone: 'light' },
 }

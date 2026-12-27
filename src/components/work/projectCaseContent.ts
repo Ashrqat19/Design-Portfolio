@@ -920,3 +920,287 @@ export const VLT_CONTENT = {
       'VLT هو فين تفكير النظم بدأ: هوية متصممة تضل نفسها في كل مكان — نفس الانضباط اللي بجيبه دلوقتي للمنتجات وأنظمة التصميم.',
   }),
 }
+
+/* Climate Transformation Partners — content from Ashrqat's own Framer
+   case-study page (Branding, 2024, Sustainability / Carbon Markets,
+   Figma · Illustrator · Photoshop). Nothing beyond that page. */
+export const CTP_CONTENT = {
+  en: en({
+    heroEyebrow: 'Case study · Branding · Sustainability',
+    heroName: 'CLIMATE TRANSFORMATION PARTNERS',
+    heroHeadline: 'Corporate authority, environmental soul.',
+    heroLead:
+      'A distinctive and credible visual identity for a sustainability organization in carbon management and climate solutions — leading the GCC toward a low-carbon future.',
+    heroStatus: 'Branding — Visual Identity · 2024',
+    meta: [
+      ['Role', 'Branding — Visual Identity'],
+      ['Year', '2024'],
+      ['Industry', 'Sustainability, Carbon Markets'],
+      ['Region', 'GCC'],
+      ['Tools', 'Figma · Illustrator · Photoshop'],
+    ],
+    heroCaption: 'Climate Transformation Partners — the identity, in the landscape it serves',
+    overviewEyebrow: '01 · Project overview',
+    overviewTitle: ['A greener future,', 'made credible.'],
+    overviewIntro:
+      'CTP is a sustainability-driven organization operating in the carbon management and climate solutions industry, on a mission to lead the GCC region toward a low-carbon future.',
+    overviewBody1:
+      'Through innovation, consulting, and project development in the carbon credit and decarbonization sectors, CTP speaks to audiences who do not agree easily — GCC governments, corporations, and climate-conscious investors.',
+    overviewBody2:
+      'The identity had to reflect leadership in sustainability and technology at once: serious enough for a boardroom, alive enough for a movement.',
+    responsibilities: [
+      'Visual identity design',
+      'Logo concept directions',
+      'Color system — green-led, blue-accented',
+      'Identity flexibility across touchpoints',
+      'Digital and print application thinking',
+      'Room for future expansion',
+    ],
+    challengeEyebrow: '02 · The challenge',
+    challengeTitle: 'Trust, innovation, impact — simply.',
+    challengeIntro:
+      'CTP services span technical and environmental domains — carbon trading, decarbonization consulting, carbon capture projects. The brand system had to communicate all three without becoming complicated.',
+    story: [
+      {
+        metric: '2024',
+        badge: 'Branding',
+        num: '01 — The starting point',
+        title: 'A new voice in carbon markets.',
+        text: 'A distinctive identity for a rapidly emerging green economy, where credibility is the entry ticket.',
+      },
+      {
+        metric: 'GCC',
+        badge: 'Governments to investors',
+        num: '02 — The challenge',
+        title: 'One identity, diverse audiences.',
+        text: 'Corporate authority for governments and corporations, environmental conviction for climate-conscious investors.',
+      },
+      {
+        metric: '1',
+        badge: 'Identity system',
+        num: '03 — The foundation',
+        title: 'Green leads, blue reassures.',
+        text: 'Green dominant for sustainability, blue added for the modern, technological, trustworthy feel.',
+      },
+    ],
+    challengePoints: [
+      ['Corporate authority', 'Serious enough for GCC governments and corporations.'],
+      ['Environmental aesthetic', 'Forward-thinking and alive, not institutional green-wash.'],
+      ['Technical + environmental', 'Carbon trading and capture explained by one visual language.'],
+      ['Accessibility & simplicity', 'Trust and innovation that stay easy to read everywhere.'],
+      ['Future expansion', 'Adaptable for carbon investment products and sustainability reports.'],
+    ],
+    strategyEyebrow: '03 · Strategy & structure',
+    strategyTitle: ['Different angles,', 'one vision.'],
+    strategyIntro:
+      'The concepts explore different perspectives and creative directions to best align with the vision of leading the GCC region towards a greener future.',
+    flow: ['Mission', 'Audiences', 'Concept directions', 'Color system', 'Identity', 'Touchpoints'],
+    ia: [
+      ['The mark', 'Leaf, tree, and globe — nature and planet in one gesture.'],
+      ['Color', 'Green dominant; blue for trust and technology.'],
+      ['Flexibility', 'Adaptable across digital and physical environments.'],
+      ['Recognition', 'Unique shapes built for instant recall.'],
+    ],
+    decisions: [
+      ['Focus on green', 'The dominant color in all concepts, reinforcing the sustainability commitment.'],
+      ['Blue as reassurance', 'Added in some directions for a modern, trustworthy, technological feel.'],
+      ['Distinctive and memorable', 'Unique shapes and symbols so CTP stands out among competitors.'],
+    ],
+    productEyebrow: '04 · Designing the identity',
+    productTitle: ['The concepts', 'are the evidence.'],
+    productIntro: 'Multiple directions, one brief: a mark that carries carbon credibility and climate hope in the same shape.',
+    screens: [
+      {
+        name: 'Concept directions',
+        purpose: 'Explore distinct creative angles before committing.',
+        problem: 'One direction risks missing the audience that matters most.',
+        decision: 'Leaf, drop, tree, and globe constructions — each tested against the same brief.',
+      },
+      {
+        name: 'Identity in context',
+        purpose: 'The chosen mark at work across backgrounds and tones.',
+        problem: 'Identities fail when they only work on white.',
+        decision: 'The mark holds on photography, green, sand, and white alike.',
+      },
+      {
+        name: 'Built to expand',
+        purpose: 'Room for carbon investment products and sustainability reports.',
+        problem: 'A narrow identity breaks at the first new service.',
+        decision: 'A flexible system, designed for growth from day one.',
+      },
+    ],
+    systemEyebrow: '05 · Building the system',
+    systemTitle: ['Flexible,', 'never diluted.'],
+    systemIntro: 'Visual flexibility as a system property: the identity maintains itself across digital and physical touchpoints.',
+    systemItems: [
+      ['The mark', 'Instant recognition through a unique leaf-tree construction.'],
+      ['Color system', 'Green-led palette with blue for trust and technology.'],
+      ['Adaptability', 'Digital and print, photography and flat color.'],
+      ['Distinctiveness', 'Set apart from sustainability and carbon-market competitors.'],
+      ['Simplicity', 'Accessible and clear at any size.'],
+      ['Expansion room', 'Ready for new products and reports.'],
+    ],
+    workflowEyebrow: '06 · Workflow',
+    workflowTitle: ['Concepts first,', 'commitment second.'],
+    workflowIntro: 'Exploration across directions, then refinement of the identity that best carried the mission.',
+    workflowItems: [
+      ['Figma', 'Concept boards and identity presentation.'],
+      ['Illustrator', 'Mark construction and vector refinement.'],
+      ['Photoshop', 'Identity in photographic context.'],
+      ['Directions', 'Multiple angles, judged against one vision.'],
+    ],
+    workflowNote:
+      'Tools on the project: Figma, Illustrator, and Photoshop — concept exploration through to the final identity system, 2024.',
+    outcomeEyebrow: '07 · Outcome & impact',
+    outcomeTitle: ['Credible,', 'and unmistakably green.'],
+    outcomes: [
+      ['Distinctive identity', 'A mark built for instant recognition and recall.'],
+      ['Balanced tone', 'Corporate authority with an environmental aesthetic.'],
+      ['Flexible system', 'One identity across digital and physical touchpoints.'],
+      ['Ready to grow', 'Adaptable for future products and reports.'],
+    ],
+    showcaseEyebrow: '08 · Final showcase',
+    showcaseTitle: ['Building a greener world,', 'one solution at a time.'],
+    closing:
+      'CTP is branding where the stakes are literal: an identity that had to make carbon markets feel trustworthy and a low-carbon future feel possible — in one mark.',
+  }),
+  ar: ar({
+    heroEyebrow: 'دراسة حالة · هوية تجارية · استدامة',
+    heroName: 'CLIMATE TRANSFORMATION PARTNERS',
+    heroHeadline: 'هيبة شركات، بروح بيئية.',
+    heroLead:
+      'هوية بصرية مميزة وموثوقة لمنظمة استدامة شغالة في إدارة الكربون وحلول المناخ — بتقود الخليج نحو مستقبل منخفض الكربون.',
+    heroStatus: 'هوية تجارية — هوية بصرية · 2024',
+    meta: [
+      ['الدور', 'هوية تجارية — هوية بصرية'],
+      ['السنة', '2024'],
+      ['القطاع', 'الاستدامة، أسواق الكربون'],
+      ['المنطقة', 'الخليج'],
+      ['الأدوات', 'Figma · Illustrator · Photoshop'],
+    ],
+    heroCaption: 'Climate Transformation Partners — الهوية، في الطبيعة اللي بتخدمها',
+    overviewEyebrow: '01 · نظرة عامة على المشروع',
+    overviewTitle: ['مستقبل أخضر،', 'بمصداقية.'],
+    overviewIntro:
+      'CTP منظمة مدفوعة بالاستدامة شغالة في قطاع إدارة الكربون وحلول المناخ، في مهمة لقيادة منطقة الخليج نحو مستقبل منخفض الكربون.',
+    overviewBody1:
+      'من خلال الابتكار والاستشارات وتطوير المشاريع في قطاعات أرصدة الكربون وإزالة الكربون، CTP بتخاطب جمهور مش بيقتنع بسهولة — حكومات وشركات الخليج ومستثمرين واعين بالمناخ.',
+    overviewBody2:
+      'الهوية كان لازم تعكس الريادة في الاستدامة والتكنولوجيا في نفس الوقت: جادة كفاية لقاعة اجتماعات، وحية كفاية لحركة.',
+    responsibilities: [
+      'تصميم الهوية البصرية',
+      'اتجاهات مفاهيم الشعار',
+      'نظام الألوان — أخضر قائد، أزرق مساند',
+      'مرونة الهوية عبر نقاط التواصل',
+      'تفكير التطبيق رقميًا ومطبوعًا',
+      'مساحة للتوسع المستقبلي',
+    ],
+    challengeEyebrow: '02 · التحدي',
+    challengeTitle: 'ثقة وابتكار وأثر — ببساطة.',
+    challengeIntro:
+      'خدمات CTP بتمتد عبر مجالات تقنية وبيئية — تداول الكربون، استشارات إزالة الكربون، مشاريع احتجاز الكربون. نظام البراند كان لازم يوصل التلاتة من غير ما يتعقد.',
+    story: [
+      {
+        metric: '2024',
+        badge: 'هوية تجارية',
+        num: '01 — نقطة البداية',
+        title: 'صوت جديد في أسواق الكربون.',
+        text: 'هوية مميزة لاقتصاد أخضر ناشئ بسرعة، المصداقية فيه هي تذكرة الدخول.',
+      },
+      {
+        metric: 'GCC',
+        badge: 'من الحكومات للمستثمرين',
+        num: '02 — التحدي',
+        title: 'هوية واحدة، جمهور متنوع.',
+        text: 'هيبة شركات للحكومات والشركات، وقناعة بيئية للمستثمرين الواعين بالمناخ.',
+      },
+      {
+        metric: '1',
+        badge: 'نظام هوية',
+        num: '03 — الأساس',
+        title: 'الأخضر يقود، والأزرق يطمن.',
+        text: 'الأخضر مهيمن للاستدامة، والأزرق مضاف للإحساس العصري التكنولوجي الموثوق.',
+      },
+    ],
+    challengePoints: [
+      ['هيبة الشركات', 'جادة كفاية لحكومات وشركات الخليج.'],
+      ['جمالية بيئية', 'متطلعة للمستقبل وحية، مش غسيل أخضر مؤسسي.'],
+      ['تقني + بيئي', 'تداول واحتجاز الكربون متشرحين بلغة بصرية واحدة.'],
+      ['وضوح وبساطة', 'ثقة وابتكار بيضلوا سهلين القراءة في كل مكان.'],
+      ['توسع مستقبلي', 'قابلة للتكيف مع منتجات استثمار الكربون وتقارير الاستدامة.'],
+    ],
+    strategyEyebrow: '03 · الاستراتيجية والهيكل',
+    strategyTitle: ['زوايا مختلفة،', 'رؤية واحدة.'],
+    strategyIntro:
+      'المفاهيم بتستكشف منظورات واتجاهات إبداعية مختلفة عشان تتوافق بأفضل شكل مع رؤية قيادة الخليج نحو مستقبل أخضر.',
+    flow: ['المهمة', 'الجمهور', 'اتجاهات المفاهيم', 'نظام الألوان', 'الهوية', 'نقاط التواصل'],
+    ia: [
+      ['العلامة', 'ورقة وشجرة وكوكب — الطبيعة والأرض في إيماءة واحدة.'],
+      ['اللون', 'الأخضر مهيمن؛ والأزرق للثقة والتكنولوجيا.'],
+      ['المرونة', 'قابلة للتكيف عبر البيئات الرقمية والمادية.'],
+      ['التعرف', 'أشكال فريدة مبنية للتذكر الفوري.'],
+    ],
+    decisions: [
+      ['التركيز على الأخضر', 'اللون المهيمن في كل المفاهيم، بيعزز التزام الاستدامة.'],
+      ['الأزرق كطمأنينة', 'مضاف في بعض الاتجاهات لإحساس عصري موثوق تكنولوجي.'],
+      ['مميزة وسهلة التذكر', 'أشكال ورموز فريدة عشان CTP تبرز بين المنافسين.'],
+    ],
+    productEyebrow: '04 · تصميم الهوية',
+    productTitle: ['المفاهيم', 'هي الدليل.'],
+    productIntro: 'اتجاهات متعددة، بريف واحد: علامة شايلة مصداقية الكربون وأمل المناخ في نفس الشكل.',
+    screens: [
+      {
+        name: 'اتجاهات المفاهيم',
+        purpose: 'استكشاف زوايا إبداعية مميزة قبل الالتزام.',
+        problem: 'اتجاه واحد بيخاطر بفقدان الجمهور الأهم.',
+        decision: 'بناءات ورقة وقطرة وشجرة وكوكب — كل واحدة متجربة قدام نفس البريف.',
+      },
+      {
+        name: 'الهوية في سياقها',
+        purpose: 'العلامة المختارة شغالة عبر خلفيات ودرجات مختلفة.',
+        problem: 'الهويات بتفشل لما تشتغل على الأبيض بس.',
+        decision: 'العلامة بتصمد على التصوير والأخضر والرمل والأبيض على حد سواء.',
+      },
+      {
+        name: 'مبنية للتوسع',
+        purpose: 'مساحة لمنتجات استثمار الكربون وتقارير الاستدامة.',
+        problem: 'هوية ضيقة بتتكسر عند أول خدمة جديدة.',
+        decision: 'نظام مرن، متصمم للنمو من اليوم الأول.',
+      },
+    ],
+    systemEyebrow: '05 · بناء النظام',
+    systemTitle: ['مرنة،', 'مش مخففة أبدًا.'],
+    systemIntro: 'المرونة البصرية كخاصية نظام: الهوية بتحافظ على نفسها عبر نقاط التواصل الرقمية والمادية.',
+    systemItems: [
+      ['العلامة', 'تعرف فوري من خلال بناء ورقة-شجرة فريد.'],
+      ['نظام الألوان', 'لوحة بقيادة الأخضر مع أزرق للثقة والتكنولوجيا.'],
+      ['قابلية التكيف', 'رقمي ومطبوع، تصوير ولون مسطح.'],
+      ['التميز', 'منفصلة عن منافسي الاستدامة وأسواق الكربون.'],
+      ['البساطة', 'واضحة ومفهومة في أي حجم.'],
+      ['مساحة توسع', 'جاهزة لمنتجات وتقارير جديدة.'],
+    ],
+    workflowEyebrow: '06 · سير العمل',
+    workflowTitle: ['المفاهيم الأول،', 'الالتزام بعدين.'],
+    workflowIntro: 'استكشاف عبر الاتجاهات، وبعدين صقل الهوية اللي حملت المهمة بأفضل شكل.',
+    workflowItems: [
+      ['Figma', 'لوحات المفاهيم وعرض الهوية.'],
+      ['Illustrator', 'بناء العلامة وصقل الفيكتور.'],
+      ['Photoshop', 'الهوية في سياق تصويري.'],
+      ['الاتجاهات', 'زوايا متعددة، اتحكم عليها قدام رؤية واحدة.'],
+    ],
+    workflowNote:
+      'أدوات المشروع: Figma وIllustrator وPhotoshop — من استكشاف المفاهيم لنظام الهوية النهائي، 2024.',
+    outcomeEyebrow: '07 · النتيجة والأثر',
+    outcomeTitle: ['موثوقة،', 'وخضرا لا تُخطأ.'],
+    outcomes: [
+      ['هوية مميزة', 'علامة مبنية للتعرف والتذكر الفوري.'],
+      ['نبرة متوازنة', 'هيبة شركات بجمالية بيئية.'],
+      ['نظام مرن', 'هوية واحدة عبر نقاط التواصل الرقمية والمادية.'],
+      ['جاهزة للنمو', 'قابلة للتكيف مع منتجات وتقارير مستقبلية.'],
+    ],
+    showcaseEyebrow: '08 · العرض الأخير',
+    showcaseTitle: ['بناء عالم أخضر،', 'حل واحد في كل مرة.'],
+    closing:
+      'CTP هوية تجارية المخاطر فيها حرفية: هوية كان لازم تخلي أسواق الكربون تحس بالثقة ومستقبل منخفض الكربون يحس إنه ممكن — في علامة واحدة.',
+  }),
+}

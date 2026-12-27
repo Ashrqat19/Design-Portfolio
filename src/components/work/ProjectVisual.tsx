@@ -6,6 +6,7 @@ import medarCover from '@/assets/medar-cover.webp'
    under this exact filename. */
 import notoCover from '@/assets/notoخ-cover.webp'
 import easyprepCover from '@/assets/easyprep-cover.webp'
+import ctpCover from '@/assets/ctp-cover.webp'
 
 function useSvgId(name: string) {
   return `${name}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
@@ -109,6 +110,8 @@ export default function ProjectVisual({ id, sectors }: { id: ProjectId; sectors?
   if (id === 'medar') return <MedarVisual />
   if (id === 'karzoun') return <KarzounVisual />
   if (id === 'noto') return <NotoVisual />
+  if (id === 'climate-transformation-partners')
+    return <img src={ctpCover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
   if (id === 'easyprep')
     return <img src={easyprepCover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
   return <VltVisual />

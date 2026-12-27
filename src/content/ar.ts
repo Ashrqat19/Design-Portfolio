@@ -152,6 +152,14 @@ const ar: Content = {
           'موقع Framer ثنائي اللغة (العربية/الإنجليزية) من 12 صفحة لمنتج EasyPrep من Inventor — ملصقات مطبخ تستبدل السجلات الورقية بملصق بنقرة واحدة، من الفكرة حتى الإطلاق الفعلي.',
         highlights: ['تطوير Framer', 'العربية / الإنجليزية', 'RTL / LTR', 'تصميم متجاوب', '12 صفحة', 'التفاعلات'],
       },
+      'climate-transformation-partners': {
+        name: 'Climate Transformation Partners',
+        category: 'هوية تجارية · استدامة',
+        role: 'هوية تجارية — هوية بصرية',
+        description:
+          'هوية بصرية مميزة وموثوقة لمنظمة استدامة في الخليج شغالة في إدارة الكربون وحلول المناخ — توازن بين هيبة الشركات وجمالية بيئية متطلعة للمستقبل.',
+        highlights: ['هوية بصرية', 'مفاهيم شعار', 'نظام براند', 'استدامة', 'أسواق الكربون', '2024'],
+      },
       vlt: {
         name: 'VLT Brand',
         category: 'هوية بصرية',
@@ -168,7 +176,6 @@ const ar: Content = {
       items: {
         chatbot: { name: 'نظام إدارة روبوتات المحادثة', discipline: 'تصميم UI / UX' },
         vitera: { name: 'موقع Vitera', discipline: 'تصميم مواقع' },
-        ctp: { name: 'Climate Transformation Partners', discipline: 'هوية تجارية' },
         social: { name: 'تصاميم منصات التواصل', discipline: 'تصميم جرافيك' },
         benna: { name: 'بنّاء', discipline: 'إنشاءات · تطبيق ويب' },
         gadwala: { name: 'Gadwala', discipline: 'نظام ERP · تطبيق ويب' },
