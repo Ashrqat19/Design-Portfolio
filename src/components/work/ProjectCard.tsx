@@ -101,9 +101,9 @@ export default function ProjectCard({
               {project.role}
             </p>
           </div>
-          {/* Black disc, white arrow. On hover/focus/first tap the hero CTA's
-              fill sweep runs stronger: lime, then white, then electric mauve
-              sweep up in sequence while the arrow flips ink and back to white. */}
+          {/* Black disc, white arrow in both states. On hover/focus/first tap
+              the hero CTA's fill sweep runs stronger: lime, then electric
+              mauve sweep up in sequence; the arrow stays white throughout. */}
           <span
             aria-hidden="true"
             className={cn(
@@ -113,8 +113,7 @@ export default function ProjectCard({
           >
             {[
               { fill: 'bg-lime', delay: 'group-hover:delay-0 group-focus-visible:delay-0', touchedDelay: 'delay-0' },
-              { fill: 'bg-white', delay: 'group-hover:delay-[140ms] group-focus-visible:delay-[140ms]', touchedDelay: 'delay-[140ms]' },
-              { fill: 'bg-electric', delay: 'group-hover:delay-[280ms] group-focus-visible:delay-[280ms]', touchedDelay: 'delay-[280ms]' },
+              { fill: 'bg-electric', delay: 'group-hover:delay-[140ms] group-focus-visible:delay-[140ms]', touchedDelay: 'delay-[140ms]' },
             ].map((layer) => (
               <span
                 key={layer.fill}
@@ -127,12 +126,7 @@ export default function ProjectCard({
                 )}
               />
             ))}
-            <span
-              className={cn(
-                'relative grid place-items-center',
-                touched ? 'animate-card-arrow' : 'group-hover:animate-card-arrow group-focus-visible:animate-card-arrow',
-              )}
-            >
+            <span className="relative grid place-items-center text-white">
               <Arrow direction="up-right" />
             </span>
           </span>
