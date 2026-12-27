@@ -37,7 +37,7 @@ export default function Contact({ embedded = false }: { embedded?: boolean }) {
       className="relative isolate z-10 -mt-10 overflow-hidden rounded-t-[28px] bg-acid text-white md:-mt-14 md:rounded-t-[48px]"
     >
       <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.09]" />
-      <div className="relative mx-auto max-w-[1680px] px-5 pb-10 pt-16 md:px-10 md:pb-12 md:pt-24">
+      <div className="relative mx-auto max-w-[1680px] px-6 pb-10 pt-16 md:px-14 lg:px-20 md:pb-12 md:pt-24">
         <SectionLabel index="08" className="text-white/70">
           {t.contact.label}
         </SectionLabel>

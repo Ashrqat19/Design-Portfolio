@@ -77,7 +77,7 @@ export default function About() {
 
   return (
     <section id="profile" data-theme="dark" data-nav="about" aria-labelledby="about-title" className="relative bg-ink text-white">
-      <div className="mx-auto grid max-w-[1680px] gap-16 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto grid max-w-[1680px] gap-16 px-6 py-24 md:px-14 lg:px-20 md:py-36 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <Portrait />
         </Reveal>

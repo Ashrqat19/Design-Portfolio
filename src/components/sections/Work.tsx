@@ -13,7 +13,7 @@ export default function Work({ onOpen }: { onOpen: (id: ProjectId) => void }) {
 
   return (
     <section id="work" data-theme="light" data-nav="work" aria-labelledby="work-title" className="relative bg-paper text-ink">
-      <div className="mx-auto max-w-[1680px] px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1680px] px-6 py-24 md:px-14 lg:px-20 md:py-36">
         {/* Poster header: one huge title, count and accent word at its shoulder. */}
         <SectionLabel index="03" className="text-ink/70">
           {t.work.label}

@@ -87,7 +87,7 @@ export default function Approach() {
       className="relative bg-paper text-ink lg:h-[100svh] lg:overflow-hidden"
     >
       <div className="flex h-full flex-col py-24 md:py-32 lg:py-0 lg:pb-[6vh] lg:pt-[13vh]">
-        <div className="mx-auto grid w-full max-w-[1680px] gap-6 px-5 md:grid-cols-12 md:items-end md:px-10">
+        <div className="mx-auto grid w-full max-w-[1680px] gap-6 px-6 md:grid-cols-12 md:items-end md:px-14 lg:px-20">
           <div className="md:col-span-8">
             <SectionLabel index="06" className="text-ink/70">
               {t.approach.label}
@@ -101,7 +101,7 @@ export default function Approach() {
           <p className="mono-label text-ink/55 md:col-span-4 md:text-end">{t.approach.sub}</p>
         </div>
 
-        <div ref={track} className="relative mt-14 px-5 md:px-10 lg:mt-auto lg:w-max lg:pe-[6vw] lg:pt-12">
+        <div ref={track} className="relative mt-14 px-6 md:px-14 lg:mt-auto lg:w-max lg:ps-20 lg:pe-[6vw] lg:pt-12">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-[19px] hidden h-px bg-ink/15 lg:block">
             <div ref={lineX} className="h-full origin-left scale-x-0 bg-electric rtl:origin-right" />
           </div>

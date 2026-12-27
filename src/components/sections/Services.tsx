@@ -114,7 +114,7 @@ export default function Services() {
 
   return (
     <section id="services" data-theme="dark" data-nav="services" aria-labelledby="services-title" className="relative bg-ink text-white">
-      <div className="mx-auto max-w-[1680px] px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1680px] px-6 py-20 md:px-14 lg:px-20 md:py-28">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-9">
             <SectionLabel index="04" className="text-white/70">

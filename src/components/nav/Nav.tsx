@@ -53,7 +53,7 @@ export default function Nav() {
           hidden && !menuOpen ? '-translate-y-[130%]' : 'translate-y-0',
         )}
       >
-        <div className="flex items-center justify-between gap-4 px-4 pt-4 md:px-6 md:pt-5">
+        <div className="flex items-center justify-between gap-4 px-6 pt-4 md:px-14 md:pt-5 lg:px-20">
           <a
             href="#top"
             dir="ltr"

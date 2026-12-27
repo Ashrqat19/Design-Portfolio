@@ -231,7 +231,7 @@ export default function ProjectCaseStudy({
 
   return (
     <div className="overflow-x-clip bg-paper font-medium text-ink">
-      <header className="mx-auto max-w-[1440px] px-5 pb-4 pt-12 md:px-10 md:pt-20 lg:px-16">
+      <header className="mx-auto max-w-[1440px] px-6 pb-4 pt-12 md:px-14 md:pt-20 lg:px-20">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
           <div className="min-w-0">
             <Eyebrow>{c.heroEyebrow}</Eyebrow>
@@ -286,7 +286,7 @@ export default function ProjectCaseStudy({
         aria-label={`${c.heroName} sections`}
         className="sticky top-[68px] z-20 mt-14 border-y border-ink/10 bg-paper/90 backdrop-blur-md md:top-[76px]"
       >
-        <div className="scrollbar-none mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-5 py-2.5 md:px-10 lg:px-16">
+        <div className="scrollbar-none mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-6 py-2.5 md:px-14 lg:px-20">
           {c.nav.map(([sectionId, label]) => (
             <button
               key={sectionId}
@@ -300,7 +300,7 @@ export default function ProjectCaseStudy({
         </div>
       </nav>
 
-      <section id={`${id}-overview`} className="mx-auto max-w-[1440px] scroll-mt-36 px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+      <section id={`${id}-overview`} className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.overviewEyebrow} title={c.overviewTitle} intro={c.overviewIntro} />
         <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-24">
           <div className="min-w-0 space-y-6">
@@ -324,7 +324,7 @@ export default function ProjectCaseStudy({
       </section>
 
       <section id={`${id}-challenge`} className="mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.challengeEyebrow} title={c.challengeTitle} intro={c.challengeIntro} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {c.story.map((card, i) => (
@@ -367,7 +367,7 @@ export default function ProjectCaseStudy({
         </div>
       </section>
 
-      <section id={`${id}-strategy`} className="mx-auto max-w-[1440px] scroll-mt-36 px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+      <section id={`${id}-strategy`} className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.strategyEyebrow} title={c.strategyTitle} intro={c.strategyIntro} />
         <p className="mono-label mt-14 font-medium text-electric">{c.flowLabel}</p>
         <ol className="mt-5 flex flex-wrap items-stretch gap-2.5">
@@ -413,7 +413,7 @@ export default function ProjectCaseStudy({
       </section>
 
       <section id={`${id}-product`} className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.productEyebrow} title={c.productTitle} intro={c.productIntro} />
           <div className="mt-16 space-y-20 md:space-y-24">
             {c.screens.map((screen, i) => (
@@ -465,7 +465,7 @@ export default function ProjectCaseStudy({
         </div>
       </section>
 
-      <section id={`${id}-system`} className="mx-auto max-w-[1440px] scroll-mt-36 px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+      <section id={`${id}-system`} className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-3">
           {c.systemItems.map(([title, text], i) => (
@@ -481,7 +481,7 @@ export default function ProjectCaseStudy({
       </section>
 
       <section id={`${id}-workflow`} className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.workflowEyebrow} title={c.workflowTitle} intro={c.workflowIntro} />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.workflowItems.map(([tool, text], i) => (
@@ -512,7 +512,7 @@ export default function ProjectCaseStudy({
         </div>
       </section>
 
-      <section id={`${id}-outcome`} className="mx-auto max-w-[1440px] scroll-mt-36 px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+      <section id={`${id}-outcome`} className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.outcomeEyebrow} title={c.outcomeTitle} intro={c.outcomeIntro} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
           {c.outcomes.map(([title, text]) => (
@@ -527,7 +527,7 @@ export default function ProjectCaseStudy({
       </section>
 
       <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.showcaseEyebrow} title={c.showcaseTitle} intro={c.closing} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-2">
             <Reveal className="min-w-0">

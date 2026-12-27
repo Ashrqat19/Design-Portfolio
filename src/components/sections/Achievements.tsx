@@ -18,7 +18,7 @@ export default function Achievements() {
 
   return (
     <section id="achievements" data-theme="light" data-nav="about" aria-labelledby="achievements-title" className="relative z-20 bg-paper text-ink">
-      <div className="mx-auto max-w-[1680px] px-5 pt-10 pb-14 md:px-10 md:pt-14 md:pb-16">
+      <div className="mx-auto max-w-[1680px] px-6 pt-10 pb-14 md:px-14 lg:px-20 md:pt-14 md:pb-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionLabel as="h2" id="achievements-title" index="02" className="text-ink/70">
             {t.achievements.label}

@@ -52,7 +52,7 @@ export default function MobileMenu({
           transition={{ duration: 0.75, ease: EASE_QUART }}
         >
           <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 opacity-[0.08]" />
-          <div className="relative flex items-center justify-between px-4 pt-4">
+          <div className="relative flex items-center justify-between px-6 pt-4">
             <span dir="ltr" className="px-1 py-2.5 text-[13.2px] font-semibold tracking-normal">
               ASHRQAT MAHER®
             </span>
@@ -70,7 +70,7 @@ export default function MobileMenu({
             </button>
           </div>
 
-          <nav aria-label={t.nav.primary} className="relative mt-auto px-4 pb-8 pt-16">
+          <nav aria-label={t.nav.primary} className="relative mt-auto px-6 pb-8 pt-16">
             <ul className="border-t border-white/20">
               {NAV_ORDER.map((key, i) => (
                 <li key={key} className="overflow-hidden border-b border-white/20">

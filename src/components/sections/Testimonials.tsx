@@ -88,7 +88,7 @@ export default function Testimonials() {
       aria-labelledby="testimonials-title"
       className="relative overflow-hidden bg-chrome pb-32 text-ink md:pb-48"
     >
-      <div className="mx-auto max-w-[1680px] px-5 pt-24 md:px-10 md:pt-36">
+      <div className="mx-auto max-w-[1680px] px-6 pt-24 md:px-14 lg:px-20 md:pt-36">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <SectionLabel index="07" className="text-ink/70">
@@ -129,7 +129,7 @@ export default function Testimonials() {
         aria-roledescription="carousel"
         aria-label={t.testimonials.region}
         tabIndex={0}
-        className="scrollbar-none mt-14 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scroll-padding-inline:1.25rem] select-none active:cursor-grabbing md:mt-20 md:gap-6 md:px-10 md:[scroll-padding-inline:2.5rem]"
+        className="scrollbar-none mt-14 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scroll-padding-inline:1.5rem] select-none active:cursor-grabbing md:mt-20 md:gap-6 md:px-14 md:[scroll-padding-inline:3.5rem] lg:px-20 lg:[scroll-padding-inline:5rem]"
       >
         {slots.map((slot, i) => (
           <figure
@@ -163,7 +163,7 @@ export default function Testimonials() {
         <div aria-hidden="true" className="w-1 shrink-0 md:w-4" />
       </div>
 
-      <div className="mx-auto mt-10 max-w-[1680px] px-5 md:px-10">
+      <div className="mx-auto mt-10 max-w-[1680px] px-6 md:px-14 lg:px-20">
         <div className="h-px w-full bg-ink/15">
           <div
             className="h-full bg-ink transition-[width] duration-700 ease-expo"

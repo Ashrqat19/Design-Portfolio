@@ -162,7 +162,7 @@ export default function Hero() {
 
           <div
             ref={topRef}
-            className="mono-label relative z-40 grid grid-cols-2 gap-x-4 gap-y-2.5 px-5 text-white/70 md:grid-cols-12 md:px-8"
+            className="mono-label relative z-40 grid grid-cols-2 gap-x-4 gap-y-2.5 px-6 text-white/70 md:grid-cols-12 md:px-14 lg:px-20"
           >
             <p data-hero-fade className="col-span-2 max-w-[30ch] md:col-span-5 md:max-w-none">
               {t.hero.label}
@@ -177,7 +177,7 @@ export default function Hero() {
           </div>
 
           <div ref={artRef} className="relative min-h-0 flex-1">
-            <h1 id="hero-title" ref={titleRef} className="absolute inset-0 flex items-center justify-center px-3 md:px-5">
+            <h1 id="hero-title" ref={titleRef} className="absolute inset-0 flex items-center justify-center px-5 md:px-10">
               <span className="sr-only">{t.hero.srTitle}</span>
               <span data-word-layer className="block will-change-transform">
                 <HeroWord lines={lines} splitLetters={!isArabic} layer="back" />
@@ -207,7 +207,7 @@ export default function Hero() {
             </div>
 
             {weave !== null && (
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-3 md:px-5">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-5 md:px-10">
                 <span data-word-layer className="block will-change-transform">
                   <HeroWord lines={lines} splitLetters layer="front" weaveIndex={weave} />
                 </span>
@@ -223,7 +223,7 @@ export default function Hero() {
 
           <div
             ref={bottomRef}
-            className="relative z-40 grid gap-4 px-5 pb-5 md:grid-cols-12 md:items-end md:gap-6 md:px-8 md:pb-8"
+            className="relative z-40 grid gap-4 px-6 pb-5 md:grid-cols-12 md:items-end md:gap-6 md:px-14 md:pb-8 lg:px-20"
           >
             <p
               data-hero-fade

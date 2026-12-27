@@ -491,7 +491,7 @@ export default function MedarCaseStudy({
       <style>{`@keyframes medar-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
 
       {/* About the project */}
-      <header className="mx-auto max-w-[1440px] px-5 pb-4 pt-12 md:px-10 md:pt-20 lg:px-16">
+      <header className="mx-auto max-w-[1440px] px-6 pb-4 pt-12 md:px-14 md:pt-20 lg:px-20">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
           <div>
             <Eyebrow>{c.aboutEyebrow}</Eyebrow>
@@ -540,7 +540,7 @@ export default function MedarCaseStudy({
 
       {/* 01 — Story in 30 seconds */}
       <section className="mx-2 mt-20 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6 md:mt-[132px]">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.storyEyebrow} title={c.storyTitle} intro={c.storyIntro} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {c.story.map((card, i) => (
@@ -567,7 +567,7 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 02 — Sector by sector */}
-      <section className="mx-auto max-w-[1440px] px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+      <section className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.sectorsEyebrow} title={c.sectorsTitle} intro={c.sectorsIntro} />
         <div ref={sectorAuto.ref} {...sectorAuto.pauseProps} className="mt-12">
           <div role="tablist" aria-label={c.sectorsEyebrow} className="scrollbar-none flex overflow-x-auto border-y border-ink/15">
@@ -673,7 +673,7 @@ export default function MedarCaseStudy({
 
       {/* 03 — Screen variety */}
       <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.varietyEyebrow} title={c.varietyTitle} intro={c.varietyIntro} />
           <div ref={varietyAuto.ref} {...varietyAuto.pauseProps} className="mt-14 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <div>
@@ -760,7 +760,7 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 04 — System underneath */}
-      <section className="mx-auto max-w-[1440px] px-5 py-[clamp(72px,9vw,120px)] md:px-10 lg:px-16">
+      <section className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
           {c.stats.map(([metric, text]) => (
@@ -776,7 +776,7 @@ export default function MedarCaseStudy({
 
       {/* 05 — Process */}
       <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
           <ol className="mt-14 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
             {c.steps.map(([title, text], i) => (
@@ -794,7 +794,7 @@ export default function MedarCaseStudy({
 
       {/* 06 — Current status + navigation */}
       <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{c.statusEyebrow}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:leading-[1.3]">
             {c.statusTitle.map((l) => (
