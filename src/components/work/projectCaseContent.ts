@@ -1208,8 +1208,9 @@ export const CTP_CONTENT = {
 /* IDSC App — content from Ashrqat's own Behance project page
    (published June 2026; Government, app design, RTL, Arabic,
    economy, UI/UX, visual identity, mobile app; tool: Figma)
-   and the five real app screens she supplied (home, sectors,
-   capital markets, commodities, prices).
+   and the eight real app screens she supplied (home, sectors,
+   capital markets, commodities, prices, indicators, state
+   budget, settings).
    Nothing beyond that: no launch or outcome claims. */
 export const IDSC_CONTENT = {
   en: en({
@@ -1226,7 +1227,7 @@ export const IDSC_CONTENT = {
       ['Audience', 'Policymakers · Researchers · Decision-makers'],
       ['Tools', 'Figma'],
     ],
-    heroCaption: 'IDSC App — home, sectors, markets, commodities, and prices in one Arabic RTL experience',
+    heroCaption: 'IDSC App — home, sectors, markets, commodities, prices, indicators, and budget in one Arabic RTL experience',
     overviewEyebrow: '01 · Project overview',
     overviewTitle: ['Complex data,', 'clear decisions.'],
     overviewIntro:
@@ -1296,7 +1297,7 @@ export const IDSC_CONTENT = {
     productEyebrow: '04 · Designing the product',
     productTitle: ['The screens', 'are the evidence.'],
     productIntro:
-      'Home, sectors, capital markets, commodities, and prices — the five surfaces where economic content becomes a daily mobile habit.',
+      'Home, sectors, capital markets, commodities, prices, indicators, state budget, and settings — the surfaces where economic content becomes a daily mobile habit.',
     screens: [
       {
         name: 'Home — sectors, news, reports',
@@ -1327,6 +1328,24 @@ export const IDSC_CONTENT = {
         purpose: 'The latest prices with their trend.',
         problem: 'A single price means little without its movement over time.',
         decision: 'Latest price cards paired with change percentage and a six-month chart.',
+      },
+      {
+        name: 'Indicators — local and international',
+        purpose: 'Key economic indicators in one scannable list.',
+        problem: 'Budget, deficit, and support figures buried in long reports.',
+        decision: 'Indicator cards with the headline value, annual change, and period — split into local and international tabs.',
+      },
+      {
+        name: 'State general budget',
+        purpose: 'Public revenue development, chart and table together.',
+        problem: 'Fiscal series that need both a trend view and exact yearly values.',
+        decision: 'A revenue chart with its source named, above a table of tax revenues by fiscal year.',
+      },
+      {
+        name: 'Settings',
+        purpose: 'Account and app preferences in one calm place.',
+        problem: 'Notifications, language, and appearance scattered across the app.',
+        decision: 'Grouped account and app sections — notifications, Arabic language, night mode, sources, privacy, and support.',
       },
     ],
     systemEyebrow: '05 · Building the system',
@@ -1377,7 +1396,7 @@ export const IDSC_CONTENT = {
       ['الجمهور', 'صناع سياسات · باحثون · صناع قرار'],
       ['الأدوات', 'Figma'],
     ],
-    heroCaption: 'IDSC App — الرئيسية والقطاعات وأسواق المال والسلع والأسعار في تجربة عربية RTL واحدة',
+    heroCaption: 'IDSC App — الرئيسية والقطاعات وأسواق المال والسلع والأسعار والمؤشرات والموازنة في تجربة عربية RTL واحدة',
     overviewEyebrow: '01 · نظرة عامة على المشروع',
     overviewTitle: ['بيانات معقدة،', 'قرارات واضحة.'],
     overviewIntro:
@@ -1447,7 +1466,7 @@ export const IDSC_CONTENT = {
     productEyebrow: '04 · تصميم المنتج',
     productTitle: ['الشاشات', 'هي الدليل.'],
     productIntro:
-      'الرئيسية والقطاعات وأسواق المال والسلع والأسعار — الأسطح الخمسة اللي المحتوى الاقتصادي بيتحول فيها لعادة موبايل يومية.',
+      'الرئيسية والقطاعات وأسواق المال والسلع والأسعار والمؤشرات والموازنة العامة والإعدادات — الأسطح اللي المحتوى الاقتصادي بيتحول فيها لعادة موبايل يومية.',
     screens: [
       {
         name: 'الرئيسية — قطاعات وأخبار وتقارير',
@@ -1478,6 +1497,24 @@ export const IDSC_CONTENT = {
         purpose: 'أحدث الأسعار مع اتجاهها.',
         problem: 'سعر واحد لوحده ما يعنيش حاجة من غير حركته عبر الزمن.',
         decision: 'كروت أحدث الأسعار مقترنة بنسبة التغير ورسم ستة أشهر.',
+      },
+      {
+        name: 'المؤشرات — محلية ودولية',
+        purpose: 'المؤشرات الاقتصادية الأساسية في قائمة واحدة سهلة المسح.',
+        problem: 'أرقام الموازنة والعجز والدعم مدفونة في تقارير طويلة.',
+        decision: 'كروت مؤشرات بالقيمة الأساسية والتغير السنوي والفترة — مقسمة لتبويبين محلي ودولي.',
+      },
+      {
+        name: 'الموازنة العامة للدولة',
+        purpose: 'تطور الإيرادات العامة، رسم وجدول مع بعض.',
+        problem: 'سلاسل مالية محتاجة عرض اتجاه وقيم سنوية دقيقة في نفس الوقت.',
+        decision: 'رسم للإيرادات بمصدره مذكور، فوق جدول الإيرادات الضريبية حسب السنة المالية.',
+      },
+      {
+        name: 'الإعدادات',
+        purpose: 'تفضيلات الحساب والتطبيق في مكان واحد هادي.',
+        problem: 'الإشعارات واللغة والمظهر متفرقة في التطبيق.',
+        decision: 'أقسام مجمعة للحساب والتطبيق — إشعارات، لغة عربية، وضع ليلي، مصادر، خصوصية، ودعم.',
       },
     ],
     systemEyebrow: '05 · بناء النظام',

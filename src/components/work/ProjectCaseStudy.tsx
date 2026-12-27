@@ -13,13 +13,17 @@ import notoScreen from '@/assets/noto-cover.webp'
 import ctpConcepts from '@/assets/ctp-concepts.webp'
 import ctpApplications from '@/assets/ctp-applications.webp'
 /* Real IDSC App screens supplied by Ashrqat (home, sectors, capital
-   markets, commodities, prices); the cover is her phone mockup. */
+   markets, commodities, prices, indicators, state budget, settings);
+   the cover is her phone mockup. */
 import idscCover from '@/assets/idsc-cover.webp'
 import idscHome from '@/assets/idsc-screen-home.webp'
 import idscSectors from '@/assets/idsc-screen-sectors.webp'
 import idscMarkets from '@/assets/idsc-screen-markets.webp'
 import idscCommodities from '@/assets/idsc-screen-commodities.webp'
 import idscPrices from '@/assets/idsc-screen-prices.webp'
+import idscIndicators from '@/assets/idsc-screen-indicators.webp'
+import idscBudget from '@/assets/idsc-screen-budget.webp'
+import idscSettings from '@/assets/idsc-screen-settings.webp'
 
 /* Real imagery inside the case study, per project: product-section
    boards in order, then the closing showcase image. Projects without
@@ -30,7 +34,11 @@ const CASE_IMAGES: Partial<
   noto: { screens: [notoScreen], showcase: notoScreen, fit: 'cover' },
   // Identity boards are shown whole (contain), never cropped.
   'climate-transformation-partners': { screens: [ctpConcepts, ctpApplications], showcase: ctpApplications, fit: 'contain' },
-  'idsc-app': { screens: [idscHome, idscSectors, idscMarkets, idscCommodities, idscPrices], showcase: idscCover, fit: 'contain' },
+  'idsc-app': {
+    screens: [idscHome, idscSectors, idscMarkets, idscCommodities, idscPrices, idscIndicators, idscBudget, idscSettings],
+    showcase: idscCover,
+    fit: 'contain',
+  },
 }
 
 /* Shared case-study template — the exact MEDAR / Karzoun rhythm
