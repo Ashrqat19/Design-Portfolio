@@ -12,15 +12,15 @@ import { useLang } from '@/i18n/useLang'
 import { scrollToTarget } from '@/lib/scroll'
 import { EASE_EXPO } from '@/lib/gsap'
 import Arrow from '@/components/ui/Arrow'
-import characterSeqCenter from '@/assets/character-seq-center.webp'
-import characterSeqLookLeft from '@/assets/character-seq-look-left.webp'
-import characterSeqLookSlightLeft from '@/assets/character-seq-look-slight-left.webp'
-import characterSeqLookSlightRight from '@/assets/character-seq-look-slight-right.webp'
-import characterSeqLookRight from '@/assets/character-seq-look-right.webp'
-import characterSeqHeadLeft from '@/assets/character-seq-head-left.webp'
-import characterSeqHeadSlightLeft from '@/assets/character-seq-head-slight-left.webp'
-import characterSeqHeadSlightRight from '@/assets/character-seq-head-slight-right.webp'
-import characterSeqHeadRight from '@/assets/character-seq-head-right.webp'
+import characterSeqCenter from '@/assets/character-fixed-center.webp'
+import characterSeqLookLeft from '@/assets/character-fixed-look-left.webp'
+import characterSeqLookSlightLeft from '@/assets/character-fixed-look-slight-left.webp'
+import characterSeqLookSlightRight from '@/assets/character-fixed-look-slight-right.webp'
+import characterSeqLookRight from '@/assets/character-fixed-look-right.webp'
+import characterSeqHeadLeft from '@/assets/character-fixed-head-left.webp'
+import characterSeqHeadSlightLeft from '@/assets/character-fixed-head-slight-left.webp'
+import characterSeqHeadSlightRight from '@/assets/character-fixed-head-slight-right.webp'
+import characterSeqHeadRight from '@/assets/character-fixed-head-right.webp'
 import characterMini from '@/assets/character-mini.webp'
 import characterDesigner from '@/assets/character-designer.webp'
 
@@ -277,7 +277,14 @@ export default function HeroCharacterDraft({
         {/* Desktop: character centre stage (big cropped at torso / mini full-body). */}
         <motion.div
           aria-hidden="true"
-          style={{ scale: characterScrollScale, y: characterScrollY }}
+          // Big character: no scroll transform either — she stays exactly
+          // in place; only the next section slides over. Mini/designer
+          // keep their gentle scroll zoom.
+          style={
+            variant === 'character'
+              ? undefined
+              : { scale: characterScrollScale, y: characterScrollY }
+          }
           className={`pointer-events-none absolute left-1/2 z-10 hidden -translate-x-1/2 origin-bottom lg:block ${
           isMini
             ? 'bottom-[5svh] w-[min(31vw,52svh,520px)]'
