@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import {
   motion,
   useMotionValue,
@@ -13,14 +13,6 @@ import { scrollToTarget } from '@/lib/scroll'
 import { EASE_EXPO } from '@/lib/gsap'
 import Arrow from '@/components/ui/Arrow'
 import characterSeqCenter from '@/assets/character-fixed2-center.webp'
-import characterSeqLookLeft from '@/assets/character-fixed2-look-left.webp'
-import characterSeqLookSlightLeft from '@/assets/character-fixed2-look-slight-left.webp'
-import characterSeqLookSlightRight from '@/assets/character-fixed2-look-slight-right.webp'
-import characterSeqLookRight from '@/assets/character-fixed2-look-right.webp'
-import characterSeqHeadLeft from '@/assets/character-fixed2-head-left.webp'
-import characterSeqHeadSlightLeft from '@/assets/character-fixed2-head-slight-left.webp'
-import characterSeqHeadSlightRight from '@/assets/character-fixed2-head-slight-right.webp'
-import characterSeqHeadRight from '@/assets/character-fixed2-head-right.webp'
 import characterMini from '@/assets/character-mini.webp'
 import characterDesigner from '@/assets/character-designer.webp'
 
@@ -35,7 +27,7 @@ import characterDesigner from '@/assets/character-designer.webp'
  *
  * Variant "character": her big 3D character centre stage, cropped at the
  * torso by the bottom edge; on fine pointers her gaze follows the cursor
- * through a nine-frame expression sequence (head-turn and gaze frames
+ * through a thirteen-frame video sequence (head-turn and gaze frames
  * interleaved from full-left to full-right) switched with hard cuts only
  * — never crossfaded,
  * which made her eyes slide and distort. The image itself stays fixed
@@ -74,18 +66,31 @@ export default function HeroCharacterDraft({
   const driftX = useSpring(pointerX, { stiffness: 36, damping: 16, mass: 0.9 })
   const driftY = useSpring(pointerY, { stiffness: 36, damping: 16, mass: 0.9 })
   // Gaze sequence (character variant): the sprung cursor value picks one
-  // of nine expression frames — head-turn and gaze frames interleaved so
+  // of thirteen video frames — head-turn and gaze frames interleaved so
   // her head and eyes travel together like the Fuzz reference. Hard cuts
   // only — no opacity blending, so her eyes never slide or distort
   // mid-transition. A small hysteresis band stops flicker when the
   // cursor rests on a boundary.
-  const [lookFrame, setLookFrame] = useState(4)
-  const lookFrameRef = useRef(4)
+  const [lookFrame, setLookFrame] = useState(6)
+  const lookFrameRef = useRef(6)
+  // Video frames load lazily, only for this flag variant; until they
+  // arrive (and on reduced-motion / touch) the centre frame shows.
+  const [videoFrames, setVideoFrames] = useState<string[] | null>(null)
+  useEffect(() => {
+    if (variant !== 'character') return
+    let live = true
+    import('./characterFrames').then((m) => {
+      if (live) setVideoFrames(m.characterFrames)
+    })
+    return () => {
+      live = false
+    }
+  }, [variant])
   useMotionValueEvent(driftX, 'change', (v) => {
     if (variant !== 'character' || reduced) return
-    const bounds = [-0.78, -0.58, -0.4, -0.18, 0.18, 0.4, 0.58, 0.78]
+    const bounds = [-0.86, -0.72, -0.57, -0.43, -0.29, -0.14, 0.14, 0.29, 0.43, 0.57, 0.72, 0.86]
     let target = bounds.findIndex((b) => v < b)
-    if (target === -1) target = 8
+    if (target === -1) target = 12
     const current = lookFrameRef.current
     if (target === current) return
     const boundary = target > current ? bounds[current] : bounds[target]
@@ -207,7 +212,7 @@ export default function HeroCharacterDraft({
         </motion.div>
       ) : (
         /* Big character: rise/scale entrance; gaze and head follow the
-           cursor through nine hard-cut expression frames (never
+           cursor through thirteen hard-cut video frames (never
            crossfaded). Every frame shares the same aligned 1200×1050
            canvas and body anchor, so her body stays exactly in place
            and only her head/eyes turn. Mobile / reduced-motion: centre. */
@@ -217,27 +222,19 @@ export default function HeroCharacterDraft({
           transition={{ duration: 1.5, ease: EASE_EXPO, delay: 0.1 }}
           className="absolute inset-0"
         >
-          {[
-            characterSeqHeadLeft,
-            characterSeqLookLeft,
-            characterSeqHeadSlightLeft,
-            characterSeqLookSlightLeft,
-            characterSeqCenter,
-            characterSeqLookSlightRight,
-            characterSeqHeadSlightRight,
-            characterSeqLookRight,
-            characterSeqHeadRight,
-          ].map((src, i) => (
+          {(videoFrames ?? [characterSeqCenter]).map((src, i) => (
             <img
-              key={src}
+              key={videoFrames ? i : 'centre'}
               src={src}
-              alt={i === 4 ? draft.characterAlt : ''}
-              aria-hidden={i !== 4}
+              alt={!videoFrames || i === 6 ? draft.characterAlt : ''}
+              aria-hidden={videoFrames ? i !== 6 : undefined}
               width={1200}
               height={1050}
-              fetchPriority={i === 4 ? 'high' : 'low'}
+              fetchPriority={!videoFrames || i === 6 ? 'high' : 'low'}
               decoding="async"
-              style={{ visibility: lookFrame === i ? 'visible' : 'hidden' }}
+              style={{
+                visibility: !videoFrames || lookFrame === i ? 'visible' : 'hidden',
+              }}
               className="absolute inset-0 h-full w-full object-contain"
             />
           ))}
