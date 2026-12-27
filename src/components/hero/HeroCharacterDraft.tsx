@@ -1,7 +1,8 @@
-import { useRef, type MouseEvent, type PointerEvent } from 'react'
+import { useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import {
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -12,6 +13,14 @@ import { scrollToTarget } from '@/lib/scroll'
 import { EASE_EXPO } from '@/lib/gsap'
 import Arrow from '@/components/ui/Arrow'
 import characterCenter from '@/assets/character-center.webp'
+import characterLookLeft from '@/assets/character-look-left.webp'
+import characterLookSlightLeft from '@/assets/character-look-slight-left.webp'
+import characterLookSlightRight from '@/assets/character-look-slight-right.webp'
+import characterLookRight from '@/assets/character-look-right.webp'
+import characterHeadLeft from '@/assets/character-head-left.webp'
+import characterHeadSlightLeft from '@/assets/character-head-slight-left.webp'
+import characterHeadSlightRight from '@/assets/character-head-slight-right.webp'
+import characterHeadRight from '@/assets/character-head-right.webp'
 import characterMini from '@/assets/character-mini.webp'
 import characterDesigner from '@/assets/character-designer.webp'
 
@@ -25,10 +34,12 @@ import characterDesigner from '@/assets/character-designer.webp'
  * untouched.
  *
  * Variant "character": her big 3D character centre stage, cropped at the
- * torso by the bottom edge; on fine pointers the whole character leans
- * and drifts gently toward the cursor (single centre render — an earlier
- * gaze crossfade between look renders made her eyes slide and distort,
- * so Ashrqat had it removed).
+ * torso by the bottom edge; on fine pointers her gaze follows the cursor
+ * through a nine-frame expression sequence (head-turn and gaze frames
+ * interleaved from full-left to full-right) switched with hard cuts only
+ * — never crossfaded,
+ * which made her eyes slide and distort — while the whole character
+ * leans and drifts gently toward the cursor.
  * Variant "mini": her mini pink character standing full-body, with a
  * bounce entrance, a gentle continuous float, and a playful lean toward
  * the cursor. Variant "designer": her designer character (pastel hijab,
@@ -59,6 +70,26 @@ export default function HeroCharacterDraft({
   const pointerY = useMotionValue(0)
   const driftX = useSpring(pointerX, { stiffness: 36, damping: 16, mass: 0.9 })
   const driftY = useSpring(pointerY, { stiffness: 36, damping: 16, mass: 0.9 })
+  // Gaze sequence (character variant): the sprung cursor value picks one
+  // of nine expression frames — head-turn and gaze frames interleaved so
+  // her head and eyes travel together like the Fuzz reference. Hard cuts
+  // only — no opacity blending, so her eyes never slide or distort
+  // mid-transition. A small hysteresis band stops flicker when the
+  // cursor rests on a boundary.
+  const [lookFrame, setLookFrame] = useState(4)
+  const lookFrameRef = useRef(4)
+  useMotionValueEvent(driftX, 'change', (v) => {
+    if (variant !== 'character' || reduced) return
+    const bounds = [-0.78, -0.58, -0.4, -0.18, 0.18, 0.4, 0.58, 0.78]
+    let target = bounds.findIndex((b) => v < b)
+    if (target === -1) target = 8
+    const current = lookFrameRef.current
+    if (target === current) return
+    const boundary = target > current ? bounds[current] : bounds[target]
+    if (Math.abs(v - boundary) < 0.03) return
+    lookFrameRef.current = target
+    setLookFrame(target)
+  })
   const characterMouseX = useTransform(driftX, (v) => v * (isMini ? 24 : 18))
   const characterMouseY = useTransform(driftY, (v) => v * (isMini ? 12 : 10))
   const characterTilt = useTransform(driftX, (v) => v * (isMini ? 4 : 2.4))
@@ -170,23 +201,40 @@ export default function HeroCharacterDraft({
           </motion.div>
         </motion.div>
       ) : (
-        /* Big character: rise/scale entrance; the whole character leans
-           toward the cursor, eyes stay natural in the single render. */
+        /* Big character: rise/scale entrance; gaze and head follow the
+           cursor through nine hard-cut expression frames (never crossfaded),
+           all locked to the same height and centre so her head does not
+           jump between frames. Mobile / reduced-motion: centre frame. */
         <motion.div
           initial={reduced ? false : { opacity: 0, scale: 0.95, y: 72 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1.5, ease: EASE_EXPO, delay: 0.1 }}
           className="absolute inset-0"
         >
-          <img
-            src={characterCenter}
-            alt={draft.characterAlt}
-            width={1000}
-            height={1000}
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-contain"
-          />
+          {[
+            { src: characterHeadLeft, width: 927 },
+            { src: characterLookLeft, width: 928 },
+            { src: characterHeadSlightLeft, width: 929 },
+            { src: characterLookSlightLeft, width: 927 },
+            { src: characterCenter, width: 1000 },
+            { src: characterLookSlightRight, width: 979 },
+            { src: characterHeadSlightRight, width: 928 },
+            { src: characterLookRight, width: 980 },
+            { src: characterHeadRight, width: 928 },
+          ].map((frame, i) => (
+            <img
+              key={frame.src}
+              src={frame.src}
+              alt={i === 4 ? draft.characterAlt : ''}
+              aria-hidden={i !== 4}
+              width={frame.width}
+              height={1000}
+              fetchPriority={i === 4 ? 'high' : 'low'}
+              decoding="async"
+              style={{ visibility: lookFrame === i ? 'visible' : 'hidden' }}
+              className="absolute inset-y-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain"
+            />
+          ))}
         </motion.div>
       )}
     </motion.div>
