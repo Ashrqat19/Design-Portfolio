@@ -103,7 +103,7 @@ const en: Content = {
   },
   work: {
     label: 'Selected work',
-    headline: ['Work.'],
+    headline: ['Selected', 'work.'],
     sub: 'A selection of ideas turned into experiences.',
     viewCase: 'View case study',
     view: 'View',
@@ -155,6 +155,21 @@ const en: Content = {
           'Responsive Design',
           'Interactions',
           'Website Architecture',
+        ],
+      },
+      easyprep: {
+        name: 'EasyPrep',
+        category: 'Bilingual Framer website',
+        role: 'Framer Developer',
+        description:
+          "A 12-page bilingual (Arabic/English) Framer website for Inventor's EasyPrep — kitchen labelling that replaces paper logs with one-click labeling, delivered from concept to live production.",
+        highlights: [
+          'Framer Development',
+          'Arabic / English',
+          'RTL / LTR',
+          'Responsive Design',
+          '12 Pages',
+          'Interactions',
         ],
       },
       vlt: {

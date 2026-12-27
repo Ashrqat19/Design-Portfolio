@@ -1,7 +1,7 @@
 export type Lang = 'en' | 'ar'
 export type Direction = 'ltr' | 'rtl'
 export type NavKey = 'work' | 'about' | 'services' | 'contact'
-export type ProjectId = 'medar' | 'karzoun' | 'noto' | 'vlt'
+export type ProjectId = 'medar' | 'karzoun' | 'noto' | 'vlt' | 'easyprep'
 export type ArchiveId = 'chatbot' | 'vitera' | 'ctp' | 'social' | 'benna' | 'gadwala' | 'idsc' | 'biko'
 
 export interface Metric {

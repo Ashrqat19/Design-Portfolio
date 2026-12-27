@@ -2,6 +2,10 @@ import { useId } from 'react'
 import type { ProjectId } from '@/content/types'
 import karzounCover from '@/assets/karzoun-cover.webp'
 import medarCover from '@/assets/medar-cover.webp'
+/* Final NOTO cover (laptop on the orange sofa), uploaded by Ashrqat
+   under this exact filename. */
+import notoCover from '@/assets/notoخ-cover.webp'
+import easyprepCover from '@/assets/easyprep-cover.webp'
 
 function useSvgId(name: string) {
   return `${name}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
@@ -39,75 +43,13 @@ function KarzounVisual() {
 }
 
 function NotoVisual() {
-  const shadow = useSvgId('noto-shadow')
   return (
-    <div className="absolute inset-0 bg-chrome bg-[linear-gradient(90deg,rgba(17,17,17,0.06)_1px,transparent_1px)] [background-size:44px_100%]">
-      <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full">
-        <defs>
-          <filter id={shadow} x="-20%" y="-20%" width="140%" height="150%">
-            <feDropShadow dx="0" dy="18" stdDeviation="16" floodColor="#111" floodOpacity="0.22" />
-          </filter>
-        </defs>
-        {/* Desktop — left to right */}
-        <g filter={`url(#${shadow})`}>
-          <rect x="36" y="96" width="430" height="296" rx="14" fill="#fff" />
-        </g>
-        <circle cx="58" cy="116" r="4.5" fill="#111" fillOpacity="0.18" />
-        <circle cx="73" cy="116" r="4.5" fill="#111" fillOpacity="0.18" />
-        <circle cx="88" cy="116" r="4.5" fill="#111" fillOpacity="0.18" />
-        <rect x="170" y="108" width="170" height="16" rx="8" fill="#111" fillOpacity="0.06" />
-        <path d="M36 134h430" stroke="#111" strokeOpacity="0.08" />
-        <rect x="58" y="152" width="44" height="10" rx="5" fill="#111" />
-        {[0, 1, 2].map((i) => (
-          <rect key={i} x={330 + i * 40} y="153" width="30" height="8" rx="4" fill="#111" fillOpacity="0.3" />
-        ))}
-        <rect x="58" y="186" width="200" height="22" rx="4" fill="#111" />
-        <rect x="58" y="214" width="160" height="22" rx="4" fill="#111" />
-        <rect x="58" y="248" width="170" height="7" rx="3.5" fill="#111" fillOpacity="0.25" />
-        <rect x="58" y="262" width="130" height="7" rx="3.5" fill="#111" fillOpacity="0.25" />
-        <rect x="58" y="284" width="78" height="24" rx="12" fill="#4F10FD" />
-        <rect x="282" y="182" width="162" height="130" rx="10" fill="#4F10FD" />
-        <circle cx="330" cy="262" r="34" fill="#4F10FD" />
-        <path d="M372 226a40 40 0 0 1 56 56" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" />
-        {[0, 1, 2].map((i) => (
-          <rect key={i} x={58 + i * 132} y="330" width="120" height="44" rx="8" fill="#111" fillOpacity="0.06" />
-        ))}
-        <g transform="translate(36 52)">
-          <rect width="86" height="28" rx="14" fill="#111" />
-          <text x="43" y="18.5" textAnchor="middle" fill="#fff" fontFamily={MONO} fontSize="11" letterSpacing="1.5">
-            LTR →
-          </text>
-        </g>
-        <g transform="translate(366 52)">
-          <rect width="100" height="28" rx="14" fill="#fff" />
-          <text x="50" y="19" textAnchor="middle" fill="#111" fontFamily={SANS} fontSize="14" fontWeight="700">
-            Ab / أب
-          </text>
-        </g>
-        {/* Mobile — mirrored right to left */}
-        <g filter={`url(#${shadow})`}>
-          <rect x="392" y="236" width="172" height="330" rx="30" fill="#111" />
-        </g>
-        <rect x="401" y="245" width="154" height="312" rx="23" fill="#fff" />
-        <rect x="456" y="254" width="44" height="7" rx="3.5" fill="#111" />
-        <rect x="503" y="276" width="34" height="9" rx="4.5" fill="#111" />
-        <rect x="417" y="278" width="20" height="5" rx="2.5" fill="#111" fillOpacity="0.3" />
-        <rect x="417" y="300" width="120" height="86" rx="10" fill="#4F10FD" />
-        <circle cx="508" cy="343" r="24" fill="#4F10FD" />
-        <rect x="447" y="402" width="90" height="16" rx="4" fill="#111" />
-        <rect x="467" y="424" width="70" height="16" rx="4" fill="#111" />
-        <rect x="447" y="450" width="90" height="6" rx="3" fill="#111" fillOpacity="0.25" />
-        <rect x="467" y="462" width="70" height="6" rx="3" fill="#111" fillOpacity="0.25" />
-        <rect x="481" y="482" width="56" height="20" rx="10" fill="#4F10FD" />
-        <rect x="417" y="516" width="120" height="26" rx="8" fill="#111" fillOpacity="0.06" />
-        <g transform="translate(300 560)">
-          <rect width="86" height="28" rx="14" fill="#4F10FD" />
-          <text x="43" y="18.5" textAnchor="middle" fill="#fff" fontFamily={MONO} fontSize="11" letterSpacing="1.5">
-            ← RTL
-          </text>
-        </g>
-      </svg>
-    </div>
+    <img
+      src={notoCover}
+      alt=""
+      loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover"
+    />
   )
 }
 
@@ -167,5 +109,7 @@ export default function ProjectVisual({ id, sectors }: { id: ProjectId; sectors?
   if (id === 'medar') return <MedarVisual />
   if (id === 'karzoun') return <KarzounVisual />
   if (id === 'noto') return <NotoVisual />
+  if (id === 'easyprep')
+    return <img src={easyprepCover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
   return <VltVisual />
 }

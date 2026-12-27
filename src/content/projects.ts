@@ -9,7 +9,7 @@ import gadwala from '@/assets/archive/gadwala.avif'
 import idsc from '@/assets/archive/idsc.avif'
 import biko from '@/assets/archive/biko.avif'
 
-export const PROJECT_ORDER: ProjectId[] = ['medar', 'karzoun', 'noto', 'vlt']
+export const PROJECT_ORDER: ProjectId[] = ['medar', 'karzoun', 'noto', 'vlt', 'easyprep']
 
 export function isProjectId(value: string): value is ProjectId {
   return (PROJECT_ORDER as string[]).includes(value)
