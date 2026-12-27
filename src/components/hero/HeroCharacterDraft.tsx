@@ -53,7 +53,7 @@ export default function HeroCharacterDraft({
   const isMini = variant === 'mini'
   const isOld = variant === 'character-old'
   const isCharacterLike = variant === 'character' || isOld
-  const restFrame = isOld ? 6 : 18
+  const restFrame = isOld ? 4 : 18
   const isDesigner = variant === 'designer'
   const { t, lang } = useLang()
   const reduced = useReducedMotion() ?? false
@@ -96,10 +96,10 @@ export default function HeroCharacterDraft({
   useMotionValueEvent(driftX, 'change', (v) => {
     if (!isCharacterLike || reduced) return
     const bounds = isOld
-      ? [-0.846, -0.692, -0.538, -0.385, -0.231, -0.077, 0.077, 0.231, 0.385, 0.538, 0.692, 0.846]
+      ? [-0.78, -0.58, -0.4, -0.18, 0.18, 0.4, 0.58, 0.78]
       : [-0.843, -0.767, -0.69, -0.613, -0.537, -0.46, -0.383, -0.307, -0.23, -0.153, -0.077, 0, 0.077, 0.153, 0.23, 0.307, 0.383, 0.46, 0.537, 0.613, 0.69, 0.767, 0.843]
     let target = bounds.findIndex((b) => v < b)
-    if (target === -1) target = isOld ? 12 : 23
+    if (target === -1) target = isOld ? 8 : 23
     const current = lookFrameRef.current
     if (target === current) return
     const boundary = target > current ? bounds[current] : bounds[target]
@@ -152,7 +152,7 @@ export default function HeroCharacterDraft({
           ? undefined
           : { x: characterMouseX, y: characterMouseY, rotate: characterTilt }
       }
-      className={`relative w-full ${isMini ? 'aspect-[668/900]' : isDesigner ? 'aspect-[840/1000]' : 'aspect-[1200/1050]'}`}
+      className={`relative w-full ${isMini ? 'aspect-[668/900]' : isDesigner ? 'aspect-[840/1000]' : isOld ? 'aspect-square' : 'aspect-[1200/1050]'}`}
     >
       {isMini ? (
         /* Mini: bounce entrance, then a continuous gentle float. */
@@ -237,14 +237,14 @@ export default function HeroCharacterDraft({
               src={src}
               alt={!videoFrames || i === restFrame ? draft.characterAlt : ''}
               aria-hidden={videoFrames ? i !== restFrame : undefined}
-              width={isOld ? 900 : 1200}
-              height={isOld ? 788 : 1050}
+              width={1200}
+              height={1050}
               fetchPriority={!videoFrames || i === restFrame ? 'high' : 'low'}
               decoding="async"
               style={{
                 visibility: !videoFrames || lookFrame === i ? 'visible' : 'hidden',
               }}
-              className="absolute inset-0 h-full w-full object-contain"
+              className={isOld ? 'absolute inset-y-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain' : 'absolute inset-0 h-full w-full object-contain'}
             />
           ))}
         </motion.div>
@@ -273,9 +273,11 @@ export default function HeroCharacterDraft({
             ? 'w-[min(64vw,36svh,320px)]'
             : isDesigner
               ? 'w-[min(72vw,40svh,340px)]'
-              : // Aligned canvas carries transparent padding; widen so
-                // her visible height matches the previous framing.
-                'w-[min(114vw,64svh,526px)]'
+              : isOld
+                ? 'w-[min(78vw,44svh,360px)]'
+                : // Aligned canvas carries transparent padding; widen so
+                  // her visible height matches the previous framing.
+                  'w-[min(114vw,64svh,526px)]'
         }`}>
           {character}
         </div>
@@ -296,9 +298,11 @@ export default function HeroCharacterDraft({
             ? 'bottom-[5svh] w-[min(31vw,52svh,520px)]'
             : isDesigner
               ? 'bottom-0 w-[min(37vw,69svh,680px)]'
-              : // Aligned canvas carries transparent padding; widen so
-                // her visible height matches the previous framing.
-                'bottom-0 w-[min(57vw,117svh,1050px)]'
+              : isOld
+                ? 'bottom-0 w-[min(39vw,80svh,720px)]'
+                : // Aligned canvas carries transparent padding; widen so
+                  // her visible height matches the previous framing.
+                  'bottom-0 w-[min(57vw,117svh,1050px)]'
         }`}
         >
           {character}
