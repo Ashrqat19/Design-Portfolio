@@ -48,9 +48,12 @@ import characterDesigner from '@/assets/character-designer.webp'
 export default function HeroCharacterDraft({
   variant = 'character',
 }: {
-  variant?: 'character' | 'mini' | 'designer'
+  variant?: 'character' | 'character-old' | 'mini' | 'designer'
 }) {
   const isMini = variant === 'mini'
+  const isOld = variant === 'character-old'
+  const isCharacterLike = variant === 'character' || isOld
+  const restFrame = isOld ? 6 : 18
   const isDesigner = variant === 'designer'
   const { t, lang } = useLang()
   const reduced = useReducedMotion() ?? false
@@ -72,30 +75,35 @@ export default function HeroCharacterDraft({
   // only — no opacity blending. A small hysteresis band stops flicker
   // when the cursor rests on a boundary. Frame 18 (centre-looking,
   // hand screen-left) is the resting / reduced-motion / touch frame.
-  const [lookFrame, setLookFrame] = useState(18)
-  const lookFrameRef = useRef(18)
+  const [lookFrame, setLookFrame] = useState(restFrame)
+  const lookFrameRef = useRef(restFrame)
   // Video frames load lazily, only for this flag variant; until they
   // arrive (and on reduced-motion / touch) the centre frame shows.
   const [videoFrames, setVideoFrames] = useState<string[] | null>(null)
   useEffect(() => {
-    if (variant !== 'character') return
+    if (!isCharacterLike) return
     let live = true
-    import('./characterFrames').then((m) => {
-      if (live) setVideoFrames(m.characterFrames)
+    const load = isOld
+      ? import('./characterFramesOld').then((m) => m.characterFramesOld)
+      : import('./characterFrames').then((m) => m.characterFrames)
+    load.then((frames) => {
+      if (live) setVideoFrames(frames)
     })
     return () => {
       live = false
     }
-  }, [variant])
+  }, [variant, isCharacterLike, isOld])
   useMotionValueEvent(driftX, 'change', (v) => {
-    if (variant !== 'character' || reduced) return
-    const bounds = [-0.843, -0.767, -0.69, -0.613, -0.537, -0.46, -0.383, -0.307, -0.23, -0.153, -0.077, 0, 0.077, 0.153, 0.23, 0.307, 0.383, 0.46, 0.537, 0.613, 0.69, 0.767, 0.843]
+    if (!isCharacterLike || reduced) return
+    const bounds = isOld
+      ? [-0.846, -0.692, -0.538, -0.385, -0.231, -0.077, 0.077, 0.231, 0.385, 0.538, 0.692, 0.846]
+      : [-0.843, -0.767, -0.69, -0.613, -0.537, -0.46, -0.383, -0.307, -0.23, -0.153, -0.077, 0, 0.077, 0.153, 0.23, 0.307, 0.383, 0.46, 0.537, 0.613, 0.69, 0.767, 0.843]
     let target = bounds.findIndex((b) => v < b)
-    if (target === -1) target = 23
+    if (target === -1) target = isOld ? 12 : 23
     const current = lookFrameRef.current
     if (target === current) return
     const boundary = target > current ? bounds[current] : bounds[target]
-    if (Math.abs(v - boundary) < 0.015) return
+    if (Math.abs(v - boundary) < (isOld ? 0.03 : 0.015)) return
     lookFrameRef.current = target
     setLookFrame(target)
   })
@@ -140,7 +148,7 @@ export default function HeroCharacterDraft({
       style={
         // The big character stays fixed in place — only her head/eyes
         // turn via the frame sequence. Drift/tilt is mini/designer only.
-        reduced || variant === 'character'
+        reduced || isCharacterLike
           ? undefined
           : { x: characterMouseX, y: characterMouseY, rotate: characterTilt }
       }
@@ -227,11 +235,11 @@ export default function HeroCharacterDraft({
             <img
               key={videoFrames ? i : 'centre'}
               src={src}
-              alt={!videoFrames || i === 18 ? draft.characterAlt : ''}
-              aria-hidden={videoFrames ? i !== 18 : undefined}
-              width={1200}
-              height={1050}
-              fetchPriority={!videoFrames || i === 18 ? 'high' : 'low'}
+              alt={!videoFrames || i === restFrame ? draft.characterAlt : ''}
+              aria-hidden={videoFrames ? i !== restFrame : undefined}
+              width={isOld ? 900 : 1200}
+              height={isOld ? 788 : 1050}
+              fetchPriority={!videoFrames || i === restFrame ? 'high' : 'low'}
               decoding="async"
               style={{
                 visibility: !videoFrames || lookFrame === i ? 'visible' : 'hidden',
@@ -279,7 +287,7 @@ export default function HeroCharacterDraft({
           // in place; only the next section slides over. Mini/designer
           // keep their gentle scroll zoom.
           style={
-            variant === 'character'
+            isCharacterLike
               ? undefined
               : { scale: characterScrollScale, y: characterScrollY }
           }

@@ -29,7 +29,10 @@ function Site() {
       : null
   const portraitDraftHero = draftHero === 'hero-portrait'
   const characterDraftHero =
-    draftHero === 'hero-character' || draftHero === 'hero-mini' || draftHero === 'hero-designer'
+    draftHero === 'hero-character' ||
+    draftHero === 'hero-character-old' ||
+    draftHero === 'hero-mini' ||
+    draftHero === 'hero-designer'
 
   useEffect(() => startSmoothScroll(), [])
 
@@ -44,7 +47,9 @@ function Site() {
                 ? 'mini'
                 : draftHero === 'hero-designer'
                   ? 'designer'
-                  : 'character'
+                  : draftHero === 'hero-character-old'
+                    ? 'character-old'
+                    : 'character'
             }
           />
         ) : portraitDraftHero ? (
