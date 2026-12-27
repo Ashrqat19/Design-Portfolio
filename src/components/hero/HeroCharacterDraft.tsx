@@ -15,10 +15,12 @@ import characterCenter from '@/assets/character-center.webp'
 import characterLeft from '@/assets/character-left.webp'
 import characterRight from '@/assets/character-right.webp'
 import characterMini from '@/assets/character-mini.webp'
+import characterDesigner from '@/assets/character-designer.webp'
 
 /**
- * Draft heroes behind ?draft=hero-character and ?draft=hero-mini — two
- * character-centred variants for Ashrqat to compare, inspired by the Fuzz
+ * Draft heroes behind ?draft=hero-character, ?draft=hero-mini and
+ * ?draft=hero-designer — three character-centred variants for Ashrqat
+ * to compare, inspired by the Fuzz
  * reference and in her identity: solid electric (#4F10FD, no gradient or
  * glow), giant two-line headline at the bottom-start, short intro + lime
  * CTA at the bottom-end. The live hero and the hero-portrait draft are
@@ -29,16 +31,20 @@ import characterMini from '@/assets/character-mini.webp'
  * via crossfades between the look-left / centre / look-right renders.
  * Variant "mini": her mini pink character standing full-body, with a
  * bounce entrance, a gentle continuous float, and a playful lean toward
- * the cursor. Both: headline letters blur-to-sharp (Arabic as whole
+ * the cursor. Variant "designer": her designer character (pastel hijab,
+ * green blazer, headphones round her neck, floating UI elements in the
+ * render) cropped at the torso, rising in then floating gently with a
+ * soft lean toward the cursor. All: headline letters blur-to-sharp (Arabic as whole
  * lines, never split), scroll zoom as the Intro slides over, and
  * everything stills under prefers-reduced-motion.
  */
 export default function HeroCharacterDraft({
   variant = 'character',
 }: {
-  variant?: 'character' | 'mini'
+  variant?: 'character' | 'mini' | 'designer'
 }) {
   const isMini = variant === 'mini'
+  const isDesigner = variant === 'designer'
   const { t, lang } = useLang()
   const reduced = useReducedMotion() ?? false
   const draft = t.hero.characterDraft
@@ -55,9 +61,9 @@ export default function HeroCharacterDraft({
   const driftY = useSpring(pointerY, { stiffness: 36, damping: 16, mass: 0.9 })
   const lookLeftOpacity = useTransform(driftX, [-1, -0.18, 0.18, 1], [1, 0, 0, 0])
   const lookRightOpacity = useTransform(driftX, [-1, -0.18, 0.18, 1], [0, 0, 0, 1])
-  const characterMouseX = useTransform(driftX, (v) => v * (isMini ? 24 : 12))
-  const characterMouseY = useTransform(driftY, (v) => v * (isMini ? 12 : 7))
-  const characterTilt = useTransform(driftX, (v) => v * (isMini ? 4 : 1.6))
+  const characterMouseX = useTransform(driftX, (v) => v * (isMini ? 24 : isDesigner ? 18 : 12))
+  const characterMouseY = useTransform(driftY, (v) => v * (isMini ? 12 : isDesigner ? 10 : 7))
+  const characterTilt = useTransform(driftX, (v) => v * (isMini ? 4 : isDesigner ? 2.4 : 1.6))
 
   // Scroll: she zooms gently toward the viewer while the Intro slides
   // over the sticky stage and the side copy fades back.
@@ -98,7 +104,7 @@ export default function HeroCharacterDraft({
           ? undefined
           : { x: characterMouseX, y: characterMouseY, rotate: characterTilt }
       }
-      className={`relative w-full ${isMini ? 'aspect-[668/900]' : 'aspect-square'}`}
+      className={`relative w-full ${isMini ? 'aspect-[668/900]' : isDesigner ? 'aspect-[840/1000]' : 'aspect-square'}`}
     >
       {isMini ? (
         /* Mini: bounce entrance, then a continuous gentle float. */
@@ -130,6 +136,35 @@ export default function HeroCharacterDraft({
               alt={draft.miniCharacterAlt}
               width={668}
               height={900}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+          </motion.div>
+        </motion.div>
+      ) : isDesigner ? (
+        /* Designer: rise entrance, then a continuous gentle float — the
+           floating UI elements are part of the render and move with her. */
+        <motion.div
+          initial={reduced ? false : { opacity: 0, scale: 0.96, y: 72 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1.5, ease: EASE_EXPO, delay: 0.1 }}
+          className="absolute inset-0"
+        >
+          <motion.div
+            animate={reduced ? undefined : { y: [0, -10, 0] }}
+            transition={
+              reduced
+                ? undefined
+                : { duration: 4.2, ease: 'easeInOut', repeat: Infinity, delay: 1.7 }
+            }
+            className="absolute inset-0"
+          >
+            <img
+              src={characterDesigner}
+              alt={draft.designerCharacterAlt}
+              width={840}
+              height={1000}
               fetchPriority="high"
               decoding="async"
               className="absolute inset-0 h-full w-full object-contain"
@@ -195,7 +230,11 @@ export default function HeroCharacterDraft({
 
         {/* Mobile: character on top, copy stacked below — no overlap. */}
         <div className={`relative z-10 mx-auto lg:hidden ${
-          isMini ? 'w-[min(64vw,36svh,320px)]' : 'w-[min(78vw,44svh,360px)]'
+          isMini
+            ? 'w-[min(64vw,36svh,320px)]'
+            : isDesigner
+              ? 'w-[min(72vw,40svh,340px)]'
+              : 'w-[min(78vw,44svh,360px)]'
         }`}>
           {character}
         </div>
@@ -207,7 +246,9 @@ export default function HeroCharacterDraft({
           className={`pointer-events-none absolute left-1/2 z-10 hidden -translate-x-1/2 origin-bottom lg:block ${
           isMini
             ? 'bottom-[5svh] w-[min(31vw,52svh,520px)]'
-            : 'bottom-0 w-[min(39vw,80svh,720px)]'
+            : isDesigner
+              ? 'bottom-0 w-[min(37vw,69svh,680px)]'
+              : 'bottom-0 w-[min(39vw,80svh,720px)]'
         }`}
         >
           {character}

@@ -28,7 +28,8 @@ function Site() {
       ? new URLSearchParams(window.location.search).get('draft')
       : null
   const portraitDraftHero = draftHero === 'hero-portrait'
-  const characterDraftHero = draftHero === 'hero-character' || draftHero === 'hero-mini'
+  const characterDraftHero =
+    draftHero === 'hero-character' || draftHero === 'hero-mini' || draftHero === 'hero-designer'
 
   useEffect(() => startSmoothScroll(), [])
 
@@ -37,7 +38,15 @@ function Site() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         {characterDraftHero ? (
-          <HeroCharacterDraft variant={draftHero === 'hero-mini' ? 'mini' : 'character'} />
+          <HeroCharacterDraft
+            variant={
+              draftHero === 'hero-mini'
+                ? 'mini'
+                : draftHero === 'hero-designer'
+                  ? 'designer'
+                  : 'character'
+            }
+          />
         ) : portraitDraftHero ? (
           <HeroPortraitDraft />
         ) : (

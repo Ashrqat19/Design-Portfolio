@@ -42,6 +42,8 @@ const en: Content = {
         '3D character of Ashrqat Maher smiling and waving, wearing a white hijab, clear glasses and cream headphones',
       miniCharacterAlt:
         'Mini 3D character of Ashrqat Maher winking with both hands raised, wearing a pastel pink hijab, glasses, a cream sweater and a small pink bag',
+      designerCharacterAlt:
+        '3D designer character of Ashrqat Maher smiling, wearing a pastel hijab, clear glasses, a green blazer and headphones around her neck, with floating laptop, Figma and wireframe elements',
     },
   },
   intro: {

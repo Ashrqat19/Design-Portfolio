@@ -70,6 +70,7 @@ export interface Content {
       cta: string
       characterAlt: string
       miniCharacterAlt: string
+      designerCharacterAlt: string
     }
   }
   intro: {
