@@ -82,7 +82,7 @@ export default function WorkHorizontalDraft({ onOpen }: { onOpen: (id: ProjectId
               index={i}
               total={PROJECT_ORDER.length}
               onOpen={onOpen}
-              rowClassName="w-[78vw] shrink-0 sm:w-[52vw] md:w-[42vw] lg:w-[min(34vw,540px)]"
+              rowClassName="w-[86vw] shrink-0 sm:w-[62vw] md:w-[52vw] lg:w-[min(44vw,720px)]"
             />
           ))}
         </ul>
