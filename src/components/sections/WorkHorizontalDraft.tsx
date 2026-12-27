@@ -15,7 +15,7 @@ import ProjectCard from '@/components/work/ProjectCard'
  * row moves one pixel per pixel scrolled.
  */
 export default function WorkHorizontalDraft({ onOpen }: { onOpen: (id: ProjectId) => void }) {
-  const { lang, dir } = useLang()
+  const { dir } = useLang()
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const outerRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLUListElement>(null)
@@ -68,9 +68,6 @@ export default function WorkHorizontalDraft({ onOpen }: { onOpen: (id: ProjectId
   return (
     <div ref={outerRef} className="relative -mx-6 mt-8 h-[320svh] md:-mx-14 lg:-mx-20">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
-        <p className="mono-label px-6 pb-8 text-ink/50 md:px-14 lg:px-20">
-          {lang === 'ar' ? 'درافت — اسكرولي' : 'Draft — keep scrolling'}
-        </p>
         <ul
           ref={trackRef}
           className="flex w-max items-start gap-6 px-6 will-change-transform md:gap-8 md:px-14 lg:px-20"
