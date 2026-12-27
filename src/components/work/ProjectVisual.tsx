@@ -1,7 +1,9 @@
 import { useId } from 'react'
 import type { ProjectId } from '@/content/types'
 import karzounCover from '@/assets/karzoun-cover.webp'
-import medarCover from '@/assets/medar-cover.webp'
+/* New MEDAR cover (EDUCATION purple mockup), uploaded by Ashrqat;
+   GitHub stored it under this exact filename. */
+import medarCover from '@/assets/medar-cover (1).webp'
 /* Final NOTO cover (laptop on the orange sofa), uploaded by Ashrqat
    under this exact filename. */
 import notoCover from '@/assets/notoخ-cover.webp'
