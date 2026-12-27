@@ -97,8 +97,8 @@ export default function ProjectCard({
         {/* Title stays visible below the image; the rest is hover-only. */}
         <div className="flex items-start justify-between gap-4 pt-5 md:pt-6">
           <div className="min-w-0">
-            <h3 className="text-[clamp(1.28rem,2.35vw,2.42rem)] font-[800] uppercase leading-[0.95] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.25]">
-              {project.name}
+            <h3 className="whitespace-nowrap text-[clamp(1.28rem,2.35vw,2.42rem)] font-[800] uppercase leading-[0.95] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.25]">
+              {project.cardName ?? project.name}
             </h3>
             <p className="mono-label mt-2.5 opacity-60">{project.category}</p>
             <p className="mono-label mt-2">

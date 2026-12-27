@@ -18,6 +18,8 @@ export interface Metric {
 
 export interface ProjectCopy {
   name: string
+  /** Shorter display name for the Work card when the full name would wrap. */
+  cardName?: string
   category: string
   role: string
   description: string

@@ -154,6 +154,7 @@ const ar: Content = {
       },
       'climate-transformation-partners': {
         name: 'Climate Transformation Partners',
+        cardName: 'Climate Partners',
         category: 'هوية تجارية · استدامة',
         role: 'هوية تجارية — هوية بصرية',
         description:

@@ -174,6 +174,7 @@ const en: Content = {
       },
       'climate-transformation-partners': {
         name: 'Climate Transformation Partners',
+        cardName: 'Climate Partners',
         category: 'Brand identity · Sustainability',
         role: 'Branding — Visual Identity',
         description:
