@@ -1204,3 +1204,314 @@ export const CTP_CONTENT = {
       'CTP هوية تجارية المخاطر فيها حرفية: هوية كان لازم تخلي أسواق الكربون تحس بالثقة ومستقبل منخفض الكربون يحس إنه ممكن — في علامة واحدة.',
   }),
 }
+
+/* IDSC App — content from Ashrqat's own Behance project page
+   (published June 2026; Government, app design, RTL, Arabic,
+   economy, UI/UX, visual identity, mobile app; tool: Figma)
+   and the five real app screens she supplied (home, sectors,
+   capital markets, commodities, prices).
+   Nothing beyond that: no launch or outcome claims. */
+export const IDSC_CONTENT = {
+  en: en({
+    heroEyebrow: 'Case study · Government mobile app · Arabic RTL',
+    heroName: 'IDSC APP',
+    heroHeadline: 'Economic data, made readable.',
+    heroLead:
+      "A mobile application designed for Egypt's Information and Decision Support Center (IDSC), transforming complex economic data, reports, indicators, and multimedia content into an accessible and intuitive mobile experience.",
+    heroStatus: 'UI/UX — Mobile App · 2026',
+    meta: [
+      ['Role', 'UI/UX — Mobile App'],
+      ['Year', '2026'],
+      ['Sector', 'Government · Economy'],
+      ['Audience', 'Policymakers · Researchers · Decision-makers'],
+      ['Tools', 'Figma'],
+    ],
+    heroCaption: 'IDSC App — home, sectors, markets, commodities, and prices in one Arabic RTL experience',
+    overviewEyebrow: '01 · Project overview',
+    overviewTitle: ['Complex data,', 'clear decisions.'],
+    overviewIntro:
+      "IDSC is Egypt's Information and Decision Support Center. Its economic data, reports, indicators, and multimedia content serve the people who shape policy — policymakers, researchers, consultants, and decision-makers.",
+    overviewBody1:
+      'The app brings that material into one mobile experience: economic indicators with their movement over time, sector entry points, news, and reports and publications.',
+    overviewBody2:
+      'Arabic RTL throughout, designed so dense economic content stays scannable on a phone — charts, percentages, and headlines each readable at a glance.',
+    responsibilities: [
+      'Mobile app UI/UX design',
+      'Arabic RTL interface design',
+      'Economic indicators presentation',
+      'News and reports experience',
+      'Sector-based navigation',
+      'Visual identity application',
+    ],
+    challengeEyebrow: '02 · The challenge',
+    challengeTitle: 'Density without confusion.',
+    challengeIntro:
+      'Economic data is inherently dense — indicators, percentages, charts, reports. The challenge was making it accessible and intuitive on mobile without flattening what decision-makers actually need.',
+    story: [
+      {
+        metric: 'IDSC',
+        badge: 'Egypt · Government',
+        num: '01 — The starting point',
+        title: 'Data that informs decisions.',
+        text: 'Reports, indicators, and multimedia content produced for policymakers and researchers.',
+      },
+      {
+        metric: 'RTL',
+        badge: 'Arabic first',
+        num: '02 — The challenge',
+        title: 'Complex content, small screen.',
+        text: 'Charts, percentages, and long Arabic headlines had to stay clear and scannable on mobile.',
+      },
+      {
+        metric: '1',
+        badge: 'Mobile experience',
+        num: '03 — The foundation',
+        title: 'Everything in one place.',
+        text: 'Indicators, sectors, news, and reports unified in a single intuitive app.',
+      },
+    ],
+    challengePoints: [
+      ['Complex economic data', 'Indicators and percentages that must read instantly.'],
+      ['Reports & publications', 'Long-form content that still belongs on a phone.'],
+      ['Multimedia content', 'News and media alongside the numbers.'],
+      ['Expert audience', 'Policymakers and researchers who need precision, not simplification.'],
+      ['Arabic RTL', 'A fully right-to-left experience, charts included.'],
+    ],
+    strategyEyebrow: '03 · Strategy & structure',
+    strategyTitle: ['Sectors first,', 'depth on tap.'],
+    strategyIntro:
+      'The home screen opens with the sectors that matter to the user, then news, then reports and publications — the app organized the way its audience thinks.',
+    flow: ['Home', 'Sectors', 'Indicators', 'News', 'Reports', 'Article'],
+    ia: [
+      ['Home', 'Sectors that matter to you, news, reports and publications.'],
+      ['Indicators', 'Economic indicators with change percentage and trend chart.'],
+      ['News', 'Headlines with imagery, dates, and save/share actions.'],
+      ['Reports', 'Publications reachable from the same home flow.'],
+    ],
+    decisions: [
+      ['Sector entry points', 'Economy, agriculture, and more as direct doors from home.'],
+      ['Trend at a glance', 'Change percentage and a six-month chart on the markets screen.'],
+      ['Calm purple system', 'A government-credible palette that keeps data the hero.'],
+    ],
+    productEyebrow: '04 · Designing the product',
+    productTitle: ['The screens', 'are the evidence.'],
+    productIntro:
+      'Home, sectors, capital markets, commodities, and prices — the five surfaces where economic content becomes a daily mobile habit.',
+    screens: [
+      {
+        name: 'Home — sectors, news, reports',
+        purpose: 'One entry point for everything IDSC publishes.',
+        problem: 'Data, news, and reports competing for the same first screen.',
+        decision: 'Sectors first, then news, then reports and publications — clear hierarchy, Arabic RTL.',
+      },
+      {
+        name: 'Sectors — pick what matters',
+        purpose: 'Personal entry points across twelve sectors.',
+        problem: 'A government center covering everything from economy to environment to transport.',
+        decision: 'Visual sector tiles with a clear selected state, so users follow only their sectors.',
+      },
+      {
+        name: 'Capital markets',
+        purpose: 'Market movement readable in seconds.',
+        problem: 'Indices, percentages, and charts that overwhelm on mobile.',
+        decision: 'Change percentage up front, six-month trend chart below, market and range filters within reach.',
+      },
+      {
+        name: 'Commodities',
+        purpose: 'Local and global commodity prices at a glance.',
+        problem: 'Dense price data with daily and annual movement to compare.',
+        decision: 'Price cards with daily and annual change side by side, filtered by commodity type.',
+      },
+      {
+        name: 'Prices',
+        purpose: 'The latest prices with their trend.',
+        problem: 'A single price means little without its movement over time.',
+        decision: 'Latest price cards paired with change percentage and a six-month chart.',
+      },
+    ],
+    systemEyebrow: '05 · Building the system',
+    systemTitle: ['One system,', 'every sector.'],
+    systemIntro: 'A consistent Arabic RTL interface system across indicators, news, and reports — same cards, same navigation, same calm.',
+    systemItems: [
+      ['Arabic RTL', 'Right-to-left layout across every screen.'],
+      ['Data cards', 'Percentages and charts in consistent, scannable cards.'],
+      ['Sector tiles', 'Visual entry points per sector.'],
+      ['News cards', 'Imagery, headline, date — one repeatable pattern.'],
+      ['Bottom navigation', 'Home, favorites, search, settings.'],
+      ['Visual identity', 'Purple-led identity applied across the app.'],
+    ],
+    workflowEyebrow: '06 · Workflow',
+    workflowTitle: ['Designed in Figma,', 'for Arabic first.'],
+    workflowIntro: 'Interface design in Figma, with the Arabic RTL experience as the primary canvas — not a translation of an English layout.',
+    workflowItems: [
+      ['Figma', 'Interface design and presentation.'],
+      ['Arabic RTL', 'Layout, typography, and charts designed right-to-left.'],
+      ['Data design', 'Indicators and trends shaped for mobile reading.'],
+      ['Visual identity', 'Identity applied consistently across screens.'],
+    ],
+    workflowNote: 'Tool on the project: Figma. Published on Behance in June 2026.',
+    outcomeEyebrow: '07 · Outcome & impact',
+    outcomeTitle: ['Accessible,', 'and decision-ready.'],
+    outcomes: [
+      ['Unified experience', 'Data, reports, indicators, and multimedia in one app.'],
+      ['Readable density', 'Complex economic content made scannable on mobile.'],
+      ['Arabic RTL first', 'Designed for its audience in their language and direction.'],
+      ['Expert-friendly', 'Built for policymakers, researchers, and decision-makers.'],
+    ],
+    showcaseEyebrow: '08 · Final showcase',
+    showcaseTitle: ['Information,', 'in support of decisions.'],
+    closing:
+      'IDSC App is government data design at its most literal: economic complexity turned into a calm, Arabic, mobile experience for the people who decide.',
+  }),
+  ar: ar({
+    heroEyebrow: 'دراسة حالة · تطبيق موبايل حكومي · عربي RTL',
+    heroName: 'IDSC APP',
+    heroHeadline: 'بيانات اقتصادية، سهلة القراءة.',
+    heroLead:
+      'تطبيق موبايل مصمم لمركز المعلومات ودعم اتخاذ القرار (IDSC) في مصر، بيحوّل البيانات والتقارير والمؤشرات الاقتصادية المعقدة والمحتوى متعدد الوسائط لتجربة موبايل سهلة وبديهية.',
+    heroStatus: 'UI/UX — تطبيق موبايل · 2026',
+    meta: [
+      ['الدور', 'UI/UX — تطبيق موبايل'],
+      ['السنة', '2026'],
+      ['القطاع', 'حكومي · اقتصاد'],
+      ['الجمهور', 'صناع سياسات · باحثون · صناع قرار'],
+      ['الأدوات', 'Figma'],
+    ],
+    heroCaption: 'IDSC App — الرئيسية والقطاعات وأسواق المال والسلع والأسعار في تجربة عربية RTL واحدة',
+    overviewEyebrow: '01 · نظرة عامة على المشروع',
+    overviewTitle: ['بيانات معقدة،', 'قرارات واضحة.'],
+    overviewIntro:
+      'IDSC هو مركز المعلومات ودعم اتخاذ القرار في مصر. بياناته وتقاريره ومؤشراته الاقتصادية ومحتواه متعدد الوسائط بيخدموا اللي بيشكّلوا السياسات — صناع السياسات والباحثين والمستشارين وصناع القرار.',
+    overviewBody1:
+      'التطبيق بيجمع المادة دي في تجربة موبايل واحدة: مؤشرات اقتصادية بحركتها عبر الزمن، ومداخل للقطاعات، وأخبار، وتقارير وإصدارات.',
+    overviewBody2:
+      'عربي RTL بالكامل، مصمم بحيث المحتوى الاقتصادي الكثيف يفضل سهل المسح على الموبايل — الرسوم والنسب والعناوين كلها تتقري من نظرة واحدة.',
+    responsibilities: [
+      'تصميم UI/UX لتطبيق موبايل',
+      'تصميم واجهة عربية RTL',
+      'عرض المؤشرات الاقتصادية',
+      'تجربة الأخبار والتقارير',
+      'تنقل حسب القطاعات',
+      'تطبيق الهوية البصرية',
+    ],
+    challengeEyebrow: '02 · التحدي',
+    challengeTitle: 'كثافة من غير ارتباك.',
+    challengeIntro:
+      'البيانات الاقتصادية كثيفة بطبيعتها — مؤشرات ونسب ورسوم وتقارير. التحدي كان جعلها سهلة وبديهية على الموبايل من غير تسطيح اللي صناع القرار محتاجينه فعلًا.',
+    story: [
+      {
+        metric: 'IDSC',
+        badge: 'مصر · حكومي',
+        num: '01 — نقطة البداية',
+        title: 'بيانات بتغذي القرارات.',
+        text: 'تقارير ومؤشرات ومحتوى متعدد الوسائط منتج لصناع السياسات والباحثين.',
+      },
+      {
+        metric: 'RTL',
+        badge: 'العربية أولًا',
+        num: '02 — التحدي',
+        title: 'محتوى معقد، شاشة صغيرة.',
+        text: 'الرسوم والنسب والعناوين العربية الطويلة كان لازم تفضل واضحة وسهلة المسح على الموبايل.',
+      },
+      {
+        metric: '1',
+        badge: 'تجربة موبايل',
+        num: '03 — الأساس',
+        title: 'كل حاجة في مكان واحد.',
+        text: 'مؤشرات وقطاعات وأخبار وتقارير متحدة في تطبيق واحد بديهي.',
+      },
+    ],
+    challengePoints: [
+      ['بيانات اقتصادية معقدة', 'مؤشرات ونسب لازم تتقري فورًا.'],
+      ['تقارير وإصدارات', 'محتوى طويل لسه مكانه على الموبايل.'],
+      ['محتوى متعدد الوسائط', 'أخبار ووسائط جنب الأرقام.'],
+      ['جمهور خبير', 'صناع سياسات وباحثون محتاجين دقة، مش تبسيط.'],
+      ['عربي RTL', 'تجربة من اليمين لليسار بالكامل، الرسوم كمان.'],
+    ],
+    strategyEyebrow: '03 · الاستراتيجية والهيكل',
+    strategyTitle: ['القطاعات الأول،', 'والعمق بلمسة.'],
+    strategyIntro:
+      'الشاشة الرئيسية بتفتح بالقطاعات اللي تهم المستخدم، وبعدين الأخبار، وبعدين التقارير والإصدارات — التطبيق منظم زي ما جمهوره بيفكر.',
+    flow: ['الرئيسية', 'القطاعات', 'المؤشرات', 'الأخبار', 'التقارير', 'المقال'],
+    ia: [
+      ['الرئيسية', 'القطاعات اللي تهمك، أخبار، تقارير وإصدارات.'],
+      ['المؤشرات', 'مؤشرات اقتصادية بنسبة التغير ورسم الاتجاه.'],
+      ['الأخبار', 'عناوين بصور وتواريخ وإجراءات حفظ ومشاركة.'],
+      ['التقارير', 'إصدارات توصلها من نفس تدفق الرئيسية.'],
+    ],
+    decisions: [
+      ['مداخل القطاعات', 'الاقتصاد والزراعة وغيرها كأبواب مباشرة من الرئيسية.'],
+      ['الاتجاه من نظرة', 'نسبة التغير ورسم ستة أشهر في شاشة أسواق المال.'],
+      ['نظام بنفسجي هادي', 'لوحة موثوقة حكوميًا بتخلي البيانات هي البطل.'],
+    ],
+    productEyebrow: '04 · تصميم المنتج',
+    productTitle: ['الشاشات', 'هي الدليل.'],
+    productIntro:
+      'الرئيسية والقطاعات وأسواق المال والسلع والأسعار — الأسطح الخمسة اللي المحتوى الاقتصادي بيتحول فيها لعادة موبايل يومية.',
+    screens: [
+      {
+        name: 'الرئيسية — قطاعات وأخبار وتقارير',
+        purpose: 'نقطة دخول واحدة لكل اللي IDSC بينشره.',
+        problem: 'بيانات وأخبار وتقارير بتتنافس على نفس الشاشة الأولى.',
+        decision: 'القطاعات الأول، وبعدين الأخبار، وبعدين التقارير والإصدارات — تسلسل واضح، عربي RTL.',
+      },
+      {
+        name: 'القطاعات — اختر ما يهمك',
+        purpose: 'مداخل شخصية عبر اتناشر قطاعًا.',
+        problem: 'مركز حكومي بيغطي كل حاجة من الاقتصاد للبيئة للنقل.',
+        decision: 'بلاطات قطاعات بصرية بحالة اختيار واضحة، فالمستخدم يتابع قطاعاته بس.',
+      },
+      {
+        name: 'أسواق المال',
+        purpose: 'حركة السوق تتقري في ثواني.',
+        problem: 'مؤشرات ونسب ورسوم بترهق على الموبايل.',
+        decision: 'نسبة التغير في المقدمة، ورسم اتجاه ستة أشهر تحتها، وفلاتر السوق والمدى في المتناول.',
+      },
+      {
+        name: 'السلع',
+        purpose: 'أسعار السلع المحلية والعالمية من نظرة واحدة.',
+        problem: 'بيانات أسعار كثيفة بحركة يومية وسنوية للمقارنة.',
+        decision: 'كروت أسعار بالتغير اليومي والسنوي جنب بعض، مفلترة حسب نوع السلعة.',
+      },
+      {
+        name: 'الأسعار',
+        purpose: 'أحدث الأسعار مع اتجاهها.',
+        problem: 'سعر واحد لوحده ما يعنيش حاجة من غير حركته عبر الزمن.',
+        decision: 'كروت أحدث الأسعار مقترنة بنسبة التغير ورسم ستة أشهر.',
+      },
+    ],
+    systemEyebrow: '05 · بناء النظام',
+    systemTitle: ['نظام واحد،', 'كل القطاعات.'],
+    systemIntro: 'نظام واجهة عربي RTL متسق عبر المؤشرات والأخبار والتقارير — نفس الكروت، نفس التنقل، نفس الهدوء.',
+    systemItems: [
+      ['عربي RTL', 'تخطيط من اليمين لليسار في كل شاشة.'],
+      ['كروت البيانات', 'نسب ورسوم في كروت متسقة سهلة المسح.'],
+      ['بلاطات القطاعات', 'مداخل بصرية لكل قطاع.'],
+      ['كروت الأخبار', 'صورة وعنوان وتاريخ — نمط واحد قابل للتكرار.'],
+      ['تنقل سفلي', 'الرئيسية، المفضلة، بحث، الإعدادات.'],
+      ['الهوية البصرية', 'هوية بقيادة البنفسجي مطبقة عبر التطبيق.'],
+    ],
+    workflowEyebrow: '06 · سير العمل',
+    workflowTitle: ['مصمم في Figma،', 'للعربية أولًا.'],
+    workflowIntro: 'تصميم الواجهة في Figma، والتجربة العربية RTL هي اللوحة الأساسية — مش ترجمة لتخطيط إنجليزي.',
+    workflowItems: [
+      ['Figma', 'تصميم الواجهة والعرض.'],
+      ['عربي RTL', 'تخطيط وطباعة ورسوم مصممة من اليمين لليسار.'],
+      ['تصميم البيانات', 'مؤشرات واتجاهات مشكّلة لقراءة الموبايل.'],
+      ['الهوية البصرية', 'هوية مطبقة باتساق عبر الشاشات.'],
+    ],
+    workflowNote: 'أداة المشروع: Figma. منشور على Behance في يونيو 2026.',
+    outcomeEyebrow: '07 · النتيجة والأثر',
+    outcomeTitle: ['سهل الوصول،', 'وجاهز للقرار.'],
+    outcomes: [
+      ['تجربة موحدة', 'بيانات وتقارير ومؤشرات ووسائط في تطبيق واحد.'],
+      ['كثافة مقروءة', 'محتوى اقتصادي معقد بقى سهل المسح على الموبايل.'],
+      ['عربي RTL أولًا', 'مصمم لجمهوره بلغتهم واتجاههم.'],
+      ['صديق للخبراء', 'مبني لصناع السياسات والباحثين وصناع القرار.'],
+    ],
+    showcaseEyebrow: '08 · العرض الأخير',
+    showcaseTitle: ['معلومات،', 'في دعم القرار.'],
+    closing:
+      'IDSC App هو تصميم بيانات حكومية في أصدق صوره: تعقيد اقتصادي اتحول لتجربة موبايل عربية هادية للي بيقرروا.',
+  }),
+}

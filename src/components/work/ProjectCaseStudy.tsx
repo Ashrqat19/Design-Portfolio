@@ -12,6 +12,14 @@ import notoScreen from '@/assets/noto-cover.webp'
 /* Real CTP identity boards from Ashrqat's previous Framer portfolio. */
 import ctpConcepts from '@/assets/ctp-concepts.webp'
 import ctpApplications from '@/assets/ctp-applications.webp'
+/* Real IDSC App screens supplied by Ashrqat (home, sectors, capital
+   markets, commodities, prices); the cover is her phone mockup. */
+import idscCover from '@/assets/idsc-cover.webp'
+import idscHome from '@/assets/idsc-screen-home.webp'
+import idscSectors from '@/assets/idsc-screen-sectors.webp'
+import idscMarkets from '@/assets/idsc-screen-markets.webp'
+import idscCommodities from '@/assets/idsc-screen-commodities.webp'
+import idscPrices from '@/assets/idsc-screen-prices.webp'
 
 /* Real imagery inside the case study, per project: product-section
    boards in order, then the closing showcase image. Projects without
@@ -22,6 +30,7 @@ const CASE_IMAGES: Partial<
   noto: { screens: [notoScreen], showcase: notoScreen, fit: 'cover' },
   // Identity boards are shown whole (contain), never cropped.
   'climate-transformation-partners': { screens: [ctpConcepts, ctpApplications], showcase: ctpApplications, fit: 'contain' },
+  'idsc-app': { screens: [idscHome, idscSectors, idscMarkets, idscCommodities, idscPrices], showcase: idscCover, fit: 'contain' },
 }
 
 /* Shared case-study template — the exact MEDAR / Karzoun rhythm

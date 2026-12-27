@@ -11,7 +11,7 @@ import ArrowSwap from '@/components/ui/ArrowSwap'
 import MedarCaseStudy from './MedarCaseStudy'
 import KarzounCaseStudy from './KarzounCaseStudy'
 import ProjectCaseStudy from './ProjectCaseStudy'
-import { CTP_CONTENT, EASYPREP_CONTENT, NOTO_CONTENT, VLT_CONTENT } from './projectCaseContent'
+import { CTP_CONTENT, EASYPREP_CONTENT, IDSC_CONTENT, NOTO_CONTENT, VLT_CONTENT } from './projectCaseContent'
 import Contact from '@/components/sections/Contact'
 import SiteFooter from '@/components/sections/SiteFooter'
 
@@ -118,7 +118,9 @@ function CaseStudyPanel({
                     ? EASYPREP_CONTENT
                     : id === 'climate-transformation-partners'
                       ? CTP_CONTENT
-                      : VLT_CONTENT
+                      : id === 'idsc-app'
+                        ? IDSC_CONTENT
+                        : VLT_CONTENT
               }
               onClose={onClose}
               onNavigate={onNavigate}

@@ -180,6 +180,14 @@ const en: Content = {
           'A distinctive, credible visual identity for a GCC sustainability organization working in carbon management and climate solutions — corporate authority balanced with a forward-thinking environmental aesthetic.',
         highlights: ['Visual Identity', 'Logo Concepts', 'Brand System', 'Sustainability', 'Carbon Markets', '2024'],
       },
+      'idsc-app': {
+        name: 'IDSC App',
+        category: 'Government mobile app · Arabic RTL',
+        role: 'UI/UX — Mobile App',
+        description:
+          "A mobile application for Egypt's Information and Decision Support Center (IDSC), transforming complex economic data, reports, indicators, and multimedia content into an accessible, intuitive experience for policymakers, researchers, and decision-makers.",
+        highlights: ['Mobile App Design', 'Arabic RTL', 'Economic Indicators', 'Government', 'UI/UX', 'Visual Identity'],
+      },
       vlt: {
         name: 'VLT Brand',
         category: 'Visual branding',

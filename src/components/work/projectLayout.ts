@@ -1,8 +1,7 @@
 import type { ProjectId } from '@/content/types'
 
 /**
- * Even 2×2 grid for the first four projects, then EasyPrep as a
- * full-width closer row beneath them.
+ * Even 2-column grid: six projects in three balanced rows.
  */
 export const PROJECT_LAYOUT: Record<ProjectId, { column: string; aspect: string; tone: 'light' | 'dark' }> = {
   medar: { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'light' },
@@ -10,5 +9,6 @@ export const PROJECT_LAYOUT: Record<ProjectId, { column: string; aspect: string;
   noto: { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'light' },
   vlt: { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'dark' },
   'climate-transformation-partners': { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'dark' },
-  easyprep: { column: 'md:col-span-12', aspect: 'aspect-[4/3] md:aspect-[21/9]', tone: 'light' },
+  easyprep: { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'light' },
+  'idsc-app': { column: 'md:col-span-6', aspect: 'aspect-[4/3]', tone: 'dark' },
 }

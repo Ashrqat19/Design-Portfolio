@@ -45,7 +45,7 @@ export default function ProjectCard({
             <ProjectVisual id={id} sectors={project.sectors} />
           </div>
 
-          {id !== 'karzoun' && id !== 'medar' && id !== 'noto' && id !== 'easyprep' && id !== 'climate-transformation-partners' && (
+          {id !== 'karzoun' && id !== 'medar' && id !== 'noto' && id !== 'easyprep' && id !== 'climate-transformation-partners' && id !== 'idsc-app' && (
             <div className="absolute inset-x-4 top-4 z-10 md:inset-x-5 md:top-5">
               <PlaceholderTag tone={layout.tone} className="max-w-full">{t.work.placeholder}</PlaceholderTag>
             </div>
