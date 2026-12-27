@@ -12,8 +12,6 @@ import { scrollToTarget } from '@/lib/scroll'
 import { EASE_EXPO } from '@/lib/gsap'
 import Arrow from '@/components/ui/Arrow'
 import characterCenter from '@/assets/character-center.webp'
-import characterLeft from '@/assets/character-left.webp'
-import characterRight from '@/assets/character-right.webp'
 import characterMini from '@/assets/character-mini.webp'
 import characterDesigner from '@/assets/character-designer.webp'
 
@@ -27,8 +25,10 @@ import characterDesigner from '@/assets/character-designer.webp'
  * untouched.
  *
  * Variant "character": her big 3D character centre stage, cropped at the
- * torso by the bottom edge; on fine pointers her gaze follows the cursor
- * via crossfades between the look-left / centre / look-right renders.
+ * torso by the bottom edge; on fine pointers the whole character leans
+ * and drifts gently toward the cursor (single centre render — an earlier
+ * gaze crossfade between look renders made her eyes slide and distort,
+ * so Ashrqat had it removed).
  * Variant "mini": her mini pink character standing full-body, with a
  * bounce entrance, a gentle continuous float, and a playful lean toward
  * the cursor. Variant "designer": her designer character (pastel hijab,
@@ -59,11 +59,9 @@ export default function HeroCharacterDraft({
   const pointerY = useMotionValue(0)
   const driftX = useSpring(pointerX, { stiffness: 36, damping: 16, mass: 0.9 })
   const driftY = useSpring(pointerY, { stiffness: 36, damping: 16, mass: 0.9 })
-  const lookLeftOpacity = useTransform(driftX, [-1, -0.18, 0.18, 1], [1, 0, 0, 0])
-  const lookRightOpacity = useTransform(driftX, [-1, -0.18, 0.18, 1], [0, 0, 0, 1])
-  const characterMouseX = useTransform(driftX, (v) => v * (isMini ? 24 : isDesigner ? 18 : 12))
-  const characterMouseY = useTransform(driftY, (v) => v * (isMini ? 12 : isDesigner ? 10 : 7))
-  const characterTilt = useTransform(driftX, (v) => v * (isMini ? 4 : isDesigner ? 2.4 : 1.6))
+  const characterMouseX = useTransform(driftX, (v) => v * (isMini ? 24 : 18))
+  const characterMouseY = useTransform(driftY, (v) => v * (isMini ? 12 : 10))
+  const characterTilt = useTransform(driftX, (v) => v * (isMini ? 4 : 2.4))
 
   // Scroll: she zooms gently toward the viewer while the Intro slides
   // over the sticky stage and the side copy fades back.
@@ -172,7 +170,8 @@ export default function HeroCharacterDraft({
           </motion.div>
         </motion.div>
       ) : (
-        /* Big character: rise/scale entrance, gaze crossfades with cursor. */
+        /* Big character: rise/scale entrance; the whole character leans
+           toward the cursor, eyes stay natural in the single render. */
         <motion.div
           initial={reduced ? false : { opacity: 0, scale: 0.95, y: 72 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -186,26 +185,6 @@ export default function HeroCharacterDraft({
             height={1000}
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-contain"
-          />
-          <motion.img
-            src={characterLeft}
-            alt=""
-            aria-hidden="true"
-            width={1000}
-            height={1000}
-            decoding="async"
-            style={reduced ? { opacity: 0 } : { opacity: lookLeftOpacity }}
-            className="absolute inset-0 h-full w-full object-contain"
-          />
-          <motion.img
-            src={characterRight}
-            alt=""
-            aria-hidden="true"
-            width={1000}
-            height={1000}
-            decoding="async"
-            style={reduced ? { opacity: 0 } : { opacity: lookRightOpacity }}
             className="absolute inset-0 h-full w-full object-contain"
           />
         </motion.div>
