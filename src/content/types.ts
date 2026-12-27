@@ -55,6 +55,13 @@ export interface Content {
     ctaPrimary: string
     ctaSecondary: string
     ctaCv: string
+    /** Copy for the ?draft=hero-portrait hero variant only. */
+    portraitDraft: {
+      name: string
+      titleLines: string[]
+      intro: string
+      cta: string
+    }
   }
   intro: {
     label: string

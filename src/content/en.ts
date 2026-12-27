@@ -25,6 +25,13 @@ const en: Content = {
     ctaPrimary: 'Explore my work',
     ctaSecondary: "Let's collaborate",
     ctaCv: 'Download CV',
+    portraitDraft: {
+      name: 'Ashrqat',
+      titleLines: ['UI/UX Designer,', 'Product Builder &', 'Design Engineer', 'based in Egypt — open to remote'],
+      intro:
+        "Hi, I'm Ashrqat Maher — I turn complex ideas into scalable digital products through design systems, design-to-code, and Arabic RTL.",
+      cta: 'See my works',
+    },
   },
   intro: {
     label: 'Introduction',

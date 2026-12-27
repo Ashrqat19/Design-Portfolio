@@ -5,6 +5,7 @@ import useCaseRoute from '@/hooks/useCaseRoute'
 import { startSmoothScroll } from '@/lib/scroll'
 import Nav from '@/components/nav/Nav'
 import Hero from '@/components/hero/Hero'
+import HeroPortraitDraft from '@/components/hero/HeroPortraitDraft'
 import Intro from '@/components/sections/Intro'
 import Services from '@/components/sections/Services'
 import Work from '@/components/sections/Work'
@@ -20,6 +21,10 @@ import LanguageCurtain from '@/components/LanguageCurtain'
 
 function Site() {
   const caseStudy = useCaseRoute()
+  // Draft hero variant, visible only with ?draft=hero-portrait.
+  const portraitDraftHero =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('draft') === 'hero-portrait'
 
   useEffect(() => startSmoothScroll(), [])
 
@@ -27,7 +32,7 @@ function Site() {
     <>
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
+        {portraitDraftHero ? <HeroPortraitDraft /> : <Hero />}
         <Intro />
         <Achievements />
         <WorkedWith />
