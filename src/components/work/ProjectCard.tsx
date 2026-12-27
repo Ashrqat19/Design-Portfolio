@@ -12,11 +12,14 @@ import { PROJECT_LAYOUT } from './projectLayout'
 export default function ProjectCard({
   id,
   onOpen,
+  rowClassName,
 }: {
   id: ProjectId
   index: number
   total: number
   onOpen: (id: ProjectId) => void
+  /** Horizontal-row draft: plain li with this width, no entrance reveal. */
+  rowClassName?: string
 }) {
   const { t } = useLang()
   const project = t.work.projects[id]
@@ -24,8 +27,7 @@ export default function ProjectCard({
   // Touch devices have no hover: first tap reveals the text, second opens.
   const [touched, setTouched] = useState(false)
 
-  return (
-    <Reveal as="li" className={layout.column} y={48}>
+  const card = (
       <a
         href={`/work/${id}`}
         aria-label={`${project.name} — ${t.work.viewCase}`}
@@ -112,6 +114,12 @@ export default function ProjectCard({
           </span>
         </div>
       </a>
+  )
+
+  if (rowClassName) return <li className={rowClassName}>{card}</li>
+  return (
+    <Reveal as="li" className={layout.column} y={48}>
+      {card}
     </Reveal>
   )
 }
