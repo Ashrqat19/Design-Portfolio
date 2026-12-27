@@ -12,15 +12,15 @@ import { useLang } from '@/i18n/useLang'
 import { scrollToTarget } from '@/lib/scroll'
 import { EASE_EXPO } from '@/lib/gsap'
 import Arrow from '@/components/ui/Arrow'
-import characterCenter from '@/assets/character-center.webp'
-import characterLookLeft from '@/assets/character-look-left.webp'
-import characterLookSlightLeft from '@/assets/character-look-slight-left.webp'
-import characterLookSlightRight from '@/assets/character-look-slight-right.webp'
-import characterLookRight from '@/assets/character-look-right.webp'
-import characterHeadLeft from '@/assets/character-head-left.webp'
-import characterHeadSlightLeft from '@/assets/character-head-slight-left.webp'
-import characterHeadSlightRight from '@/assets/character-head-slight-right.webp'
-import characterHeadRight from '@/assets/character-head-right.webp'
+import characterSeqCenter from '@/assets/character-seq-center.webp'
+import characterSeqLookLeft from '@/assets/character-seq-look-left.webp'
+import characterSeqLookSlightLeft from '@/assets/character-seq-look-slight-left.webp'
+import characterSeqLookSlightRight from '@/assets/character-seq-look-slight-right.webp'
+import characterSeqLookRight from '@/assets/character-seq-look-right.webp'
+import characterSeqHeadLeft from '@/assets/character-seq-head-left.webp'
+import characterSeqHeadSlightLeft from '@/assets/character-seq-head-slight-left.webp'
+import characterSeqHeadSlightRight from '@/assets/character-seq-head-slight-right.webp'
+import characterSeqHeadRight from '@/assets/character-seq-head-right.webp'
 import characterMini from '@/assets/character-mini.webp'
 import characterDesigner from '@/assets/character-designer.webp'
 
@@ -38,8 +38,11 @@ import characterDesigner from '@/assets/character-designer.webp'
  * through a nine-frame expression sequence (head-turn and gaze frames
  * interleaved from full-left to full-right) switched with hard cuts only
  * — never crossfaded,
- * which made her eyes slide and distort — while the whole character
- * leans and drifts gently toward the cursor.
+ * which made her eyes slide and distort. The image itself stays fixed
+ * in place (Ashrqat: «الصورة كلها بتمشي من مكانها»): no cursor drift
+ * or tilt on this variant, only her head and eyes turn, through
+ * aligned 1200×1050 frames sharing one body anchor so her body does
+ * not jump between frames.
  * Variant "mini": her mini pink character standing full-body, with a
  * bounce entrance, a gentle continuous float, and a playful lean toward
  * the cursor. Variant "designer": her designer character (pastel hijab,
@@ -129,11 +132,13 @@ export default function HeroCharacterDraft({
   const character = (
     <motion.div
       style={
-        reduced
+        // The big character stays fixed in place — only her head/eyes
+        // turn via the frame sequence. Drift/tilt is mini/designer only.
+        reduced || variant === 'character'
           ? undefined
           : { x: characterMouseX, y: characterMouseY, rotate: characterTilt }
       }
-      className={`relative w-full ${isMini ? 'aspect-[668/900]' : isDesigner ? 'aspect-[840/1000]' : 'aspect-square'}`}
+      className={`relative w-full ${isMini ? 'aspect-[668/900]' : isDesigner ? 'aspect-[840/1000]' : 'aspect-[1200/1050]'}`}
     >
       {isMini ? (
         /* Mini: bounce entrance, then a continuous gentle float. */
@@ -202,9 +207,10 @@ export default function HeroCharacterDraft({
         </motion.div>
       ) : (
         /* Big character: rise/scale entrance; gaze and head follow the
-           cursor through nine hard-cut expression frames (never crossfaded),
-           all locked to the same height and centre so her head does not
-           jump between frames. Mobile / reduced-motion: centre frame. */
+           cursor through nine hard-cut expression frames (never
+           crossfaded). Every frame shares the same aligned 1200×1050
+           canvas and body anchor, so her body stays exactly in place
+           and only her head/eyes turn. Mobile / reduced-motion: centre. */
         <motion.div
           initial={reduced ? false : { opacity: 0, scale: 0.95, y: 72 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -212,27 +218,27 @@ export default function HeroCharacterDraft({
           className="absolute inset-0"
         >
           {[
-            { src: characterHeadLeft, width: 927 },
-            { src: characterLookLeft, width: 928 },
-            { src: characterHeadSlightLeft, width: 929 },
-            { src: characterLookSlightLeft, width: 927 },
-            { src: characterCenter, width: 1000 },
-            { src: characterLookSlightRight, width: 979 },
-            { src: characterHeadSlightRight, width: 928 },
-            { src: characterLookRight, width: 980 },
-            { src: characterHeadRight, width: 928 },
-          ].map((frame, i) => (
+            characterSeqHeadLeft,
+            characterSeqLookLeft,
+            characterSeqHeadSlightLeft,
+            characterSeqLookSlightLeft,
+            characterSeqCenter,
+            characterSeqLookSlightRight,
+            characterSeqHeadSlightRight,
+            characterSeqLookRight,
+            characterSeqHeadRight,
+          ].map((src, i) => (
             <img
-              key={frame.src}
-              src={frame.src}
+              key={src}
+              src={src}
               alt={i === 4 ? draft.characterAlt : ''}
               aria-hidden={i !== 4}
-              width={frame.width}
-              height={1000}
+              width={1200}
+              height={1050}
               fetchPriority={i === 4 ? 'high' : 'low'}
               decoding="async"
               style={{ visibility: lookFrame === i ? 'visible' : 'hidden' }}
-              className="absolute inset-y-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain"
+              className="absolute inset-0 h-full w-full object-contain"
             />
           ))}
         </motion.div>
@@ -261,7 +267,9 @@ export default function HeroCharacterDraft({
             ? 'w-[min(64vw,36svh,320px)]'
             : isDesigner
               ? 'w-[min(72vw,40svh,340px)]'
-              : 'w-[min(78vw,44svh,360px)]'
+              : // Aligned canvas carries transparent padding; widen so
+                // her visible height matches the previous framing.
+                'w-[min(114vw,64svh,526px)]'
         }`}>
           {character}
         </div>
@@ -275,7 +283,9 @@ export default function HeroCharacterDraft({
             ? 'bottom-[5svh] w-[min(31vw,52svh,520px)]'
             : isDesigner
               ? 'bottom-0 w-[min(37vw,69svh,680px)]'
-              : 'bottom-0 w-[min(39vw,80svh,720px)]'
+              : // Aligned canvas carries transparent padding; widen so
+                // her visible height matches the previous framing.
+                'bottom-0 w-[min(57vw,117svh,1050px)]'
         }`}
         >
           {character}
