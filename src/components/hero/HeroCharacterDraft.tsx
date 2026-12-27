@@ -70,10 +70,10 @@ export default function HeroCharacterDraft({
   // scrubs twenty-four frames sampled evenly across Ashrqat's whole
   // 8s clip, start at the left edge to end at the right. Hard cuts
   // only — no opacity blending. A small hysteresis band stops flicker
-  // when the cursor rests on a boundary. Frame 19 (centre-looking,
+  // when the cursor rests on a boundary. Frame 18 (centre-looking,
   // hand screen-left) is the resting / reduced-motion / touch frame.
-  const [lookFrame, setLookFrame] = useState(19)
-  const lookFrameRef = useRef(19)
+  const [lookFrame, setLookFrame] = useState(18)
+  const lookFrameRef = useRef(18)
   // Video frames load lazily, only for this flag variant; until they
   // arrive (and on reduced-motion / touch) the centre frame shows.
   const [videoFrames, setVideoFrames] = useState<string[] | null>(null)
@@ -227,11 +227,11 @@ export default function HeroCharacterDraft({
             <img
               key={videoFrames ? i : 'centre'}
               src={src}
-              alt={!videoFrames || i === 19 ? draft.characterAlt : ''}
-              aria-hidden={videoFrames ? i !== 19 : undefined}
+              alt={!videoFrames || i === 18 ? draft.characterAlt : ''}
+              aria-hidden={videoFrames ? i !== 18 : undefined}
               width={1200}
               height={1050}
-              fetchPriority={!videoFrames || i === 19 ? 'high' : 'low'}
+              fetchPriority={!videoFrames || i === 18 ? 'high' : 'low'}
               decoding="async"
               style={{
                 visibility: !videoFrames || lookFrame === i ? 'visible' : 'hidden',
