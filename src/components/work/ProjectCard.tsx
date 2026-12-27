@@ -95,8 +95,8 @@ export default function ProjectCard({
             <h3 className="whitespace-nowrap text-[clamp(1.28rem,2.35vw,2.42rem)] font-[800] uppercase leading-[0.95] tracking-[-0.02em] rtl:font-bold rtl:leading-[1.25]">
               {project.cardName ?? project.name}
             </h3>
-            <p className="mono-label mt-2.5 opacity-60">{project.category}</p>
-            <p className="mono-label mt-2">
+            <p className="mono-label mt-2.5 text-[12.5px] opacity-70 md:text-[13.5px]">{project.category}</p>
+            <p className="mono-label mt-2 text-[12.5px] md:text-[13.5px]">
               <span className="opacity-50">{t.work.role} — </span>
               {project.role}
             </p>

@@ -118,6 +118,15 @@ export default function ProjectVisual({ id, sectors }: { id: ProjectId; sectors?
   if (id === 'idsc-app')
     return <img src={idscCover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
   if (id === 'easyprep')
-    return <img src={easyprepCover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+    /* Expand the Inventor mockup so it fills the card frame edge to edge,
+       cropping the pale/teal margins baked into the cover (2026-12-27). */
+    return (
+      <img
+        src={easyprepCover}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 h-full w-full scale-[1.22] object-cover object-[50%_42%]"
+      />
+    )
   return <VltVisual />
 }
