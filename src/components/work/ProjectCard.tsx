@@ -3,7 +3,6 @@ import { useLang } from '@/i18n/useLang'
 import type { ProjectId } from '@/content/types'
 import { cn } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
-import ArrowSwap from '@/components/ui/ArrowSwap'
 import PlaceholderTag from '@/components/ui/PlaceholderTag'
 import Reveal from '@/components/ui/Reveal'
 import ProjectVisual from './ProjectVisual'
@@ -86,10 +85,6 @@ export default function ProjectCard({
                 ))}
               </ul>
 
-              <span className="mono-label mt-5 inline-flex items-center gap-3 border-b border-white/40 pb-1.5 font-medium text-white">
-                {t.work.viewCase}
-                <ArrowSwap />
-              </span>
             </div>
           </div>
         </div>
