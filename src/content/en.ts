@@ -32,6 +32,17 @@ const en: Content = {
         "Hi, I'm Ashrqat Maher — I turn complex ideas into scalable digital products through design systems, design-to-code, and Arabic RTL.",
       cta: 'See my works',
     },
+    characterDraft: {
+      eyebrow: "Say hi, I'm Ashrqat",
+      headlineLines: ['Digital', 'Experiences.'],
+      intro:
+        "I'm Ashrqat Maher — a UI/UX Designer, Product Builder & Design Engineer crafting design systems and bilingual Arabic/English products.",
+      cta: 'See my works',
+      characterAlt:
+        '3D character of Ashrqat Maher smiling and waving, wearing a white hijab, clear glasses and cream headphones',
+      miniCharacterAlt:
+        'Mini 3D character of Ashrqat Maher winking with both hands raised, wearing a pastel pink hijab, glasses, a cream sweater and a small pink bag',
+    },
   },
   intro: {
     label: 'Introduction',

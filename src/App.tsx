@@ -6,6 +6,7 @@ import { startSmoothScroll } from '@/lib/scroll'
 import Nav from '@/components/nav/Nav'
 import Hero from '@/components/hero/Hero'
 import HeroPortraitDraft from '@/components/hero/HeroPortraitDraft'
+import HeroCharacterDraft from '@/components/hero/HeroCharacterDraft'
 import Intro from '@/components/sections/Intro'
 import Services from '@/components/sections/Services'
 import Work from '@/components/sections/Work'
@@ -21,10 +22,13 @@ import LanguageCurtain from '@/components/LanguageCurtain'
 
 function Site() {
   const caseStudy = useCaseRoute()
-  // Draft hero variant, visible only with ?draft=hero-portrait.
-  const portraitDraftHero =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('draft') === 'hero-portrait'
+  // Draft hero variants, visible only behind their ?draft= flags.
+  const draftHero =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('draft')
+      : null
+  const portraitDraftHero = draftHero === 'hero-portrait'
+  const characterDraftHero = draftHero === 'hero-character' || draftHero === 'hero-mini'
 
   useEffect(() => startSmoothScroll(), [])
 
@@ -32,8 +36,14 @@ function Site() {
     <>
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
-        {portraitDraftHero ? <HeroPortraitDraft /> : <Hero />}
-        <Intro flatTop={portraitDraftHero} />
+        {characterDraftHero ? (
+          <HeroCharacterDraft variant={draftHero === 'hero-mini' ? 'mini' : 'character'} />
+        ) : portraitDraftHero ? (
+          <HeroPortraitDraft />
+        ) : (
+          <Hero />
+        )}
+        <Intro flatTop={portraitDraftHero || characterDraftHero} />
         <Achievements />
         <WorkedWith />
         <Work onOpen={caseStudy.open} />

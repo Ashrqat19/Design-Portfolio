@@ -1,0 +1,313 @@
+import { useRef, type MouseEvent, type PointerEvent } from 'react'
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react'
+import { useLang } from '@/i18n/useLang'
+import { scrollToTarget } from '@/lib/scroll'
+import { EASE_EXPO } from '@/lib/gsap'
+import Arrow from '@/components/ui/Arrow'
+import characterCenter from '@/assets/character-center.webp'
+import characterLeft from '@/assets/character-left.webp'
+import characterRight from '@/assets/character-right.webp'
+import characterMini from '@/assets/character-mini.webp'
+
+/**
+ * Draft heroes behind ?draft=hero-character and ?draft=hero-mini — two
+ * character-centred variants for Ashrqat to compare, inspired by the Fuzz
+ * reference and in her identity: solid electric (#4F10FD, no gradient or
+ * glow), giant two-line headline at the bottom-start, short intro + lime
+ * CTA at the bottom-end. The live hero and the hero-portrait draft are
+ * untouched.
+ *
+ * Variant "character": her big 3D character centre stage, cropped at the
+ * torso by the bottom edge; on fine pointers her gaze follows the cursor
+ * via crossfades between the look-left / centre / look-right renders.
+ * Variant "mini": her mini pink character standing full-body, with a
+ * bounce entrance, a gentle continuous float, and a playful lean toward
+ * the cursor. Both: headline letters blur-to-sharp (Arabic as whole
+ * lines, never split), scroll zoom as the Intro slides over, and
+ * everything stills under prefers-reduced-motion.
+ */
+export default function HeroCharacterDraft({
+  variant = 'character',
+}: {
+  variant?: 'character' | 'mini'
+}) {
+  const isMini = variant === 'mini'
+  const { t, lang } = useLang()
+  const reduced = useReducedMotion() ?? false
+  const draft = t.hero.characterDraft
+  const isArabic = lang === 'ar'
+
+  const sectionRef = useRef<HTMLElement>(null)
+
+  // Cursor attraction: normalised pointer position, heavily sprung so she
+  // leans after the cursor instead of snapping to it. Physical direction
+  // (not logical), so the lean stays correct in RTL too.
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const driftX = useSpring(pointerX, { stiffness: 36, damping: 16, mass: 0.9 })
+  const driftY = useSpring(pointerY, { stiffness: 36, damping: 16, mass: 0.9 })
+  const lookLeftOpacity = useTransform(driftX, [-1, -0.18, 0.18, 1], [1, 0, 0, 0])
+  const lookRightOpacity = useTransform(driftX, [-1, -0.18, 0.18, 1], [0, 0, 0, 1])
+  const characterMouseX = useTransform(driftX, (v) => v * (isMini ? 24 : 12))
+  const characterMouseY = useTransform(driftY, (v) => v * (isMini ? 12 : 7))
+  const characterTilt = useTransform(driftX, (v) => v * (isMini ? 4 : 1.6))
+
+  // Scroll: she zooms gently toward the viewer while the Intro slides
+  // over the sticky stage and the side copy fades back.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const characterScrollScale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 1.13])
+  const characterScrollY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 36])
+  const sideScrollY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -44])
+  const sideOpacity = useTransform(scrollYProgress, [0, 0.75], [1, reduced ? 1 : 0.2])
+
+  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (reduced || e.pointerType !== 'mouse') return
+    pointerX.set((e.clientX / window.innerWidth) * 2 - 1)
+    pointerY.set((e.clientY / window.innerHeight) * 2 - 1)
+  }
+  const onPointerLeave = () => {
+    pointerX.set(0)
+    pointerY.set(0)
+  }
+
+  const goToWork = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    scrollToTarget('#work')
+  }
+
+  const rise = (delay: number) => ({
+    initial: reduced ? false : { y: 28, opacity: 0 },
+    animate: { y: 0, opacity: 1 },
+    transition: { duration: 1.1, ease: EASE_EXPO, delay },
+  })
+
+  const character = (
+    <motion.div
+      style={
+        reduced
+          ? undefined
+          : { x: characterMouseX, y: characterMouseY, rotate: characterTilt }
+      }
+      className={`relative w-full ${isMini ? 'aspect-[668/900]' : 'aspect-square'}`}
+    >
+      {isMini ? (
+        /* Mini: bounce entrance, then a continuous gentle float. */
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 110, scale: 0.94 }}
+          animate={
+            reduced
+              ? { opacity: 1, y: 0, scale: 1 }
+              : { opacity: 1, y: [110, 0, -30, 0], scale: [0.94, 1, 1.015, 1] }
+          }
+          transition={
+            reduced
+              ? { duration: 0 }
+              : { duration: 1.35, ease: EASE_EXPO, delay: 0.1, times: [0, 0.55, 0.78, 1] }
+          }
+          className="absolute inset-0"
+        >
+          <motion.div
+            animate={reduced ? undefined : { y: [0, -13, 0] }}
+            transition={
+              reduced
+                ? undefined
+                : { duration: 3.8, ease: 'easeInOut', repeat: Infinity, delay: 1.6 }
+            }
+            className="absolute inset-0"
+          >
+            <img
+              src={characterMini}
+              alt={draft.miniCharacterAlt}
+              width={668}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+          </motion.div>
+        </motion.div>
+      ) : (
+        /* Big character: rise/scale entrance, gaze crossfades with cursor. */
+        <motion.div
+          initial={reduced ? false : { opacity: 0, scale: 0.95, y: 72 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1.5, ease: EASE_EXPO, delay: 0.1 }}
+          className="absolute inset-0"
+        >
+          <img
+            src={characterCenter}
+            alt={draft.characterAlt}
+            width={1000}
+            height={1000}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-contain"
+          />
+          <motion.img
+            src={characterLeft}
+            alt=""
+            aria-hidden="true"
+            width={1000}
+            height={1000}
+            decoding="async"
+            style={reduced ? { opacity: 0 } : { opacity: lookLeftOpacity }}
+            className="absolute inset-0 h-full w-full object-contain"
+          />
+          <motion.img
+            src={characterRight}
+            alt=""
+            aria-hidden="true"
+            width={1000}
+            height={1000}
+            decoding="async"
+            style={reduced ? { opacity: 0 } : { opacity: lookRightOpacity }}
+            className="absolute inset-0 h-full w-full object-contain"
+          />
+        </motion.div>
+      )}
+    </motion.div>
+  )
+  return (
+    <section
+      id="top"
+      ref={sectionRef}
+      data-theme="dark"
+      aria-labelledby="hero-title"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      // The Intro section pulls itself up by 100svh to slide over the hero,
+      // so this wrapper carries that extra viewport of scroll room (sticky
+      // stage on desktop, compensating padding on mobile) like the live hero.
+      className="relative isolate bg-electric pb-[100svh] text-white lg:h-[200svh] lg:min-h-[1280px] lg:pb-0"
+    >
+      <div className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 md:px-14 lg:sticky lg:top-0 lg:h-[100svh] lg:min-h-[640px] lg:px-20">
+        <div className="h-[84px] shrink-0 md:h-[104px]" />
+
+        {/* Mobile: character on top, copy stacked below — no overlap. */}
+        <div className={`relative z-10 mx-auto lg:hidden ${
+          isMini ? 'w-[min(64vw,36svh,320px)]' : 'w-[min(78vw,44svh,360px)]'
+        }`}>
+          {character}
+        </div>
+
+        {/* Desktop: character centre stage (big cropped at torso / mini full-body). */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scale: characterScrollScale, y: characterScrollY }}
+          className={`pointer-events-none absolute left-1/2 z-10 hidden -translate-x-1/2 origin-bottom lg:block ${
+          isMini
+            ? 'bottom-[5svh] w-[min(31vw,52svh,520px)]'
+            : 'bottom-0 w-[min(39vw,80svh,720px)]'
+        }`}
+        >
+          {character}
+        </motion.div>
+
+        <div className="relative z-20 mt-auto grid gap-7 pb-9 pt-6 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pb-11 lg:pt-0">
+          {/* Bottom-start: eyebrow + giant headline, in front of her. */}
+          <motion.div
+            style={{ y: sideScrollY, opacity: sideOpacity }}
+            className="lg:col-span-7"
+          >
+            <motion.p
+              {...rise(0.3)}
+              className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 rtl:tracking-normal"
+            >
+              <span
+                aria-hidden="true"
+                className="size-2 shrink-0 animate-pulse-dot rounded-full bg-lime"
+              />
+              {draft.eyebrow}
+            </motion.p>
+            <h1 id="hero-title" className="sr-only">
+              {t.hero.srTitle}
+            </h1>
+            <p
+              aria-hidden="true"
+              className="mt-4 text-[clamp(2.9rem,11.5vw,4.2rem)] font-[800] uppercase leading-[0.9] tracking-[-0.02em] lg:text-[clamp(3.8rem,5.9vw,6.9rem)] rtl:leading-[1.18] rtl:tracking-normal"
+            >
+              {draft.headlineLines.map((line, lineIndex) => (
+                <span key={line} className="block">
+                  {isArabic ? (
+                    // Connected Arabic script enters as one block, never split.
+                    <motion.span
+                      initial={reduced ? false : { y: '0.4em', opacity: 0, filter: 'blur(10px)' }}
+                      animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                      transition={{
+                        duration: 1.15,
+                        ease: EASE_EXPO,
+                        delay: 0.42 + lineIndex * 0.14,
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  ) : (
+                    line.split('').map((letter, i) => (
+                      <motion.span
+                        key={`${letter}-${i}`}
+                        initial={
+                          reduced ? false : { y: '0.32em', opacity: 0, filter: 'blur(12px)' }
+                        }
+                        animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                        transition={{
+                          duration: 1.05,
+                          ease: EASE_EXPO,
+                          delay: 0.42 + lineIndex * 0.16 + i * 0.035,
+                        }}
+                        className="inline-block will-change-transform"
+                      >
+                        {letter === ' ' ? ' ' : letter}
+                      </motion.span>
+                    ))
+                  )}
+                </span>
+              ))}
+            </p>
+          </motion.div>
+
+          {/* Bottom-end: short intro + CTA. */}
+          <motion.div
+            style={{ y: sideScrollY, opacity: sideOpacity }}
+            className="lg:col-span-4 lg:col-start-9"
+          >
+            <motion.div {...rise(0.6)}>
+              <p className="max-w-[38ch] text-[15px] leading-[1.65] text-white/85 lg:text-[16px]">
+                {draft.intro}
+              </p>
+              <a
+                href="#work"
+                onClick={goToWork}
+                className="group relative isolate mt-6 inline-flex items-center gap-3 overflow-hidden rounded-full bg-lime py-2 pe-7 ps-6 text-[12.5px] font-bold uppercase tracking-[0.08em] text-ink rtl:tracking-normal"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 translate-y-[102%] rounded-full bg-ink transition-transform duration-[650ms] ease-expo group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+                />
+                <span className="relative transition-colors duration-500 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none">
+                  {draft.cta}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="relative text-[15px] transition-[color,scale] duration-500 group-hover:scale-110 group-hover:text-lime group-focus-visible:scale-110 group-focus-visible:text-lime motion-reduce:transition-none"
+                >
+                  <Arrow direction="up-right" />
+                </span>
+              </a>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}

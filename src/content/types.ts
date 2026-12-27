@@ -62,6 +62,15 @@ export interface Content {
       intro: string
       cta: string
     }
+    /** Copy for the ?draft=hero-character hero variant only. */
+    characterDraft: {
+      eyebrow: string
+      headlineLines: string[]
+      intro: string
+      cta: string
+      characterAlt: string
+      miniCharacterAlt: string
+    }
   }
   intro: {
     label: string
