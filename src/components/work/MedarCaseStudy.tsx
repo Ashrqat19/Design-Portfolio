@@ -865,12 +865,12 @@ export default function MedarCaseStudy({
           <p className="mt-4 max-w-[52ch] text-[clamp(1rem,1.25vw,1.125rem)] font-medium leading-[1.55] text-ink/55 rtl:leading-[1.9]">
             {c.respIntro}
           </p>
-          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:-mx-14 md:px-14 lg:-mx-20 lg:px-20 [&::-webkit-scrollbar]:hidden">
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.responsibilities.map(([title, text], i) => (
               <li
                 key={title}
                 tabIndex={0}
-                className="group relative flex min-h-[440px] w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] bg-[#f3ead9] p-7 outline-none transition-transform duration-500 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-[300px] lg:min-h-[500px] lg:w-[320px]"
+                className="group relative flex min-h-[340px] flex-col overflow-hidden rounded-[20px] bg-[#f3ead9] p-7 outline-none transition-transform duration-500 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[380px]"
               >
                 <span
                   aria-hidden="true"
@@ -880,19 +880,21 @@ export default function MedarCaseStudy({
                   aria-hidden="true"
                   className="absolute -bottom-16 -end-16 size-48 rounded-full bg-lime/35 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 motion-reduce:transition-none"
                 />
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="relative size-8 text-ink transition-colors duration-500 group-hover:text-lime group-focus-visible:text-lime group-active:text-lime motion-reduce:transition-none"
-                >
-                  <path d={RESP_ICONS[i]} />
-                </svg>
-                <div className="relative mt-auto pt-32">
+                <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-7 text-electric"
+                  >
+                    <path d={RESP_ICONS[i]} />
+                  </svg>
+                </span>
+                <div className="relative mt-auto pt-20">
                   <p
                     dir="ltr"
                     className="mono-label text-start font-medium text-ink/50 transition-colors duration-500 group-hover:text-white/70 group-focus-visible:text-white/70 group-active:text-white/70 motion-reduce:transition-none"
