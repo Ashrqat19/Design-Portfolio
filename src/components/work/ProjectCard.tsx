@@ -9,6 +9,7 @@ import Reveal from '@/components/ui/Reveal'
 import ProjectVisual from './ProjectVisual'
 import { PROJECT_LAYOUT } from './projectLayout'
 import { isComingSoon, isReviewFlag } from '@/content/projects'
+import { gsap } from '@/lib/gsap'
 
 export default function ProjectCard({
   id,
@@ -38,29 +39,45 @@ export default function ProjectCard({
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const frameRef = useRef<HTMLDivElement>(null)
   const badgeRef = useRef<HTMLSpanElement>(null)
-  const targetRef = useRef({ x: 0, y: 0 })
-  const currentRef = useRef({ x: 0, y: 0 })
-  const rafRef = useRef(0)
+  const badgeInnerRef = useRef<HTMLSpanElement>(null)
+  const quickXRef = useRef<ReturnType<typeof gsap.quickTo> | null>(null)
+  const quickYRef = useRef<ReturnType<typeof gsap.quickTo> | null>(null)
   const [badgeOn, setBadgeOn] = useState(false)
   const [focused, setFocused] = useState(false)
 
-  const placeBadge = (x: number, y: number) => {
-    if (badgeRef.current) {
-      badgeRef.current.style.transform = `translate3d(${x - 48}px, ${y - 48}px, 0)`
+  // Movement + typography matched to Ashrqat's original site hover
+  // (creativeportfolioredesign.vercel.app, inspected read-only
+  // 2026-12-29): GSAP quickTo x/y, duration 0.5, power3.out; enter
+  // snaps to pointer then scale 0->1 / opacity, 0.5s expo.out; leave
+  // scale 0 / opacity 0, 0.4s expo.out. Badge 96px purple circle,
+  // mono-label 12px medium uppercase, letter-spacing 0.12em, no shadow.
+  const ensureQuickTo = () => {
+    const badge = badgeRef.current
+    if (!badge) return false
+    if (!quickXRef.current) {
+      quickXRef.current = gsap.quickTo(badge, 'x', { duration: 0.5, ease: 'power3.out' })
+      quickYRef.current = gsap.quickTo(badge, 'y', { duration: 0.5, ease: 'power3.out' })
     }
+    return true
+  }
+  const showBadge = (x: number, y: number, snap: boolean) => {
+    const badge = badgeRef.current
+    const inner = badgeInnerRef.current
+    if (!badge || !inner) return
+    if (snap || reducedMotion) gsap.set(badge, { x, y })
+    else if (ensureQuickTo()) { quickXRef.current?.(x); quickYRef.current?.(y) }
+    if (reducedMotion) gsap.set(inner, { scale: 1, opacity: 1 })
+    else gsap.to(inner, { scale: 1, opacity: 1, duration: 0.5, ease: 'expo.out', overwrite: 'auto' })
+  }
+  const hideBadge = () => {
+    const inner = badgeInnerRef.current
+    if (!inner) return
+    if (reducedMotion) gsap.set(inner, { scale: 0, opacity: 0 })
+    else gsap.to(inner, { scale: 0, opacity: 0, duration: 0.4, ease: 'expo.out', overwrite: 'auto' })
   }
   const centreBadge = () => {
     const frame = frameRef.current
-    if (frame) placeBadge(frame.clientWidth / 2, frame.clientHeight / 2)
-  }
-  const stopFollow = () => cancelAnimationFrame(rafRef.current)
-  const follow = () => {
-    const cur = currentRef.current
-    const tgt = targetRef.current
-    cur.x += (tgt.x - cur.x) * 0.18
-    cur.y += (tgt.y - cur.y) * 0.18
-    placeBadge(cur.x, cur.y)
-    rafRef.current = requestAnimationFrame(follow)
+    if (frame) showBadge(frame.clientWidth / 2, frame.clientHeight / 2, true)
   }
   const finePointer = () =>
     typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -69,30 +86,27 @@ export default function ProjectCard({
       if (!finePointer()) return
       const rect = frameRef.current?.getBoundingClientRect()
       if (!rect) return
-      if (reducedMotion) {
-        centreBadge()
-      } else {
-        targetRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
-        currentRef.current = { ...targetRef.current }
-        placeBadge(currentRef.current.x, currentRef.current.y)
-        stopFollow()
-        rafRef.current = requestAnimationFrame(follow)
-      }
+      if (reducedMotion) centreBadge()
+      else showBadge(e.clientX - rect.left, e.clientY - rect.top, true)
       setBadgeOn(true)
     },
     onMouseMove: (e: React.MouseEvent) => {
       if (!finePointer() || reducedMotion) return
       const rect = frameRef.current?.getBoundingClientRect()
-      if (rect) targetRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+      if (rect) showBadge(e.clientX - rect.left, e.clientY - rect.top, false)
     },
     onMouseLeave: () => {
       setBadgeOn(false)
-      stopFollow()
+      hideBadge()
     },
   }
-  useEffect(() => stopFollow, [])
+  useEffect(() => () => {
+    if (badgeRef.current) gsap.killTweensOf(badgeRef.current)
+    if (badgeInnerRef.current) gsap.killTweensOf(badgeInnerRef.current)
+  }, [])
   useEffect(() => {
     if (focused && !badgeOn) centreBadge()
+    if (!focused && !badgeOn) hideBadge()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focused, badgeOn])
 
@@ -164,16 +178,16 @@ export default function ProjectCard({
           <span
             ref={badgeRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 z-30 hidden [@media(hover:hover)_and_(pointer:fine)]:block"
+            className="pointer-events-none absolute left-0 top-0 z-30 -ml-12 -mt-12 hidden [@media(hover:hover)_and_(pointer:fine)]:block"
           >
             <span
+              ref={badgeInnerRef}
               className={cn(
-                'grid size-24 place-items-center rounded-full text-center text-white shadow-[0_16px_40px_rgb(79_16_253/0.45)] transition-[transform,opacity] duration-300 ease-expo',
+                'mono-label grid size-24 place-items-center rounded-full text-center text-[12px] font-medium text-white opacity-0 scale-0',
                 comingSoon ? 'bg-[#2a0a8f]' : 'bg-electric',
-                badgeOn || focused ? 'scale-100 opacity-100' : 'scale-50 opacity-0',
               )}
             >
-              <span className="px-2 text-[13px] font-extrabold uppercase leading-[1.25] tracking-[0.1em] rtl:tracking-normal">
+              <span className="px-2 rtl:tracking-normal">
                 {comingSoon ? t.work.comingSoon : lang === 'ar' ? 'عرض' : 'View'}
               </span>
             </span>
