@@ -65,7 +65,7 @@ export default function ProjectCard({
           )}
 
           {comingSoon && (
-            <span className="mono-label absolute start-4 top-4 z-20 rounded-full bg-lime px-3.5 py-2 font-medium text-ink md:start-5 md:top-5">
+            <span className="mono-label absolute start-4 top-4 z-20 rounded-full bg-lime px-3.5 py-2 font-medium text-ink transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0 md:start-5 md:top-5">
               {t.work.comingSoon}
             </span>
           )}
@@ -103,6 +103,15 @@ export default function ProjectCard({
                 ))}
               </ul>
 
+              <span
+                className={cn(
+                  'mt-5 inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[13px] font-extrabold uppercase tracking-[0.08em] rtl:tracking-normal',
+                  comingSoon ? 'bg-white/15 text-white/80 ring-1 ring-white/30' : 'bg-lime text-ink',
+                )}
+              >
+                {comingSoon ? t.work.comingSoon : t.work.viewCase}
+                {!comingSoon && <Arrow direction="up-right" className="text-[15px]" />}
+              </span>
             </div>
           </div>
         </div>
