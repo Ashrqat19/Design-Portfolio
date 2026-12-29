@@ -1219,9 +1219,9 @@ export const IDSC_CONTENT = {
     heroHeadline: 'Economic data, made readable.',
     heroLead:
       "A mobile application designed for Egypt's Information and Decision Support Center (IDSC), transforming complex economic data, reports, indicators, and multimedia content into an accessible and intuitive mobile experience.",
-    heroStatus: 'UI/UX — Mobile App · 2026',
+    heroStatus: 'Sole UI/UX Designer — Mobile App · 2026',
     meta: [
-      ['Role', 'UI/UX — Mobile App'],
+      ['Role', 'Sole UI/UX Designer — Mobile App'],
       ['Year', '2026'],
       ['Sector', 'Government · Economy'],
       ['Audience', 'Policymakers · Researchers · Decision-makers'],
@@ -1235,9 +1235,9 @@ export const IDSC_CONTENT = {
     overviewBody1:
       'The app brings that material into one mobile experience: economic indicators with their movement over time, sector entry points, news, and reports and publications.',
     overviewBody2:
-      'Arabic RTL throughout, designed so dense economic content stays scannable on a phone — charts, percentages, and headlines each readable at a glance.',
+      'Arabic RTL throughout, designed so dense economic content stays scannable on a phone — charts, percentages, and headlines each readable at a glance. I designed the IDSC App end to end as the sole UI/UX designer, turning dense economic data — sectors, capital markets, commodities, prices, indicators, and the state budget — into a clear Arabic RTL mobile experience for decision-makers and researchers.',
     responsibilities: [
-      'Mobile app UI/UX design',
+      'End-to-end UI/UX design — sole designer',
       'Arabic RTL interface design',
       'Economic indicators presentation',
       'News and reports experience',
@@ -1361,7 +1361,7 @@ export const IDSC_CONTENT = {
     ],
     workflowEyebrow: '06 · Workflow',
     workflowTitle: ['Designed in Figma,', 'for Arabic first.'],
-    workflowIntro: 'Interface design in Figma, with the Arabic RTL experience as the primary canvas — not a translation of an English layout.',
+    workflowIntro: 'Structuring the information architecture around how economic data is scanned — from sectors down to individual indicators — then designing each screen in Arabic RTL with consistent patterns for charts, lists, and detail views. Interface design in Figma, with the Arabic RTL experience as the primary canvas — not a translation of an English layout.',
     workflowItems: [
       ['Figma', 'Interface design and presentation.'],
       ['Arabic RTL', 'Layout, typography, and charts designed right-to-left.'],
@@ -1388,9 +1388,9 @@ export const IDSC_CONTENT = {
     heroHeadline: 'بيانات اقتصادية، سهلة القراءة.',
     heroLead:
       'تطبيق موبايل مصمم لمركز المعلومات ودعم اتخاذ القرار (IDSC) في مصر، بيحوّل البيانات والتقارير والمؤشرات الاقتصادية المعقدة والمحتوى متعدد الوسائط لتجربة موبايل سهلة وبديهية.',
-    heroStatus: 'UI/UX — تطبيق موبايل · 2026',
+    heroStatus: 'UI/UX designer وحيدة — تطبيق موبايل · 2026',
     meta: [
-      ['الدور', 'UI/UX — تطبيق موبايل'],
+      ['الدور', 'UI/UX designer وحيدة — تطبيق موبايل'],
       ['السنة', '2026'],
       ['القطاع', 'حكومي · اقتصاد'],
       ['الجمهور', 'صناع سياسات · باحثون · صناع قرار'],
@@ -1404,9 +1404,9 @@ export const IDSC_CONTENT = {
     overviewBody1:
       'التطبيق بيجمع المادة دي في تجربة موبايل واحدة: مؤشرات اقتصادية بحركتها عبر الزمن، ومداخل للقطاعات، وأخبار، وتقارير وإصدارات.',
     overviewBody2:
-      'عربي RTL بالكامل، مصمم بحيث المحتوى الاقتصادي الكثيف يفضل سهل المسح على الموبايل — الرسوم والنسب والعناوين كلها تتقري من نظرة واحدة.',
+      'عربي RTL بالكامل، مصمم بحيث المحتوى الاقتصادي الكثيف يفضل سهل المسح على الموبايل — الرسوم والنسب والعناوين كلها تتقري من نظرة واحدة. صممت تطبيق IDSC من البداية للنهاية كـ UI/UX designer وحيدة، وحولت بيانات اقتصادية كثيفة — قطاعات وأسواق مال وسلع وأسعار ومؤشرات وموازنة الدولة — لتجربة موبايل عربية RTL واضحة لصناع القرار والباحثين.',
     responsibilities: [
-      'تصميم UI/UX لتطبيق موبايل',
+      'تصميم UI/UX من البداية للنهاية — المصممة الوحيدة',
       'تصميم واجهة عربية RTL',
       'عرض المؤشرات الاقتصادية',
       'تجربة الأخبار والتقارير',
@@ -1530,7 +1530,7 @@ export const IDSC_CONTENT = {
     ],
     workflowEyebrow: '06 · سير العمل',
     workflowTitle: ['مصمم في Figma،', 'للعربية أولًا.'],
-    workflowIntro: 'تصميم الواجهة في Figma، والتجربة العربية RTL هي اللوحة الأساسية — مش ترجمة لتخطيط إنجليزي.',
+    workflowIntro: 'ترتيب الـ information architecture على طريقة تصفح البيانات الاقتصادية — من القطاعات لحد المؤشر الواحد — وبعدين تصميم كل شاشة بالعربي RTL بأنماط ثابتة للرسوم والقوائم وصفحات التفاصيل. تصميم الواجهة في Figma، والتجربة العربية RTL هي اللوحة الأساسية — مش ترجمة لتخطيط إنجليزي.',
     workflowItems: [
       ['Figma', 'تصميم الواجهة والعرض.'],
       ['عربي RTL', 'تخطيط وطباعة ورسوم مصممة من اليمين لليسار.'],
