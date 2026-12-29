@@ -7,6 +7,7 @@ import PlaceholderTag from '@/components/ui/PlaceholderTag'
 import Reveal from '@/components/ui/Reveal'
 import ProjectVisual from './ProjectVisual'
 import { PROJECT_LAYOUT } from './projectLayout'
+import { isComingSoon, isReviewFlag } from '@/content/projects'
 
 export default function ProjectCard({
   id,
@@ -22,16 +23,24 @@ export default function ProjectCard({
 }) {
   const { t } = useLang()
   const project = t.work.projects[id]
+  // Coming soon until closed; ?draft=review keeps the card clickable for review.
+  const comingSoon = isComingSoon(id) && !isReviewFlag()
   const layout = PROJECT_LAYOUT[id]
   // Touch devices have no hover: first tap reveals the text, second opens.
   const [touched, setTouched] = useState(false)
 
   const card = (
       <a
-        href={`/work/${id}`}
-        aria-label={`${project.name} — ${t.work.viewCase}`}
+        href={comingSoon ? undefined : `/work/${id}${isComingSoon(id) ? '?draft=review' : ''}`}
+        aria-label={comingSoon ? `${project.name} — ${t.work.comingSoon}` : `${project.name} — ${t.work.viewCase}`}
+        aria-disabled={comingSoon || undefined}
         onClick={(e) => {
           e.preventDefault()
+          if (comingSoon) {
+            // Not openable yet; a tap still reveals the caption on touch.
+            setTouched((v) => !v)
+            return
+          }
           if (window.matchMedia('(hover: none)').matches && !touched) {
             setTouched(true)
             return
@@ -39,7 +48,10 @@ export default function ProjectCard({
           onOpen(id)
         }}
         onBlur={() => setTouched(false)}
-        className="group block cursor-pointer rounded-[28px] focus-visible:outline-offset-[6px]"
+        className={cn(
+          'group block rounded-[28px] focus-visible:outline-offset-[6px]',
+          comingSoon ? 'cursor-default' : 'cursor-pointer',
+        )}
       >
         <div className={cn('relative overflow-hidden rounded-[22px] md:rounded-[28px]', layout.aspect)}>
           <div className="absolute inset-0 transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.045]">
@@ -50,6 +62,12 @@ export default function ProjectCard({
             <div className="absolute inset-x-4 top-4 z-10 md:inset-x-5 md:top-5">
               <PlaceholderTag tone={layout.tone} className="max-w-full">{t.work.placeholder}</PlaceholderTag>
             </div>
+          )}
+
+          {comingSoon && (
+            <span className="mono-label absolute start-4 top-4 z-20 rounded-full bg-lime px-3.5 py-2 font-medium text-ink md:start-5 md:top-5">
+              {t.work.comingSoon}
+            </span>
           )}
 
           {/* All caption text lives here: revealed on hover / focus / first tap. */}
@@ -107,8 +125,11 @@ export default function ProjectCard({
           <span
             aria-hidden="true"
             className={cn(
-              'relative isolate grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-ink text-[17.6px] text-white transition-[transform,box-shadow] duration-500 ease-expo group-hover:rotate-45 group-hover:scale-110 group-hover:shadow-[0_12px_32px_rgb(79_16_253/0.5)] group-focus-visible:rotate-45 group-focus-visible:scale-110 group-focus-visible:shadow-[0_12px_32px_rgb(79_16_253/0.5)] md:size-14 md:text-[19px] rtl:group-hover:-rotate-45 rtl:group-focus-visible:-rotate-45',
-              touched && 'rotate-45 scale-110 shadow-[0_12px_32px_rgb(79_16_253/0.5)] rtl:-rotate-45',
+              'relative isolate grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-ink text-[17.6px] text-white transition-[transform,box-shadow] duration-500 ease-expo md:size-14 md:text-[19px]',
+              !comingSoon &&
+                'group-hover:rotate-45 group-hover:scale-110 group-hover:shadow-[0_12px_32px_rgb(79_16_253/0.5)] group-focus-visible:rotate-45 group-focus-visible:scale-110 group-focus-visible:shadow-[0_12px_32px_rgb(79_16_253/0.5)] rtl:group-hover:-rotate-45 rtl:group-focus-visible:-rotate-45',
+              comingSoon && 'opacity-35',
+              touched && !comingSoon && 'rotate-45 scale-110 shadow-[0_12px_32px_rgb(79_16_253/0.5)] rtl:-rotate-45',
             )}
           >
             {[

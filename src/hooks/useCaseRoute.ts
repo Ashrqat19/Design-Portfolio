@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ProjectId } from '@/content/types'
-import { isProjectId } from '@/content/projects'
+import { isComingSoon, isProjectId, isReviewFlag } from '@/content/projects'
 import en from '@/content/en'
 
 const SITE = 'https://ashrqatmaher.vercel.app'
@@ -31,7 +31,10 @@ function applySeo(id: ProjectId | null) {
   const project = id ? en.work.projects[id] : null
   const meta = project
     ? {
-        title: `${project.name} — ${project.category} | Ashrqat Maher`,
+        title:
+          id && isComingSoon(id) && !isReviewFlag()
+            ? `${project.name} — Coming soon | Ashrqat Maher`
+            : `${project.name} — ${project.category} | Ashrqat Maher`,
         description: project.description,
         url: `${SITE}/work/${id}`,
       }
@@ -85,7 +88,8 @@ export default function useCaseRoute() {
   }, [id])
 
   const open = useCallback((next: ProjectId) => {
-    const url = `/work/${next}`
+    // Coming-soon pages open in full only behind the ?draft=review flag.
+    const url = `/work/${next}${isComingSoon(next) && isReviewFlag() ? '?draft=review' : ''}`
     if (parsePath()) window.history.replaceState({ caseStudy: true }, '', url)
     else window.history.pushState({ caseStudy: true }, '', url)
     setId(next)

@@ -126,6 +126,8 @@ const en: Content = {
     headline: ['Selected', 'work.'],
     sub: 'A selection of ideas turned into experiences.',
     viewCase: 'View case study',
+    comingSoon: 'Coming soon',
+    comingSoonNote: 'This case study is still being finished — it will open here once it is ready to show.',
     view: 'View',
     placeholder: 'Placeholder — add project imagery',
     role: 'Role',

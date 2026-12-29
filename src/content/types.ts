@@ -92,6 +92,8 @@ export interface Content {
     headline: string[]
     sub: string
     viewCase: string
+    comingSoon: string
+    comingSoonNote: string
     view: string
     placeholder: string
     role: string
