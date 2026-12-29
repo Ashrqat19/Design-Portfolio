@@ -1012,7 +1012,7 @@ const V2 = {
       ['medar-v2-thinking', 'Thinking'],
       ['medar-v2-challenge', 'Challenge'],
       ['medar-v2-decision', 'Decision'],
-      ['medar-v2-solution', 'Screens'],
+      ['medar-v2-solution', 'Solution'],
       ['medar-v2-system', 'System'],
       ['medar-v2-process', 'Process'],
       ['medar-v2-outcome', 'Outcome'],
@@ -1026,7 +1026,7 @@ const V2 = {
       ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: understanding business requirements, mapping industry workflows, defining the product architecture, structuring modules, and identifying what is shared versus what must stay unique.'],
       ['The challenge', ['Consistency', 'vs. flexibility.'], 'How can one ERP foundation support six different industries without forcing them into identical experiences?'],
       ['The design decision', ['One foundation.', 'Different experiences.'], 'A unified foundation and reusable interface patterns underneath; industry-specific modules, distinct sector identities, and consistent interaction patterns on top.'],
-      ['Screen variety', ['Not just', 'dashboards.'], 'Five screen types carry the daily work.'],
+      ['The solution', ['A unified', 'ERP ecosystem.'], 'Real MEDAR screens.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable interface patterns — navigation, tables, forms, states, RTL rules — and one master brand adapted per sector, keep six industries coherent without forcing them to look identical.'],
       ['The process', ['From concept', 'to product.'], 'Six steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
       ['Outcome', ['From an idea', 'to a live product.'], 'Delivered a live MVP with a scalable product foundation designed to support multiple industries and future product expansion — ready for validation and market adoption stages, with no claim of actual users yet.'],
@@ -1054,7 +1054,7 @@ const V2 = {
       ['medar-v2-thinking', 'التفكير'],
       ['medar-v2-challenge', 'التحدي'],
       ['medar-v2-decision', 'القرار'],
-      ['medar-v2-solution', 'الشاشات'],
+      ['medar-v2-solution', 'الحل'],
       ['medar-v2-system', 'النظام'],
       ['medar-v2-process', 'العملية'],
       ['medar-v2-outcome', 'النتيجة'],
@@ -1068,7 +1068,7 @@ const V2 = {
       ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: فهم متطلبات الأعمال، ورسم workflows كل قطاع، وتحديد معمارية المنتج، وهيكلة الـ modules، وتمييز المشترك مما يجب أن يبقى خاصًا.'],
       ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'إزاي أساس ERP واحد يدعم ستة قطاعات مختلفة من غير ما يفرض عليها تجارب متطابقة؟'],
       ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أساس موحد وأنماط واجهة قابلة لإعادة الاستخدام في الأسفل؛ وmodules خاصة بكل قطاع وهويات قطاعية مميزة وأنماط تفاعل متسقة في الأعلى.'],
-      ['تنوع الشاشات', ['ليست مجرد', 'dashboards.'], 'خمسة أنواع شاشات تحمل العمل اليومي.'],
+      ['الحل', ['منظومة ERP', 'موحدة.'], 'شاشات MEDAR حقيقية.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط واجهة قابلة لإعادة الاستخدام — تنقل وجداول ونماذج وحالات وقواعد RTL — وmaster brand واحد مكيَّف لكل قطاع، يبقيان ستة قطاعات متماسكة دون فرض تطابقها.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'ست خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
       ['النتيجة', ['من فكرة', 'إلى منتج حي.'], 'تم تسليم live MVP بأساس منتج قابل للتوسع مصمم لدعم قطاعات متعددة وتوسع مستقبلي — جاهز لمراحل الـ validation والـ market adoption، دون ادعاء مستخدمين فعليين بعد.'],
@@ -1230,55 +1230,56 @@ function ArchitectureDiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof 
   )
 }
 
-/* Screen variety accordion restored into medar-v2 Solution
-   (2026-12-29, Ashrqat: «رجع السكشن دا») — same live accordion,
-   all five titles visible, short copy. */
-function ScreenVariety({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar'] }) {
+/* Solution as Screen-Variety-style accordion (2026-12-29, Ashrqat:
+   layout in place of Solution, with current Solution titles/data,
+   less text) — all titles visible, image beside, auto-advance. */
+function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar'] }) {
+  const images = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
   const [open, setOpen] = useState(0)
-  const auto = useAutoAdvance(open, c.variety.length, () => false, setOpen)
+  const auto = useAutoAdvance(open, v.exp.length, () => false, setOpen)
   return (
-    <div className="mt-12">
-      <CaseReveal delay={0.1} y={32}>
-        <div ref={auto.ref} {...auto.pauseProps} className="mt-10 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          <div>
-            {c.variety.map((item, i) => {
-              const isOpen = i === open
-              return (
-                <div key={item.title} className={cn('relative border-t border-ink/15', i === c.variety.length - 1 && 'border-b')}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => auto.select(i)} className="flex w-full items-center gap-4 py-3.5 text-start">
-                    <span dir="ltr" className={cn('flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium', isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60')}>{pad(i + 1)}</span>
-                    <span className={cn('text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em]', isOpen ? 'text-ink' : 'text-ink/55')}>{item.title}</span>
-                  </button>
-                  <div className="grid transition-[grid-template-rows] duration-500 ease-expo" style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}>
-                    <div className="overflow-hidden">
-                      <div className="pb-4 ps-10">
-                        <ul className="flex flex-wrap gap-2">
-                          {item.chips.map((chip) => <li key={chip} className="rounded-full bg-white px-3 py-1 text-[12.5px] font-medium ring-1 ring-ink/10">{chip}</li>)}
-                        </ul>
-                        <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
-                          <img src={item.image} alt={item.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                        </div>
+    <CaseReveal delay={0.1} y={32} className="mt-12">
+      <div ref={auto.ref} {...auto.pauseProps} className="grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div>
+          {v.exp.map(([title, note], i) => {
+            const isOpen = i === open
+            const chips = c.variety[i === 3 ? 1 : i].chips
+            return (
+              <div key={title} className={cn('relative border-t border-ink/15', i === v.exp.length - 1 && 'border-b')}>
+                <button type="button" aria-expanded={isOpen} onClick={() => auto.select(i)} className="flex w-full items-center gap-4 py-3.5 text-start">
+                  <span dir="ltr" className={cn('flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium', isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60')}>{pad(i + 1)}</span>
+                  <span dir="ltr" className={cn('text-start text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em]', isOpen ? 'text-ink' : 'text-ink/55')}>{title}</span>
+                </button>
+                <div className="grid transition-[grid-template-rows] duration-500 ease-expo" style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}>
+                  <div className="overflow-hidden">
+                    <div className="pb-4 ps-10">
+                      <p className="max-w-[52ch] text-[14.5px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.8]">{note}</p>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {chips.map((chip) => <li key={chip} className="rounded-full bg-white px-3 py-1 text-[12.5px] font-medium ring-1 ring-ink/10">{chip}</li>)}
+                      </ul>
+                      <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
+                        <img src={images[i]} alt={c.variety[i === 3 ? 1 : i].alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
                       </div>
                     </div>
                   </div>
-                  {isOpen && (
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
-                      <span key={auto.cycle} onAnimationEnd={auto.next} className="absolute inset-0 origin-left bg-electric rtl:origin-right" style={{ animation: `medar-fill ${VARIETY_MS}ms linear forwards`, animationPlayState: auto.running ? 'running' : 'paused' }} />
-                    </span>
-                  )}
                 </div>
-              )
-            })}
-          </div>
-          <div className="relative hidden aspect-[16/11] self-start overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block">
-            {c.variety.map((item, i) => (
-              <img key={item.title} src={item.image} alt={item.alt} loading="lazy" className={cn('absolute inset-0 h-full w-full object-cover transition-opacity duration-700', i === open ? 'opacity-100' : 'opacity-0')} />
-            ))}
-            <span dir="ltr" className="mono-label absolute bottom-5 start-5 rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">{pad(open + 1)} · {c.variety[open].title}</span>
-          </div>
+                {isOpen && (
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
+                    <span key={auto.cycle} onAnimationEnd={auto.next} className="absolute inset-0 origin-left bg-electric rtl:origin-right" style={{ animation: `medar-fill ${VARIETY_MS}ms linear forwards`, animationPlayState: auto.running ? 'running' : 'paused' }} />
+                  </span>
+                )}
+              </div>
+            )
+          })}
         </div>
-      </CaseReveal>
-    </div>
+        <div className="relative hidden aspect-[16/11] self-start overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block">
+          {v.exp.map(([title], i) => (
+            <img key={title} src={images[i]} alt={c.variety[i === 3 ? 1 : i].alt} loading="lazy" className={cn('absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700', i === open ? 'opacity-100' : 'opacity-0')} />
+          ))}
+          <span dir="ltr" className="mono-label absolute bottom-5 start-5 rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">{pad(open + 1)} · {v.exp[open][0]}</span>
+        </div>
+      </div>
+    </CaseReveal>
   )
 }
 
@@ -1401,7 +1402,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 06 Solution — product experience + RTL */}
       <V2Section id="medar-v2-solution" head={v.s[5]}>
-        <ScreenVariety c={c} />
+        <SolutionAccordion c={c} v={v} />
       
       </V2Section>
 
