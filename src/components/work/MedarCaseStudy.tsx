@@ -66,6 +66,16 @@ const VARIETY_MS = 6000
 const CONTENT = {
   en: {
     aboutEyebrow: 'About the project · Multi-sector ERP ecosystem',
+    nav: [
+      ['medar-overview', 'Overview'],
+      ['medar-story', 'Story'],
+      ['medar-sectors', 'Sectors'],
+      ['medar-decision', 'Decision'],
+      ['medar-screens', 'Screens'],
+      ['medar-system', 'System'],
+      ['medar-process', 'Process'],
+      ['medar-status', 'Status'],
+    ],
     aboutLead:
       'One ERP ecosystem, six sector directions — five workspaces designed, hotel next.',
     meta: [
@@ -302,6 +312,16 @@ const CONTENT = {
   },
   ar: {
     aboutEyebrow: 'عن المشروع · منظومة ERP متعددة القطاعات',
+    nav: [
+      ['medar-overview', 'نظرة عامة'],
+      ['medar-story', 'القصة'],
+      ['medar-sectors', 'القطاعات'],
+      ['medar-decision', 'القرار'],
+      ['medar-screens', 'الشاشات'],
+      ['medar-system', 'النظام'],
+      ['medar-process', 'العملية'],
+      ['medar-status', 'الحالة'],
+    ],
     aboutLead: 'منظومة ERP واحدة، ستة اتجاهات قطاعية — خمس مساحات مصممة، والفندق تاليًا.',
     meta: [
       ['الدور', 'UI/UX Designer, Product Builder, Design Engineer'],
@@ -729,6 +749,34 @@ function KeyDecisionDraft({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
  *  number in the centre, counter + title + description beside it. Kept in
  *  the site identity (paper / electric / lime), existing copy unchanged.
  *  Default for all visitors; prefers-reduced-motion keeps the static grid. */
+/* Sticky section nav (2026-12-29): identical movement/style to the
+   generic ProjectCaseStudy + Karzoun nav Ashrqat praised on IDSC —
+   sticks under the case-study top bar, pill labels jump to sections.
+   Never wrap in CaseReveal (sticky ancestor rule). */
+function SectionNav({ items }: { items: readonly (readonly [string, string])[] }) {
+  const jump = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  return (
+    <nav
+      aria-label="MEDAR sections"
+      className="sticky top-[68px] z-20 mt-14 border-y border-ink/10 bg-paper/90 backdrop-blur-md md:top-[76px]"
+    >
+      <div className="scrollbar-none mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-6 py-2.5 md:px-14 lg:px-20">
+        {items.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => jump(id)}
+            className="mono-label min-h-10 shrink-0 rounded-full px-4 font-medium text-ink/60 transition-colors hover:bg-ink hover:text-white"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </nav>
+  )
+}
+
 function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; dir: string }) {
   const outerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
@@ -765,7 +813,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
     let currentProgress = 0
     let first = true
     const measure = () => {
-      const navOffset = window.innerWidth >= 768 ? 76 : 68
+      const navOffset = window.innerWidth >= 768 ? 138 : 130
       const viewportTop = scroller ? scroller.getBoundingClientRect().top : 0
       const viewportHeight = scroller ? scroller.clientHeight : window.innerHeight
       const distance = outer.offsetHeight - (viewportHeight - navOffset)
@@ -812,7 +860,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
           progress indicators right after the text — no border pill, not
           pinned to the bottom, 2026-12-29), dial dominating the right
           half with the scroll hint under it. No CTA. */}
-      <div className="sticky top-[68px] h-[calc(100svh-68px)] overflow-hidden md:top-[76px] md:h-[calc(100svh-76px)]">
+      <div className="sticky top-[130px] h-[calc(100svh-130px)] overflow-hidden md:top-[138px] md:h-[calc(100svh-138px)]">
         <div className="mx-auto flex h-full w-full max-w-[1440px] flex-col px-6 py-5 md:px-14 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:px-20 lg:py-10">
           <div className="flex flex-col lg:h-full lg:justify-center lg:py-2">
             <div>
@@ -964,6 +1012,18 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
 const V2 = {
   en: {
     heroEyebrow: '01 · Hero — MEDAR',
+    nav: [
+      ['medar-v2-overview', 'Overview'],
+      ['medar-v2-challenge', 'Challenge'],
+      ['medar-v2-architecture', 'Architecture'],
+      ['medar-v2-decision', 'Decision'],
+      ['medar-v2-product', 'Product'],
+      ['medar-v2-patterns', 'Patterns'],
+      ['medar-v2-rtl', 'RTL'],
+      ['medar-v2-development', 'Development'],
+      ['medar-v2-outcome', 'Outcome'],
+      ['medar-v2-closing', 'Closing'],
+    ],
     heroTitle: ['Building one ERP', 'ecosystem for', 'six industries.'],
     heroSub: 'From business requirements to product architecture, UX strategy, and a live multi-industry ERP experience.',
     meta: [['Role', 'UI/UX Designer, Product Builder, Design Engineer'], ['Timeline', 'Nov 2026 — Present'], ['Product', 'Multi-industry ERP'], ['Scope', 'End-to-end product development'], ['Platform', 'Web application'], ['Status', 'Live MVP · five workspaces designed, hotel next']],
@@ -993,6 +1053,18 @@ const V2 = {
   },
   ar: {
     heroEyebrow: '01 · Hero — MEDAR',
+    nav: [
+      ['medar-v2-overview', 'نظرة عامة'],
+      ['medar-v2-challenge', 'التحدي'],
+      ['medar-v2-architecture', 'المعمارية'],
+      ['medar-v2-decision', 'القرار'],
+      ['medar-v2-product', 'المنتج'],
+      ['medar-v2-patterns', 'الأنماط'],
+      ['medar-v2-rtl', 'RTL'],
+      ['medar-v2-development', 'التطوير'],
+      ['medar-v2-outcome', 'النتيجة'],
+      ['medar-v2-closing', 'الختام'],
+    ],
     heroTitle: ['بناء منظومة ERP', 'واحدة لستة', 'قطاعات.'],
     heroSub: 'من متطلبات الأعمال إلى معمارية المنتج واستراتيجية UX وتجربة ERP حية متعددة القطاعات.',
     meta: [['الدور', 'UI/UX Designer, Product Builder, Design Engineer'], ['المدة', 'Nov 2026 — حتى الآن'], ['المنتج', 'ERP متعدد القطاعات'], ['النطاق', 'تطوير منتج من أوله لآخره'], ['المنصة', 'تطبيق ويب'], ['الحالة', 'Live MVP · خمس مساحات مصممة، والفندق تاليًا']],
@@ -1022,9 +1094,9 @@ const V2 = {
   },
 } as const
 
-function V2Section({ head, children, dark, white }: { head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean }) {
+function V2Section({ id, head, children, dark, white }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean }) {
   return (
-    <section className={cn(dark ? 'mx-2 rounded-[clamp(28px,4vw,48px)] bg-ink text-white md:mx-6' : white ? 'border-t border-ink/10 bg-white' : 'border-t border-ink/10')}>
+    <section id={id} className={cn(dark ? 'mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink text-white md:mx-6' : white ? 'scroll-mt-32 border-t border-ink/10 bg-white' : 'scroll-mt-36 border-t border-ink/10')}>
       <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={head[0]} title={head[1]} intro={head[2]} dark={dark} />
         {children}
@@ -1039,7 +1111,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
   return (
     <div className="bg-paper font-medium text-ink">
       {/* 01 Hero */}
-      <header className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 md:px-14 md:pt-20 lg:px-20">
+      <header className="mx-auto max-w-[1440px] px-6 pb-4 pt-12 md:px-14 md:pt-20 lg:px-20">
         <Eyebrow>{v.heroEyebrow}</Eyebrow>
         <h2 id="case-title" className="mt-6 text-[clamp(2.6rem,6.4vw,6rem)] font-[850] uppercase leading-[0.95] tracking-[-0.04em] rtl:leading-[1.25]">
           {v.heroTitle.map((l) => <span key={l} className="block">{l}</span>)}
@@ -1064,8 +1136,10 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
         </CaseReveal>
       </header>
 
+      <SectionNav items={v.nav} />
+
       {/* 02 Overview + stats + responsibilities */}
-      <V2Section head={v.s[0]}>
+      <V2Section id="medar-v2-overview" head={v.s[0]}>
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
           {v.stats.map(([metric, label], i) => (
             <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-paper p-8">
@@ -1093,7 +1167,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 03 Challenge — sector comparison */}
-      <V2Section head={v.s[1]} white>
+      <V2Section id="medar-v2-challenge" head={v.s[1]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.sectors.map((sec, i) => (
             <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className="relative overflow-hidden rounded-[24px] p-7">
@@ -1115,7 +1189,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 04 Architecture diagram */}
-      <V2Section head={v.s[2]}>
+      <V2Section id="medar-v2-architecture" head={v.s[2]}>
         <div className="mt-12 space-y-3">
           {v.arch.map(([layer, detail], i) => (
             <CaseReveal key={layer} delay={i * 0.08} y={24} className={cn('rounded-[24px] p-7 sm:p-8', i === v.arch.length - 1 ? 'bg-ink text-white' : i === 0 ? 'bg-electric text-white' : 'bg-white ring-1 ring-ink/10')} >
@@ -1129,7 +1203,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 05 Key decision */}
-      <V2Section head={v.s[3]} white>
+      <V2Section id="medar-v2-decision" head={v.s[3]} white>
         <div className="mt-12 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
           {v.flow.map((step, i) => (
             <div key={step} className="flex flex-1 items-center gap-3">
@@ -1144,7 +1218,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 06 Product experience */}
-      <V2Section head={v.s[4]}>
+      <V2Section id="medar-v2-product" head={v.s[4]}>
         <div className="mt-12 space-y-14">
           {v.exp.map(([title, note], i) => (
             <CaseReveal key={title} y={32}>
@@ -1167,7 +1241,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 07 Shared patterns */}
-      <V2Section head={v.s[5]} white>
+      <V2Section id="medar-v2-patterns" head={v.s[5]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {v.patterns.map((p, i) => (
             <CaseReveal key={p} delay={(i % 4) * 0.07} y={24} className="rounded-[24px] bg-paper p-6 ring-1 ring-ink/10">
@@ -1191,7 +1265,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 08 RTL */}
-      <V2Section head={v.s[6]}>
+      <V2Section id="medar-v2-rtl" head={v.s[6]}>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[educationDashboard, pharmacyDashboard].map((img, i) => (
             <CaseReveal key={i} delay={i * 0.12} y={30} className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
@@ -1205,7 +1279,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 09 Development */}
-      <V2Section head={v.s[7]} white>
+      <V2Section id="medar-v2-development" head={v.s[7]} white>
         <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {c.steps.map(([title, text], i) => (
             <CaseReveal as="li" key={title} delay={(i % 3) * 0.08} y={24} className="border-t border-ink/15 py-7">
@@ -1226,7 +1300,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 10 Outcome */}
-      <V2Section head={v.s[8]} dark>
+      <V2Section id="medar-v2-outcome" head={v.s[8]} dark>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {v.outcome.map((item, i) => (
             <CaseReveal key={item} delay={i * 0.1} y={28} className={cn('flex min-h-[220px] flex-col rounded-[28px] p-7', i === 3 ? 'bg-lime text-ink' : 'bg-white/10 text-white ring-1 ring-white/15')}>
@@ -1238,7 +1312,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
       </V2Section>
 
       {/* 11 Closing */}
-      <section className="mt-6 bg-ink py-[clamp(72px,9vw,120px)] text-white">
+      <section id="medar-v2-closing" className="mt-6 scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{v.s[9][0]}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:leading-[1.3]">
@@ -1296,7 +1370,7 @@ export default function MedarCaseStudy({
       <style>{`@keyframes medar-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
 
       {/* About the project */}
-      <header className="mx-auto max-w-[1440px] px-6 pb-4 pt-12 md:px-14 md:pt-20 lg:px-20">
+      <header id="medar-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-4 pt-12 md:px-14 md:pt-20 lg:px-20">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
           <div>
             <Eyebrow>{c.aboutEyebrow}</Eyebrow>
@@ -1384,8 +1458,10 @@ export default function MedarCaseStudy({
         </div>
       </header>
 
+      <SectionNav items={c.nav} />
+
       {/* 01 — Story in 30 seconds */}
-      <section className="mx-2 mt-20 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6 md:mt-[132px]">
+      <section id="medar-story" className="mx-2 mt-14 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6">
         <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.storyEyebrow} title={c.storyTitle} intro={c.storyIntro} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
@@ -1426,7 +1502,7 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 02 — Sector by sector */}
-      <section className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+      <section id="medar-sectors" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.sectorsEyebrow} title={c.sectorsTitle} intro={c.sectorsIntro} />
         <CaseReveal delay={0.1} y={32} className="mt-12"><div ref={sectorAuto.ref} {...sectorAuto.pauseProps}>
           <div role="tablist" aria-label={c.sectorsEyebrow} className="scrollbar-none flex overflow-x-auto border-y border-ink/15">
@@ -1531,7 +1607,7 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 02b — Key decision: shared vs sector-specific (2026-12-29) */}
-      <section className="border-t border-ink/10">
+      <section id="medar-decision" className="scroll-mt-36 border-t border-ink/10">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={c.decisionEyebrow} title={c.decisionTitle} intro={c.decisionIntro} />
           {keyDecisionDraft ? <KeyDecisionDraft c={c} /> : (<>
@@ -1567,7 +1643,7 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 03 — Screen variety */}
-      <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
+      <section id="medar-screens" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.varietyEyebrow} title={c.varietyTitle} intro={c.varietyIntro} />
           <CaseReveal delay={0.1} y={32}><div ref={varietyAuto.ref} {...varietyAuto.pauseProps} className="mt-10 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -1655,7 +1731,7 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 04 — System underneath */}
-      <section className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+      <section id="medar-system" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 lg:grid-cols-3">
           {c.stats.map(([metric, text], i) => (
@@ -1671,11 +1747,11 @@ export default function MedarCaseStudy({
 
       {/* 05 — Process (scroll-turned dial, live; static grid if reduced motion) */}
       {processDial ? (
-        <section className="border-t border-ink/10 bg-white">
+        <section id="medar-process" className="scroll-mt-[130px] border-t border-ink/10 bg-white md:scroll-mt-[138px]">
           <ProcessDial c={c} dir={dir} />
         </section>
       ) : (
-        <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
+        <section id="medar-process" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
           <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
             <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
             <ol className="mt-14 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
@@ -1694,7 +1770,7 @@ export default function MedarCaseStudy({
       )}
 
       {/* 06 — Current status + navigation */}
-      <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
+      <section id="medar-status" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{c.statusEyebrow}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:leading-[1.3]">
