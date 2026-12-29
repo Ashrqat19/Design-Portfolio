@@ -807,7 +807,7 @@ export default function MedarCaseStudy({
       <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.varietyEyebrow} title={c.varietyTitle} intro={c.varietyIntro} />
-          <div ref={varietyAuto.ref} {...varietyAuto.pauseProps} className="mt-14 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div ref={varietyAuto.ref} {...varietyAuto.pauseProps} className="mt-10 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <div>
               {c.variety.map((v, i) => {
                 const open = i === variety
@@ -817,7 +817,7 @@ export default function MedarCaseStudy({
                       type="button"
                       aria-expanded={open}
                       onClick={() => varietyAuto.select(i)}
-                      className="flex w-full items-center gap-4 py-5 text-start"
+                      className="flex w-full items-center gap-4 py-3.5 text-start"
                     >
                       <span
                         dir="ltr"
@@ -837,18 +837,18 @@ export default function MedarCaseStudy({
                       style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
                     >
                       <div className="overflow-hidden">
-                        <div className="pb-6 ps-10">
-                          <p className="max-w-[52ch] text-[15px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.85]">{v.text}</p>
-                          <ul className="mt-4 flex flex-wrap gap-2">
+                        <div className="pb-4 ps-10">
+                          <p className="max-w-[52ch] text-[14.5px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.8]">{v.text}</p>
+                          <ul className="mt-3 flex flex-wrap gap-2">
                             {v.chips.map((chip) => (
-                              <li key={chip} className="rounded-full bg-paper px-3.5 py-1.5 text-[12.5px] font-medium ring-1 ring-ink/10">
+                              <li key={chip} className="rounded-full bg-paper px-3 py-1 text-[12.5px] font-medium ring-1 ring-ink/10">
                                 {chip}
                               </li>
                             ))}
                           </ul>
                           {/* mobile image inside accordion */}
                           <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
-                            <img src={v.image} alt={v.alt} loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover" />
+                            <img src={v.image} alt={v.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                           </div>
                         </div>
                       </div>
@@ -878,7 +878,7 @@ export default function MedarCaseStudy({
                   alt={v.alt}
                   loading="lazy"
                   className={cn(
-                    'absolute inset-0 h-full w-full scale-110 object-cover transition-opacity duration-700',
+                    'absolute inset-0 h-full w-full object-cover transition-opacity duration-700',
                     i === variety ? 'opacity-100' : 'opacity-0',
                   )}
                 />
