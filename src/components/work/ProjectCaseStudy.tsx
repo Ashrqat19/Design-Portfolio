@@ -4,7 +4,7 @@ import type { ProjectId } from '@/content/types'
 import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import ArrowSwap from '@/components/ui/ArrowSwap'
-import Reveal from '@/components/ui/Reveal'
+import CaseReveal from './CaseReveal'
 import ProjectVisual from './ProjectVisual'
 /* Real NOTO screen mockup for inside the case study (the sofa shot
    is the cover; this tablet shot lives in the product/showcase). */
@@ -152,6 +152,7 @@ function SectionHead({
 }) {
   const lines = Array.isArray(title) ? title : [title]
   return (
+    <CaseReveal y={26}>
     <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:gap-10">
       <div className="min-w-0">
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
@@ -167,6 +168,7 @@ function SectionHead({
         {intro}
       </p>
     </div>
+    </CaseReveal>
   )
 }
 
@@ -274,12 +276,12 @@ export default function ProjectCaseStudy({
           ))}
         </dl>
 
-        <Reveal className="mt-12 md:mt-14">
+        <CaseReveal className="mt-12 md:mt-14">
           <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-ink/10">
             <ProjectVisual id={id} />
           </div>
           <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{c.heroCaption}</figcaption>
-        </Reveal>
+        </CaseReveal>
       </header>
 
       <nav
@@ -328,7 +330,7 @@ export default function ProjectCaseStudy({
           <SectionHead eyebrow={c.challengeEyebrow} title={c.challengeTitle} intro={c.challengeIntro} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {c.story.map((card, i) => (
-              <Reveal
+              <CaseReveal
                 key={card.num}
                 delay={i * 0.08}
                 className={cn('flex min-h-[400px] min-w-0 flex-col rounded-[36px] p-7 sm:p-8 lg:min-h-[500px]', STORY_CLS[i].cls)}
@@ -350,7 +352,7 @@ export default function ProjectCaseStudy({
                   </h4>
                   <p className={cn('mt-3.5 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', STORY_CLS[i].textCls)}>{card.text}</p>
                 </div>
-              </Reveal>
+              </CaseReveal>
             ))}
           </div>
           <div className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -418,7 +420,7 @@ export default function ProjectCaseStudy({
           <div className="mt-16 space-y-20 md:space-y-24">
             {c.screens.map((screen, i) => (
               <div key={screen.name} className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.8fr)] lg:gap-16">
-                <Reveal className={cn('min-w-0', i % 2 === 1 && 'lg:order-2')}>
+                <CaseReveal className={cn('min-w-0', i % 2 === 1 && 'lg:order-2')}>
                   {caseImages?.screens[i] ? (
                     <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-ink/10">
                       <img
@@ -438,7 +440,7 @@ export default function ProjectCaseStudy({
                   ) : (
                     <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} slug={id} className="bg-paper" />
                   )}
-                </Reveal>
+                </CaseReveal>
                 <div className={cn('min-w-0', i % 2 === 1 && 'lg:order-1')}>
                   <span dir="ltr" className="mono-label font-medium text-electric">
                     {pad(i + 1)}
@@ -485,7 +487,7 @@ export default function ProjectCaseStudy({
           <SectionHead eyebrow={c.workflowEyebrow} title={c.workflowTitle} intro={c.workflowIntro} />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.workflowItems.map(([tool, text], i) => (
-              <Reveal
+              <CaseReveal
                 key={tool}
                 delay={i * 0.07}
                 className={cn(
@@ -505,7 +507,7 @@ export default function ProjectCaseStudy({
                 <p className={cn('mt-2.5 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', i === 0 || i === 2 ? 'text-white/80' : 'text-ink/70')}>
                   {text}
                 </p>
-              </Reveal>
+              </CaseReveal>
             ))}
           </div>
           <p className="mt-10 max-w-[72ch] text-[16px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.9]">{c.workflowNote}</p>
@@ -530,12 +532,12 @@ export default function ProjectCaseStudy({
         <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.showcaseEyebrow} title={c.showcaseTitle} intro={c.closing} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-2">
-            <Reveal className="min-w-0">
+            <CaseReveal className="min-w-0">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-white/15">
                 <ProjectVisual id={id} />
               </div>
-            </Reveal>
-            <Reveal delay={0.08} className="min-w-0">
+            </CaseReveal>
+            <CaseReveal delay={0.08} className="min-w-0">
               {caseImages ? (
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-white/15">
                   <img
@@ -551,7 +553,7 @@ export default function ProjectCaseStudy({
               ) : (
                 <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} slug={id} dark />
               )}
-            </Reveal>
+            </CaseReveal>
           </div>
           <p className="mt-12 max-w-[60ch] text-[clamp(1.25rem,2vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.015em] text-white/90 rtl:leading-[1.7]">
             {c.closing}

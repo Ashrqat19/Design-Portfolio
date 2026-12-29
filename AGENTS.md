@@ -41,3 +41,7 @@ Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascad
 - Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
 - Ensure JSX tags are closed and braces are balanced.
 - Export components as default exports.
+
+## Case-study template motion
+
+- Every case study (MEDAR, Karzoun, generic `ProjectCaseStudy` pages, and future ones) uses the shared `src/components/work/CaseReveal.tsx` smooth scroll-reveal for section heads and content blocks: fade + rise once on enter, reduced-motion static. Do not hand-roll per-page entrance animation, and never wrap a pinned/sticky element or its ancestors in it.
