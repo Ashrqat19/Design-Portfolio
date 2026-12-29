@@ -44,6 +44,18 @@ interface Variety {
   alt: string
 }
 
+/* Line icons for the responsibilities cards (Modulify-style row,
+   2026-12-29): strategy, architecture, UX, UI, patterns, visual, AI. */
+const RESP_ICONS = [
+  'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.5-12.5-2 5-5 2 2-5 5-2Z',
+  'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',
+  'M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm14-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7 17h6a4 4 0 0 0 0-8H9',
+  'M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5Zm0 4h16M9 9v11',
+  'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
+  'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3.5 3H15a2.5 2.5 0 0 0-2 4c.4.6-.2 2-1 2ZM7.5 10.5h.01M12 7.5h.01M16.5 10.5h.01',
+  'M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 5l-3 14',
+]
+
 const SECTOR_MS = 6000
 const VARIETY_MS = 6000
 
@@ -847,20 +859,53 @@ export default function MedarCaseStudy({
         {/* Responsibilities (2026-12-29): her end-to-end ownership, edited
             for accuracy — shared patterns, no tokens/DS claim, ongoing. */}
         <CaseReveal y={26} className="mt-14 border-t border-ink/15 pt-10 md:mt-16">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-16">
-            <div>
-              <p className="mono-label font-medium text-electric">{c.respLabel}</p>
-              <p className="mt-4 max-w-[46ch] text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.respIntro}</p>
-            </div>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
-              {c.responsibilities.map(([title, text]) => (
-                <li key={title} className="border-t border-ink/10 py-4 first:border-t-0 sm:[&:nth-child(2)]:border-t-0">
-                  <h4 dir="ltr" className="text-start text-[15px] font-bold tracking-[-0.01em]">{title}</h4>
-                  <p className="mt-1.5 text-[14.5px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h3 className="text-[clamp(2rem,4.2vw,3.6rem)] font-[800] leading-[1.02] tracking-[-0.035em] rtl:leading-[1.25]">
+            {c.respLabel}
+          </h3>
+          <p className="mt-4 max-w-[52ch] text-[clamp(1rem,1.25vw,1.125rem)] font-medium leading-[1.55] text-ink/55 rtl:leading-[1.9]">
+            {c.respIntro}
+          </p>
+          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:-mx-14 md:px-14 lg:-mx-20 lg:px-20 [&::-webkit-scrollbar]:hidden">
+            {c.responsibilities.map(([title, text], i) => (
+              <li
+                key={title}
+                tabIndex={0}
+                className="group relative flex min-h-[440px] w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] bg-[#f3ead9] p-7 outline-none transition-transform duration-500 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-[300px] lg:min-h-[500px] lg:w-[320px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-br from-electric via-[#3d0bb8] to-[#1d055e] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 motion-reduce:transition-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-16 -end-16 size-48 rounded-full bg-lime/35 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 motion-reduce:transition-none"
+                />
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="relative size-8 text-ink transition-colors duration-500 group-hover:text-lime group-focus-visible:text-lime group-active:text-lime motion-reduce:transition-none"
+                >
+                  <path d={RESP_ICONS[i]} />
+                </svg>
+                <div className="relative mt-auto pt-32">
+                  <p
+                    dir="ltr"
+                    className="mono-label text-start font-medium text-ink/50 transition-colors duration-500 group-hover:text-white/70 group-focus-visible:text-white/70 group-active:text-white/70 motion-reduce:transition-none"
+                  >
+                    {pad(i + 1)} — {title}
+                  </p>
+                  <p className="mt-3 text-[clamp(1.05rem,1.35vw,1.2rem)] font-bold leading-[1.4] tracking-[-0.01em] text-ink transition-colors duration-500 group-hover:text-white group-focus-visible:text-white group-active:text-white motion-reduce:transition-none rtl:leading-[1.75]">
+                    {text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </CaseReveal>
       </header>
 
