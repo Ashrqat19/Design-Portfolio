@@ -5,6 +5,7 @@ import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import ArrowSwap from '@/components/ui/ArrowSwap'
 import Reveal from '@/components/ui/Reveal'
+import CountUp from '@/components/ui/CountUp'
 import useMediaQuery from '@/hooks/useMediaQuery'
 import hospitalDashboard from '@/assets/medar/hospital-dashboard.png'
 import retailDashboard from '@/assets/medar/retail-pos.png'
@@ -680,10 +681,22 @@ export default function MedarCaseStudy({
           <SectionHead eyebrow={c.storyEyebrow} title={c.storyTitle} intro={c.storyIntro} dark />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {c.story.map((card, i) => (
-              <Reveal key={card.num} delay={i * 0.08} className={cn('flex min-h-[440px] flex-col rounded-[36px] p-8 lg:min-h-[540px]', card.cls)}>
+              <Reveal key={card.num} delay={i * 0.14} y={44}>
+                <div
+                  className={cn(
+                    'flex min-h-[440px] flex-col rounded-[36px] p-8 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[540px]',
+                    card.cls,
+                  )}
+                >
                 <div className="flex items-start justify-between gap-4">
                   <span dir="ltr" className="text-[clamp(3.2rem,4.4vw,4.25rem)] font-[650] leading-[0.92] tracking-[-0.045em]">
-                    {card.metric}
+                    <CountUp
+                      from={0}
+                      to={parseInt(card.metric, 10)}
+                      suffix={card.metric.includes('+') ? '+' : ''}
+                      duration={1.6}
+                      delay={i * 0.14}
+                    />
                   </span>
                   <span className={cn('mono-label mt-2 shrink-0 rounded-full px-3.5 py-2 font-medium', card.badgeCls)}>{card.badge}</span>
                 </div>
@@ -695,6 +708,7 @@ export default function MedarCaseStudy({
                     {card.title}
                   </h4>
                   <p className={cn('mt-3.5 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', card.textCls)}>{card.text}</p>
+                </div>
                 </div>
               </Reveal>
             ))}
