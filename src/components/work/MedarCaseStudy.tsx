@@ -57,8 +57,8 @@ const RESP_ICONS = [
 ]
 
 /* Pastel bento tints for responsibilities (Teamway-style, 2026-12-29),
-   adapted to her identity — lavender, mint, peach, sky, beige, rose. */
-const RESP_TINTS = ['#e7defc', '#e2f2dc', '#ffe4d1', '#ddeffb', '#f3ead9', '#fde3ea', '#efe9c8']
+   brand colours only, no red/pink — lavender, mint, sky, beige, lilac, sage. */
+const RESP_TINTS = ['#e7defc', '#e2f2dc', '#ddeffb', '#f3ead9', '#ddd3fb', '#dfe8d8', '#efe9c8']
 
 const SECTOR_MS = 6000
 const VARIETY_MS = 6000
@@ -908,12 +908,6 @@ export default function MedarCaseStudy({
                 <p className="relative mt-auto pt-14 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">
                   {text}
                 </p>
-                <span
-                  dir="ltr"
-                  className="mono-label relative mt-5 inline-flex self-start rounded-full bg-white px-3 py-1.5 font-medium text-ink/60 shadow-[0_4px_14px_-6px_rgba(20,16,40,0.3)]"
-                >
-                  {pad(i + 1)} / {pad(c.responsibilities.length)}
-                </span>
               </li>
             ))}
           </ul>
