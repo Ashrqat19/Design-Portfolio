@@ -29,7 +29,10 @@ import idscSettings from '@/assets/idsc-screen-settings.webp'
    boards in order, then the closing showcase image. Projects without
    an entry keep labelled placeholders. */
 const CASE_IMAGES: Partial<
-  Record<ProjectId, { screens: (string | null)[]; showcase: string; fit: 'cover' | 'contain' }>
+  Record<
+    ProjectId,
+    { screens: (string | null)[]; showcase: string; fit: 'cover' | 'contain'; phone?: boolean }
+  >
 > = {
   noto: { screens: [notoScreen], showcase: notoScreen, fit: 'cover' },
   // Identity boards are shown whole (contain), never cropped.
@@ -38,6 +41,9 @@ const CASE_IMAGES: Partial<
     screens: [idscHome, idscSectors, idscMarkets, idscCommodities, idscPrices, idscIndicators, idscBudget, idscSettings],
     showcase: idscCover,
     fit: 'contain',
+    // Portrait phone screens (375×812 ratio): shown in a phone frame
+    // at their own aspect instead of shrinking inside a 16/10 card.
+    phone: true,
   },
 }
 
@@ -422,17 +428,32 @@ export default function ProjectCaseStudy({
               <div key={screen.name} className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.8fr)] lg:gap-16">
                 <CaseReveal className={cn('min-w-0', i % 2 === 1 && 'lg:order-2')}>
                   {caseImages?.screens[i] ? (
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-ink/10">
-                      <img
-                        src={caseImages.screens[i] as string}
-                        alt=""
-                        loading="lazy"
-                        className={cn(
-                          'absolute inset-0 h-full w-full',
-                          caseImages.fit === 'contain' ? 'bg-white object-contain' : 'object-cover',
-                        )}
-                      />
-                    </div>
+                    caseImages.phone ? (
+                      /* Phone frame at the screenshot's own 375/812 ratio:
+                         the screen fills it edge to edge (no crop, no zoom),
+                         and the frame's larger corner radius clips the black
+                         corners baked into the capture. */
+                      <div className="relative mx-auto aspect-[375/812] w-[min(80vw,320px)] overflow-hidden rounded-[40px] bg-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] ring-1 ring-ink/10">
+                        <img
+                          src={caseImages.screens[i] as string}
+                          alt=""
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-ink/10">
+                        <img
+                          src={caseImages.screens[i] as string}
+                          alt=""
+                          loading="lazy"
+                          className={cn(
+                            'absolute inset-0 h-full w-full',
+                            caseImages.fit === 'contain' ? 'bg-white object-contain' : 'object-cover',
+                          )}
+                        />
+                      </div>
+                    )
                   ) : i === 0 ? (
                     <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] ring-1 ring-ink/10">
                       <ProjectVisual id={id} />

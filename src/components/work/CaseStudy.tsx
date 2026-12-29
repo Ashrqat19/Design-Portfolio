@@ -8,6 +8,7 @@ import { setScrollLocked } from '@/lib/scroll'
 import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import ArrowSwap from '@/components/ui/ArrowSwap'
+import LangToggle from '@/components/nav/LangToggle'
 import MedarCaseStudy from './MedarCaseStudy'
 import KarzounCaseStudy from './KarzounCaseStudy'
 import ProjectCaseStudy from './ProjectCaseStudy'
@@ -94,14 +95,19 @@ function CaseStudyPanel({
           <span dir="ltr" className="mono-label text-ink/50">
             {pad(index + 1)} / {pad(PROJECT_ORDER.length)}
           </span>
-          <button
-            type="button"
-            onClick={() => onNavigate(nextId)}
-            className="group mono-label hidden min-h-11 items-center gap-2.5 sm:inline-flex"
-          >
-            {t.caseStudy.next}
-            <ArrowSwap />
-          </button>
+          <div className="flex items-center gap-4 sm:gap-6">
+            {/* Language stays switchable while reading the case study —
+                the home nav toggle sits under this dialog. */}
+            <LangToggle className="[&_button]:px-1.5 [&_button]:py-2" />
+            <button
+              type="button"
+              onClick={() => onNavigate(nextId)}
+              className="group mono-label hidden min-h-11 items-center gap-2.5 sm:inline-flex"
+            >
+              {t.caseStudy.next}
+              <ArrowSwap />
+            </button>
+          </div>
         </div>
 
         <motion.article

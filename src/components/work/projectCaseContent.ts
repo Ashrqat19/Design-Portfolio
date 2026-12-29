@@ -1235,7 +1235,7 @@ export const IDSC_CONTENT = {
     overviewBody1:
       'The app brings that material into one mobile experience: economic indicators with their movement over time, sector entry points, news, and reports and publications.',
     overviewBody2:
-      'Arabic RTL throughout, designed so dense economic content stays scannable on a phone — charts, percentages, and headlines each readable at a glance. I designed the IDSC App end to end as the sole UI/UX designer, turning dense economic data — sectors, capital markets, commodities, prices, indicators, and the state budget — into a clear Arabic RTL mobile experience for decision-makers and researchers.',
+      'Arabic RTL throughout, designed so dense economic content stays scannable on a phone — charts, percentages, and headlines each readable at a glance. A real project, designed end to end: as the sole UI/UX designer, I turned dense economic data — sectors, capital markets, commodities, prices, indicators, and the state budget — into a clear Arabic RTL mobile experience for decision-makers and researchers.',
     responsibilities: [
       'End-to-end UI/UX design — sole designer',
       'Arabic RTL interface design',
@@ -1404,7 +1404,7 @@ export const IDSC_CONTENT = {
     overviewBody1:
       'التطبيق بيجمع المادة دي في تجربة موبايل واحدة: مؤشرات اقتصادية بحركتها عبر الزمن، ومداخل للقطاعات، وأخبار، وتقارير وإصدارات.',
     overviewBody2:
-      'عربي RTL بالكامل، مصمم بحيث المحتوى الاقتصادي الكثيف يفضل سهل المسح على الموبايل — الرسوم والنسب والعناوين كلها تتقري من نظرة واحدة. صممت تطبيق IDSC من البداية للنهاية كـ UI/UX designer وحيدة، وحولت بيانات اقتصادية كثيفة — قطاعات وأسواق مال وسلع وأسعار ومؤشرات وموازنة الدولة — لتجربة موبايل عربية RTL واضحة لصناع القرار والباحثين.',
+      'عربي RTL بالكامل، مصمم بحيث المحتوى الاقتصادي الكثيف يفضل سهل المسح على الموبايل — الرسوم والنسب والعناوين كلها تتقري من نظرة واحدة. مشروع حقيقي، صممته من البداية للنهاية كـ UI/UX designer وحيدة، وحولت بيانات اقتصادية كثيفة — قطاعات وأسواق مال وسلع وأسعار ومؤشرات وموازنة الدولة — لتجربة موبايل عربية RTL واضحة لصناع القرار والباحثين.',
     responsibilities: [
       'تصميم UI/UX من البداية للنهاية — المصممة الوحيدة',
       'تصميم واجهة عربية RTL',
