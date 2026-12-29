@@ -1,16 +1,10 @@
 import { useLang } from '@/i18n/useLang'
 
 // Sourced from Ashrqat's CV / portfolio only. No logo files exist in the
-// repo, so these are typographic wordmarks (grayscale), not fake logos.
-const COMPANIES = [
-  { name: 'MEDAR', className: 'font-semibold tracking-[0.28em]' },
-  { name: 'Karzoun', className: 'font-medium italic tracking-tight' },
-  { name: 'DXwand', className: 'font-semibold tracking-tight' },
-  { name: 'LARSA', className: 'font-medium tracking-[0.34em]' },
-  { name: 'Hamdan Awards', className: 'font-medium tracking-tight' },
-  { name: 'Inventor', className: 'font-semibold lowercase tracking-tight' },
-  { name: 'Experience IT', className: 'font-medium tracking-wide' },
-]
+// repo, so these are typographic wordmarks, not fake logos.
+// Presented like the Achievements stats (paper, dividers, editorial type)
+// while keeping the marquee motion.
+const COMPANIES = ['MEDAR', 'Karzoun', 'DXwand', 'LARSA', 'Hamdan Awards', 'Inventor', 'Experience IT']
 
 export default function WorkedWith() {
   const { lang } = useLang()
@@ -19,27 +13,30 @@ export default function WorkedWith() {
 
   return (
     <section aria-label={label} data-theme="light" className="relative z-20 overflow-hidden bg-paper text-ink">
-      <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-        <div className="flex items-center gap-5 border-t border-ink/15 py-6 md:py-7">
-          <span className="mono-label shrink-0 text-ink/55">{label}</span>
-          <span aria-hidden="true" className="hidden h-px w-10 shrink-0 bg-ink/20 sm:block" />
-          <div
-            dir="ltr"
-            className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
-          >
-            <ul className="flex w-max animate-[worked-with-ticker_32s_linear_infinite] items-center gap-12 pe-12 group-hover:[animation-play-state:paused] motion-reduce:animate-none md:gap-16 md:pe-16">
-              {row.map((company, i) => (
-                <li
-                  key={`${company.name}-${i}`}
-                  aria-hidden={i >= COMPANIES.length || undefined}
-                  className={`whitespace-nowrap text-[clamp(1rem,1.6vw,1.35rem)] leading-none text-ink/45 grayscale transition-colors duration-300 hover:text-ink ${company.className}`}
-                >
-                  {company.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <div className="mx-auto max-w-[1680px] px-6 md:px-14 lg:px-20">
+        <p className="mono-label flex items-center gap-2.5 text-ink/70">
+          <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-current" />
+          <span>{label}</span>
+        </p>
+      </div>
+      <div className="group relative mt-7 overflow-hidden border-y border-ink/15" dir="ltr">
+        <ul className="flex w-max animate-[worked-with-ticker_32s_linear_infinite] items-stretch group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none">
+          {row.map((name, i) => (
+            <li
+              key={`${name}-${i}`}
+              aria-hidden={i >= COMPANIES.length || undefined}
+              className="flex w-[240px] shrink-0 items-start border-s border-ink/15 px-6 py-7 first:border-s-0 md:w-[320px] md:px-8 md:py-9"
+            >
+              <span
+                className={`whitespace-nowrap text-[clamp(1.6rem,2.8vw,2.6rem)] font-medium leading-[0.95] tracking-[-0.025em] ${
+                  i % 2 === 0 ? 'text-electric' : 'text-ink'
+                }`}
+              >
+                {name}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
