@@ -41,12 +41,12 @@ export default function Achievements() {
               delay={i * 0.08}
               viewportMargin="0px 0px -25% 0px"
               className={cn(
-                'flex flex-col justify-between gap-6 border-b border-ink/15 border-s-ink/15 py-7 md:py-9 xl:min-h-[240px] xl:border-b-0',
+                'flex flex-col justify-start gap-6 border-b border-ink/15 border-s-ink/15 py-7 md:py-9 xl:min-h-[240px] xl:border-b-0',
                 CELL[i],
               )}
             >
               <dt className="order-2 max-w-[26ch] text-[14.08px] leading-[1.5] text-ink/65 rtl:leading-[1.8]">{metric.text}</dt>
-              <dd className="order-1 flex items-start gap-2.5">
+              <dd className="order-1 flex min-h-[clamp(2.34rem,4.32vw,4.86rem)] items-start gap-2.5">
                 {metric.lead && <span className="mono-label mt-[0.55em] text-ink/60">{metric.lead}</span>}
                 <CountUp
                   from={metric.from}
