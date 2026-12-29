@@ -475,12 +475,12 @@ function useAutoAdvance(active: number, count: number, skip: (i: number) => bool
 }
 
 
-/** Draft only (?draft=process-dial, 2026-12-29): Process as a scroll-turned
+/** Live (approved 2026-12-29, formerly ?draft=process-dial): Process as a scroll-turned
  *  dial, borrowing only the mechanism from the Fuzz reference — pinned
  *  section, scroll rotates the dial, step labels around the circle, big
  *  number in the centre, counter + title + description beside it. Kept in
  *  the site identity (paper / electric / lime), existing copy unchanged.
- *  Normal visitors and prefers-reduced-motion keep the static grid. */
+ *  Default for all visitors; prefers-reduced-motion keeps the static grid. */
 function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; dir: string }) {
   const outerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
@@ -560,13 +560,13 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
   return (
     <div ref={outerRef} className="relative h-[340svh]">
       {/* Reference structure, adapted: full-height pinned section, left
-          column vertically distributed (eyebrow + title + intro top, step
-          block middle/lower, progress pill bottom), dial dominating the
-          right half with the scroll hint under it. No CTA — the bottom
-          pill carries the step progress instead. */}
+          column grouped (eyebrow + title + intro, step block, then plain
+          progress indicators right after the text — no border pill, not
+          pinned to the bottom, 2026-12-29), dial dominating the right
+          half with the scroll hint under it. No CTA. */}
       <div className="sticky top-[68px] h-[calc(100svh-68px)] overflow-hidden md:top-[76px] md:h-[calc(100svh-76px)]">
         <div className="mx-auto flex h-full w-full max-w-[1440px] flex-col px-6 py-5 md:px-14 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:px-20 lg:py-10">
-          <div className="flex flex-col lg:h-full lg:justify-between lg:py-2">
+          <div className="flex flex-col lg:h-full lg:justify-center lg:py-2">
             <div>
               <Eyebrow>{c.processEyebrow}</Eyebrow>
               <h3 className="mt-4 text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:leading-[1.25] lg:mt-6">
@@ -581,12 +581,12 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                 stacked in a fixed-height block, crossfading with a slight
                 vertical slide — outgoing up, incoming from below (and
                 reversed when scrolling back). No layout jump. */}
-            <div className="relative mt-5 min-h-[168px] sm:min-h-[180px] lg:mt-0 lg:min-h-[216px]">
+            <div className="relative mt-6 min-h-[168px] sm:min-h-[180px] lg:mt-14 lg:min-h-[216px]">
               {steps.map(([title, text], i) => (
                 <div
                   key={title}
                   aria-hidden={i !== active}
-                  className="absolute inset-x-0 top-0 transition-all duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="absolute inset-x-0 top-0 transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
                     opacity: i === active ? 1 : 0,
                     transform: `translateY(${i === active ? 0 : i < active ? -22 : 22}px)`,
@@ -606,8 +606,8 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
               ))}
             </div>
 
-            <div className="mt-5 lg:mt-0">
-              <div className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-3" aria-hidden="true">
+            <div className="mt-7 lg:mt-9">
+              <div className="flex items-center gap-2" aria-hidden="true">
                 {steps.map(([title], i) => (
                   <span
                     key={title}
@@ -638,7 +638,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                       className={cn(
                         'absolute left-1/2 top-0 -translate-x-1/2 rounded-full transition-all duration-300',
                         isActiveTick
-                          ? 'h-7 w-[3px] bg-electric lg:h-9'
+                          ? 'h-6 w-[3px] bg-electric lg:h-7'
                           : i % 6 === 0
                             ? 'h-4 w-px bg-ink/50'
                             : 'h-2 w-px bg-ink/25',
@@ -677,7 +677,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                   <span
                     key={title}
                     dir="ltr"
-                    className="absolute inset-0 flex items-center justify-center text-[clamp(2.4rem,5vw,4.75rem)] font-[800] leading-none tracking-[-0.04em] transition-all duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="absolute inset-0 flex items-center justify-center text-[clamp(2.4rem,5vw,4.75rem)] font-[800] leading-none tracking-[-0.04em] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
                       opacity: i === active ? 1 : 0,
                       transform: `translateY(${i === active ? 0 : i < active ? -55 : 55}%)`,
@@ -716,10 +716,9 @@ export default function MedarCaseStudy({
 }) {
   const { lang, dir } = useLang()
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const processDial =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('draft') === 'process-dial' &&
-    !reducedMotion
+  // Dial is live for all visitors (2026-12-29); ?draft=process-dial
+  // still works harmlessly. Reduced motion keeps the static grid.
+  const processDial = !reducedMotion
   const c = CONTENT[lang]
   const [sector, setSector] = useState(0)
   const [variety, setVariety] = useState(0)
@@ -1031,7 +1030,7 @@ export default function MedarCaseStudy({
         </div>
       </section>
 
-      {/* 05 — Process (dial version behind ?draft=process-dial only) */}
+      {/* 05 — Process (scroll-turned dial, live; static grid if reduced motion) */}
       {processDial ? (
         <section className="border-t border-ink/10 bg-white">
           <ProcessDial c={c} dir={dir} />
