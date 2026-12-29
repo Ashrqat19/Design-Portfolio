@@ -62,7 +62,7 @@ const CONTENT = {
     what1:
       'MEDAR is a multi-sector ERP ecosystem for food, retail, education, pharmacy, hospitals and hotels. The sectors share core operations — HR, finance, inventory and more — but their daily work is completely different, so each workspace is shaped around its own workflow on a shared foundation of 20+ modules.',
     what2:
-      'As Design Engineer, I build that foundation first: tokens, components and patterns, with Arabic RTL and English LTR treated as equal directions. My React is academic, carried into product through AI-assisted design-to-code — so design decisions are made to survive the build, not just the mockup.',
+      'As Design Engineer, I shape each workspace around its own workflow, with Arabic RTL and English LTR treated as equal directions. My React is academic, carried into product through AI-assisted design-to-code — so design decisions are made to survive the build, not just the mockup.',
     storyEyebrow: '01 · The story in 30 seconds',
     storyTitle: 'Start here.',
     storyIntro:
@@ -95,7 +95,7 @@ const CONTENT = {
         badge: 'System',
         num: '03 — The solution',
         title: 'A system, not screens.',
-        text: 'I design the shared foundation first: tokens, components and patterns for 20+ modules, then shape each sector around its own workflow. Academic React, carried into product through AI-assisted design-to-code.',
+        text: 'Shared modules keep the sectors connected, while each sector is shaped around its own workflow. Academic React, carried into product through AI-assisted design-to-code.',
         cls: 'bg-[#17171c] text-white ring-1 ring-white/15',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
@@ -214,7 +214,6 @@ const CONTENT = {
       ['20+', 'Shared modules — HR, CRM, Finance, POS, Inventory, Projects, Fleet and more.'],
       ['06', 'Sectors in one ecosystem, from food and retail to hospitals and hotels.'],
       ['RTL', 'Arabic-first design, with English LTR treated as an equal direction — not a mirror.'],
-      ['DS', 'Tokens, components and patterns that let new modules start from a foundation.'],
     ],
     processEyebrow: '05 · Process, compressed',
     processTitle: 'How it moves.',
@@ -251,7 +250,7 @@ const CONTENT = {
     what1:
       'MEDAR منظومة ERP متعددة القطاعات: أغذية، تجزئة، تعليم، صيدليات، مستشفيات وفنادق. القطاعات تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا، لذلك تُشكَّل كل مساحة حول الـ workflow الخاص بها على أساس مشترك من أكثر من 20 module.',
     what2:
-      'كـ Design Engineer أبني هذا الأساس أولًا: tokens وcomponents وpatterns، مع معاملة Arabic RTL وEnglish LTR كاتجاهين متساويين. معرفتي بـ React أكاديمية، وتدخل المنتج عبر AI-assisted design-to-code — لتكون قرارات التصميم مصممة لتصمد في البناء، لا في الـ mockup فقط.',
+      'كـ Design Engineer أشكّل كل مساحة حول الـ workflow الخاص بها، مع معاملة Arabic RTL وEnglish LTR كاتجاهين متساويين. معرفتي بـ React أكاديمية، وتدخل المنتج عبر AI-assisted design-to-code — لتكون قرارات التصميم مصممة لتصمد في البناء، لا في الـ mockup فقط.',
     storyEyebrow: '01 · القصة في 30 ثانية',
     storyTitle: 'ابدأ هنا.',
     storyIntro: 'الحالة كلها في ثلاث خطوات: لماذا يوجد MEDAR، وما الذي يجعله صعبًا، والنظام الذي أبنيه لحل ذلك.',
@@ -268,7 +267,7 @@ const CONTENT = {
       },
       {
         metric: '1', badge: 'نظام', num: '03 — الحل', title: 'نظام، لا شاشات.',
-        text: 'أصمم الأساس المشترك أولًا: tokens وcomponents وpatterns لأكثر من 20 module، ثم أشكّل كل قطاع حول عمله. React أكاديمية تدخل المنتج عبر AI-assisted design-to-code.',
+        text: 'الـ modules المشتركة تبقي القطاعات متصلة، بينما يُشكَّل كل قطاع حول عمله. React أكاديمية تدخل المنتج عبر AI-assisted design-to-code.',
         cls: 'bg-[#17171c] text-white ring-1 ring-white/15', badgeCls: 'bg-lime text-ink', numCls: 'text-lime', textCls: 'text-white/80',
       },
     ],
@@ -372,7 +371,6 @@ const CONTENT = {
       ['20+', 'modules مشتركة — HR وCRM وFinance وPOS وInventory وProjects وFleet وغيرها.'],
       ['06', 'قطاعات في منظومة واحدة، من الأغذية والتجزئة إلى المستشفيات والفنادق.'],
       ['RTL', 'تصميم عربي أولًا، مع English LTR كاتجاه مساوٍ — لا مرآة.'],
-      ['DS', 'tokens وcomponents وpatterns تتيح للـ modules الجديدة أن تبدأ من أساس.'],
     ],
     processEyebrow: '05 · العملية، مضغوطة',
     processTitle: 'كيف يتحرك.',
@@ -770,7 +768,7 @@ export default function MedarCaseStudy({
       {/* 04 — System underneath */}
       <section className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 lg:grid-cols-3">
           {c.stats.map(([metric, text]) => (
             <div key={metric} className="bg-paper p-8">
               <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[650] leading-none tracking-[-0.04em] text-electric">
