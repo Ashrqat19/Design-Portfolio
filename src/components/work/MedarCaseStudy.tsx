@@ -1105,6 +1105,135 @@ function V2Section({ id, head, children, dark, white }: { id: string; head: read
   )
 }
 
+/* Architecture diagram (2026-12-29): sector workspaces branch from one
+   shared core — nodes + connectors, not stacked bars. Hover/focus/tap a
+   sector to highlight its own workflow against the shared modules. */
+/* Decision as alternatives weighed (medar-v2 flag only, 2026-12-29):
+   two rejected extremes vs. the chosen middle — distinct from the
+   architecture diagram so the two sections do not repeat each other. */
+function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
+  const t = lang === 'ar' ? {
+    rejected: 'مرفوض', chosen: 'القرار', why: 'ليه الاختيار ده كسب؟',
+    whyText: 'الاتساق حيث يساعد الفرق على التعلم مرة واحدة، والاختلاف حيث يطلب العمل الحقيقي ذلك — من غير بناء ستة منتجات من الصفر.',
+    shared: 'يبقى مشتركًا', sharedItems: ['هيكل التنقل والأنماط', 'Modules تشغيلية 20+', 'Arabic RTL / English LTR', 'Master brand واحد'],
+    changes: 'يتغير لكل قطاع', changesItems: ['Workflow وقواعد الأعمال', 'الكثافة والأدوار', 'المصطلحات', 'لون وإيقاع المساحة'],
+    options: [
+      ['تجربة واحدة متطابقة للكل', 'نفس الشاشات والتدفقات لكل قطاع.', [['أسرع في البناء', true], ['تفرض workflows غريبة على كل قطاع', false], ['تكسر قواعد أعمال حقيقية', false]]],
+      ['ستة منتجات منفصلة', 'كل قطاع يتبني لوحده من الصفر.', [['حرية كاملة لكل قطاع', true], ['تكرار HR والمالية والمخزون ست مرات', false], ['لا اتساق ولا تعلم مشترك', false]]],
+      ['أساس واحد، تجارب مختلفة', 'أساس وأنـماط مشتركة، وworkflow وهوية لكل قطاع.', [['اتساق يتعلمه الفريق مرة', true], ['مرونة لقواعد كل قطاع', true], ['ينمو قطاعًا بقطاع', true]]],
+    ],
+  } : {
+    rejected: 'Rejected', chosen: 'The decision', why: 'Why this one wins',
+    whyText: 'Consistency where it lets teams learn once, difference where the real work demands it — without building six products from scratch.',
+    shared: 'Stays shared', sharedItems: ['Navigation shell & patterns', '20+ operational modules', 'Arabic RTL / English LTR', 'One master brand'],
+    changes: 'Changes per sector', changesItems: ['Workflow & business rules', 'Density & roles', 'Terminology', 'Workspace accent & rhythm'],
+    options: [
+      ['One identical experience for all', 'Same screens and flows for every sector.', [['Fastest to build', true], ['Forces foreign workflows on each sector', false], ['Breaks real business rules', false]]],
+      ['Six separate products', 'Each sector built alone, from zero.', [['Total freedom per sector', true], ['HR, finance, inventory rebuilt six times', false], ['No consistency, no shared learning', false]]],
+      ['One foundation, different experiences', 'Shared foundation and patterns; workflow and identity per sector.', [['Consistency teams learn once', true], ['Flexibility for each sector\u2019s rules', true], ['Grows sector by sector', true]]],
+    ],
+  }
+  return (
+    <div className="mt-12">
+      <div className="grid gap-4 lg:grid-cols-3">
+        {t.options.map(([title, desc, rows], i) => {
+          const chosen = i === 2
+          return (
+            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[28px] p-7 sm:p-8', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink ring-1 ring-ink/10')}>
+              <span className={cn('self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]', chosen ? 'bg-lime text-ink' : 'bg-ink/8 text-ink/55')}>{chosen ? t.chosen : t.rejected}</span>
+              <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.01em] rtl:leading-[1.4]">{title as string}</h4>
+              <p className={cn('mt-2 text-[14.5px] font-medium leading-[1.55] rtl:leading-[1.85]', chosen ? 'text-white/85' : 'text-ink/65')}>{desc as string}</p>
+              <ul className={cn('mt-6 space-y-3 border-t pt-5', chosen ? 'border-white/25' : 'border-ink/10')}>
+                {(rows as [string, boolean][]).map(([row, good]) => (
+                  <li key={row} className="flex items-start gap-3 text-[14.5px] font-medium leading-[1.5] rtl:leading-[1.8]">
+                    <span aria-hidden="true" className={cn('mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold', good ? (chosen ? 'bg-lime text-ink' : 'bg-electric/10 text-electric') : 'bg-ink/8 text-ink/45')}>{good ? '✓' : '✕'}</span>
+                    <span className={good ? '' : chosen ? '' : 'text-ink/55'}>{row}</span>
+                  </li>
+                ))}
+              </ul>
+            </CaseReveal>
+          )
+        })}
+      </div>
+      <CaseReveal y={24} className="mt-4 rounded-[28px] bg-ink p-7 text-white sm:p-8">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <h4 className="text-[1.25rem] font-extrabold uppercase">{t.why}</h4>
+            <p className="mt-3 text-[15px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.85]">{t.whyText}</p>
+          </div>
+          <div>
+            <p className="mono-label font-medium text-lime">{t.shared}</p>
+            <ul className="mt-3 space-y-2 text-[14.5px] font-medium text-white/85">{t.sharedItems.map((x) => <li key={x} className="flex gap-2.5"><span aria-hidden="true" className="mt-[9px] size-[6px] shrink-0 rotate-45 bg-lime" />{x}</li>)}</ul>
+          </div>
+          <div>
+            <p className="mono-label font-medium text-white/55">{t.changes}</p>
+            <ul className="mt-3 space-y-2 text-[14.5px] font-medium text-white/85">{t.changesItems.map((x) => <li key={x} className="flex gap-2.5"><span aria-hidden="true" className="mt-[9px] size-[6px] shrink-0 rotate-45 bg-electric ring-1 ring-white/40" />{x}</li>)}</ul>
+          </div>
+        </div>
+      </CaseReveal>
+    </div>
+  )
+}
+
+function ArchitectureDiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar' }) {
+  const [active, setActive] = useState(0)
+  const sector = c.sectors[active]
+  const t = lang === 'ar'
+    ? { label: 'معمارية المنتج', hint: 'مرري على قطاع لتري workflow الخاص به مقابل المشترك', core: 'الأساس المشترك', coreItems: ['هيكل التنقل', 'أنماط مشتركة', 'Arabic RTL / English LTR', 'أدوار وصلاحيات', 'Master brand'], shared: 'Modules مشتركة — 20+', own: 'خاص بهذا القطاع', next: 'تاليًا' }
+    : { label: 'Product architecture', hint: 'Hover a sector to see its own workflow vs. what is shared', core: 'One shared core', coreItems: ['Navigation shell', 'Shared patterns', 'Arabic RTL / English LTR', 'Roles & permissions', 'Master brand'], shared: 'Shared modules — 20+', own: 'Unique to this sector', next: 'Next' }
+  const modules = ['HR', 'CRM', 'Finance', 'POS', 'Inventory', 'Projects', 'Fleet']
+  return (
+    <CaseReveal y={30} className="mt-14 overflow-hidden rounded-[28px] bg-ink p-6 text-white sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h4 className="text-[1.3rem] font-extrabold uppercase tracking-[-0.01em]">{t.label}</h4>
+        <p className="text-[13.5px] font-medium text-white/60">{t.hint}</p>
+      </div>
+      <div dir="ltr">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {c.sectors.map((sec, i) => (
+            <button key={sec.id} type="button" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} aria-pressed={active === i}
+              className={cn('rounded-[20px] p-4 text-left outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-lime motion-reduce:transition-none', active === i ? '-translate-y-1 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.7)]' : 'opacity-75 hover:opacity-100')}
+              style={{ backgroundColor: sec.soft, boxShadow: active === i ? `inset 0 0 0 2px ${sec.accent}` : undefined }}>
+              <span className="block size-2.5 rounded-full" style={{ backgroundColor: sec.accent }} />
+              <span className="mt-3 block text-[1.05rem] font-extrabold uppercase leading-none" style={{ color: sec.accent }}>{sec.name}</span>
+              <span dir={lang === 'ar' ? 'rtl' : 'ltr'} className="mt-2 block text-start text-[12.5px] font-medium leading-[1.45] text-ink/65">{sec.desc}{sec.disabled ? ` · ${t.next}` : ''}</span>
+            </button>
+          ))}
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 1200 84" preserveAspectRatio="none" className="hidden h-16 w-full lg:block">
+          {c.sectors.map((sec, i) => {
+            const x = 100 + i * 200
+            const on = active === i
+            return <path key={sec.id} d={`M ${x} 0 V 34 Q ${x} 52 ${x + (600 - x) * 0.35} 58 T 600 84`} fill="none" stroke={on ? sec.accent : 'rgba(255,255,255,0.22)'} strokeWidth={on ? 3.5 : 1.5} className="transition-all duration-300" />
+          })}
+          <circle cx="600" cy="80" r="5" fill="#c6f24e" />
+        </svg>
+        <div className="mx-auto mt-6 max-w-[680px] rounded-[24px] bg-electric p-6 text-center lg:mt-0 sm:p-7">
+          <p dir="ltr" className="text-[clamp(1.6rem,3vw,2.4rem)] font-[800] uppercase leading-none tracking-[-0.02em]"><span className="text-lime">01</span> {t.core}</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+            {t.coreItems.map((item) => <span key={item} className="rounded-full bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold text-white">{item}</span>)}
+          </div>
+        </div>
+      </div>
+      <div className="mt-8 grid gap-4 border-t border-white/15 pt-6 lg:grid-cols-2">
+        <div>
+          <p className="mono-label font-medium text-lime">{t.own} · {sector.name}</p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {c.draftSectorLogic[active].map((chip) => <span key={chip} className="rounded-full px-3 py-1.5 text-[13px] font-semibold text-ink" style={{ backgroundColor: sector.soft }}>{chip}</span>)}
+          </div>
+        </div>
+        <div>
+          <p className="mono-label font-medium text-white/60">{t.shared}</p>
+          <div dir="ltr" className="mt-3 flex flex-wrap gap-1.5">
+            {modules.map((m) => <span key={m} className="rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-white/85">{m}</span>)}
+            <span className="rounded-full bg-lime px-3 py-1.5 text-[13px] font-bold text-ink">20+</span>
+          </div>
+        </div>
+      </div>
+    </CaseReveal>
+  )
+}
+
 function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
@@ -1183,23 +1312,14 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
                 <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-7 text-electric"><path d={RESP_ICONS[i]} /></svg>
                 </span>
-                <h4 dir="ltr" className="relative mt-6 text-start text-[1.35rem] font-bold leading-[1.15] tracking-[-0.02em]">{title === 'Visual Direction' ? 'Master Brand & Visual Direction' : title}</h4>
-                <p className="relative mt-auto pt-10 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{title === 'Visual Direction' ? v.brandText : text}</p>
+                <h4 dir="ltr" className="relative mt-6 min-h-[3.2rem] text-start text-[1.35rem] font-bold leading-[1.15] tracking-[-0.02em]">{title === 'Visual Direction' ? 'Master Brand & Visual Direction' : title}</h4>
+                <p className="relative mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{title === 'Visual Direction' ? v.brandText : text}</p>
               </CaseReveal>
             ))}
           </ul>
         </div>
       
-        <div className="mt-12 space-y-3">
-          {v.arch.map(([layer, detail], i) => (
-            <CaseReveal key={layer} delay={i * 0.08} y={24} className={cn('rounded-[24px] p-7 sm:p-8', i === v.arch.length - 1 ? 'bg-ink text-white' : i === 0 ? 'bg-electric text-white' : 'bg-white ring-1 ring-ink/10')} >
-              <div className="grid items-baseline gap-3 lg:grid-cols-[minmax(240px,0.4fr)_1fr]">
-                <h4 className="text-[1.3rem] font-extrabold uppercase tracking-[-0.01em]">{layer}</h4>
-                <p className={cn('text-[15px] font-medium leading-[1.6] rtl:leading-[1.85]', i === 0 || i === v.arch.length - 1 ? 'text-white/85' : 'text-ink/70')}>{detail}</p>
-              </div>
-            </CaseReveal>
-          ))}
-        </div>
+        <ArchitectureDiagram c={c} lang={lang} />
       </V2Section>
 
       {/* 04 Challenge — consistency vs flexibility */}
@@ -1227,7 +1347,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 05 Design decision */}
       <V2Section id="medar-v2-decision" head={v.s[4]} white>
-        <KeyDecisionDraft c={c} />
+        <DecisionAlternatives lang={lang} />
       </V2Section>
 
       {/* 06 Solution — product experience + RTL */}
@@ -1465,11 +1585,11 @@ export default function MedarCaseStudy({
                 </span>
                 <h4
                   dir="ltr"
-                  className="relative mt-6 text-start text-[clamp(1.25rem,1.6vw,1.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink"
+                  className="relative mt-6 min-h-[3.5rem] text-start text-[clamp(1.25rem,1.6vw,1.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink"
                 >
                   {title}
                 </h4>
-                <p className="relative mt-auto pt-14 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">
+                <p className="relative mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">
                   {text}
                 </p>
               </li>
