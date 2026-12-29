@@ -51,7 +51,6 @@ const CONTENT = {
     aboutEyebrow: 'About the project · Multi-sector ERP ecosystem',
     aboutLead:
       'One design system for six sectors — flexible enough for each workflow, consistent enough to feel like one product.',
-    aboutStatus: 'Ongoing — five sector workspaces designed, hotels next.',
     meta: [
       ['Role', 'Design Engineer'],
       ['Timeline', 'Nov 2026 — Present'],
@@ -231,7 +230,7 @@ const CONTENT = {
     statusEyebrow: '06 · Current status',
     statusTitle: ['Still building.', 'Five sectors in.'],
     statusBody:
-      'MEDAR is ongoing: five sector workspaces designed on one system, hotels next. I am happy to walk through the architecture, the design system and the sector decisions in detail.',
+      'MEDAR is ongoing: five sector workspaces designed on one system. I am happy to walk through the architecture, the design system and the sector decisions in detail.',
     walkthrough: 'Request a full walkthrough',
     prevLabel: 'Previous case',
     backLabel: 'Back to work',
@@ -240,7 +239,6 @@ const CONTENT = {
   ar: {
     aboutEyebrow: 'عن المشروع · منظومة ERP متعددة القطاعات',
     aboutLead: 'نظام تصميم واحد لستة قطاعات — مرن بما يكفي لكل workflow، ومتماسك بما يكفي ليُحسّ كمنتج واحد.',
-    aboutStatus: 'قيد التنفيذ — خمس مساحات قطاعية مصممة، والفنادق تاليًا.',
     meta: [
       ['الدور', 'Design Engineer'],
       ['المدة', 'Nov 2026 — حتى الآن'],
@@ -389,7 +387,7 @@ const CONTENT = {
     statusEyebrow: '06 · الحالة الحالية',
     statusTitle: ['ما زال يُبنى.', 'خمسة قطاعات مصممة.'],
     statusBody:
-      'MEDAR قيد التنفيذ: خمس مساحات قطاعية مصممة على نظام واحد، والفنادق تاليًا. يسعدني أن أستعرض المعمارية ونظام التصميم وقرارات القطاعات بالتفصيل.',
+      'MEDAR قيد التنفيذ: خمس مساحات قطاعية مصممة على نظام واحد. يسعدني أن أستعرض المعمارية ونظام التصميم وقرارات القطاعات بالتفصيل.',
     walkthrough: 'طلب استعراض كامل',
     prevLabel: 'الحالة السابقة',
     backLabel: 'العودة للأعمال',
@@ -633,10 +631,6 @@ export default function MedarCaseStudy({
           </div>
           <div>
             <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:leading-[1.6]">{c.aboutLead}</p>
-            <p className="mt-6 flex items-center gap-2.5 text-[13.5px] text-ink/60">
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#58b51f]" />
-              {c.aboutStatus}
-            </p>
           </div>
         </div>
 
