@@ -215,6 +215,20 @@ const CONTENT = {
     ],
     decisionResult:
       'The result: a scalable product architecture that balances consistency with industry-specific flexibility, so MEDAR can grow sector by sector without compromising each sector’s experience.',
+    draftCoreLabel: 'The shared core',
+    draftCoreTitle: 'One foundation under every sector.',
+    draftModules: ['HR', 'CRM', 'Finance', 'POS', 'Inventory', 'Projects', 'Fleet'],
+    draftCoreNotes: ['Consistent interaction patterns', 'Navigation shell', 'Arabic RTL · English LTR', 'Table & form patterns'],
+    draftLogicLabel: 'Its own business logic',
+    draftNextLabel: 'Next',
+    draftSectorLogic: [
+      ['Recipes', 'Production', 'Kitchen orders'],
+      ['POS checkout', 'Store stock', 'Sales'],
+      ['Students', 'Fees', 'Schedules'],
+      ['Batches', 'Expiry', 'Dispensing'],
+      ['Patients', 'Appointments', 'Departments'],
+      ['Reservations', 'Rooms', 'Housekeeping'],
+    ],
     varietyEyebrow: '03 · Screen variety',
     varietyTitle: ['Not just', 'dashboards.'],
     varietyIntro:
@@ -412,6 +426,20 @@ const CONTENT = {
     ],
     decisionResult:
       'النتيجة: معمارية منتج قابلة للتوسع توازن بين الاتساق ومرونة كل قطاع، فينمو MEDAR قطاعًا بقطاع دون المساس بتجربة أي قطاع.',
+    draftCoreLabel: 'القلب المشترك',
+    draftCoreTitle: 'أساس واحد تحت كل قطاع.',
+    draftModules: ['HR', 'CRM', 'Finance', 'POS', 'Inventory', 'Projects', 'Fleet'],
+    draftCoreNotes: ['أنماط تفاعل متسقة', 'هيكل التنقل', 'Arabic RTL · English LTR', 'أنماط الجداول والنماذج'],
+    draftLogicLabel: 'منطق أعماله الخاص',
+    draftNextLabel: 'التالي',
+    draftSectorLogic: [
+      ['الوصفات', 'الإنتاج', 'طلبات المطبخ'],
+      ['دفع POS', 'مخزون المتجر', 'المبيعات'],
+      ['الطلاب', 'الرسوم', 'الجداول'],
+      ['الدفعات', 'الصلاحية', 'الصرف'],
+      ['المرضى', 'المواعيد', 'الأقسام'],
+      ['الحجوزات', 'الغرف', 'خدمة الغرف'],
+    ],
     varietyEyebrow: '03 · تنوع الشاشات',
     varietyTitle: ['ليست مجرد', 'dashboards.'],
     varietyIntro: 'الـ dashboards هي الباب الأمامي، لا البيت كله. خمسة أنواع شاشات تحمل العمل اليومي — اختر واحدًا لترى كيف صُمم.',
@@ -609,6 +637,91 @@ function useAutoAdvance(active: number, count: number, skip: (i: number) => bool
   } }
 }
 
+
+
+/** FLAG DRAFT (?draft=key-decision, 2026-12-29): editorial redesign of
+ *  02 · The key decision — one shared core, six sector branches with
+ *  their own business logic. Normal page keeps the two-card version. */
+function KeyDecisionDraft({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar'] }) {
+  const [active, setActive] = useState(0)
+  const sector = c.sectors[active]
+  return (
+    <div className="mt-12">
+      <CaseReveal y={30}>
+        <div className="relative overflow-hidden rounded-[32px] bg-ink p-6 text-white sm:p-10 lg:p-12">
+          <span aria-hidden="true" className="absolute -end-24 -top-24 size-72 rounded-full border-[28px] border-electric/40" />
+          <span aria-hidden="true" className="absolute -bottom-32 start-1/3 size-64 rounded-full bg-electric/25 blur-2xl" />
+          <div className="relative grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
+            <div className="flex items-center gap-6">
+              <span className="grid size-28 shrink-0 place-items-center rounded-full bg-electric text-[3.4rem] font-[850] leading-none sm:size-36 sm:text-[4.4rem]">1</span>
+              <div>
+                <p className="mono-label font-medium text-lime">{c.draftCoreLabel}</p>
+                <p className="mt-3 max-w-[16ch] text-[clamp(1.5rem,2.6vw,2.2rem)] font-extrabold leading-[1.05] rtl:leading-[1.4]">{c.draftCoreTitle}</p>
+              </div>
+            </div>
+            <div>
+              <div className="flex flex-wrap gap-2">
+                {c.draftModules.map((m) => (
+                  <span key={m} className="rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold tracking-[0.04em] ring-1 ring-white/20">{m}</span>
+                ))}
+                <span className="rounded-full bg-lime px-4 py-2 text-[13px] font-bold text-ink">20+</span>
+              </div>
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-white/70">
+                {c.draftCoreNotes.map((n) => (
+                  <li key={n} className="flex items-center gap-2">
+                    <span aria-hidden="true" className="size-[6px] rotate-45 bg-lime" />{n}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </CaseReveal>
+
+      <div className="relative mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {c.sectors.map((sec, i) => {
+          const on = i === active
+          return (
+            <CaseReveal key={sec.id} delay={i * 0.06} y={24}>
+              <button
+                type="button"
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onClick={() => setActive(i)}
+                aria-pressed={on}
+                className={cn(
+                  'group relative h-full w-full overflow-hidden rounded-[24px] p-6 text-start transition-all duration-500 motion-reduce:transition-none sm:p-7',
+                  on ? '-translate-y-1 shadow-[0_24px_48px_-24px_rgba(23,23,28,0.45)]' : 'hover:-translate-y-0.5',
+                )}
+                style={{ backgroundColor: sec.soft, boxShadow: on ? `inset 0 0 0 2px ${sec.accent}` : undefined }}
+              >
+                <span aria-hidden="true" className="absolute -end-8 -top-8 size-24 rounded-full border-[14px] border-white/50 transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
+                <span className="relative flex items-center justify-between gap-3">
+                  <span className="text-[1.35rem] font-extrabold uppercase tracking-[-0.01em]" style={{ color: sec.accent }}>{sec.name}</span>
+                  {sec.disabled && <span className="rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">{c.draftNextLabel}</span>}
+                </span>
+                <span className="relative mt-2 block text-[14px] font-medium text-ink/60">{sec.desc}</span>
+                <span className="mono-label relative mt-8 block font-medium text-ink/45">{c.draftLogicLabel}</span>
+                <span className="relative mt-3 flex flex-wrap gap-1.5">
+                  {c.draftSectorLogic[i].map((chip) => (
+                    <span key={chip} className="rounded-full bg-white/80 px-3 py-1.5 text-[12.5px] font-semibold text-ink/80">{chip}</span>
+                  ))}
+                </span>
+              </button>
+            </CaseReveal>
+          )
+        })}
+      </div>
+
+      <CaseReveal y={22}>
+        <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2 rounded-[24px] bg-white p-6 ring-1 ring-ink/10 sm:p-7">
+          <span className="text-[1.2rem] font-extrabold uppercase" style={{ color: sector.accent }}>{sector.name}</span>
+          <p className="max-w-[72ch] text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{sector.descriptor} {c.decisionResult}</p>
+        </div>
+      </CaseReveal>
+    </div>
+  )
+}
 
 /** Live (approved 2026-12-29, formerly ?draft=process-dial): Process as a scroll-turned
  *  dial, borrowing only the mechanism from the Fuzz reference — pinned
@@ -854,6 +967,7 @@ export default function MedarCaseStudy({
   // Dial is live for all visitors (2026-12-29); ?draft=process-dial
   // still works harmlessly. Reduced motion keeps the static grid.
   const processDial = !reducedMotion
+  const keyDecisionDraft = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'key-decision'
   const c = CONTENT[lang]
   const [sector, setSector] = useState(0)
   const [variety, setVariety] = useState(0)
@@ -1111,6 +1225,7 @@ export default function MedarCaseStudy({
       <section className="border-t border-ink/10">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={c.decisionEyebrow} title={c.decisionTitle} intro={c.decisionIntro} />
+          {keyDecisionDraft ? <KeyDecisionDraft c={c} /> : (<>
           <div className="mt-12 grid gap-4 lg:grid-cols-2">
             <CaseReveal y={28} className="rounded-[28px] bg-ink p-8 text-white lg:p-10">
               <p className="mono-label font-medium text-lime">{c.sharedLabel}</p>
@@ -1138,6 +1253,7 @@ export default function MedarCaseStudy({
           <CaseReveal y={22}>
             <p className="mt-10 max-w-[72ch] text-[clamp(1.05rem,1.5vw,1.3rem)] font-medium leading-[1.5] rtl:leading-[1.85]">{c.decisionResult}</p>
           </CaseReveal>
+          </>)}
         </div>
       </section>
 
