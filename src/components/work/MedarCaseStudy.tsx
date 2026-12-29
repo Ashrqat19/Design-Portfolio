@@ -488,32 +488,42 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
   useEffect(() => {
     const outer = outerRef.current
     if (!outer) return
+    // The case study scrolls inside a fixed overlay (CaseStudy.tsx:
+    // absolute inset-0 overflow-y-auto), not the window — listening to
+    // window scroll never fires, which froze the dial at step 01.
+    // Listen to that inner scroller and measure against its viewport.
+    const scroller = outer.closest<HTMLElement>('[data-lenis-prevent]')
     let raf = 0
     const update = () => {
-      const distance = outer.offsetHeight - window.innerHeight
+      const navOffset = window.innerWidth >= 768 ? 76 : 68
+      const viewportTop = scroller ? scroller.getBoundingClientRect().top : 0
+      const viewportHeight = scroller ? scroller.clientHeight : window.innerHeight
+      const distance = outer.offsetHeight - (viewportHeight - navOffset)
       const rect = outer.getBoundingClientRect()
-      setProgress(distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0)
+      const travelled = viewportTop + navOffset - rect.top
+      setProgress(distance > 0 ? Math.min(1, Math.max(0, travelled / distance)) : 0)
     }
     const onScroll = () => {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(update)
     }
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const target: HTMLElement | Window = scroller ?? window
+    target.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
+      target.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
   }, [])
 
   return (
     <div ref={outerRef} className="relative h-[340svh]">
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden py-10">
+      <div className="sticky top-[68px] flex h-[calc(100svh-68px)] flex-col justify-center overflow-hidden py-6 md:top-[76px] md:h-[calc(100svh-76px)]">
         <div className="mx-auto w-full max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
-          <div className="mt-8 grid items-center gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-6 grid items-center gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-16">
             <div>
               <p dir="ltr" className="mono-label font-medium text-electric">
                 {pad(active + 1)} / {pad(steps.length)}
@@ -538,7 +548,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
               </p>
             </div>
 
-            <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[520px]" aria-hidden="true">
+            <div className="relative mx-auto aspect-square w-full max-w-[min(300px,36svh)] sm:max-w-[min(380px,44svh)] lg:max-w-[min(520px,54svh)]" aria-hidden="true">
               <div className="absolute inset-0 rounded-full border border-ink/20" />
               <div className="absolute inset-[13%] rounded-full border border-dashed border-ink/15" />
               {Array.from({ length: 36 }).map((_, i) => (
