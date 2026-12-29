@@ -39,7 +39,7 @@ export default function ProjectCard({
           onOpen(id)
         }}
         onBlur={() => setTouched(false)}
-        className="group block rounded-[28px] focus-visible:outline-offset-[6px]"
+        className="group block cursor-pointer rounded-[28px] focus-visible:outline-offset-[6px]"
       >
         <div className={cn('relative overflow-hidden rounded-[22px] md:rounded-[28px]', layout.aspect)}>
           <div className="absolute inset-0 transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.045]">
