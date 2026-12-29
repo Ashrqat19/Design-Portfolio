@@ -10,12 +10,14 @@ import retailDashboard from '@/assets/medar/retail-pos.png'
 import foodDashboard from '@/assets/medar/food portal.png'
 import dashboardRetail from '@/assets/medar/dashboard-retail.avif'
 import inventoryItems from '@/assets/medar/inventory-items.avif'
+import educationDashboard from '@/assets/medar/education-dashboard.webp'
+import pharmacyDashboard from '@/assets/medar/pharmacy-dashboard.webp'
 
 /* Approved MEDAR Draft 1 (2026-12-25): About the Project opener, story in
    30 seconds, sector tabs with continuous loader + Challenge/Solution
    overlay, screen-variety accordion, system, process, current status.
-   Education/pharmacy screens are not in the repo yet, so those sectors
-   keep an honest placeholder panel; Hotel is disabled (Coming soon). */
+   All five designed sectors show their real screens; Hotel is disabled
+   (Coming soon), an honest placeholder. */
 
 interface Sector {
   id: string
@@ -133,6 +135,8 @@ const CONTENT = {
         challenge: 'Records, schedules, attendance and fees usually live as separate lists — repeated work, and a fragmented view of the academic day.',
         solutionLead: 'People, time and payments in one workspace.',
         solution: 'Records stay consistent; scheduling, attendance and fee collection sit together.',
+        image: educationDashboard,
+        alt: 'MEDAR Education dashboard in Arabic RTL with students, schedules, fees and attendance KPIs',
       },
       {
         id: 'pharmacy', name: 'Pharmacy', desc: 'Batches & dispensing', accent: '#0b7a6e', soft: '#dcf2ed',
@@ -140,6 +144,8 @@ const CONTENT = {
         challenge: 'Batches, expiry dates and dispensing steps must be exact. Small interface ambiguities become operational risk.',
         solutionLead: 'Clear inventory states, visible batch and expiry tracking.',
         solution: 'Guided dispensing makes the safe path the obvious path.',
+        image: pharmacyDashboard,
+        alt: 'MEDAR Pharmacy dashboard in Arabic RTL with batch, expiry and dispensing indicators',
       },
       {
         id: 'hospital', name: 'Hospital', desc: 'Clinics & departments', accent: '#144a73', soft: '#e0ecf5',
@@ -297,6 +303,7 @@ const CONTENT = {
         challenge: 'السجلات والجداول والحضور والرسوم تعيش عادة كقوائم منفصلة — عمل مكرر، وعرض مجزأ لليوم الأكاديمي.',
         solutionLead: 'الأشخاص والوقت والمدفوعات في مساحة واحدة.',
         solution: 'السجلات تبقى متسقة؛ والجدولة والحضور وتحصيل الرسوم معًا.',
+        image: educationDashboard, alt: 'لوحة MEDAR للتعليم بالعربية RTL',
       },
       {
         id: 'pharmacy', name: 'Pharmacy', desc: 'الدفعات والصرف', accent: '#0b7a6e', soft: '#dcf2ed',
@@ -304,6 +311,7 @@ const CONTENT = {
         challenge: 'الدفعات وتواريخ الصلاحية وخطوات الصرف يجب أن تكون دقيقة. غموض صغير في الواجهة يصبح خطرًا تشغيليًا.',
         solutionLead: 'حالات مخزون واضحة، وتتبع ظاهر للدفعات والصلاحية.',
         solution: 'الصرف الموجَّه يجعل الطريق الآمن هو الطريق الواضح.',
+        image: pharmacyDashboard, alt: 'لوحة MEDAR للصيدلية بالعربية RTL',
       },
       {
         id: 'hospital', name: 'Hospital', desc: 'العيادات والأقسام', accent: '#144a73', soft: '#e0ecf5',
