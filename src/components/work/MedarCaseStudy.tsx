@@ -62,7 +62,7 @@ const CONTENT = {
     what1:
       'MEDAR is a multi-sector ERP ecosystem for food, retail, education, pharmacy, hospitals and hotels. The sectors share core operations — HR, finance, inventory and more — but their daily work is completely different, so each workspace is shaped around its own workflow on a shared foundation of 20+ modules.',
     what2:
-      'As Design Engineer, I own each workspace end to end — shaping it around its real workflow, with Arabic RTL and English LTR designed as equals from day one. My academic React foundation, carried into product through AI-assisted design-to-code, keeps every design decision buildable, scalable, and ready to ship — not just beautiful in a mockup.',
+      'As Design Engineer, I own each workspace end to end — shaping it around its real workflow, with Arabic RTL and English LTR designed as equals from day one. My programming foundation, carried into product through AI-assisted design-to-code, keeps every design decision buildable, scalable, and ready to ship — not just beautiful in a mockup.',
     storyEyebrow: '01 · The story in 30 seconds',
     storyTitle: 'Start here.',
     storyIntro:
@@ -250,7 +250,7 @@ const CONTENT = {
     what1:
       'MEDAR منظومة ERP متعددة القطاعات: أغذية، تجزئة، تعليم، صيدليات، مستشفيات وفنادق. القطاعات تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا، لذلك تُشكَّل كل مساحة حول الـ workflow الخاص بها على أساس مشترك من أكثر من 20 module.',
     what2:
-      'كـ Design Engineer، بملك كل workspace من أولها لآخرها — بصممها حوالين الـ workflow الحقيقي بتاعها، والعربي RTL والإنجليزي LTR متصممين كاتجاهين متساويين من أول يوم. أساس React الأكاديمي عندي، واصل للمنتج بـ AI-assisted design-to-code، بيخلي كل قرار تصميم قابل للبناء والتوسع وجاهز للإطلاق — مش بس حلو في الـ mockup.',
+      'كـ Design Engineer، بملك كل workspace من أولها لآخرها — بصممها حوالين الـ workflow الحقيقي بتاعها، والعربي RTL والإنجليزي LTR متصممين كاتجاهين متساويين من أول يوم. أساس البرمجة عندي، واصل للمنتج بـ AI-assisted design-to-code، بيخلي كل قرار تصميم قابل للبناء والتوسع وجاهز للإطلاق — مش بس حلو في الـ mockup.',
     storyEyebrow: '01 · القصة في 30 ثانية',
     storyTitle: 'ابدأ هنا.',
     storyIntro: 'الحالة كلها في ثلاث خطوات: لماذا يوجد MEDAR، وما الذي يجعله صعبًا، والنظام الذي أبنيه لحل ذلك.',
