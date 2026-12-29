@@ -523,35 +523,50 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
 
   return (
     <div ref={outerRef} className="relative h-[340svh]">
-      <div className="sticky top-[68px] flex h-[calc(100svh-68px)] flex-col justify-center overflow-hidden py-4 md:top-[76px] md:h-[calc(100svh-76px)]">
-        <div className="mx-auto w-full max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
-          <div className="mt-4 grid items-center gap-6 lg:mt-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+      {/* Reference structure, adapted: full-height pinned section, left
+          column vertically distributed (eyebrow + title + intro top, step
+          block middle/lower, progress pill bottom), dial dominating the
+          right half with the scroll hint under it. No CTA — the bottom
+          pill carries the step progress instead. */}
+      <div className="sticky top-[68px] h-[calc(100svh-68px)] overflow-hidden md:top-[76px] md:h-[calc(100svh-76px)]">
+        <div className="mx-auto flex h-full w-full max-w-[1440px] flex-col px-6 py-5 md:px-14 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:px-20 lg:py-10">
+          <div className="flex flex-col lg:h-full lg:justify-between lg:py-2">
             <div>
-              <p dir="ltr" className="mono-label font-medium text-electric">
-                {pad(active + 1)} / {pad(steps.length)}
-              </p>
-              <h4 className="mt-3 text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:leading-[1.35]">
-                {steps[active][0]}
-              </h4>
-              <p className="mt-3 max-w-[46ch] text-[16px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">
-                {steps[active][1]}
-              </p>
-              <div className="mt-6 flex gap-2" aria-hidden="true">
-                {steps.map(([title], i) => (
-                  <span
-                    key={title}
-                    className={cn('h-[3px] w-10 rounded-full transition-colors duration-300', i <= active ? 'bg-electric' : 'bg-ink/15')}
-                  />
-                ))}
-              </div>
-              <p className="mono-label mt-6 flex items-center gap-2 font-medium text-ink/50">
-                <span aria-hidden="true" className="inline-block size-[7px] rotate-45 bg-lime ring-1 ring-ink/30" />
-                {c.processHint}
+              <Eyebrow>{c.processEyebrow}</Eyebrow>
+              <h3 className="mt-4 text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:leading-[1.25] lg:mt-6">
+                {c.processTitle}
+              </h3>
+              <p className="mt-3 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.85] lg:mt-5 lg:text-[16px]">
+                {c.processIntro}
               </p>
             </div>
 
-            <div className="relative mx-auto aspect-square w-full max-w-[min(340px,40svh)] sm:max-w-[min(440px,50svh)] lg:max-w-[min(640px,64svh)]" aria-hidden="true">
+            <div className="mt-5 lg:mt-0">
+              <p dir="ltr" className="mono-label font-medium text-electric">
+                {pad(active + 1)} / {pad(steps.length)}
+              </p>
+              <h4 className="mt-2 text-[clamp(1.5rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:leading-[1.35] lg:mt-3">
+                {steps[active][0]}
+              </h4>
+              <p className="mt-2 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85] lg:mt-3 lg:text-[17px]">
+                {steps[active][1]}
+              </p>
+            </div>
+
+            <div className="mt-5 lg:mt-0">
+              <div className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-3" aria-hidden="true">
+                {steps.map(([title], i) => (
+                  <span
+                    key={title}
+                    className={cn('h-[3px] w-8 rounded-full transition-colors duration-300 lg:w-10', i <= active ? 'bg-electric' : 'bg-ink/15')}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 pt-4 lg:h-full lg:pt-0">
+            <div className="relative aspect-square w-full max-w-[min(320px,38svh)] sm:max-w-[min(440px,50svh)] lg:max-w-[min(680px,68svh)]" aria-hidden="true">
               <div className="absolute inset-0 rounded-full border border-ink/20" />
               <div className="absolute inset-[13%] rounded-full border border-dashed border-ink/15" />
               {Array.from({ length: 36 }).map((_, i) => (
@@ -593,6 +608,10 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                 <span aria-hidden="true" className="absolute bottom-[16%] size-2 rounded-full bg-lime" />
               </div>
             </div>
+            <p className="mono-label flex items-center gap-2 font-medium text-ink/50">
+              <span aria-hidden="true" className="inline-block size-[7px] rotate-45 bg-lime ring-1 ring-ink/30" />
+              {c.processHint}
+            </p>
           </div>
           <ol className="sr-only">
             {steps.map(([title, text], i) => (
