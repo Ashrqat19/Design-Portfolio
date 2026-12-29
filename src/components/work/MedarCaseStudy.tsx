@@ -51,19 +51,19 @@ const CONTENT = {
   en: {
     aboutEyebrow: 'About the project · Multi-sector ERP ecosystem',
     aboutLead:
-      'One design system for six sectors — flexible enough for each workflow, consistent enough to feel like one product.',
+      'One ERP ecosystem, six sector directions — five workspaces designed, hotel next.',
     meta: [
-      ['Role', 'Design Engineer'],
+      ['Role', 'UI/UX Designer, Product Builder, Design Engineer'],
       ['Timeline', 'Nov 2026 — Present'],
-      ['Scope', '6 sectors · 20+ modules'],
-      ['Focus', 'Design system · Arabic RTL · AI-assisted design-to-code'],
+      ['Scope', '6 sector directions · 5 designed · 20+ operational modules'],
+      ['Focus', 'Multi-sector ERP · Arabic RTL · AI-assisted design-to-code'],
       ['Status', 'Ongoing'],
     ],
     whatLabel: 'What it is',
     what1:
-      'MEDAR is a multi-sector ERP ecosystem for food, retail, education, pharmacy, hospitals and hotels. The sectors share core operations — HR, finance, inventory and more — but their daily work is completely different, so each workspace is shaped around its own workflow on a shared foundation of 20+ modules.',
+      'MEDAR is a multi-sector ERP ecosystem for food, retail, education, pharmacy, hospitals and hotels. The sectors share core operations — HR, finance, inventory and more — but their daily work is completely different, so each workspace is shaped around its own workflow on 20+ shared operational modules.',
     what2:
-      'As Design Engineer, I own each workspace end to end — shaping it around its real workflow, with Arabic RTL and English LTR designed as equals from day one. My programming foundation, carried into product through AI-assisted design-to-code, keeps every design decision buildable, scalable, and ready to ship — not just beautiful in a mockup.',
+      'As Design Engineer, I own each workspace end to end — shaping it around its real workflow, with Arabic RTL and English LTR designed as equals from day one. My programming foundation, carried into product through AI-assisted design-to-code, keeps every design decision buildable, scalable, and ready to ship — not just beautiful in a mockup. My responsibility: each sector workspace end to end — workflow understanding, information architecture, interface design, Arabic RTL, and design-to-code handoff.',
     storyEyebrow: '01 · The story in 30 seconds',
     storyTitle: 'Start here.',
     storyIntro:
@@ -74,7 +74,7 @@ const CONTENT = {
         badge: 'Sectors',
         num: '01 — The idea',
         title: 'Many sectors. One ecosystem.',
-        text: 'Food, retail, education, pharmacy, hospitals and hotels share core operations — HR, finance, inventory and more — but their daily work is completely different. MEDAR brings them into one connected ERP ecosystem.',
+        text: 'Food, retail, education, pharmacy, hospitals and hotels share core operations — HR, finance, inventory and more — but their daily work is completely different. MEDAR brings them into one connected ERP ecosystem — five workspaces designed, hotel next.',
         cls: 'bg-[#5d3fd3] text-white',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
@@ -96,7 +96,7 @@ const CONTENT = {
         badge: 'System',
         num: '03 — The solution',
         title: 'A system, not screens.',
-        text: 'Shared modules keep the sectors connected, while each sector is shaped around its own workflow. Academic React, carried into product through AI-assisted design-to-code.',
+        text: 'Shared modules keep the sectors connected, while each sector is shaped around its own workflow — carried into product through AI-assisted design-to-code.',
         cls: 'bg-[#17171c] text-white ring-1 ring-white/15',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
@@ -212,8 +212,8 @@ const CONTENT = {
     systemIntro:
       'The sectors look different because their work is different. Underneath, shared modules and patterns keep MEDAR coherent as it grows.',
     stats: [
-      ['20+', 'Shared modules — HR, CRM, Finance, POS, Inventory, Projects, Fleet and more.'],
-      ['06', 'Sectors in one ecosystem, from food and retail to hospitals and hotels.'],
+      ['20+', 'Shared operational modules — HR, CRM, Finance, POS, Inventory, Projects, Fleet and more — reused across sectors, not screens or components.'],
+      ['06', 'Sector directions in one ecosystem — five workspaces designed, hotel next.'],
       ['RTL', 'Arabic-first design, with English LTR treated as an equal direction — not a mirror.'],
     ],
     processEyebrow: '05 · Process, compressed',
@@ -223,7 +223,7 @@ const CONTENT = {
     steps: [
       ['Discover', 'Understand the sector’s real daily workflow.'],
       ['Architect', 'Map modules, entities and shared patterns.'],
-      ['System', 'Define tokens, components and RTL rules.'],
+      ['System', 'Define shared patterns and RTL rules.'],
       ['Design', 'Shape each workspace around its own work.'],
       ['Prototype', 'Test flows against real operational density.'],
       ['Ship & learn', 'Carry design into build, then refine.'],
@@ -231,7 +231,7 @@ const CONTENT = {
     statusEyebrow: '06 · Current status',
     statusTitle: ['Still building.', 'Five sectors in.'],
     statusBody:
-      'MEDAR is ongoing: five sector workspaces designed on one system. I am happy to walk through the architecture, the design system and the sector decisions in detail.',
+      'MEDAR is ongoing: five sector workspaces designed on shared modules, hotel next. I am happy to walk through the architecture, the shared modules and the sector decisions in detail.',
     walkthrough: 'Request a full walkthrough',
     prevLabel: 'Previous case',
     backLabel: 'Back to work',
@@ -239,26 +239,26 @@ const CONTENT = {
   },
   ar: {
     aboutEyebrow: 'عن المشروع · منظومة ERP متعددة القطاعات',
-    aboutLead: 'نظام تصميم واحد لستة قطاعات — مرن بما يكفي لكل workflow، ومتماسك بما يكفي ليُحسّ كمنتج واحد.',
+    aboutLead: 'منظومة ERP واحدة، ستة اتجاهات قطاعية — خمس مساحات مصممة، والفندق تاليًا.',
     meta: [
-      ['الدور', 'Design Engineer'],
+      ['الدور', 'UI/UX Designer, Product Builder, Design Engineer'],
       ['المدة', 'Nov 2026 — حتى الآن'],
-      ['النطاق', '6 قطاعات · أكثر من 20 module'],
-      ['التركيز', 'Design system · Arabic RTL · AI-assisted design-to-code'],
+      ['النطاق', '6 اتجاهات قطاعية · 5 مصممة · أكثر من 20 module تشغيلية'],
+      ['التركيز', 'ERP متعدد القطاعات · Arabic RTL · AI-assisted design-to-code'],
       ['الحالة', 'قيد التنفيذ'],
     ],
     whatLabel: 'ما هو المشروع',
     what1:
-      'MEDAR منظومة ERP متعددة القطاعات: أغذية، تجزئة، تعليم، صيدليات، مستشفيات وفنادق. القطاعات تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا، لذلك تُشكَّل كل مساحة حول الـ workflow الخاص بها على أساس مشترك من أكثر من 20 module.',
+      'MEDAR منظومة ERP متعددة القطاعات: أغذية، تجزئة، تعليم، صيدليات، مستشفيات وفنادق. القطاعات تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا، لذلك تُشكَّل كل مساحة حول الـ workflow الخاص بها على أكثر من 20 module تشغيلية مشتركة.',
     what2:
-      'كـ Design Engineer، بملك كل workspace من أولها لآخرها — بصممها حوالين الـ workflow الحقيقي بتاعها، والعربي RTL والإنجليزي LTR متصممين كاتجاهين متساويين من أول يوم. أساس البرمجة عندي، واصل للمنتج بـ AI-assisted design-to-code، بيخلي كل قرار تصميم قابل للبناء والتوسع وجاهز للإطلاق — مش بس حلو في الـ mockup.',
+      'كـ Design Engineer، بملك كل workspace من أولها لآخرها — بصممها حوالين الـ workflow الحقيقي بتاعها، والعربي RTL والإنجليزي LTR متصممين كاتجاهين متساويين من أول يوم. أساس البرمجة عندي، واصل للمنتج بـ AI-assisted design-to-code، بيخلي كل قرار تصميم قابل للبناء والتوسع وجاهز للإطلاق — مش بس حلو في الـ mockup. مسؤوليتي: كل workspace قطاعية من أولها لآخرها — فهم الـ workflow، معمارية المعلومات، تصميم الواجهات، Arabic RTL، وتسليم design-to-code.',
     storyEyebrow: '01 · القصة في 30 ثانية',
     storyTitle: 'ابدأ هنا.',
     storyIntro: 'الحالة كلها في ثلاث خطوات: لماذا يوجد MEDAR، وما الذي يجعله صعبًا، والنظام الذي أبنيه لحل ذلك.',
     story: [
       {
         metric: '6', badge: 'قطاعات', num: '01 — الفكرة', title: 'قطاعات كثيرة. منظومة واحدة.',
-        text: 'الأغذية والتجزئة والتعليم والصيدليات والمستشفيات والفنادق تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا. MEDAR يجمعها في منظومة ERP واحدة متصلة.',
+        text: 'الأغذية والتجزئة والتعليم والصيدليات والمستشفيات والفنادق تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا. MEDAR يجمعها في منظومة ERP واحدة متصلة — خمس مساحات مصممة، والفندق تاليًا.',
         cls: 'bg-[#5d3fd3] text-white', badgeCls: 'bg-lime text-ink', numCls: 'text-lime', textCls: 'text-white/90',
       },
       {
@@ -268,7 +268,7 @@ const CONTENT = {
       },
       {
         metric: '1', badge: 'نظام', num: '03 — الحل', title: 'نظام، لا شاشات.',
-        text: 'الـ modules المشتركة تبقي القطاعات متصلة، بينما يُشكَّل كل قطاع حول عمله. React أكاديمية تدخل المنتج عبر AI-assisted design-to-code.',
+        text: 'الـ modules المشتركة تبقي القطاعات متصلة، بينما يُشكَّل كل قطاع حول الـ workflow الخاص به — واصل للمنتج عبر AI-assisted design-to-code.',
         cls: 'bg-[#17171c] text-white ring-1 ring-white/15', badgeCls: 'bg-lime text-ink', numCls: 'text-lime', textCls: 'text-white/80',
       },
     ],
@@ -369,8 +369,8 @@ const CONTENT = {
     systemTitle: ['يُبنى مرة.', 'يُستخدم في كل مكان.'],
     systemIntro: 'القطاعات تبدو مختلفة لأن عملها مختلف. في الأسفل، modules وأنماط مشتركة تبقي MEDAR متماسكًا وهو ينمو.',
     stats: [
-      ['20+', 'modules مشتركة — HR وCRM وFinance وPOS وInventory وProjects وFleet وغيرها.'],
-      ['06', 'قطاعات في منظومة واحدة، من الأغذية والتجزئة إلى المستشفيات والفنادق.'],
+      ['20+', 'module تشغيلية مشتركة — HR وCRM وFinance وPOS وInventory وProjects وFleet وغيرها — يعاد استخدامها عبر القطاعات، ليست شاشات ولا components.'],
+      ['06', 'اتجاهات قطاعية في منظومة واحدة — خمس مساحات مصممة، والفندق تاليًا.'],
       ['RTL', 'تصميم عربي أولًا، مع English LTR كاتجاه مساوٍ — لا مرآة.'],
     ],
     processEyebrow: '05 · العملية، مضغوطة',
@@ -380,7 +380,7 @@ const CONTENT = {
     steps: [
       ['Discover', 'فهم الـ workflow اليومي الحقيقي للقطاع.'],
       ['Architect', 'رسم الـ modules والكيانات والأنماط المشتركة.'],
-      ['System', 'تعريف الـ tokens والـ components وقواعد RTL.'],
+      ['System', 'تعريف الأنماط المشتركة وقواعد RTL.'],
       ['Design', 'تشكيل كل مساحة حول عملها.'],
       ['Prototype', 'اختبار التدفقات أمام كثافة تشغيلية حقيقية.'],
       ['Ship & learn', 'نقل التصميم إلى البناء، ثم التحسين.'],
@@ -388,7 +388,7 @@ const CONTENT = {
     statusEyebrow: '06 · الحالة الحالية',
     statusTitle: ['ما زال يُبنى.', 'خمسة قطاعات مصممة.'],
     statusBody:
-      'MEDAR قيد التنفيذ: خمس مساحات قطاعية مصممة على نظام واحد. يسعدني أن أستعرض المعمارية ونظام التصميم وقرارات القطاعات بالتفصيل.',
+      'MEDAR قيد التنفيذ: خمس مساحات قطاعية مصممة على modules مشتركة، والفندق تاليًا. يسعدني أن أستعرض المعمارية والـ modules المشتركة وقرارات القطاعات بالتفصيل.',
     walkthrough: 'طلب استعراض كامل',
     prevLabel: 'الحالة السابقة',
     backLabel: 'العودة للأعمال',
