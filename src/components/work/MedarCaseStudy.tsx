@@ -1013,35 +1013,40 @@ const V2 = {
   en: {
     heroEyebrow: '01 · Hero — MEDAR',
     nav: [
-      ['medar-v2-overview', 'Problem'],
-      ['medar-v2-responsibilities', 'Thinking'],
-      ['medar-v2-challenge', 'Challenges'],
-      ['medar-v2-product', 'Solution'],
+      ['medar-v2-overview', 'Overview'],
+      ['medar-v2-problem', 'Problem'],
+      ['medar-v2-thinking', 'Thinking'],
+      ['medar-v2-challenge', 'Challenge'],
+      ['medar-v2-decision', 'Decision'],
+      ['medar-v2-solution', 'Solution'],
+      ['medar-v2-system', 'System'],
+      ['medar-v2-process', 'Process'],
       ['medar-v2-outcome', 'Outcome'],
     ],
     heroTitle: ['Building one ERP', 'ecosystem for', 'six industries.'],
     heroSub: 'From business requirements to product architecture, UX strategy, and a live multi-industry ERP experience.',
     meta: [['Role', 'UI/UX Designer, Product Builder, Design Engineer'], ['Timeline', 'Nov 2026 — Present'], ['Product', 'Multi-industry ERP'], ['Scope', 'End-to-end product development'], ['Platform', 'Web application'], ['Status', 'Live MVP · five workspaces designed, hotel next']],
     s: [
-      ['Act 01 · Problem — Project overview', ['One product.', 'Multiple business worlds.'], 'The challenge: support different industries without sacrificing consistency or operational flexibility. I owned the journey from concept to a live MVP — strategy, architecture, UX, interface, master brand, and AI-assisted building.'],
-      ['Act 03 · Challenges — Six sectors', ['Six industries.', 'Different rules.', 'One system.'], 'Different business models, workflows, terminology and operational needs — compared sector by sector, from the real work each workspace carries.'],
-      ['Act 02 · Thinking — Product architecture', ['Designed around how', 'businesses actually work.'], 'Core foundation at the bottom, shared modules above it, industry-specific workflows on top — with roles and daily operations running through every layer.'],
-      ['Act 02 · Thinking — The key decision', ['Consistency without', 'compromising flexibility.'], 'A shared ERP foundation, reusable interface patterns, then industry-specific experiences. Consistency where it helps; difference where the work demands it.'],
-      ['Act 04 · Solution — Product experience', ['Not just dashboards.', 'Complete operational experiences.'], 'Real MEDAR screens, grouped by the job they do — with the UX decision behind each one.'],
-      ['Act 04 · Solution — Shared patterns & master brand', ['Built once.', 'Scales across every industry.'], 'Reusable interface patterns — navigation, tables, forms, states — keep six sectors coherent without forcing them to look identical.'],
-      ['Act 03 · Challenges — RTL & multilingual', ['Designed for Arabic.', 'Built for scale.'], 'Arabic RTL is a first-class direction, not a translation layer: layout, typography, navigation and interaction patterns designed for both directions as equals.'],
-      ['Act 04 · Solution — Product development', ['From concept', 'to live product.'], 'AI accelerated the building; design thinking stayed in charge. My programming foundation, carried into product through AI-assisted design-to-code.'],
-      ['Act 05 · Outcome', ['A foundation', 'ready to grow.'], 'Delivered a live MVP with a scalable product foundation designed to support multiple industries and future product expansion.'],
-      ['Act 05 · Outcome — Closing', ['Still building.', 'Still evolving.'], 'MEDAR is the intersection of product strategy, complex UX architecture, shared patterns, master brand, Arabic RTL, and AI-assisted product development.'],
+      ['01 · Overview', ['One system.', 'Six industries.'], 'MEDAR is a multi-industry ERP ecosystem — Food, Retail, Education, Pharmacy, Hospital, and Hotel next — built on 20+ shared operational modules. I owned the journey from concept to a live MVP: strategy, architecture, UX, interface, master brand, and AI-assisted building.'],
+      ['02 · The problem', ['Six industries.', 'Different business rules.'], 'Different operational workflows, user roles, terminology and business requirements — with a need for consistency that never limits flexibility. Compared sector by sector, from the real work each workspace carries.'],
+      ['03 · Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: understanding business requirements, mapping industry workflows, defining the product architecture, structuring modules, and identifying what is shared versus what must stay unique.'],
+      ['04 · The challenge', ['Consistency', 'vs. flexibility.'], 'How can one ERP foundation support six different industries without forcing them into identical experiences?'],
+      ['05 · The design decision', ['One foundation.', 'Different experiences.'], 'A unified foundation and reusable interface patterns underneath; industry-specific modules, distinct sector identities, and consistent interaction patterns on top.'],
+      ['06 · The solution', ['A unified', 'ERP ecosystem.'], 'The actual product: main dashboard, operational interfaces, data and analytics, industry-specific experiences, and Arabic RTL as a first-class direction. Real MEDAR screens, with the UX decision behind each one.'],
+      ['07 · Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable interface patterns — navigation, tables, forms, states, RTL rules — and one master brand adapted per sector, keep six industries coherent without forcing them to look identical.'],
+      ['08 · The process', ['From concept', 'to product.'], 'Six steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
+      ['09 · Outcome', ['From an idea', 'to a live product.'], 'Delivered a live MVP with a scalable product foundation designed to support multiple industries and future product expansion — ready for validation and market adoption stages, with no claim of actual users yet.'],
+      ['09 · Outcome — Closing', ['Still building.', 'Still evolving.'], 'MEDAR is the intersection of product strategy, complex UX architecture, shared patterns, master brand, Arabic RTL, and AI-assisted product development.'],
     ],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
     arch: [['Industry experiences', 'Food · Retail · Education · Pharmacy · Hospital · Hotel next'], ['Industry-specific workflows', 'Recipes & production · POS · Students & fees · Batches & expiry · Patients & appointments · Reservations & rooms'], ['Shared modules', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+ in total'], ['Core foundation', 'Navigation shell · Shared patterns · Arabic RTL / English LTR · Roles & permissions']],
     flow: ['Shared foundation', 'Reusable interface patterns', 'Industry-specific experiences'],
+    challengeItems: [['Different workflows', 'Recipes and production are not POS; students and fees are not patients and appointments.'], ['Different roles', 'Cashier, pharmacist, teacher, doctor — each role needs its own density and safe actions.'], ['Different requirements', 'Batches and expiry, reservations and rooms: business rules change per sector.'], ['Consistency without limits', 'Shared where it helps, different where the work demands it — never identical by force.']],
     exp: [['Main Dashboard', 'Status before detail: what needs attention now reads first.'], ['Operational Interfaces', 'Tables and forms tuned for daily density and safe actions.'], ['Data & Analytics', 'Performance summaries managers can act on.'], ['Management & Administration', 'Navigation and IA that stay in the same place everywhere.']],
     patterns: ['Navigation shell', 'Data tables', 'Forms & inputs', 'Buttons & actions', 'Status & states', 'KPI cards', 'Detail views', 'RTL / LTR rules'],
     rtl: ['RTL layout structure', 'Arabic typography', 'Navigation direction', 'Mirrored patterns where appropriate', 'Bilingual consistency'],
     tools: [['ChatGPT', 'Research synthesis and UX writing'], ['Claude', 'Requirements analysis and reasoning'], ['Figma', 'Interface design and shared patterns'], ['AI development tools', 'Prototyping and implementation']],
-    outcome: ['Six industry directions', '20+ shared operational modules', 'Five workspaces designed, hotel next', 'A functional live MVP'],
+    outcome: ['Six industry directions', '20+ shared operational modules', 'Five workspaces designed, hotel next', 'A functional live MVP — ready for validation'],
     brandLabel: 'Master brand',
     brandText: 'One master brand for MEDAR, adapted per sector — same family, each workspace with its own accent and rhythm.',
     nextLabel: 'Next case', backLabel: 'Back to work',
@@ -1049,35 +1054,40 @@ const V2 = {
   ar: {
     heroEyebrow: '01 · Hero — MEDAR',
     nav: [
-      ['medar-v2-overview', 'المشكلة'],
-      ['medar-v2-responsibilities', 'التفكير'],
-      ['medar-v2-challenge', 'التحديات'],
-      ['medar-v2-product', 'الحل'],
+      ['medar-v2-overview', 'نظرة عامة'],
+      ['medar-v2-problem', 'المشكلة'],
+      ['medar-v2-thinking', 'التفكير'],
+      ['medar-v2-challenge', 'التحدي'],
+      ['medar-v2-decision', 'القرار'],
+      ['medar-v2-solution', 'الحل'],
+      ['medar-v2-system', 'النظام'],
+      ['medar-v2-process', 'العملية'],
       ['medar-v2-outcome', 'النتيجة'],
     ],
     heroTitle: ['بناء منظومة ERP', 'واحدة لستة', 'قطاعات.'],
     heroSub: 'من متطلبات الأعمال إلى معمارية المنتج واستراتيجية UX وتجربة ERP حية متعددة القطاعات.',
     meta: [['الدور', 'UI/UX Designer, Product Builder, Design Engineer'], ['المدة', 'Nov 2026 — حتى الآن'], ['المنتج', 'ERP متعدد القطاعات'], ['النطاق', 'تطوير منتج من أوله لآخره'], ['المنصة', 'تطبيق ويب'], ['الحالة', 'Live MVP · خمس مساحات مصممة، والفندق تاليًا']],
     s: [
-      ['المحور 01 · المشكلة — نظرة عامة', ['منتج واحد.', 'عوالم أعمال متعددة.'], 'التحدي: دعم قطاعات مختلفة دون التضحية بالاتساق أو مرونة التشغيل. ملكت الرحلة من الفكرة إلى live MVP — استراتيجية ومعمارية وUX وواجهات وmaster brand وبناء بمساعدة AI.'],
-      ['المحور 03 · التحديات — ستة قطاعات', ['ستة قطاعات.', 'قواعد مختلفة.', 'نظام واحد.'], 'نماذج أعمال وworkflows ومصطلحات واحتياجات تشغيل مختلفة — مقارنة قطاعًا بقطاع من العمل الحقيقي لكل مساحة.'],
-      ['المحور 02 · التفكير — معمارية المنتج', ['مصمم حول طريقة', 'عمل الأعمال فعليًا.'], 'الأساس في الأسفل، والـ modules المشتركة فوقه، وworkflows كل قطاع في الأعلى — والأدوار والعمليات اليومية تمر عبر كل طبقة.'],
-      ['المحور 02 · التفكير — القرار الأساسي', ['اتساق دون', 'المساس بالمرونة.'], 'أساس ERP مشترك، وأنماط واجهة قابلة لإعادة الاستخدام، ثم تجارب خاصة بكل قطاع. اتساق حيث يفيد؛ واختلاف حيث يطلب العمل.'],
-      ['المحور 04 · الحل — تجربة المنتج', ['ليست مجرد dashboards.', 'تجارب تشغيلية كاملة.'], 'شاشات MEDAR حقيقية، مجمعة حسب وظيفتها — مع قرار UX خلف كل واحدة.'],
-      ['المحور 04 · الحل — أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يتوسع عبر كل قطاع.'], 'أنماط واجهة قابلة لإعادة الاستخدام — تنقل وجداول ونماذج وحالات — تبقي ستة قطاعات متماسكة دون فرض تطابقها.'],
-      ['المحور 03 · التحديات — RTL وتعدد اللغات', ['مصمم للعربية.', 'مبني للتوسع.'], 'العربي RTL اتجاه أساسي، لا طبقة ترجمة: تخطيط وطباعة وتنقل وأنماط تفاعل مصممة للاتجاهين كمتساويين.'],
-      ['المحور 04 · الحل — تطوير المنتج', ['من الفكرة', 'إلى منتج حي.'], 'الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول. أساس البرمجة عندي واصل للمنتج عبر AI-assisted design-to-code.'],
-      ['المحور 05 · النتيجة', ['أساس', 'جاهز للنمو.'], 'تم تسليم live MVP بأساس منتج قابل للتوسع مصمم لدعم قطاعات متعددة وتوسع مستقبلي.'],
-      ['المحور 05 · النتيجة — الختام', ['ما زال يُبنى.', 'ما زال يتطور.'], 'MEDAR تقاطع استراتيجية المنتج ومعمارية UX المعقدة والأنماط المشتركة والـ master brand والعربي RTL والتطوير بمساعدة AI.'],
+      ['01 · نظرة عامة', ['نظام واحد.', 'ستة قطاعات.'], 'MEDAR منظومة ERP متعددة القطاعات — أغذية وتجزئة وتعليم وصيدليات ومستشفيات، والفندق تاليًا — مبنية على أكثر من 20 module تشغيلية مشتركة. ملكت الرحلة من الفكرة إلى live MVP: استراتيجية ومعمارية وUX وواجهات وmaster brand وبناء بمساعدة AI.'],
+      ['02 · المشكلة', ['ستة قطاعات.', 'قواعد أعمال مختلفة.'], 'Workflows تشغيلية وأدوار مستخدمين ومصطلحات ومتطلبات أعمال مختلفة — مع حاجة لاتساق لا يحدّ المرونة أبدًا. مقارنة قطاعًا بقطاع من العمل الحقيقي لكل مساحة.'],
+      ['03 · التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: فهم متطلبات الأعمال، ورسم workflows كل قطاع، وتحديد معمارية المنتج، وهيكلة الـ modules، وتمييز المشترك مما يجب أن يبقى خاصًا.'],
+      ['04 · التحدي', ['الاتساق', 'مقابل المرونة.'], 'إزاي أساس ERP واحد يدعم ستة قطاعات مختلفة من غير ما يفرض عليها تجارب متطابقة؟'],
+      ['05 · قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أساس موحد وأنماط واجهة قابلة لإعادة الاستخدام في الأسفل؛ وmodules خاصة بكل قطاع وهويات قطاعية مميزة وأنماط تفاعل متسقة في الأعلى.'],
+      ['06 · الحل', ['منظومة ERP', 'موحدة.'], 'المنتج الفعلي: dashboard رئيسية وواجهات تشغيلية وبيانات وتحليلات وتجارب خاصة بكل قطاع، والعربي RTL اتجاه أساسي. شاشات MEDAR حقيقية مع قرار UX خلف كل واحدة.'],
+      ['07 · أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط واجهة قابلة لإعادة الاستخدام — تنقل وجداول ونماذج وحالات وقواعد RTL — وmaster brand واحد مكيَّف لكل قطاع، يبقيان ستة قطاعات متماسكة دون فرض تطابقها.'],
+      ['08 · العملية', ['من الفكرة', 'إلى منتج.'], 'ست خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
+      ['09 · النتيجة', ['من فكرة', 'إلى منتج حي.'], 'تم تسليم live MVP بأساس منتج قابل للتوسع مصمم لدعم قطاعات متعددة وتوسع مستقبلي — جاهز لمراحل الـ validation والـ market adoption، دون ادعاء مستخدمين فعليين بعد.'],
+      ['09 · النتيجة — الختام', ['ما زال يُبنى.', 'ما زال يتطور.'], 'MEDAR تقاطع استراتيجية المنتج ومعمارية UX المعقدة والأنماط المشتركة والـ master brand والعربي RTL والتطوير بمساعدة AI.'],
     ],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
     arch: [['تجارب القطاعات', 'Food · Retail · Education · Pharmacy · Hospital · Hotel تاليًا'], ['Workflows خاصة بالقطاع', 'وصفات وإنتاج · POS · طلاب ورسوم · دفعات وصلاحية · مرضى ومواعيد · حجوزات وغرف'], ['Modules مشتركة', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · أكثر من 20 إجمالًا'], ['الأساس', 'هيكل تنقل · أنماط مشتركة · Arabic RTL / English LTR · أدوار وصلاحيات']],
     flow: ['أساس مشترك', 'أنماط واجهة قابلة لإعادة الاستخدام', 'تجارب خاصة بالقطاع'],
+    challengeItems: [['Workflows مختلفة', 'الوصفات والإنتاج ليست POS؛ والطلاب والرسوم ليست مرضى ومواعيد.'], ['أدوار مختلفة', 'كاشير وصيدلي ومدرس وطبيب — كل دور يحتاج كثافته وإجراءاته الآمنة.'], ['متطلبات مختلفة', 'دفعات وصلاحية، حجوزات وغرف: قواعد الأعمال تتغير لكل قطاع.'], ['اتساق بلا حدود', 'مشترك حيث يفيد، ومختلف حيث يطلب العمل — لا تطابق بالإجبار.']],
     exp: [['Main Dashboard', 'الحالة قبل التفاصيل: ما يحتاج انتباهًا الآن يُقرأ أولًا.'], ['Operational Interfaces', 'جداول ونماذج مضبوطة لكثافة العمل اليومي وإجراءات آمنة.'], ['Data & Analytics', 'ملخصات أداء يمكن للمديرين التصرف بناءً عليها.'], ['Management & Administration', 'تنقل ومعمارية معلومات في المكان نفسه في كل مكان.']],
     patterns: ['هيكل التنقل', 'جداول البيانات', 'نماذج ومدخلات', 'أزرار وإجراءات', 'حالة وحالات', 'بطاقات KPI', 'عروض تفاصيل', 'قواعد RTL / LTR'],
     rtl: ['هيكل تخطيط RTL', 'طباعة عربية', 'اتجاه التنقل', 'أنماط معكوسة حيث يناسب', 'اتساق ثنائي اللغة'],
     tools: [['ChatGPT', 'تجميع البحث وكتابة UX'], ['Claude', 'تحليل المتطلبات والتفكير'], ['Figma', 'تصميم الواجهات والأنماط المشتركة'], ['AI development tools', 'النماذج الأولية والتنفيذ']],
-    outcome: ['ستة اتجاهات قطاعية', 'أكثر من 20 module تشغيلية مشتركة', 'خمس مساحات مصممة، والفندق تاليًا', 'Live MVP يعمل'],
+    outcome: ['ستة اتجاهات قطاعية', 'أكثر من 20 module تشغيلية مشتركة', 'خمس مساحات مصممة، والفندق تاليًا', 'Live MVP يعمل — جاهز للـ validation'],
     brandLabel: 'Master brand',
     brandText: 'Master brand واحد لـ MEDAR، مكيَّف لكل قطاع — نفس العائلة، وكل مساحة بلونها وإيقاعها.',
     nextLabel: 'الحالة التالية', backLabel: 'العودة للأعمال',
@@ -1095,7 +1105,7 @@ function V2Section({ id, head, children, dark, white }: { id: string; head: read
   )
 }
 
-function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
+function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
   return (
@@ -1128,7 +1138,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
 
       <SectionNav items={v.nav} />
 
-      {/* 02 Overview + stats + responsibilities */}
+      {/* 01 Overview + stats */}
       <V2Section id="medar-v2-overview" head={v.s[0]}>
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
           {v.stats.map(([metric, label], i) => (
@@ -1140,56 +1150,8 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
         </div>
       </V2Section>
 
-      {/* Act 02 Thinking — responsibilities */}
-      <V2Section id="medar-v2-responsibilities" head={[lang === 'ar' ? 'المحور 02 · التفكير — مسؤولياتي' : 'Act 02 · Thinking — My responsibilities', lang === 'ar' ? ['ملكية', 'من أولها لآخرها.'] : ['Ownership,', 'end to end.'], c.respIntro]} white>
-        <div className="">
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {c.responsibilities.map(([title, text], i) => (
-              <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] p-7">
-                <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: RESP_TINTS[i % RESP_TINTS.length] }} />
-                <RespShape index={i} />
-                <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-7 text-electric"><path d={RESP_ICONS[i]} /></svg>
-                </span>
-                <h4 dir="ltr" className="relative mt-6 text-start text-[1.35rem] font-bold leading-[1.15] tracking-[-0.02em]">{title === 'Visual Direction' ? 'Master Brand & Visual Direction' : title}</h4>
-                <p className="relative mt-auto pt-10 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{title === 'Visual Direction' ? v.brandText : text}</p>
-              </CaseReveal>
-            ))}
-          </ul>
-        </div>
-      </V2Section>
-
-      {/* 04 Architecture diagram */}
-      <V2Section id="medar-v2-architecture" head={v.s[2]}>
-        <div className="mt-12 space-y-3">
-          {v.arch.map(([layer, detail], i) => (
-            <CaseReveal key={layer} delay={i * 0.08} y={24} className={cn('rounded-[24px] p-7 sm:p-8', i === v.arch.length - 1 ? 'bg-ink text-white' : i === 0 ? 'bg-electric text-white' : 'bg-white ring-1 ring-ink/10')} >
-              <div className="grid items-baseline gap-3 lg:grid-cols-[minmax(240px,0.4fr)_1fr]">
-                <h4 className="text-[1.3rem] font-extrabold uppercase tracking-[-0.01em]">{layer}</h4>
-                <p className={cn('text-[15px] font-medium leading-[1.6] rtl:leading-[1.85]', i === 0 || i === v.arch.length - 1 ? 'text-white/85' : 'text-ink/70')}>{detail}</p>
-              </div>
-            </CaseReveal>
-          ))}
-        </div>
-      </V2Section>
-
-      {/* 05 Key decision */}
-      <V2Section id="medar-v2-decision" head={v.s[3]} white>
-        <div className="mt-12 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
-          {v.flow.map((step, i) => (
-            <div key={step} className="flex flex-1 items-center gap-3">
-              <CaseReveal delay={i * 0.12} y={22} className={cn('flex-1 rounded-[24px] p-7 text-center', i === 1 ? 'bg-lime text-ink' : i === 0 ? 'bg-ink text-white' : 'bg-electric text-white')}>
-                <p className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{step}</p>
-              </CaseReveal>
-              {i < v.flow.length - 1 && <span aria-hidden="true" className="hidden shrink-0 text-2xl font-bold text-electric lg:block rtl:rotate-180">→</span>}
-            </div>
-          ))}
-        </div>
-        <KeyDecisionDraft c={c} />
-      </V2Section>
-
-      {/* 03 Challenge — sector comparison */}
-      <V2Section id="medar-v2-challenge" head={v.s[1]} white>
+      {/* 02 Problem — sector comparison */}
+      <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.sectors.map((sec, i) => (
             <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className="relative overflow-hidden rounded-[24px] p-7">
@@ -1210,22 +1172,66 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
         </div>
       </V2Section>
 
-      {/* 08 RTL */}
-      <V2Section id="medar-v2-rtl" head={v.s[6]}>
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {[educationDashboard, pharmacyDashboard].map((img, i) => (
-            <CaseReveal key={i} delay={i * 0.12} y={30} className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
-              <img src={img} alt={c.sectors[i + 2].alt} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+      {/* 03 Product thinking — responsibilities + architecture */}
+      <V2Section id="medar-v2-thinking" head={v.s[2]}>
+        <div className="">
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {c.responsibilities.map(([title, text], i) => (
+              <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] p-7">
+                <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: RESP_TINTS[i % RESP_TINTS.length] }} />
+                <RespShape index={i} />
+                <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-7 text-electric"><path d={RESP_ICONS[i]} /></svg>
+                </span>
+                <h4 dir="ltr" className="relative mt-6 text-start text-[1.35rem] font-bold leading-[1.15] tracking-[-0.02em]">{title === 'Visual Direction' ? 'Master Brand & Visual Direction' : title}</h4>
+                <p className="relative mt-auto pt-10 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{title === 'Visual Direction' ? v.brandText : text}</p>
+              </CaseReveal>
+            ))}
+          </ul>
+        </div>
+      
+        <div className="mt-12 space-y-3">
+          {v.arch.map(([layer, detail], i) => (
+            <CaseReveal key={layer} delay={i * 0.08} y={24} className={cn('rounded-[24px] p-7 sm:p-8', i === v.arch.length - 1 ? 'bg-ink text-white' : i === 0 ? 'bg-electric text-white' : 'bg-white ring-1 ring-ink/10')} >
+              <div className="grid items-baseline gap-3 lg:grid-cols-[minmax(240px,0.4fr)_1fr]">
+                <h4 className="text-[1.3rem] font-extrabold uppercase tracking-[-0.01em]">{layer}</h4>
+                <p className={cn('text-[15px] font-medium leading-[1.6] rtl:leading-[1.85]', i === 0 || i === v.arch.length - 1 ? 'text-white/85' : 'text-ink/70')}>{detail}</p>
+              </div>
             </CaseReveal>
           ))}
         </div>
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {v.rtl.map((item) => <li key={item} className="rounded-full bg-white px-4 py-2.5 text-[14px] font-semibold ring-1 ring-ink/10">{item}</li>)}
-        </ul>
       </V2Section>
 
-      {/* 06 Product experience */}
-      <V2Section id="medar-v2-product" head={v.s[4]}>
+      {/* 04 Challenge — consistency vs flexibility */}
+      <V2Section id="medar-v2-challenge" head={v.s[3]}>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {v.challengeItems.map(([title, text], i) => (
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="rounded-[24px] bg-white p-7 ring-1 ring-ink/10">
+              <span dir="ltr" className="mono-label font-medium text-electric">{pad(i + 1)}</span>
+              <h4 className="mt-4 text-[1.2rem] font-bold leading-[1.25]">{title}</h4>
+              <p className="mt-3 text-[14.5px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.85]">{text}</p>
+            </CaseReveal>
+          ))}
+        </div>
+        <div className="mt-12 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
+          {v.flow.map((step, i) => (
+            <div key={step} className="flex flex-1 items-center gap-3">
+              <CaseReveal delay={i * 0.12} y={22} className={cn('flex-1 rounded-[24px] p-7 text-center', i === 1 ? 'bg-lime text-ink' : i === 0 ? 'bg-ink text-white' : 'bg-electric text-white')}>
+                <p className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{step}</p>
+              </CaseReveal>
+              {i < v.flow.length - 1 && <span aria-hidden="true" className="hidden shrink-0 text-2xl font-bold text-electric lg:block rtl:rotate-180">→</span>}
+            </div>
+          ))}
+        </div>
+      </V2Section>
+
+      {/* 05 Design decision */}
+      <V2Section id="medar-v2-decision" head={v.s[4]} white>
+        <KeyDecisionDraft c={c} />
+      </V2Section>
+
+      {/* 06 Solution — product experience + RTL */}
+      <V2Section id="medar-v2-solution" head={v.s[5]}>
         <div className="mt-12 space-y-14">
           {v.exp.map(([title, note], i) => (
             <CaseReveal key={title} y={32}>
@@ -1245,10 +1251,21 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
             </CaseReveal>
           ))}
         </div>
+      
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {[educationDashboard, pharmacyDashboard].map((img, i) => (
+            <CaseReveal key={i} delay={i * 0.12} y={30} className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
+              <img src={img} alt={c.sectors[i + 2].alt} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+            </CaseReveal>
+          ))}
+        </div>
+        <ul className="mt-8 flex flex-wrap gap-2">
+          {v.rtl.map((item) => <li key={item} className="rounded-full bg-white px-4 py-2.5 text-[14px] font-semibold ring-1 ring-ink/10">{item}</li>)}
+        </ul>
       </V2Section>
 
-      {/* 07 Shared patterns */}
-      <V2Section id="medar-v2-patterns" head={v.s[5]} white>
+      {/* 07 Shared patterns & master brand */}
+      <V2Section id="medar-v2-system" head={v.s[6]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {v.patterns.map((p, i) => (
             <CaseReveal key={p} delay={(i % 4) * 0.07} y={24} className="rounded-[24px] bg-paper p-6 ring-1 ring-ink/10">
@@ -1271,9 +1288,14 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
         </CaseReveal>
       </V2Section>
 
-      {/* 09 Development */}
-      <V2Section id="medar-v2-development" head={v.s[7]} white>
-        <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      {/* 08 Process — circular dial 6 steps inside the story */}
+      <section id="medar-v2-process" className="scroll-mt-32 border-t border-ink/10 bg-white">
+        <div className="mx-auto max-w-[1440px] px-6 pt-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <SectionHead eyebrow={v.s[7][0]} title={v.s[7][1]} intro={v.s[7][2]} />
+        </div>
+        {reducedMotion ? (
+          <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+            <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {c.steps.map(([title, text], i) => (
             <CaseReveal as="li" key={title} delay={(i % 3) * 0.08} y={24} className="border-t border-ink/15 py-7">
               <span dir="ltr" className="mono-label font-medium text-electric">{pad(i + 1)}</span>
@@ -1282,7 +1304,12 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
             </CaseReveal>
           ))}
         </ol>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          </div>
+        ) : (
+          <ProcessDial c={c} dir={dir} />
+        )}
+        <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {v.tools.map(([tool, role], i) => (
             <CaseReveal key={tool} delay={i * 0.08} y={24} className="rounded-[24px] bg-ink p-7 text-white">
               <h4 dir="ltr" className="text-start text-[1.2rem] font-extrabold">{tool}</h4>
@@ -1290,9 +1317,10 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
             </CaseReveal>
           ))}
         </div>
-      </V2Section>
+        </div>
+      </section>
 
-      {/* 10 Outcome */}
+      {/* 09 Outcome */}
       <V2Section id="medar-v2-outcome" head={v.s[8]} dark>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {v.outcome.map((item, i) => (
@@ -1304,7 +1332,7 @@ function MedarV2({ c, lang, onClose, onNavigate }: { c: (typeof CONTENT)['en'] |
         </div>
       </V2Section>
 
-      {/* 11 Closing */}
+      {/* 09 Outcome — closing */}
       <section id="medar-v2-closing" className="mt-6 scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{v.s[9][0]}</Eyebrow>
@@ -1356,7 +1384,7 @@ export default function MedarCaseStudy({
     return i
   })()
 
-  if (medarV2) return <MedarV2 c={c} lang={lang} onClose={onClose} onNavigate={onNavigate} />
+  if (medarV2) return <MedarV2 c={c} lang={lang} dir={dir} reducedMotion={reducedMotion} onClose={onClose} onNavigate={onNavigate} />
 
   return (
     <div className="bg-paper font-medium text-ink">
