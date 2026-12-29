@@ -523,10 +523,10 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
 
   return (
     <div ref={outerRef} className="relative h-[340svh]">
-      <div className="sticky top-[68px] flex h-[calc(100svh-68px)] flex-col justify-center overflow-hidden py-6 md:top-[76px] md:h-[calc(100svh-76px)]">
+      <div className="sticky top-[68px] flex h-[calc(100svh-68px)] flex-col justify-center overflow-hidden py-4 md:top-[76px] md:h-[calc(100svh-76px)]">
         <div className="mx-auto w-full max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
-          <div className="mt-6 grid items-center gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-4 grid items-center gap-6 lg:mt-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
             <div>
               <p dir="ltr" className="mono-label font-medium text-electric">
                 {pad(active + 1)} / {pad(steps.length)}
@@ -551,7 +551,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
               </p>
             </div>
 
-            <div className="relative mx-auto aspect-square w-full max-w-[min(300px,36svh)] sm:max-w-[min(380px,44svh)] lg:max-w-[min(520px,54svh)]" aria-hidden="true">
+            <div className="relative mx-auto aspect-square w-full max-w-[min(340px,40svh)] sm:max-w-[min(440px,50svh)] lg:max-w-[min(640px,64svh)]" aria-hidden="true">
               <div className="absolute inset-0 rounded-full border border-ink/20" />
               <div className="absolute inset-[13%] rounded-full border border-dashed border-ink/15" />
               {Array.from({ length: 36 }).map((_, i) => (
@@ -566,15 +566,20 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
               <span className="absolute left-1/2 top-0 z-10 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-electric" />
               {steps.map(([title], i) => {
                 const angle = i * 60 + turn
+                // Tangential labels like the reference: they ride the
+                // circle (horizontal at top, vertical at the sides).
+                // Flip in the bottom half so none sits upside-down.
+                const norm = ((angle % 360) + 360) % 360
+                const flip = norm > 90 && norm < 270 ? 180 : 0
                 return (
                   <span key={title} className="absolute inset-0" style={{ transform: `rotate(${angle}deg)` }}>
                     <span
                       dir="ltr"
                       className={cn(
-                        'absolute left-1/2 top-[5.5%] -translate-x-1/2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 sm:text-[11px]',
-                        i === active ? 'text-electric' : 'text-ink/40',
+                        'absolute left-1/2 top-[6.5%] whitespace-nowrap text-[12px] font-extrabold uppercase tracking-[0.18em] transition-colors duration-300 sm:text-[13px] lg:text-[15px]',
+                        i === active ? 'text-electric' : 'text-ink/55',
                       )}
-                      style={{ transform: `translateX(-50%) rotate(${-angle}deg)` }}
+                      style={{ transform: `translateX(-50%) rotate(${flip}deg)` }}
                     >
                       {title}
                     </span>
@@ -582,7 +587,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                 )
               })}
               <div className="absolute inset-[27%] flex items-center justify-center rounded-full bg-electric text-white">
-                <span dir="ltr" className="text-[clamp(2.6rem,7vw,5.5rem)] font-[800] leading-none tracking-[-0.04em]">
+                <span dir="ltr" className="text-[clamp(3rem,7vw,6.5rem)] font-[800] leading-none tracking-[-0.04em]">
                   {pad(active + 1)}
                 </span>
                 <span aria-hidden="true" className="absolute bottom-[16%] size-2 rounded-full bg-lime" />
