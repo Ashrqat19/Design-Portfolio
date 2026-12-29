@@ -5,6 +5,7 @@ import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import ArrowSwap from '@/components/ui/ArrowSwap'
 import Reveal from '@/components/ui/Reveal'
+import useMediaQuery from '@/hooks/useMediaQuery'
 import hospitalDashboard from '@/assets/medar/hospital-dashboard.png'
 import retailDashboard from '@/assets/medar/retail-pos.png'
 import foodDashboard from '@/assets/medar/food portal.png'
@@ -218,6 +219,7 @@ const CONTENT = {
     processEyebrow: '05 · Process, compressed',
     processTitle: 'How it moves.',
     processIntro: 'Six steps, repeated sector by sector. Architecture and system decisions come before individual screens.',
+    processHint: 'Scroll to turn the dial',
     steps: [
       ['Discover', 'Understand the sector’s real daily workflow.'],
       ['Architect', 'Map modules, entities and shared patterns.'],
@@ -375,6 +377,7 @@ const CONTENT = {
     processEyebrow: '05 · العملية، مضغوطة',
     processTitle: 'كيف يتحرك.',
     processIntro: 'ست خطوات، تتكرر قطاعًا بقطاع. قرارات المعمارية والنظام تأتي قبل الشاشات الفردية.',
+    processHint: 'مرري لتدوير القرص',
     steps: [
       ['Discover', 'فهم الـ workflow اليومي الحقيقي للقطاع.'],
       ['Architect', 'رسم الـ modules والكيانات والأنماط المشتركة.'],
@@ -470,6 +473,124 @@ function useAutoAdvance(active: number, count: number, skip: (i: number) => bool
   } }
 }
 
+
+/** Draft only (?draft=process-dial, 2026-12-29): Process as a scroll-turned
+ *  dial, borrowing only the mechanism from the Fuzz reference — pinned
+ *  section, scroll rotates the dial, step labels around the circle, big
+ *  number in the centre, counter + title + description beside it. Kept in
+ *  the site identity (paper / electric / lime), existing copy unchanged.
+ *  Normal visitors and prefers-reduced-motion keep the static grid. */
+function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; dir: string }) {
+  const outerRef = useRef<HTMLDivElement>(null)
+  const [progress, setProgress] = useState(0)
+  const steps = c.steps
+  const active = Math.min(steps.length - 1, Math.max(0, Math.round(progress * (steps.length - 1))))
+  const turn = progress * (steps.length - 1) * 60 * (dir === 'rtl' ? 1 : -1)
+
+  useEffect(() => {
+    const outer = outerRef.current
+    if (!outer) return
+    let raf = 0
+    const update = () => {
+      const distance = outer.offsetHeight - window.innerHeight
+      const rect = outer.getBoundingClientRect()
+      setProgress(distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0)
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  return (
+    <div ref={outerRef} className="relative h-[340svh]">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden py-10">
+        <div className="mx-auto w-full max-w-[1440px] px-6 md:px-14 lg:px-20">
+          <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
+          <div className="mt-8 grid items-center gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p dir="ltr" className="mono-label font-medium text-electric">
+                {pad(active + 1)} / {pad(steps.length)}
+              </p>
+              <h4 className="mt-3 text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:leading-[1.35]">
+                {steps[active][0]}
+              </h4>
+              <p className="mt-3 max-w-[46ch] text-[16px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">
+                {steps[active][1]}
+              </p>
+              <div className="mt-6 flex gap-2" aria-hidden="true">
+                {steps.map(([title], i) => (
+                  <span
+                    key={title}
+                    className={cn('h-[3px] w-10 rounded-full transition-colors duration-300', i <= active ? 'bg-electric' : 'bg-ink/15')}
+                  />
+                ))}
+              </div>
+              <p className="mono-label mt-6 flex items-center gap-2 font-medium text-ink/50">
+                <span aria-hidden="true" className="inline-block size-[7px] rotate-45 bg-lime ring-1 ring-ink/30" />
+                {c.processHint}
+              </p>
+            </div>
+
+            <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[520px]" aria-hidden="true">
+              <div className="absolute inset-0 rounded-full border border-ink/20" />
+              <div className="absolute inset-[13%] rounded-full border border-dashed border-ink/15" />
+              {Array.from({ length: 36 }).map((_, i) => (
+                <span
+                  key={i}
+                  className="absolute inset-0"
+                  style={{ transform: `rotate(${i * 10 + turn}deg)` }}
+                >
+                  <span className={cn('absolute left-1/2 top-0 w-px -translate-x-1/2', i % 6 === 0 ? 'h-4 bg-ink/50' : 'h-2 bg-ink/25')} />
+                </span>
+              ))}
+              <span className="absolute left-1/2 top-0 z-10 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-electric" />
+              {steps.map(([title], i) => {
+                const angle = i * 60 + turn
+                return (
+                  <span key={title} className="absolute inset-0" style={{ transform: `rotate(${angle}deg)` }}>
+                    <span
+                      dir="ltr"
+                      className={cn(
+                        'absolute left-1/2 top-[5.5%] -translate-x-1/2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 sm:text-[11px]',
+                        i === active ? 'text-electric' : 'text-ink/40',
+                      )}
+                      style={{ transform: `translateX(-50%) rotate(${-angle}deg)` }}
+                    >
+                      {title}
+                    </span>
+                  </span>
+                )
+              })}
+              <div className="absolute inset-[27%] flex items-center justify-center rounded-full bg-electric text-white">
+                <span dir="ltr" className="text-[clamp(2.6rem,7vw,5.5rem)] font-[800] leading-none tracking-[-0.04em]">
+                  {pad(active + 1)}
+                </span>
+                <span aria-hidden="true" className="absolute bottom-[16%] size-2 rounded-full bg-lime" />
+              </div>
+            </div>
+          </div>
+          <ol className="sr-only">
+            {steps.map(([title, text], i) => (
+              <li key={title}>
+                {pad(i + 1)} {title} — {text}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function MedarCaseStudy({
   onClose,
   onNavigate,
@@ -477,7 +598,12 @@ export default function MedarCaseStudy({
   onClose: () => void
   onNavigate: (id: ProjectId) => void
 }) {
-  const { lang } = useLang()
+  const { lang, dir } = useLang()
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const processDial =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('draft') === 'process-dial' &&
+    !reducedMotion
   const c = CONTENT[lang]
   const [sector, setSector] = useState(0)
   const [variety, setVariety] = useState(0)
@@ -780,23 +906,29 @@ export default function MedarCaseStudy({
         </div>
       </section>
 
-      {/* 05 — Process */}
-      <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
-          <ol className="mt-14 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
-            {c.steps.map(([title, text], i) => (
-              <li key={title} className="border-t border-ink/15 py-7">
-                <span dir="ltr" className="mono-label font-medium text-electric">
-                  {pad(i + 1)}
-                </span>
-                <h4 className="mt-4 text-[1.35rem] font-medium tracking-[-0.015em]">{title}</h4>
-                <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {/* 05 — Process (dial version behind ?draft=process-dial only) */}
+      {processDial ? (
+        <section className="border-t border-ink/10 bg-white">
+          <ProcessDial c={c} dir={dir} />
+        </section>
+      ) : (
+        <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
+          <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
+            <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
+            <ol className="mt-14 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
+              {c.steps.map(([title, text], i) => (
+                <li key={title} className="border-t border-ink/15 py-7">
+                  <span dir="ltr" className="mono-label font-medium text-electric">
+                    {pad(i + 1)}
+                  </span>
+                  <h4 className="mt-4 text-[1.35rem] font-medium tracking-[-0.015em]">{title}</h4>
+                  <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* 06 — Current status + navigation */}
       <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
