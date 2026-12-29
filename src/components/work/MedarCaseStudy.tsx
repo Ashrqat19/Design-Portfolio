@@ -496,21 +496,46 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
     // window scroll never fires, which froze the dial at step 01.
     // Listen to that inner scroller and measure against its viewport.
     const scroller = outer.closest<HTMLElement>('[data-lenis-prevent]')
+    // Smoother movement (2026-12-29): scroll sets a target, the dial
+    // eases toward it with a rAF lerp so rotation glides instead of
+    // stepping with raw scroll events. Still reversible and responsive;
+    // active step derives from the eased progress, so text and dial
+    // stay in sync.
     let raf = 0
-    const update = () => {
+    let targetProgress = 0
+    let currentProgress = 0
+    let first = true
+    const measure = () => {
       const navOffset = window.innerWidth >= 768 ? 76 : 68
       const viewportTop = scroller ? scroller.getBoundingClientRect().top : 0
       const viewportHeight = scroller ? scroller.clientHeight : window.innerHeight
       const distance = outer.offsetHeight - (viewportHeight - navOffset)
       const rect = outer.getBoundingClientRect()
       const travelled = viewportTop + navOffset - rect.top
-      setProgress(distance > 0 ? Math.min(1, Math.max(0, travelled / distance)) : 0)
+      targetProgress = distance > 0 ? Math.min(1, Math.max(0, travelled / distance)) : 0
+      if (first) {
+        first = false
+        currentProgress = targetProgress
+        setProgress(currentProgress)
+      }
+    }
+    const tick = () => {
+      const delta = targetProgress - currentProgress
+      if (Math.abs(delta) < 0.0004) {
+        currentProgress = targetProgress
+        setProgress(currentProgress)
+        raf = 0
+        return
+      }
+      currentProgress += delta * 0.11
+      setProgress(currentProgress)
+      raf = requestAnimationFrame(tick)
     }
     const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(update)
+      measure()
+      if (!raf) raf = requestAnimationFrame(tick)
     }
-    update()
+    measure()
     const target: HTMLElement | Window = scroller ?? window
     target.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
@@ -569,15 +594,31 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
             <div className="relative aspect-square w-full max-w-[min(320px,38svh)] sm:max-w-[min(440px,50svh)] lg:max-w-[min(680px,68svh)]" aria-hidden="true">
               <div className="absolute inset-0 rounded-full border border-ink/20" />
               <div className="absolute inset-[13%] rounded-full border border-dashed border-ink/15" />
-              {Array.from({ length: 36 }).map((_, i) => (
-                <span
-                  key={i}
-                  className="absolute inset-0"
-                  style={{ transform: `rotate(${i * 10 + turn}deg)` }}
-                >
-                  <span className={cn('absolute left-1/2 top-0 w-px -translate-x-1/2', i % 6 === 0 ? 'h-4 bg-ink/50' : 'h-2 bg-ink/25')} />
-                </span>
-              ))}
+              {Array.from({ length: 36 }).map((_, i) => {
+                // Active step tick: electric purple, longer + thicker
+                // than the rest (2026-12-29). It rides to the top marker
+                // as its step becomes active.
+                const activeTick = dir === 'rtl' ? (36 - active * 6) % 36 : active * 6
+                const isActiveTick = i === activeTick
+                return (
+                  <span
+                    key={i}
+                    className="absolute inset-0"
+                    style={{ transform: `rotate(${i * 10 + turn}deg)` }}
+                  >
+                    <span
+                      className={cn(
+                        'absolute left-1/2 top-0 -translate-x-1/2 rounded-full transition-all duration-300',
+                        isActiveTick
+                          ? 'h-7 w-[3px] bg-electric lg:h-9'
+                          : i % 6 === 0
+                            ? 'h-4 w-px bg-ink/50'
+                            : 'h-2 w-px bg-ink/25',
+                      )}
+                    />
+                  </span>
+                )
+              })}
               <span className="absolute left-1/2 top-0 z-10 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-electric" />
               {steps.map(([title], i) => {
                 const angle = i * 60 + turn
@@ -601,8 +642,8 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                   </span>
                 )
               })}
-              <div className="absolute inset-[27%] flex items-center justify-center rounded-full bg-electric text-white">
-                <span dir="ltr" className="text-[clamp(3rem,7vw,6.5rem)] font-[800] leading-none tracking-[-0.04em]">
+              <div className="absolute inset-[29%] flex items-center justify-center rounded-full bg-electric text-white">
+                <span dir="ltr" className="text-[clamp(2.4rem,5vw,4.75rem)] font-[800] leading-none tracking-[-0.04em]">
                   {pad(active + 1)}
                 </span>
                 <span aria-hidden="true" className="absolute bottom-[16%] size-2 rounded-full bg-lime" />
