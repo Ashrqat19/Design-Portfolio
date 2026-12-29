@@ -478,6 +478,59 @@ const CONTENT = {
   },
 } as const
 
+/* Distinct abstract shape per responsibilities card — 7 cards, no repeats:
+   ring, arc, blob, half-circle, dots grid, wave, diamond outline. */
+function RespShape({ index }: { index: number }) {
+  const base =
+    'pointer-events-none absolute transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none'
+  switch (index % 7) {
+    case 0:
+      return (
+        <span aria-hidden="true" className={cn(base, '-end-14 -top-14 size-44 rounded-full border-[22px] border-white/35')} />
+      )
+    case 1:
+      return (
+        <svg aria-hidden="true" viewBox="0 0 160 160" className={cn(base, '-end-10 -top-10 size-44 text-white/45')} fill="none">
+          <path d="M20 140 A120 120 0 0 1 140 20" stroke="currentColor" strokeWidth="16" strokeLinecap="round" />
+          <path d="M48 140 A92 92 0 0 1 140 48" stroke="currentColor" strokeWidth="6" strokeLinecap="round" opacity="0.6" />
+        </svg>
+      )
+    case 2:
+      return (
+        <svg aria-hidden="true" viewBox="0 0 160 160" className={cn(base, '-end-12 -top-12 size-48 text-white/30')} fill="currentColor">
+          <path d="M84 8c26 0 52 18 62 44 9 24 2 52-14 72-15 19-40 30-64 27C42 148 16 128 8 102 1 78 10 50 30 32 46 17 64 8 84 8Z" />
+        </svg>
+      )
+    case 3:
+      return (
+        <span aria-hidden="true" className={cn(base, '-end-16 top-10 size-44 rounded-s-full bg-white/30')} />
+      )
+    case 4:
+      return (
+        <span aria-hidden="true" className={cn(base, 'end-6 top-6 grid grid-cols-4 gap-3')}>
+          {Array.from({ length: 16 }).map((_, d) => (
+            <span key={d} className="size-2 rounded-full bg-white/55" />
+          ))}
+        </span>
+      )
+    case 5:
+      return (
+        <svg aria-hidden="true" viewBox="0 0 180 90" className={cn(base, '-end-8 top-8 w-44 text-white/45')} fill="none">
+          <path d="M4 22c18-16 36-16 54 0s36 16 54 0 36-16 64 0" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+          <path d="M4 50c18-16 36-16 54 0s36 16 54 0 36-16 64 0" stroke="currentColor" strokeWidth="7" strokeLinecap="round" opacity="0.55" />
+          <path d="M4 78c18-16 36-16 54 0s36 16 54 0 36-16 64 0" stroke="currentColor" strokeWidth="7" strokeLinecap="round" opacity="0.3" />
+        </svg>
+      )
+    default:
+      return (
+        <span
+          aria-hidden="true"
+          className={cn(base, '-end-10 -top-10 size-36 rotate-45 rounded-[28px] border-[14px] border-white/35')}
+        />
+      )
+  }
+}
+
 function Eyebrow({ children, dark }: { children: string; dark?: boolean }) {
   return (
     <p className={cn('mono-label flex items-center gap-2.5 font-medium', dark ? 'text-white/60' : 'text-ink/55')}>
@@ -877,14 +930,7 @@ export default function MedarCaseStudy({
                 style={{ backgroundColor: RESP_TINTS[i % RESP_TINTS.length] }}
                 className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] p-7 outline-none transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[360px]"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute -end-14 -top-14 size-44 rounded-full border-[22px] border-white/35 transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-20 -start-10 size-40 rounded-full bg-white/25 blur-xl"
-                />
+                <RespShape index={i} />
                 <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
                   <svg
                     aria-hidden="true"
