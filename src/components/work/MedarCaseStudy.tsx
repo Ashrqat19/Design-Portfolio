@@ -56,6 +56,10 @@ const RESP_ICONS = [
   'M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 5l-3 14',
 ]
 
+/* Pastel bento tints for responsibilities (Teamway-style, 2026-12-29),
+   adapted to her identity — lavender, mint, peach, sky, beige, rose. */
+const RESP_TINTS = ['#e7defc', '#e2f2dc', '#ffe4d1', '#ddeffb', '#f3ead9', '#fde3ea', '#efe9c8']
+
 const SECTOR_MS = 6000
 const VARIETY_MS = 6000
 
@@ -76,7 +80,8 @@ const CONTENT = {
       'MEDAR is a multi-sector ERP ecosystem for food, retail, education, pharmacy, hospitals and hotels. The sectors share core operations — HR, finance, inventory and more — but their daily work is completely different, so each workspace is shaped around its own workflow on 20+ shared operational modules.',
     what2:
       'As Design Engineer, I own each workspace end to end — shaping it around its real workflow, with Arabic RTL and English LTR designed as equals from day one. My programming foundation, carried into product through AI-assisted design-to-code, keeps every design decision buildable, scalable, and ready to ship — not just beautiful in a mockup. My responsibility: each sector workspace end to end — workflow understanding, information architecture, interface design, Arabic RTL, and design-to-code handoff.',
-    respLabel: 'My responsibilities',
+    respEyebrow: 'Ownership · End to end',
+    respLabel: 'My responsibilities.',
     respIntro:
       'I took end-to-end ownership of MEDAR, transforming the initial concept into a live multi-industry ERP product — a live MVP with five sector workspaces designed so far, hotel next, and still building.',
     responsibilities: [
@@ -296,7 +301,8 @@ const CONTENT = {
       'MEDAR منظومة ERP متعددة القطاعات: أغذية، تجزئة، تعليم، صيدليات، مستشفيات وفنادق. القطاعات تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا، لذلك تُشكَّل كل مساحة حول الـ workflow الخاص بها على أكثر من 20 module تشغيلية مشتركة.',
     what2:
       'كـ Design Engineer، بملك كل workspace من أولها لآخرها — بصممها حوالين الـ workflow الحقيقي بتاعها، والعربي RTL والإنجليزي LTR متصممين كاتجاهين متساويين من أول يوم. أساس البرمجة عندي، واصل للمنتج بـ AI-assisted design-to-code، بيخلي كل قرار تصميم قابل للبناء والتوسع وجاهز للإطلاق — مش بس حلو في الـ mockup. مسؤوليتي: كل workspace قطاعية من أولها لآخرها — فهم الـ workflow، معمارية المعلومات، تصميم الواجهات، Arabic RTL، وتسليم design-to-code.',
-    respLabel: 'مسؤولياتي',
+    respEyebrow: 'الملكية · من أولها لآخرها',
+    respLabel: 'مسؤولياتي.',
     respIntro:
       'أخذت ملكية MEDAR من أولها لآخرها، محوّلة الفكرة الأولية إلى منتج ERP متعدد القطاعات حي — live MVP بخمس مساحات قطاعية مصممة حتى الآن، والفندق تاليًا، وما زال يُبنى.',
     responsibilities: [
@@ -857,28 +863,27 @@ export default function MedarCaseStudy({
         </div>
 
         {/* Responsibilities (2026-12-29): her end-to-end ownership, edited
-            for accuracy — shared patterns, no tokens/DS claim, ongoing. */}
-        <CaseReveal y={26} className="mt-14 border-t border-ink/15 pt-10 md:mt-16">
-          <h3 className="text-[clamp(2rem,4.2vw,3.6rem)] font-[800] leading-[1.02] tracking-[-0.035em] rtl:leading-[1.25]">
-            {c.respLabel}
-          </h3>
-          <p className="mt-4 max-w-[52ch] text-[clamp(1rem,1.25vw,1.125rem)] font-medium leading-[1.55] text-ink/55 rtl:leading-[1.9]">
-            {c.respIntro}
-          </p>
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            for accuracy — shared patterns, no tokens/DS claim, ongoing.
+            Title in standard live section style; cards pastel bento
+            (Teamway-style, no human photos — icons + abstract shapes). */}
+        <div className="mt-14 border-t border-ink/15 pt-10 md:mt-16">
+          <SectionHead eyebrow={c.respEyebrow} title={c.respLabel} intro={c.respIntro} />
+          <CaseReveal delay={0.1} y={32} className="mt-12">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.responsibilities.map(([title, text], i) => (
               <li
                 key={title}
                 tabIndex={0}
-                className="group relative flex min-h-[340px] flex-col overflow-hidden rounded-[20px] bg-[#f3ead9] p-7 outline-none transition-transform duration-500 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[380px]"
+                style={{ backgroundColor: RESP_TINTS[i % RESP_TINTS.length] }}
+                className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] p-7 outline-none transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[360px]"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-br from-electric via-[#3d0bb8] to-[#1d055e] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 motion-reduce:transition-none"
+                  className="absolute -end-14 -top-14 size-44 rounded-full border-[22px] border-white/35 transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-16 -end-16 size-48 rounded-full bg-lime/35 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 motion-reduce:transition-none"
+                  className="absolute -bottom-20 -start-10 size-40 rounded-full bg-white/25 blur-xl"
                 />
                 <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
                   <svg
@@ -894,21 +899,26 @@ export default function MedarCaseStudy({
                     <path d={RESP_ICONS[i]} />
                   </svg>
                 </span>
-                <div className="relative mt-auto pt-20">
-                  <p
-                    dir="ltr"
-                    className="mono-label text-start font-medium text-ink/50 transition-colors duration-500 group-hover:text-white/70 group-focus-visible:text-white/70 group-active:text-white/70 motion-reduce:transition-none"
-                  >
-                    {pad(i + 1)} — {title}
-                  </p>
-                  <p className="mt-3 text-[clamp(1.05rem,1.35vw,1.2rem)] font-bold leading-[1.4] tracking-[-0.01em] text-ink transition-colors duration-500 group-hover:text-white group-focus-visible:text-white group-active:text-white motion-reduce:transition-none rtl:leading-[1.75]">
-                    {text}
-                  </p>
-                </div>
+                <h4
+                  dir="ltr"
+                  className="relative mt-6 text-start text-[clamp(1.25rem,1.6vw,1.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink"
+                >
+                  {title}
+                </h4>
+                <p className="relative mt-auto pt-14 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">
+                  {text}
+                </p>
+                <span
+                  dir="ltr"
+                  className="mono-label relative mt-5 inline-flex self-start rounded-full bg-white px-3 py-1.5 font-medium text-ink/60 shadow-[0_4px_14px_-6px_rgba(20,16,40,0.3)]"
+                >
+                  {pad(i + 1)} / {pad(c.responsibilities.length)}
+                </span>
               </li>
             ))}
           </ul>
-        </CaseReveal>
+          </CaseReveal>
+        </div>
       </header>
 
       {/* 01 — Story in 30 seconds */}
