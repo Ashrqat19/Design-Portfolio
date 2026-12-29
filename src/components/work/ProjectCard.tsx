@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLang } from '@/i18n/useLang'
+import useMediaQuery from '@/hooks/useMediaQuery'
 import type { ProjectId } from '@/content/types'
 import { cn } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
@@ -21,13 +22,79 @@ export default function ProjectCard({
   /** Horizontal-row draft: plain li with this width, no entrance reveal. */
   rowClassName?: string
 }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const project = t.work.projects[id]
   // Coming soon until closed; ?draft=review keeps the card clickable for review.
   const comingSoon = isComingSoon(id) && !isReviewFlag()
   const layout = PROJECT_LAYOUT[id]
   // Touch devices have no hover: first tap reveals the text, second opens.
   const [touched, setTouched] = useState(false)
+
+  // Rounded cursor badge (Ashrqat, 2026-12-29): a purple circle with
+  // «View» / «Coming soon» that follows the pointer over the card image
+  // and IS the pointer (native cursor hidden over the image). Fine
+  // pointers only; touch keeps the tap-reveal caption with no badge.
+  // Reduced motion / keyboard focus: static badge centred on the image.
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const frameRef = useRef<HTMLDivElement>(null)
+  const badgeRef = useRef<HTMLSpanElement>(null)
+  const targetRef = useRef({ x: 0, y: 0 })
+  const currentRef = useRef({ x: 0, y: 0 })
+  const rafRef = useRef(0)
+  const [badgeOn, setBadgeOn] = useState(false)
+  const [focused, setFocused] = useState(false)
+
+  const placeBadge = (x: number, y: number) => {
+    if (badgeRef.current) {
+      badgeRef.current.style.transform = `translate3d(${x - 48}px, ${y - 48}px, 0)`
+    }
+  }
+  const centreBadge = () => {
+    const frame = frameRef.current
+    if (frame) placeBadge(frame.clientWidth / 2, frame.clientHeight / 2)
+  }
+  const stopFollow = () => cancelAnimationFrame(rafRef.current)
+  const follow = () => {
+    const cur = currentRef.current
+    const tgt = targetRef.current
+    cur.x += (tgt.x - cur.x) * 0.18
+    cur.y += (tgt.y - cur.y) * 0.18
+    placeBadge(cur.x, cur.y)
+    rafRef.current = requestAnimationFrame(follow)
+  }
+  const finePointer = () =>
+    typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  const badgeHandlers = {
+    onMouseEnter: (e: React.MouseEvent) => {
+      if (!finePointer()) return
+      const rect = frameRef.current?.getBoundingClientRect()
+      if (!rect) return
+      if (reducedMotion) {
+        centreBadge()
+      } else {
+        targetRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+        currentRef.current = { ...targetRef.current }
+        placeBadge(currentRef.current.x, currentRef.current.y)
+        stopFollow()
+        rafRef.current = requestAnimationFrame(follow)
+      }
+      setBadgeOn(true)
+    },
+    onMouseMove: (e: React.MouseEvent) => {
+      if (!finePointer() || reducedMotion) return
+      const rect = frameRef.current?.getBoundingClientRect()
+      if (rect) targetRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+    },
+    onMouseLeave: () => {
+      setBadgeOn(false)
+      stopFollow()
+    },
+  }
+  useEffect(() => stopFollow, [])
+  useEffect(() => {
+    if (focused && !badgeOn) centreBadge()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focused, badgeOn])
 
   const card = (
       <a
@@ -47,13 +114,27 @@ export default function ProjectCard({
           }
           onOpen(id)
         }}
-        onBlur={() => setTouched(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => {
+          setTouched(false)
+          setFocused(false)
+        }}
         className={cn(
           'group block rounded-[28px] focus-visible:outline-offset-[6px]',
           comingSoon ? 'cursor-default' : 'cursor-pointer',
         )}
       >
-        <div className={cn('relative overflow-hidden rounded-[22px] md:rounded-[28px]', layout.aspect)}>
+        <div
+          ref={frameRef}
+          {...badgeHandlers}
+          className={cn(
+            'relative overflow-hidden rounded-[22px] md:rounded-[28px]',
+            layout.aspect,
+            // The purple badge is the pointer over the image (fine
+            // pointers only; touch has no cursor to hide).
+            '[@media(hover:hover)_and_(pointer:fine)]:cursor-none',
+          )}
+        >
           <div className="absolute inset-0 transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.045]">
             <ProjectVisual id={id} sectors={project.sectors} />
           </div>
@@ -65,10 +146,38 @@ export default function ProjectCard({
           )}
 
           {comingSoon && (
-            <span className="mono-label absolute start-4 top-4 z-20 rounded-full bg-lime px-3.5 py-2 font-medium text-ink transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0 md:start-5 md:top-5">
+            // Resting badge top-RIGHT (visual right in both directions,
+            // per Ashrqat 2026-12-29): translucent dark pill, thin light
+            // border, backdrop blur. Fades on hover/focus so the circular
+            // cursor badge carries «Coming soon» without duplication.
+            <span
+              className={cn(
+                'absolute right-4 top-4 z-20 rounded-full border border-white/25 bg-ink/45 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur-md transition-opacity duration-500 md:right-5 md:top-5 rtl:tracking-normal',
+                badgeOn || focused ? 'opacity-0' : 'opacity-100',
+              )}
+            >
               {t.work.comingSoon}
             </span>
           )}
+
+          {/* Circular purple cursor badge following the pointer. */}
+          <span
+            ref={badgeRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 z-30 hidden [@media(hover:hover)_and_(pointer:fine)]:block"
+          >
+            <span
+              className={cn(
+                'grid size-24 place-items-center rounded-full text-center text-white shadow-[0_16px_40px_rgb(79_16_253/0.45)] transition-[transform,opacity] duration-300 ease-expo',
+                comingSoon ? 'bg-[#2a0a8f]' : 'bg-electric',
+                badgeOn || focused ? 'scale-100 opacity-100' : 'scale-50 opacity-0',
+              )}
+            >
+              <span className="px-2 text-[13px] font-extrabold uppercase leading-[1.25] tracking-[0.1em] rtl:tracking-normal">
+                {comingSoon ? t.work.comingSoon : lang === 'ar' ? 'عرض' : 'View'}
+              </span>
+            </span>
+          </span>
 
           {/* All caption text lives here: revealed on hover / focus / first tap. */}
           <div
@@ -102,16 +211,6 @@ export default function ProjectCard({
                   </li>
                 ))}
               </ul>
-
-              <span
-                className={cn(
-                  'mt-5 inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[13px] font-extrabold uppercase tracking-[0.08em] rtl:tracking-normal',
-                  comingSoon ? 'bg-white/15 text-white/80 ring-1 ring-white/30' : 'bg-lime text-ink',
-                )}
-              >
-                {comingSoon ? t.work.comingSoon : t.work.viewCase}
-                {!comingSoon && <Arrow direction="up-right" className="text-[15px]" />}
-              </span>
             </div>
           </div>
         </div>
