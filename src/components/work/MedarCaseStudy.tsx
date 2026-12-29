@@ -418,6 +418,7 @@ function SectionHead({
 }) {
   const lines = Array.isArray(title) ? title : [title]
   return (
+    <Reveal y={26}>
     <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:gap-10">
       <div>
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
@@ -433,6 +434,7 @@ function SectionHead({
         {intro}
       </p>
     </div>
+    </Reveal>
   )
 }
 
@@ -719,7 +721,7 @@ export default function MedarCaseStudy({
       {/* 02 — Sector by sector */}
       <section className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.sectorsEyebrow} title={c.sectorsTitle} intro={c.sectorsIntro} />
-        <div ref={sectorAuto.ref} {...sectorAuto.pauseProps} className="mt-12">
+        <Reveal delay={0.1} y={32} className="mt-12"><div ref={sectorAuto.ref} {...sectorAuto.pauseProps}>
           <div role="tablist" aria-label={c.sectorsEyebrow} className="scrollbar-none flex overflow-x-auto border-y border-ink/15">
             {c.sectors.map((s, i) => {
               const isActive = i === sector
@@ -818,14 +820,14 @@ export default function MedarCaseStudy({
             <span className="font-medium text-ink">{c.sectors[nextIdx].name}</span>
             <Arrow className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </button>
-        </div>
+        </div></Reveal>
       </section>
 
       {/* 03 — Screen variety */}
       <section className="border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.varietyEyebrow} title={c.varietyTitle} intro={c.varietyIntro} />
-          <div ref={varietyAuto.ref} {...varietyAuto.pauseProps} className="mt-10 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <Reveal delay={0.1} y={32}><div ref={varietyAuto.ref} {...varietyAuto.pauseProps} className="mt-10 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <div>
               {c.variety.map((v, i) => {
                 const open = i === variety
@@ -905,7 +907,7 @@ export default function MedarCaseStudy({
                 {pad(variety + 1)} · {c.variety[variety].title}
               </span>
             </div>
-          </div>
+          </div></Reveal>
         </div>
       </section>
 
@@ -913,13 +915,13 @@ export default function MedarCaseStudy({
       <section className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 lg:grid-cols-3">
-          {c.stats.map(([metric, text]) => (
-            <div key={metric} className="bg-paper p-8">
+          {c.stats.map(([metric, text], i) => (
+            <Reveal key={metric} delay={i * 0.12} y={28} className="bg-paper p-8">
               <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[650] leading-none tracking-[-0.04em] text-electric">
                 {metric}
               </p>
               <p className="mt-5 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -935,13 +937,13 @@ export default function MedarCaseStudy({
             <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
             <ol className="mt-14 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
               {c.steps.map(([title, text], i) => (
-                <li key={title} className="border-t border-ink/15 py-7">
+                <Reveal as="li" key={title} delay={(i % 3) * 0.1} y={24} className="border-t border-ink/15 py-7">
                   <span dir="ltr" className="mono-label font-medium text-electric">
                     {pad(i + 1)}
                   </span>
                   <h4 className="mt-4 text-[1.35rem] font-medium tracking-[-0.015em]">{title}</h4>
                   <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </div>
@@ -950,7 +952,7 @@ export default function MedarCaseStudy({
 
       {/* 06 — Current status + navigation */}
       <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
+        <Reveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{c.statusEyebrow}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:leading-[1.3]">
             {c.statusTitle.map((l) => (
@@ -999,7 +1001,7 @@ export default function MedarCaseStudy({
               </span>
             </button>
           </nav>
-        </div>
+        </Reveal>
       </section>
     </div>
   )
