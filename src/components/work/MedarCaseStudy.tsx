@@ -1011,6 +1011,9 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
  *  claim), master brand included (confirmed by her 2026-12-29),
  *  timeline Nov 2026–present, five workspaces designed, hotel next.
  *  Normal /work/medar unchanged. */
+/* Temporarily hidden 2026-12-29 at Ashrqat's request — flip to true
+   to restore the Shared patterns & master brand section + System nav. */
+const SHOW_V2_SYSTEM = false
 const V2 = {
   en: {
     heroEyebrow: 'MEDAR',
@@ -1267,7 +1270,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </CaseReveal>
       </header>
 
-      <SectionNav items={v.nav} />
+      <SectionNav items={SHOW_V2_SYSTEM ? v.nav : v.nav.filter(([id]) => id !== 'medar-v2-system')} />
 
       {/* 01 Overview + stats */}
       <V2Section id="medar-v2-overview" head={v.s[0]}>
@@ -1385,7 +1388,8 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </ul>
       </V2Section>
 
-      {/* 07 Shared patterns & master brand */}
+      {/* 07 Shared patterns & master brand — temporarily hidden, see SHOW_V2_SYSTEM */}
+      {SHOW_V2_SYSTEM && (
       <V2Section id="medar-v2-system" head={v.s[6]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {v.patterns.map((p, i) => (
@@ -1408,6 +1412,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           </div>
         </CaseReveal>
       </V2Section>
+      )}
 
       {/* 08 Process — circular dial 6 steps inside the story */}
       <section id="medar-v2-process" className="scroll-mt-32 border-t border-ink/10 bg-white">
