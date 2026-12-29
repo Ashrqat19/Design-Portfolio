@@ -485,7 +485,18 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
   const outerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
   const steps = c.steps
-  const active = Math.min(steps.length - 1, Math.max(0, Math.round(progress * (steps.length - 1))))
+  // Hysteresis around step thresholds (2026-12-29): the eased progress
+  // hovering near a boundary must not flicker the step transition.
+  const [active, setActive] = useState(0)
+  useEffect(() => {
+    const raw = progress * (steps.length - 1)
+    setActive((prev) => {
+      let next = prev
+      while (next < steps.length - 1 && raw > next + 0.58) next += 1
+      while (next > 0 && raw < next - 0.58) next -= 1
+      return next
+    })
+  }, [progress, steps.length])
   const turn = progress * (steps.length - 1) * 60 * (dir === 'rtl' ? 1 : -1)
 
   useEffect(() => {
@@ -566,16 +577,33 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
               </p>
             </div>
 
-            <div className="mt-5 lg:mt-0">
-              <p dir="ltr" className="mono-label font-medium text-electric">
-                {pad(active + 1)} / {pad(steps.length)}
-              </p>
-              <h4 className="mt-2 text-[clamp(1.5rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:leading-[1.35] lg:mt-3">
-                {steps[active][0]}
-              </h4>
-              <p className="mt-2 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85] lg:mt-3 lg:text-[17px]">
-                {steps[active][1]}
-              </p>
+            {/* Step transition like the reference (2026-12-29): all steps
+                stacked in a fixed-height block, crossfading with a slight
+                vertical slide — outgoing up, incoming from below (and
+                reversed when scrolling back). No layout jump. */}
+            <div className="relative mt-5 min-h-[168px] sm:min-h-[180px] lg:mt-0 lg:min-h-[216px]">
+              {steps.map(([title, text], i) => (
+                <div
+                  key={title}
+                  aria-hidden={i !== active}
+                  className="absolute inset-x-0 top-0 transition-all duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    opacity: i === active ? 1 : 0,
+                    transform: `translateY(${i === active ? 0 : i < active ? -22 : 22}px)`,
+                    pointerEvents: i === active ? 'auto' : 'none',
+                  }}
+                >
+                  <p dir="ltr" className="mono-label font-medium text-electric">
+                    {pad(i + 1)} / {pad(steps.length)}
+                  </p>
+                  <h4 className="mt-2 text-[clamp(1.5rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:leading-[1.35] lg:mt-3">
+                    {title}
+                  </h4>
+                  <p className="mt-2 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85] lg:mt-3 lg:text-[17px]">
+                    {text}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <div className="mt-5 lg:mt-0">
@@ -632,7 +660,7 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                     <span
                       dir="ltr"
                       className={cn(
-                        'absolute left-1/2 top-[6.5%] whitespace-nowrap text-[12px] font-extrabold uppercase tracking-[0.18em] transition-colors duration-300 sm:text-[13px] lg:text-[15px]',
+                        'absolute left-1/2 top-[6.5%] whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.09em] transition-colors duration-300 sm:text-[11px] lg:text-[12.5px]',
                         i === active ? 'text-electric' : 'text-ink/55',
                       )}
                       style={{ transform: `translateX(-50%) rotate(${flip}deg)` }}
@@ -642,11 +670,23 @@ function ProcessDial({ c, dir }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
                   </span>
                 )
               })}
-              <div className="absolute inset-[29%] flex items-center justify-center rounded-full bg-electric text-white">
-                <span dir="ltr" className="text-[clamp(2.4rem,5vw,4.75rem)] font-[800] leading-none tracking-[-0.04em]">
-                  {pad(active + 1)}
-                </span>
-                <span aria-hidden="true" className="absolute bottom-[16%] size-2 rounded-full bg-lime" />
+              {/* Centre number rolls vertically between steps like the
+                  reference 03/04 mid-transition frame. */}
+              <div className="absolute inset-[29%] overflow-hidden rounded-full bg-electric text-white">
+                {steps.map(([title], i) => (
+                  <span
+                    key={title}
+                    dir="ltr"
+                    className="absolute inset-0 flex items-center justify-center text-[clamp(2.4rem,5vw,4.75rem)] font-[800] leading-none tracking-[-0.04em] transition-all duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      opacity: i === active ? 1 : 0,
+                      transform: `translateY(${i === active ? 0 : i < active ? -55 : 55}%)`,
+                    }}
+                  >
+                    {pad(i + 1)}
+                  </span>
+                ))}
+                <span aria-hidden="true" className="absolute bottom-[16%] left-1/2 size-2 -translate-x-1/2 rounded-full bg-lime" />
               </div>
             </div>
             <p className="mono-label flex items-center gap-2 font-medium text-ink/50">
