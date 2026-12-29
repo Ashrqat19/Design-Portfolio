@@ -66,7 +66,7 @@ const CONTENT = {
       'As Design Engineer, I own each workspace end to end — shaping it around its real workflow, with Arabic RTL and English LTR designed as equals from day one. My programming foundation, carried into product through AI-assisted design-to-code, keeps every design decision buildable, scalable, and ready to ship — not just beautiful in a mockup. My responsibility: each sector workspace end to end — workflow understanding, information architecture, interface design, Arabic RTL, and design-to-code handoff.',
     respLabel: 'My responsibilities',
     respIntro:
-      'I took end-to-end ownership of MEDAR, transforming the initial concept into a multi-industry ERP product — five sector workspaces designed so far, hotel next, and still building.',
+      'I took end-to-end ownership of MEDAR, transforming the initial concept into a live multi-industry ERP product — a live MVP with five sector workspaces designed so far, hotel next, and still building.',
     responsibilities: [
       ['Product Strategy', 'Defining the product vision, industry requirements and business needs.'],
       ['Product Architecture', 'Structuring ERP modules, features and business workflows across six industries.'],
@@ -74,7 +74,7 @@ const CONTENT = {
       ['UI/UX Design', 'Designing complex dashboards, operational interfaces and data-heavy workflows.'],
       ['Shared Patterns', 'Reusable interface elements and consistent interaction patterns across sectors.'],
       ['Visual Direction', "MEDAR's master visual direction, adapted for each sector."],
-      ['AI-Assisted Product Building', 'Programming foundation carried into product through AI-assisted design-to-code — from concept and prototyping to a buildable product.'],
+      ['AI-Assisted Product Building', 'Programming foundation carried into product through AI-assisted design-to-code — driving the product from initial concept and prototyping through to a live MVP.'],
     ],
     storyEyebrow: '01 · The story in 30 seconds',
     storyTitle: 'Start here.',
@@ -263,7 +263,7 @@ const CONTENT = {
     statusEyebrow: '06 · Current status',
     statusTitle: ['Still building.', 'Five sectors in.'],
     statusBody:
-      'So far: five sector workspaces designed on 20+ shared operational modules, Arabic RTL and English LTR as equals, hotel next. MEDAR is ongoing — this page shows the work as it stands, not a launch story. I am happy to walk through the architecture, the shared modules and the sector decisions in detail.',
+      'So far: a live MVP with five sector workspaces designed on 20+ shared operational modules, Arabic RTL and English LTR as equals, hotel next, and still building. I am happy to walk through the architecture, the shared modules and the sector decisions in detail.',
     walkthrough: 'Request a full walkthrough',
     prevLabel: 'Previous case',
     backLabel: 'Back to work',
@@ -286,7 +286,7 @@ const CONTENT = {
       'كـ Design Engineer، بملك كل workspace من أولها لآخرها — بصممها حوالين الـ workflow الحقيقي بتاعها، والعربي RTL والإنجليزي LTR متصممين كاتجاهين متساويين من أول يوم. أساس البرمجة عندي، واصل للمنتج بـ AI-assisted design-to-code، بيخلي كل قرار تصميم قابل للبناء والتوسع وجاهز للإطلاق — مش بس حلو في الـ mockup. مسؤوليتي: كل workspace قطاعية من أولها لآخرها — فهم الـ workflow، معمارية المعلومات، تصميم الواجهات، Arabic RTL، وتسليم design-to-code.',
     respLabel: 'مسؤولياتي',
     respIntro:
-      'أخذت ملكية MEDAR من أولها لآخرها، محوّلة الفكرة الأولية إلى منتج ERP متعدد القطاعات — خمس مساحات قطاعية مصممة حتى الآن، والفندق تاليًا، وما زال يُبنى.',
+      'أخذت ملكية MEDAR من أولها لآخرها، محوّلة الفكرة الأولية إلى منتج ERP متعدد القطاعات حي — live MVP بخمس مساحات قطاعية مصممة حتى الآن، والفندق تاليًا، وما زال يُبنى.',
     responsibilities: [
       ['Product Strategy', 'تعريف رؤية المنتج ومتطلبات القطاعات واحتياجات الأعمال.'],
       ['Product Architecture', 'هيكلة modules الـ ERP والخصائص وworkflows الأعمال عبر ستة قطاعات.'],
@@ -294,7 +294,7 @@ const CONTENT = {
       ['UI/UX Design', 'تصميم dashboards معقدة وواجهات تشغيلية وworkflows كثيفة البيانات.'],
       ['Shared Patterns', 'عناصر واجهة قابلة لإعادة الاستخدام وأنماط تفاعل متسقة عبر القطاعات.'],
       ['Visual Direction', 'الاتجاه البصري الرئيسي لـ MEDAR، مكيَّفًا لكل قطاع.'],
-      ['AI-Assisted Product Building', 'أساس البرمجة واصل للمنتج عبر AI-assisted design-to-code — من الفكرة والنماذج الأولية إلى منتج قابل للبناء.'],
+      ['AI-Assisted Product Building', 'أساس البرمجة واصل للمنتج عبر AI-assisted design-to-code — قيادة المنتج من الفكرة الأولية والنماذج الأولية حتى live MVP.'],
     ],
     storyEyebrow: '01 · القصة في 30 ثانية',
     storyTitle: 'ابدأ هنا.',
@@ -452,7 +452,7 @@ const CONTENT = {
     statusEyebrow: '06 · الحالة الحالية',
     statusTitle: ['ما زال يُبنى.', 'خمسة قطاعات مصممة.'],
     statusBody:
-      'حتى الآن: خمس مساحات قطاعية مصممة على أكثر من 20 module تشغيلية مشتركة، والعربي RTL والإنجليزي LTR كاتجاهين متساويين، والفندق تاليًا. MEDAR قيد التنفيذ — هذه الصفحة تعرض العمل كما هو، لا قصة إطلاق. يسعدني أن أستعرض المعمارية والـ modules المشتركة وقرارات القطاعات بالتفصيل.',
+      'حتى الآن: live MVP بخمس مساحات قطاعية مصممة على أكثر من 20 module تشغيلية مشتركة، والعربي RTL والإنجليزي LTR كاتجاهين متساويين، والفندق تاليًا، وما زال يُبنى. يسعدني أن أستعرض المعمارية والـ modules المشتركة وقرارات القطاعات بالتفصيل.',
     walkthrough: 'طلب استعراض كامل',
     prevLabel: 'الحالة السابقة',
     backLabel: 'العودة للأعمال',
