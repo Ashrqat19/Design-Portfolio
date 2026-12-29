@@ -724,7 +724,7 @@ export default function MedarCaseStudy({
                           </ul>
                           {/* mobile image inside accordion */}
                           <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
-                            <img src={v.image} alt={v.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                            <img src={v.image} alt={v.alt} loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover" />
                           </div>
                         </div>
                       </div>
@@ -746,7 +746,7 @@ export default function MedarCaseStudy({
                 )
               })}
             </div>
-            <div className="relative hidden aspect-[16/11] overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block">
+            <div className="relative hidden aspect-[16/11] self-start overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block">
               {c.variety.map((v, i) => (
                 <img
                   key={v.title}
@@ -754,7 +754,7 @@ export default function MedarCaseStudy({
                   alt={v.alt}
                   loading="lazy"
                   className={cn(
-                    'absolute inset-0 h-full w-full object-cover transition-opacity duration-700',
+                    'absolute inset-0 h-full w-full scale-110 object-cover transition-opacity duration-700',
                     i === variety ? 'opacity-100' : 'opacity-0',
                   )}
                 />
