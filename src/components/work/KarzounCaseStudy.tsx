@@ -383,6 +383,176 @@ const CONTENT = {
   },
 } as const
 
+/* Batch 1 draft (?draft=karzoun-batch1 only, 2026-12-29): sharper hero
+   positioning, documented meta/scope, overview merged into the
+   challenge, launch-adjacent wording softened, and the roadmap outcome
+   stated explicitly as a team + AI-assisted effort. The normal page
+   without the flag renders CONTENT exactly as before. Facts stay within
+   Ashrqat's brief/CV: 14+ modules, 8 channel integrations, AI Copilot,
+   MVP design system, 12+ months estimated to under 6 months. */
+const BATCH1 = {
+  en: {
+    nav: [
+      ['kz-challenge', 'Challenge'],
+      ['kz-strategy', 'Strategy'],
+      ['kz-product', 'Product'],
+      ['kz-system', 'System'],
+      ['kz-ai', 'AI workflow'],
+      ['kz-outcome', 'Outcome'],
+    ],
+    heroEyebrow: 'Case study · Omnichannel SaaS · UAE',
+    heroHeadline: 'BUILDING A COMPLEX SAAS PRODUCT. FASTER.',
+    heroLead:
+      'Karzoun is a complex omnichannel SaaS product — my work was turning dense business requirements into a clear, structured experience, faster: 14+ modules, 8 channel integrations, and an AI Copilot, held together by one design system.',
+    meta: [
+      ['Role', 'Senior UI/UX Designer'],
+      ['Company', 'Karzoun (UAE)'],
+      ['Timeline', 'Nov 2025 – Mar 2026'],
+      ['Product', 'Omnichannel SaaS web application'],
+      ['Scope', '14+ modules · 8 channel integrations · AI Copilot · MVP design system'],
+      ['Tools', 'Figma · ChatGPT · Claude · Lovable · Figma Make'],
+    ],
+    challengeEyebrow: '01 · The challenge',
+    challengeTitle: 'Complexity was the real challenge.',
+    challengeIntro:
+      'Karzoun brings 14+ modules, 8 channel integrations, and an AI Copilot into one product. The design problem was never a single screen — it was holding that complexity together: consistent across workflows, simple to navigate, and ready to scale.',
+    story: [
+      {
+        metric: '12+',
+        badge: 'Months estimated',
+        num: '01 — The starting point',
+        title: 'A complex product, a long road.',
+        text: '14+ modules, 8 channel integrations, and an AI Copilot — on a delivery roadmap estimated at more than twelve months.',
+        cls: 'bg-[#5d3fd3] text-white',
+        badgeCls: 'bg-lime text-ink',
+        numCls: 'text-lime',
+        textCls: 'text-white/90',
+      },
+      {
+        metric: '<6',
+        badge: 'Months — team roadmap',
+        num: '02 — The challenge',
+        title: 'Structure it, simplify it, move faster.',
+        text: 'Translate complexity into an intuitive product: clear architecture, simpler navigation, one consistent experience across every workflow.',
+        cls: 'bg-lime text-ink',
+        badgeCls: 'bg-white text-ink',
+        numCls: 'text-[#3d0bb8]',
+        textCls: 'text-ink/80',
+      },
+      {
+        metric: '1',
+        badge: 'MVP design system',
+        num: '03 — The foundation',
+        title: 'A system, not screens.',
+        text: 'An MVP design system built from scratch, so every new workflow inherited consistency instead of starting from zero.',
+        cls: 'bg-[#17171c] text-white ring-1 ring-white/15',
+        badgeCls: 'bg-lime text-ink',
+        numCls: 'text-lime',
+        textCls: 'text-white/80',
+      },
+    ],
+    strategyEyebrow: '02 · Product strategy & UX architecture',
+    productEyebrow: '03 · Designing the product',
+    systemEyebrow: '04 · Building the design system',
+    aiEyebrow: '05 · AI-assisted product workflow',
+    aiNote:
+      'This workflow supported faster iteration across the whole product effort — one part of a team effort, alongside a structured design approach and reusable foundations, that accelerated the broader delivery roadmap from an estimated 12+ months to under 6 months.',
+    outcomeEyebrow: '06 · Outcome & impact',
+    outcomeTitle: ['From a long roadmap', 'to a faster journey.'],
+    outcomeIntro:
+      'Stated plainly: a structured design approach, reusable foundations, and an AI-assisted workflow — as part of a team effort, not design alone — helped accelerate the estimated delivery roadmap from 12+ months to under 6 months.',
+    outcomes: [
+      ['MVP design system', 'Established from scratch: tokens, components, and responsive patterns.'],
+      ['Scalable SaaS experience', 'A structured product experience across dashboards, workflows, and admin.'],
+      ['Reusable by default', 'Components and patterns that keep new work consistent as the product grows.'],
+      ['12+ → under 6 months', 'A team outcome: structured design, reusable foundations, and AI-assisted workflow helped accelerate the estimated roadmap.'],
+    ],
+    showcaseEyebrow: '07 · Final showcase',
+    closing:
+      'More than designing interfaces, I helped shape the product foundation, systems, and experiences that gave Karzoun a structured base to keep building on.',
+  },
+  ar: {
+    nav: [
+      ['kz-challenge', 'التحدي'],
+      ['kz-strategy', 'الاستراتيجية'],
+      ['kz-product', 'المنتج'],
+      ['kz-system', 'النظام'],
+      ['kz-ai', 'سير عمل AI'],
+      ['kz-outcome', 'النتيجة'],
+    ],
+    heroEyebrow: 'دراسة حالة · SaaS متعدد القنوات · الإمارات',
+    heroHeadline: 'بناء منتج SaaS معقد. بسرعة أكبر.',
+    heroLead:
+      'Karzoun منتج SaaS معقد متعدد القنوات — وشغلي كان تحويل متطلبات Business كثيفة لتجربة واضحة ومنظمة بسرعة أكبر: أكثر من 14 وحدة، و8 تكاملات قنوات، وAI Copilot، يربطهم نظام تصميم واحد.',
+    meta: [
+      ['الدور', 'مصممة UI/UX أولى'],
+      ['الشركة', 'Karzoun (الإمارات)'],
+      ['الفترة', 'Nov 2025 – Mar 2026'],
+      ['المنتج', 'تطبيق SaaS ويب متعدد القنوات'],
+      ['النطاق', 'أكثر من 14 وحدة · 8 تكاملات قنوات · AI Copilot · نظام تصميم MVP'],
+      ['الأدوات', 'Figma · ChatGPT · Claude · Lovable · Figma Make'],
+    ],
+    challengeEyebrow: '01 · التحدي',
+    challengeTitle: 'التعقيد كان هو التحدي الحقيقي.',
+    challengeIntro:
+      'Karzoun بيجمع أكثر من 14 وحدة، و8 تكاملات قنوات، وAI Copilot في منتج واحد. مشكلة التصميم عمرها ما كانت شاشة واحدة — كانت تماسك التعقيد ده: متسق عبر سير العمل، سهل التنقل، وجاهز يتوسع.',
+    story: [
+      {
+        metric: '12+',
+        badge: 'شهرًا تقديريًا',
+        num: '01 — The starting point',
+        title: 'منتج معقد، وطريق طويل.',
+        text: 'أكثر من 14 وحدة، و8 تكاملات قنوات، وAI Copilot — على خارطة طريق تسليم مقدرة بأكثر من اثني عشر شهرًا.',
+        cls: 'bg-[#5d3fd3] text-white',
+        badgeCls: 'bg-lime text-ink',
+        numCls: 'text-lime',
+        textCls: 'text-white/90',
+      },
+      {
+        metric: '<6',
+        badge: 'شهور — خارطة الفريق',
+        num: '02 — The challenge',
+        title: 'نظّمه، بسّطه، واتحرك أسرع.',
+        text: 'تحويل التعقيد لمنتج بديهي: معمارية واضحة، تنقل أبسط، وتجربة واحدة متسقة عبر كل سير عمل.',
+        cls: 'bg-lime text-ink',
+        badgeCls: 'bg-white text-ink',
+        numCls: 'text-[#3d0bb8]',
+        textCls: 'text-ink/80',
+      },
+      {
+        metric: '1',
+        badge: 'نظام تصميم MVP',
+        num: '03 — The foundation',
+        title: 'نظام، مش شاشات.',
+        text: 'نظام تصميم MVP اتبنى من الصفر، فكل سير عمل جديد ورث الاتساق بدل ما يبدأ من الصفر.',
+        cls: 'bg-[#17171c] text-white ring-1 ring-white/15',
+        badgeCls: 'bg-lime text-ink',
+        numCls: 'text-lime',
+        textCls: 'text-white/80',
+      },
+    ],
+    strategyEyebrow: '02 · استراتيجية المنتج ومعمارية UX',
+    productEyebrow: '03 · تصميم المنتج',
+    systemEyebrow: '04 · بناء نظام التصميم',
+    aiEyebrow: '05 · سير عمل منتج مدعوم بالذكاء الاصطناعي',
+    aiNote:
+      'سير العمل ده دعم تكرار أسرع عبر مجهود المنتج كله — جزء من مجهود فريق، جنب منهج تصميم منظم وأسس قابلة لإعادة الاستخدام، سرّع خارطة طريق التسليم الأوسع من تقدير 12+ شهرًا لأقل من 6 شهور.',
+    outcomeEyebrow: '06 · النتيجة والأثر',
+    outcomeTitle: ['من خارطة طريق طويلة', 'لرحلة منتج أسرع.'],
+    outcomeIntro:
+      'بوضوح: منهج تصميم منظم، وأسس قابلة لإعادة الاستخدام، وسير عمل مدعوم بالذكاء الاصطناعي — كجزء من مجهود فريق، مش تصميم لوحده — ساعدوا في تسريع خارطة طريق التسليم المقدرة من 12+ شهرًا لأقل من 6 شهور.',
+    outcomes: [
+      ['نظام تصميم MVP', 'اتأسس من الصفر: tokens ومكونات وأنماط responsive.'],
+      ['تجربة SaaS قابلة للتوسع', 'تجربة منتج منظمة عبر اللوحات وسير العمل والإدارة.'],
+      ['قابل لإعادة الاستخدام افتراضيًا', 'مكونات وأنماط بتخلي الشغل الجديد متسق مع نمو المنتج.'],
+      ['12+ ← أقل من 6 شهور', 'نتيجة فريق: تصميم منظم، وأسس قابلة لإعادة الاستخدام، وسير عمل مدعوم بالذكاء الاصطناعي ساعدوا في تسريع الخارطة المقدرة.'],
+    ],
+    showcaseEyebrow: '07 · العرض الأخير',
+    closing:
+      'أكثر من تصميم واجهات، ساعدت في تشكيل أساس المنتج وأنظمته وتجاربه اللي ادت Karzoun أساسًا منظمًا يكمل البناء عليه.',
+  },
+} as const
+
 function Eyebrow({ children, dark }: { children: string; dark?: boolean }) {
   return (
     <p className={cn('mono-label flex items-center gap-2.5 font-medium', dark ? 'text-white/60' : 'text-ink/55')}>
@@ -472,7 +642,12 @@ export default function KarzounCaseStudy({
   onNavigate: (id: ProjectId) => void
 }) {
   const { lang } = useLang()
-  const c = CONTENT[lang]
+  const isBatch1 =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('draft') === 'karzoun-batch1'
+  const c = (isBatch1
+    ? { ...CONTENT[lang], ...BATCH1[lang] }
+    : CONTENT[lang]) as unknown as typeof CONTENT.en
 
   const jump = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -505,7 +680,14 @@ export default function KarzounCaseStudy({
           </div>
         </div>
 
-        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]">
+        <dl
+          className={cn(
+            'mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px]',
+            isBatch1
+              ? 'lg:grid-cols-[0.95fr_0.85fr_1fr_1.25fr_1.7fr_1.45fr]'
+              : 'lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]',
+          )}
+        >
           {c.meta.map(([label, value], i) => (
             <div
               key={label}
@@ -513,8 +695,10 @@ export default function KarzounCaseStudy({
                 'min-w-0 border-ink/15 px-[18px] py-5',
                 i > 0 && 'border-s',
                 i === 0 && 'ps-0',
-                i === 4 && 'col-span-2 border-t lg:col-span-1 lg:border-t-0',
-                i === 2 && 'border-s-0 ps-0 lg:border-s lg:ps-[18px]',
+                !isBatch1 && i === 4 && 'col-span-2 border-t lg:col-span-1 lg:border-t-0',
+                !isBatch1 && i === 2 && 'border-s-0 ps-0 lg:border-s lg:ps-[18px]',
+                isBatch1 && i >= 2 && 'border-t lg:border-t-0',
+                isBatch1 && (i === 2 || i === 4) && 'border-s-0 ps-0 lg:border-s lg:ps-[18px]',
               )}
             >
               <dt className="mono-label font-medium text-ink/55">{label}</dt>
@@ -548,7 +732,8 @@ export default function KarzounCaseStudy({
         </div>
       </nav>
 
-      {/* 01 — Project overview */}
+      {/* 01 — Project overview (merged into the challenge on the batch1 draft) */}
+      {!isBatch1 && (
       <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.overviewEyebrow} title={c.overviewTitle} intro={c.overviewIntro} />
         <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-24">
@@ -571,11 +756,33 @@ export default function KarzounCaseStudy({
           </div>
         </div>
       </section>
+      )}
 
       {/* 02 — The challenge */}
       <section id="kz-challenge" className="mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6">
         <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <SectionHead eyebrow={c.challengeEyebrow} title={c.challengeTitle} intro={c.challengeIntro} dark />
+          {isBatch1 && (
+            <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-24">
+              <div className="min-w-0 space-y-6">
+                <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-white/90 rtl:leading-[1.9]">{c.overviewBody1}</p>
+                <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-white/60 rtl:leading-[1.9]">{c.overviewBody2}</p>
+              </div>
+              <div className="min-w-0">
+                <p className="mono-label font-medium text-lime">{c.respLabel}</p>
+                <ul className="mt-5 border-t border-white/15">
+                  {c.responsibilities.map((r, i) => (
+                    <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-white/15 py-3.5">
+                      <span dir="ltr" className="mono-label shrink-0 font-medium text-lime">
+                        {pad(i + 1)}
+                      </span>
+                      <span className="min-w-0 text-[15.5px] font-medium leading-snug text-white/85 rtl:leading-[1.8]">{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {c.story.map((card, i) => (
               <CaseReveal
