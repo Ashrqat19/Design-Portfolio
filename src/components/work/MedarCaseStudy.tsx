@@ -1328,24 +1328,17 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </div>
       </V2Section>
 
-      {/* 02 Problem — sector icon grid (Ashrqat's reference 2026-12-29):
-          white rounded cards, coloured icon + name, evidence kept below */}
+      {/* 02 Problem — minimal sector cards, same clean style as the
+          decision cards (Ashrqat 2026-12-29 «مينميال زي كدا»): paper
+          rounded card, icon top, name, one short line. Nothing else. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.sectors.map((sec, i) => (
-            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className="group relative overflow-hidden rounded-[24px] bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(20,16,40,0.25)] motion-reduce:transition-none">
+            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className="group relative overflow-hidden rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(20,16,40,0.25)] motion-reduce:transition-none">
               {sec.disabled && <span className="absolute end-5 top-5 rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{c.draftNextLabel}</span>}
-              <div className="flex flex-col items-center text-center">
-                <SectorIcon id={sec.id} color={i % 2 === 0 ? '#1d9e4b' : '#4f10fd'} />
-                <h4 dir="ltr" className="mt-4 text-[1.25rem] font-bold tracking-[-0.01em]">{sec.name}</h4>
-                <p className="mt-1.5 text-[13.5px] font-medium text-ink/55">{sec.descriptor}</p>
-              </div>
-              <div className="mt-6 border-t border-ink/10 pt-5">
-                <p className="text-[14.5px] font-medium leading-[1.6] text-ink/75 rtl:leading-[1.85]">{v.problemShort[i]}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {c.draftSectorLogic[i].map((chip) => <span key={chip} className="rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-ink/80" style={{ backgroundColor: sec.soft }}>{chip}</span>)}
-                </div>
-              </div>
+              <SectorIcon id={sec.id} color={i % 2 === 0 ? '#1d9e4b' : '#4f10fd'} />
+              <h4 dir="ltr" className="mt-6 text-start text-[1.35rem] font-bold tracking-[-0.01em]">{sec.name}</h4>
+              <p className="mt-2 text-[14.5px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.85]">{v.problemShort[i]}</p>
             </CaseReveal>
           ))}
         </div>
