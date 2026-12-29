@@ -1012,7 +1012,7 @@ const V2 = {
       ['medar-v2-thinking', 'Thinking'],
       ['medar-v2-challenge', 'Challenge'],
       ['medar-v2-decision', 'Decision'],
-      ['medar-v2-solution', 'Solution'],
+      ['medar-v2-solution', 'Screens'],
       ['medar-v2-system', 'System'],
       ['medar-v2-process', 'Process'],
       ['medar-v2-outcome', 'Outcome'],
@@ -1026,7 +1026,7 @@ const V2 = {
       ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: understanding business requirements, mapping industry workflows, defining the product architecture, structuring modules, and identifying what is shared versus what must stay unique.'],
       ['The challenge', ['Consistency', 'vs. flexibility.'], 'How can one ERP foundation support six different industries without forcing them into identical experiences?'],
       ['The design decision', ['One foundation.', 'Different experiences.'], 'A unified foundation and reusable interface patterns underneath; industry-specific modules, distinct sector identities, and consistent interaction patterns on top.'],
-      ['The solution', ['A unified', 'ERP ecosystem.'], 'The actual product: main dashboard, operational interfaces, data and analytics, industry-specific experiences, and Arabic RTL as a first-class direction. Real MEDAR screens, with the UX decision behind each one.'],
+      ['Screen variety', ['Not just', 'dashboards.'], 'Five screen types carry the daily work.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable interface patterns — navigation, tables, forms, states, RTL rules — and one master brand adapted per sector, keep six industries coherent without forcing them to look identical.'],
       ['The process', ['From concept', 'to product.'], 'Six steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
       ['Outcome', ['From an idea', 'to a live product.'], 'Delivered a live MVP with a scalable product foundation designed to support multiple industries and future product expansion — ready for validation and market adoption stages, with no claim of actual users yet.'],
@@ -1054,7 +1054,7 @@ const V2 = {
       ['medar-v2-thinking', 'التفكير'],
       ['medar-v2-challenge', 'التحدي'],
       ['medar-v2-decision', 'القرار'],
-      ['medar-v2-solution', 'الحل'],
+      ['medar-v2-solution', 'الشاشات'],
       ['medar-v2-system', 'النظام'],
       ['medar-v2-process', 'العملية'],
       ['medar-v2-outcome', 'النتيجة'],
@@ -1068,7 +1068,7 @@ const V2 = {
       ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: فهم متطلبات الأعمال، ورسم workflows كل قطاع، وتحديد معمارية المنتج، وهيكلة الـ modules، وتمييز المشترك مما يجب أن يبقى خاصًا.'],
       ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'إزاي أساس ERP واحد يدعم ستة قطاعات مختلفة من غير ما يفرض عليها تجارب متطابقة؟'],
       ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أساس موحد وأنماط واجهة قابلة لإعادة الاستخدام في الأسفل؛ وmodules خاصة بكل قطاع وهويات قطاعية مميزة وأنماط تفاعل متسقة في الأعلى.'],
-      ['الحل', ['منظومة ERP', 'موحدة.'], 'المنتج الفعلي: dashboard رئيسية وواجهات تشغيلية وبيانات وتحليلات وتجارب خاصة بكل قطاع، والعربي RTL اتجاه أساسي. شاشات MEDAR حقيقية مع قرار UX خلف كل واحدة.'],
+      ['تنوع الشاشات', ['ليست مجرد', 'dashboards.'], 'خمسة أنواع شاشات تحمل العمل اليومي.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط واجهة قابلة لإعادة الاستخدام — تنقل وجداول ونماذج وحالات وقواعد RTL — وmaster brand واحد مكيَّف لكل قطاع، يبقيان ستة قطاعات متماسكة دون فرض تطابقها.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'ست خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
       ['النتيجة', ['من فكرة', 'إلى منتج حي.'], 'تم تسليم live MVP بأساس منتج قابل للتوسع مصمم لدعم قطاعات متعددة وتوسع مستقبلي — جاهز لمراحل الـ validation والـ market adoption، دون ادعاء مستخدمين فعليين بعد.'],
@@ -1230,6 +1230,58 @@ function ArchitectureDiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof 
   )
 }
 
+/* Screen variety accordion restored into medar-v2 Solution
+   (2026-12-29, Ashrqat: «رجع السكشن دا») — same live accordion,
+   all five titles visible, short copy. */
+function ScreenVariety({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar'] }) {
+  const [open, setOpen] = useState(0)
+  const auto = useAutoAdvance(open, c.variety.length, () => false, setOpen)
+  return (
+    <div className="mt-12">
+      <CaseReveal delay={0.1} y={32}>
+        <div ref={auto.ref} {...auto.pauseProps} className="mt-10 grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            {c.variety.map((item, i) => {
+              const isOpen = i === open
+              return (
+                <div key={item.title} className={cn('relative border-t border-ink/15', i === c.variety.length - 1 && 'border-b')}>
+                  <button type="button" aria-expanded={isOpen} onClick={() => auto.select(i)} className="flex w-full items-center gap-4 py-3.5 text-start">
+                    <span dir="ltr" className={cn('flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium', isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60')}>{pad(i + 1)}</span>
+                    <span className={cn('text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em]', isOpen ? 'text-ink' : 'text-ink/55')}>{item.title}</span>
+                  </button>
+                  <div className="grid transition-[grid-template-rows] duration-500 ease-expo" style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}>
+                    <div className="overflow-hidden">
+                      <div className="pb-4 ps-10">
+                        <ul className="flex flex-wrap gap-2">
+                          {item.chips.map((chip) => <li key={chip} className="rounded-full bg-white px-3 py-1 text-[12.5px] font-medium ring-1 ring-ink/10">{chip}</li>)}
+                        </ul>
+                        <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
+                          <img src={item.image} alt={item.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {isOpen && (
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
+                      <span key={auto.cycle} onAnimationEnd={auto.next} className="absolute inset-0 origin-left bg-electric rtl:origin-right" style={{ animation: `medar-fill ${VARIETY_MS}ms linear forwards`, animationPlayState: auto.running ? 'running' : 'paused' }} />
+                    </span>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+          <div className="relative hidden aspect-[16/11] self-start overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block">
+            {c.variety.map((item, i) => (
+              <img key={item.title} src={item.image} alt={item.alt} loading="lazy" className={cn('absolute inset-0 h-full w-full object-cover transition-opacity duration-700', i === open ? 'opacity-100' : 'opacity-0')} />
+            ))}
+            <span dir="ltr" className="mono-label absolute bottom-5 start-5 rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">{pad(open + 1)} · {c.variety[open].title}</span>
+          </div>
+        </div>
+      </CaseReveal>
+    </div>
+  )
+}
+
 function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
@@ -1349,36 +1401,8 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 06 Solution — product experience + RTL */}
       <V2Section id="medar-v2-solution" head={v.s[5]}>
-        <div className="mt-12 space-y-14">
-          {v.exp.map(([title, note], i) => (
-            <CaseReveal key={title} y={32}>
-              <div className={cn('grid items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:gap-14', i % 2 === 1 && 'lg:[&>*:first-child]:order-2')}>
-                <div className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
-                  <img src={expImages[i]} alt={c.variety[i === 3 ? 1 : i].alt} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
-                </div>
-                <div>
-                  <p dir="ltr" className="mono-label text-start font-medium text-electric">{pad(i + 1)}</p>
-                  <h4 dir="ltr" className="mt-3 text-start text-[clamp(1.4rem,2.2vw,2rem)] font-extrabold uppercase leading-[1.05]">{title}</h4>
-                  <p className="mt-4 text-[15.5px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.85]">{note}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {c.variety[i === 3 ? 1 : i].chips.map((chip) => <span key={chip} className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-medium ring-1 ring-ink/10">{chip}</span>)}
-                  </div>
-                </div>
-              </div>
-            </CaseReveal>
-          ))}
-        </div>
+        <ScreenVariety c={c} />
       
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {[educationDashboard, pharmacyDashboard].map((img, i) => (
-            <CaseReveal key={i} delay={i * 0.12} y={30} className="overflow-hidden rounded-[24px] ring-1 ring-ink/10">
-              <img src={img} alt={c.sectors[i + 2].alt} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
-            </CaseReveal>
-          ))}
-        </div>
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {v.rtl.map((item) => <li key={item} className="rounded-full bg-white px-4 py-2.5 text-[14px] font-semibold ring-1 ring-ink/10">{item}</li>)}
-        </ul>
       </V2Section>
 
       {/* 07 Shared patterns & master brand — temporarily hidden, see SHOW_V2_SYSTEM */}
