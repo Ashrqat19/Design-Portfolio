@@ -64,6 +64,18 @@ const CONTENT = {
       'MEDAR is a multi-sector ERP ecosystem for food, retail, education, pharmacy, hospitals and hotels. The sectors share core operations — HR, finance, inventory and more — but their daily work is completely different, so each workspace is shaped around its own workflow on 20+ shared operational modules.',
     what2:
       'As Design Engineer, I own each workspace end to end — shaping it around its real workflow, with Arabic RTL and English LTR designed as equals from day one. My programming foundation, carried into product through AI-assisted design-to-code, keeps every design decision buildable, scalable, and ready to ship — not just beautiful in a mockup. My responsibility: each sector workspace end to end — workflow understanding, information architecture, interface design, Arabic RTL, and design-to-code handoff.',
+    respLabel: 'My responsibilities',
+    respIntro:
+      'I took end-to-end ownership of MEDAR, transforming the initial concept into a multi-industry ERP product — five sector workspaces designed so far, hotel next, and still building.',
+    responsibilities: [
+      ['Product Strategy', 'Defining the product vision, industry requirements and business needs.'],
+      ['Product Architecture', 'Structuring ERP modules, features and business workflows across six industries.'],
+      ['UX Strategy', 'Defining information architecture, user journeys, navigation and operational experiences.'],
+      ['UI/UX Design', 'Designing complex dashboards, operational interfaces and data-heavy workflows.'],
+      ['Shared Patterns', 'Reusable interface elements and consistent interaction patterns across sectors.'],
+      ['Visual Direction', "MEDAR's master visual direction, adapted for each sector."],
+      ['AI-Assisted Product Building', 'Programming foundation carried into product through AI-assisted design-to-code — from concept and prototyping to a buildable product.'],
+    ],
     storyEyebrow: '01 · The story in 30 seconds',
     storyTitle: 'Start here.',
     storyIntro:
@@ -166,6 +178,26 @@ const CONTENT = {
         disabled: true,
       },
     ] as Sector[],
+    decisionEyebrow: '02 · The key decision',
+    decisionTitle: ['One system. Six industries.', 'Different business logic.'],
+    decisionIntro:
+      'One of the most challenging decisions was creating a unified ERP ecosystem without forcing different industries into the same operational experience. Each industry has distinct workflows, terminology and business requirements: six independent products would create unnecessary complexity, while one identical interface would limit flexibility. My decision: a shared product foundation, with each industry keeping its own tailored experience.',
+    sharedLabel: 'What stays shared',
+    shared: [
+      'Shared operational modules — HR, finance, inventory and more',
+      'Reusable interface elements and consistent interaction patterns',
+      'Navigation shell and Arabic RTL / English LTR rules',
+      'Table and form patterns for daily operations',
+    ],
+    changesLabel: 'What changes per sector',
+    changes: [
+      'Industry-specific modules and operational workflows',
+      'Sector terminology and daily tasks — recipes and production in food, POS in retail, students and fees in education, batches and expiry in pharmacy, patients and appointments in hospital',
+      'Visual direction adapted to each sector',
+      'Hotel next: reservations, rooms and housekeeping',
+    ],
+    decisionResult:
+      'The result: a scalable product architecture that balances consistency with industry-specific flexibility, so MEDAR can grow sector by sector without compromising each sector’s experience.',
     varietyEyebrow: '03 · Screen variety',
     varietyTitle: ['Not just', 'dashboards.'],
     varietyIntro:
@@ -231,7 +263,7 @@ const CONTENT = {
     statusEyebrow: '06 · Current status',
     statusTitle: ['Still building.', 'Five sectors in.'],
     statusBody:
-      'MEDAR is ongoing: five sector workspaces designed on shared modules, hotel next. I am happy to walk through the architecture, the shared modules and the sector decisions in detail.',
+      'So far: five sector workspaces designed on 20+ shared operational modules, Arabic RTL and English LTR as equals, hotel next. MEDAR is ongoing — this page shows the work as it stands, not a launch story. I am happy to walk through the architecture, the shared modules and the sector decisions in detail.',
     walkthrough: 'Request a full walkthrough',
     prevLabel: 'Previous case',
     backLabel: 'Back to work',
@@ -252,6 +284,18 @@ const CONTENT = {
       'MEDAR منظومة ERP متعددة القطاعات: أغذية، تجزئة، تعليم، صيدليات، مستشفيات وفنادق. القطاعات تشترك في عمليات أساسية — HR وFinance وInventory وغيرها — لكن عملها اليومي مختلف تمامًا، لذلك تُشكَّل كل مساحة حول الـ workflow الخاص بها على أكثر من 20 module تشغيلية مشتركة.',
     what2:
       'كـ Design Engineer، بملك كل workspace من أولها لآخرها — بصممها حوالين الـ workflow الحقيقي بتاعها، والعربي RTL والإنجليزي LTR متصممين كاتجاهين متساويين من أول يوم. أساس البرمجة عندي، واصل للمنتج بـ AI-assisted design-to-code، بيخلي كل قرار تصميم قابل للبناء والتوسع وجاهز للإطلاق — مش بس حلو في الـ mockup. مسؤوليتي: كل workspace قطاعية من أولها لآخرها — فهم الـ workflow، معمارية المعلومات، تصميم الواجهات، Arabic RTL، وتسليم design-to-code.',
+    respLabel: 'مسؤولياتي',
+    respIntro:
+      'أخذت ملكية MEDAR من أولها لآخرها، محوّلة الفكرة الأولية إلى منتج ERP متعدد القطاعات — خمس مساحات قطاعية مصممة حتى الآن، والفندق تاليًا، وما زال يُبنى.',
+    responsibilities: [
+      ['Product Strategy', 'تعريف رؤية المنتج ومتطلبات القطاعات واحتياجات الأعمال.'],
+      ['Product Architecture', 'هيكلة modules الـ ERP والخصائص وworkflows الأعمال عبر ستة قطاعات.'],
+      ['UX Strategy', 'تعريف معمارية المعلومات ورحلات المستخدم والتنقل والتجارب التشغيلية.'],
+      ['UI/UX Design', 'تصميم dashboards معقدة وواجهات تشغيلية وworkflows كثيفة البيانات.'],
+      ['Shared Patterns', 'عناصر واجهة قابلة لإعادة الاستخدام وأنماط تفاعل متسقة عبر القطاعات.'],
+      ['Visual Direction', 'الاتجاه البصري الرئيسي لـ MEDAR، مكيَّفًا لكل قطاع.'],
+      ['AI-Assisted Product Building', 'أساس البرمجة واصل للمنتج عبر AI-assisted design-to-code — من الفكرة والنماذج الأولية إلى منتج قابل للبناء.'],
+    ],
     storyEyebrow: '01 · القصة في 30 ثانية',
     storyTitle: 'ابدأ هنا.',
     storyIntro: 'الحالة كلها في ثلاث خطوات: لماذا يوجد MEDAR، وما الذي يجعله صعبًا، والنظام الذي أبنيه لحل ذلك.',
@@ -330,6 +374,26 @@ const CONTENT = {
         disabled: true,
       },
     ] as Sector[],
+    decisionEyebrow: '02 · القرار الأساسي',
+    decisionTitle: ['نظام واحد. ستة قطاعات.', 'منطق أعمال مختلف.'],
+    decisionIntro:
+      'من أصعب القرارات كان إنشاء منظومة ERP موحدة دون فرض نفس التجربة التشغيلية على قطاعات مختلفة. لكل قطاع workflows ومصطلحات ومتطلبات أعمال مميزة: ستة منتجات مستقلة تخلق تعقيدًا غير ضروري، وواجهة واحدة متطابقة تحدّ من المرونة. قراري: أساس منتج مشترك، مع احتفاظ كل قطاع بتجربته المصممة له.',
+    sharedLabel: 'ما يبقى مشتركًا',
+    shared: [
+      'Modules تشغيلية مشتركة — HR وFinance وInventory وغيرها',
+      'عناصر واجهة قابلة لإعادة الاستخدام وأنماط تفاعل متسقة',
+      'هيكل التنقل وقواعد Arabic RTL / English LTR',
+      'أنماط الجداول والنماذج للعمليات اليومية',
+    ],
+    changesLabel: 'ما يتغير بكل قطاع',
+    changes: [
+      'Modules وworkflows تشغيلية خاصة بكل قطاع',
+      'مصطلحات ومهام يومية قطاعية — الوصفات والإنتاج في الأغذية، وPOS في التجزئة، والطلاب والرسوم في التعليم، والدفعات والصلاحية في الصيدلية، والمرضى والمواعيد في المستشفى',
+      'اتجاه بصري مكيَّف لكل قطاع',
+      'الفندق تاليًا: الحجوزات والغرف وخدمة الغرف',
+    ],
+    decisionResult:
+      'النتيجة: معمارية منتج قابلة للتوسع توازن بين الاتساق ومرونة كل قطاع، فينمو MEDAR قطاعًا بقطاع دون المساس بتجربة أي قطاع.',
     varietyEyebrow: '03 · تنوع الشاشات',
     varietyTitle: ['ليست مجرد', 'dashboards.'],
     varietyIntro: 'الـ dashboards هي الباب الأمامي، لا البيت كله. خمسة أنواع شاشات تحمل العمل اليومي — اختر واحدًا لترى كيف صُمم.',
@@ -388,7 +452,7 @@ const CONTENT = {
     statusEyebrow: '06 · الحالة الحالية',
     statusTitle: ['ما زال يُبنى.', 'خمسة قطاعات مصممة.'],
     statusBody:
-      'MEDAR قيد التنفيذ: خمس مساحات قطاعية مصممة على modules مشتركة، والفندق تاليًا. يسعدني أن أستعرض المعمارية والـ modules المشتركة وقرارات القطاعات بالتفصيل.',
+      'حتى الآن: خمس مساحات قطاعية مصممة على أكثر من 20 module تشغيلية مشتركة، والعربي RTL والإنجليزي LTR كاتجاهين متساويين، والفندق تاليًا. MEDAR قيد التنفيذ — هذه الصفحة تعرض العمل كما هو، لا قصة إطلاق. يسعدني أن أستعرض المعمارية والـ modules المشتركة وقرارات القطاعات بالتفصيل.',
     walkthrough: 'طلب استعراض كامل',
     prevLabel: 'الحالة السابقة',
     backLabel: 'العودة للأعمال',
@@ -779,6 +843,25 @@ export default function MedarCaseStudy({
             <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.what2}</p>
           </div>
         </div>
+
+        {/* Responsibilities (2026-12-29): her end-to-end ownership, edited
+            for accuracy — shared patterns, no tokens/DS claim, ongoing. */}
+        <CaseReveal y={26} className="mt-14 border-t border-ink/15 pt-10 md:mt-16">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-16">
+            <div>
+              <p className="mono-label font-medium text-electric">{c.respLabel}</p>
+              <p className="mt-4 max-w-[46ch] text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.respIntro}</p>
+            </div>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {c.responsibilities.map(([title, text]) => (
+                <li key={title} className="border-t border-ink/10 py-4 first:border-t-0 sm:[&:nth-child(2)]:border-t-0">
+                  <h4 dir="ltr" className="text-start text-[15px] font-bold tracking-[-0.01em]">{title}</h4>
+                  <p className="mt-1.5 text-[14.5px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </CaseReveal>
       </header>
 
       {/* 01 — Story in 30 seconds */}
@@ -925,6 +1008,40 @@ export default function MedarCaseStudy({
             <Arrow className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </button>
         </div></CaseReveal>
+      </section>
+
+      {/* 02b — Key decision: shared vs sector-specific (2026-12-29) */}
+      <section className="border-t border-ink/10">
+        <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <SectionHead eyebrow={c.decisionEyebrow} title={c.decisionTitle} intro={c.decisionIntro} />
+          <div className="mt-12 grid gap-4 lg:grid-cols-2">
+            <CaseReveal y={28} className="rounded-[28px] bg-ink p-8 text-white lg:p-10">
+              <p className="mono-label font-medium text-lime">{c.sharedLabel}</p>
+              <ul className="mt-6 space-y-4">
+                {c.shared.map((item) => (
+                  <li key={item} className="flex gap-3 text-[15px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">
+                    <span aria-hidden="true" className="mt-[9px] size-[7px] shrink-0 rotate-45 bg-lime" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </CaseReveal>
+            <CaseReveal delay={0.12} y={28} className="rounded-[28px] bg-white p-8 ring-1 ring-ink/10 lg:p-10">
+              <p className="mono-label font-medium text-electric">{c.changesLabel}</p>
+              <ul className="mt-6 space-y-4">
+                {c.changes.map((item) => (
+                  <li key={item} className="flex gap-3 text-[15px] font-medium leading-[1.55] text-ink/75 rtl:leading-[1.85]">
+                    <span aria-hidden="true" className="mt-[9px] size-[7px] shrink-0 rotate-45 bg-electric" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </CaseReveal>
+          </div>
+          <CaseReveal y={22}>
+            <p className="mt-10 max-w-[72ch] text-[clamp(1.05rem,1.5vw,1.3rem)] font-medium leading-[1.5] rtl:leading-[1.85]">{c.decisionResult}</p>
+          </CaseReveal>
+        </div>
       </section>
 
       {/* 03 — Screen variety */}
