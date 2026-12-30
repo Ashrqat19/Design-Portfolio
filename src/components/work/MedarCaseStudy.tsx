@@ -1307,7 +1307,7 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
   )
   return (
     <CaseReveal y={28} className="mt-12">
-      <div className="rounded-[32px] bg-[#f4f6ff] p-5 ring-1 ring-electric/15 sm:p-8">
+      <div>
         <p dir="ltr" className="mono-label mx-auto w-fit rounded-full bg-white px-4 py-2 font-bold text-electric ring-1 ring-electric/20">HOW MEDAR WORKS</p>
         <div className="mt-8 grid items-center gap-2 lg:grid-cols-[minmax(210px,0.8fr)_auto_minmax(320px,1.2fr)_auto_minmax(240px,0.9fr)]">
           <div>
@@ -1316,15 +1316,15 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
               {t.inCards.map(([title, sub]) => (
                 <div key={title} className="rounded-[20px] bg-white p-4 ring-1 ring-ink/10">
                   <p dir="ltr" className="text-[13px] font-bold uppercase tracking-[0.06em]">{title}</p>
-                  <p className="mt-2 rounded-full bg-[#f4f6ff] px-3 py-1.5 text-[12.5px] font-medium text-ink/65">{sub}</p>
+                  <p className="mt-2 rounded-full bg-[#f1f1f3] px-3 py-1.5 text-[12.5px] font-medium text-ink/65">{sub}</p>
                 </div>
               ))}
             </div>
           </div>
           <Connector />
-          <div className="rounded-[28px] bg-[#e3ecff] p-4 ring-1 ring-electric/20 sm:p-5">
+          <div>
             <p dir="ltr" className="mono-label mx-auto w-fit rounded-full bg-electric px-4 py-1.5 font-bold text-white">{t.center}</p>
-            <div className="mt-4 rounded-[22px] bg-white/85 p-5 ring-1 ring-electric/15">
+            <div className="mt-4 rounded-[22px] bg-white p-5 ring-1 ring-electric/15">
               <h4 className="text-[clamp(1.2rem,2vw,1.6rem)] font-medium leading-tight rtl:leading-[1.5]">{v.flow[0]}</h4>
               <p className="mt-2 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{t.base}</p>
               <p dir="ltr" className="mt-4 text-[12.5px] font-semibold text-electric">HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+</p>
