@@ -44,21 +44,6 @@ interface Variety {
   alt: string
 }
 
-/* Line icons for the responsibilities cards (Modulify-style row,
-   2026-12-29): strategy, architecture, UX, UI, patterns, visual, AI. */
-const RESP_ICONS = [
-  'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.5-12.5-2 5-5 2 2-5 5-2Z',
-  'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',
-  'M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm14-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7 17h6a4 4 0 0 0 0-8H9',
-  'M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5Zm0 4h16M9 9v11',
-  'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
-  'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3.5 3H15a2.5 2.5 0 0 0-2 4c.4.6-.2 2-1 2ZM7.5 10.5h.01M12 7.5h.01M16.5 10.5h.01',
-  'M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 5l-3 14',
-]
-
-/* Pastel bento tints for responsibilities (Teamway-style, 2026-12-29),
-   brand colours only, no red/pink — lavender, mint, sky, beige, lilac, sage. */
-const RESP_TINT = '#f6f2ff'
 
 /* Sector icons for the medar-v2 Problem grid (2026-12-29, Ashrqat's
    reference): utensils, cart, graduation cap, mortar, medical cross,
@@ -545,28 +530,29 @@ const CONTENT = {
   },
 } as const
 
-/* Responsibilities pattern (2026-12-29): one colour for all cards,
-   hover/focus fills solid brand purple gradient two shades lighter
-   (#4f10fd → #7b4dff, Ashrqat 2026-12-30, hover only — resting stays
-   white tinted very light purple #f6f2ff); pattern is only waves / diamond alternating —
-   no circles. */
-function RespShape({ index }: { index: number }) {
-  const base =
-    'pointer-events-none absolute transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none'
-  if (index % 2 === 0) {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 180 90" className={cn(base, '-end-8 top-8 w-44 text-white/45')} fill="none">
-        <path d="M4 22c18-16 36-16 54 0s36 16 54 0 36-16 64 0" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
-        <path d="M4 50c18-16 36-16 54 0s36 16 54 0 36-16 64 0" stroke="currentColor" strokeWidth="7" strokeLinecap="round" opacity="0.55" />
-        <path d="M4 78c18-16 36-16 54 0s36 16 54 0 36-16 64 0" stroke="currentColor" strokeWidth="7" strokeLinecap="round" opacity="0.3" />
-      </svg>
-    )
-  }
+/* Responsibilities minimal columns (Ashrqat 2026-12-30, her reference):
+   vertical divider, small number, large title, small list anchored
+   bottom — no cards, no icons, paper background, purple hover title. */
+function RespColumns({ items, brandText }: { items: readonly (readonly [string, string])[]; brandText?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={cn(base, '-end-10 -top-10 size-36 rotate-45 rounded-[28px] border-[14px] border-white/35')}
-    />
+    <ul className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map(([title, text], i) => {
+        const displayTitle = brandText && title === 'Visual Direction' ? 'Master Brand & Visual Direction' : title
+        const body = brandText && title === 'Visual Direction' ? brandText : text
+        const lines = body.replace(/\.$/, '').split(/, |، | \+ /).filter(Boolean)
+        return (
+          <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group flex min-h-[320px] flex-col border-s border-ink/20 ps-6 lg:min-h-[360px]">
+            <span dir="ltr" className="mono-label font-medium text-electric">{String(i + 1).padStart(2, '0')}</span>
+            <h4 dir="ltr" className="mt-10 text-start text-[clamp(1.5rem,2vw,1.9rem)] font-medium leading-[1.12] tracking-[-0.02em] transition-colors duration-500 group-hover:text-electric motion-reduce:transition-none">{displayTitle}</h4>
+            <div className="mt-auto pt-14 text-[14px] font-medium leading-[1.6] text-ink/55 rtl:leading-[1.9]">
+              {lines.map((line, j) => (
+                <p key={line}>{line}{j < lines.length - 1 ? ',' : '.'}</p>
+              ))}
+            </div>
+          </CaseReveal>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -1360,20 +1346,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 03 Product thinking — responsibilities + architecture */}
       <V2Section id="medar-v2-thinking" head={v.s[2]}>
         <div className="">
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {c.responsibilities.map(([title, text], i) => (
-              <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 transition-[box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_32px_-24px_rgba(29,5,94,0.35)] motion-reduce:transition-none">
-                <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: RESP_TINT }} />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 motion-reduce:transition-none" />
-                <RespShape index={i} />
-                <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-7 text-electric"><path d={RESP_ICONS[i]} /></svg>
-                </span>
-                <h4 dir="ltr" className="relative mt-6 min-h-[3.2rem] text-start text-[1.35rem] font-bold leading-[1.15] tracking-[-0.02em] transition-colors duration-500 group-hover:text-white">{title === 'Visual Direction' ? 'Master Brand & Visual Direction' : title}</h4>
-                <p className="relative mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 transition-colors duration-500 group-hover:text-white/85 rtl:leading-[1.85]">{title === 'Visual Direction' ? v.brandText : text}</p>
-              </CaseReveal>
-            ))}
-          </ul>
+          <RespColumns items={c.responsibilities} brandText={v.brandText} />
         </div>
       
         <ArchitectureDiagram c={c} lang={lang} />
@@ -1591,44 +1564,7 @@ export default function MedarCaseStudy({
             (Teamway-style, no human photos — icons + abstract shapes). */}
         <div className="mt-14 border-t border-ink/15 pt-10 md:mt-16">
           <SectionHead eyebrow={c.respEyebrow} title={c.respLabel} intro={c.respIntro} />
-          <CaseReveal delay={0.1} y={32} className="mt-12">
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {c.responsibilities.map(([title, text], i) => (
-              <li
-                key={title}
-                tabIndex={0}
-                style={{ backgroundColor: RESP_TINT }}
-                className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 outline-none transition-[box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_32px_-24px_rgba(29,5,94,0.35)] focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none lg:min-h-[360px]"
-              >
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
-                <RespShape index={i} />
-                <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="size-7 text-electric"
-                  >
-                    <path d={RESP_ICONS[i]} />
-                  </svg>
-                </span>
-                <h4
-                  dir="ltr"
-                  className="relative mt-6 min-h-[3.5rem] text-start text-[clamp(1.25rem,1.6vw,1.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink transition-colors duration-500 group-hover:text-white group-focus-visible:text-white"
-                >
-                  {title}
-                </h4>
-                <p className="relative mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 transition-colors duration-500 group-hover:text-white/85 group-focus-visible:text-white/85 rtl:leading-[1.85]">
-                  {text}
-                </p>
-              </li>
-            ))}
-          </ul>
-          </CaseReveal>
+          <RespColumns items={c.responsibilities} />
         </div>
       </header>
 
