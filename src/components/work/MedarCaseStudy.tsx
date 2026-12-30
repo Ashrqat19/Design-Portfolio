@@ -590,7 +590,7 @@ function SectionHead({
           ))}
         </h3>
       </div>
-      <p className={cn('max-w-[42ch] text-[16px] font-medium leading-[1.55] rtl:leading-[1.85]', dark ? 'text-white/65' : 'text-ink/60')}>
+      <p className={cn('max-w-[42ch] self-end text-[14px] font-medium leading-[1.55] rtl:leading-[1.8] lg:pb-[0.35em]', dark ? 'text-white/65' : 'text-ink/60')}>
         {intro}
       </p>
     </div>
@@ -1522,13 +1522,12 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[20px] bg-[#f1f1f3] p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div className="relative">
-                    <span className="absolute -top-1 start-0 text-[12px] font-medium text-ink/60">{i + 1}</span>
-                    <span className="mt-3 flex size-[72px] items-center justify-center rounded-full bg-white text-ink">{icons[i]}</span>
+                    <span className="flex size-[72px] items-center justify-center rounded-full bg-white text-ink">{icons[i]}</span>
                   </div>
                   <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-ink/60">{labels[i]}</span>
                 </div>
                 <div className="mt-auto pt-14">
-                  <h4 className="text-[1.2rem] font-bold leading-[1.25]">{title}</h4>
+                  <h4 className="flex min-h-[3.75rem] items-end text-[1.2rem] font-bold leading-[1.25]">{title}</h4>
                   <p className="mt-2.5 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
                 </div>
               </CaseReveal>
