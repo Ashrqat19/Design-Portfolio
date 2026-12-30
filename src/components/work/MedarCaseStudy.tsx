@@ -1403,14 +1403,17 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
               role="tab"
               aria-selected={open}
               aria-label={`${sec.name} — ${v.problemShort[i]}`}
-              onClick={() => setActive(i)}
-              onMouseEnter={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(i) }}
-              onFocus={() => setActive(i)}
+              aria-disabled={sec.disabled || undefined}
+              tabIndex={sec.disabled ? -1 : undefined}
+              onClick={() => { if (!sec.disabled) setActive(i) }}
+              onMouseEnter={() => { if (!sec.disabled && window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(i) }}
+              onFocus={() => { if (!sec.disabled) setActive(i) }}
               style={{ flexGrow: open ? 7 : 1, flexBasis: 0 }}
               className={cn(
                 'group relative min-w-0 overflow-hidden rounded-[28px] bg-electric text-start outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
                 transition,
                 open ? 'min-h-[560px] lg:min-h-0' : 'min-h-[76px] lg:min-h-0',
+                sec.disabled && 'cursor-not-allowed',
               )}
             >
               {/* Closed pill: sector image under a dark purple overlay,
@@ -1453,6 +1456,68 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
             </button>
           )
         })}
+      </div>
+    </CaseReveal>
+  )
+}
+
+/* Problem variant B (duplicate below original, 2026-12-30): tabs
+   style from Ashrqat's reference — sector tabs on top (active
+   purple), one big card below, text at the start, image at the
+   end, workflow items along the bottom. Original kept above. */
+function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
+  const [active, setActive] = useState(0)
+  const sec = c.sectors[active]
+  const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
+  const workflow = v.problemShort[active].replace(/\s*—.*$/, '').replace(/\.$/, '').split(lang === 'ar' ? ' و' : ', ').map((s) => s.trim()).filter(Boolean)
+  return (
+    <CaseReveal y={28} className="mt-16 border-t border-ink/10 pt-10">
+      <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{lang === 'ar' ? 'نسخة ب — تابس' : 'Variant B — Tabs'}</p>
+      <div className="mt-6 flex gap-1 overflow-x-auto rounded-full bg-[#f1f1f3] p-1.5" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR — نسخة التابس' : 'MEDAR sectors — tabs variant'}>
+        {c.sectors.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={active === i}
+            aria-disabled={s.disabled || undefined}
+            disabled={s.disabled}
+            onClick={() => { if (!s.disabled) setActive(i) }}
+            className={cn(
+              'flex-1 whitespace-nowrap rounded-full px-5 py-3 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-electric',
+              reducedMotion ? '' : 'transition-colors duration-300 motion-reduce:transition-none',
+              active === i ? 'bg-electric text-white' : 'text-ink/55 hover:text-ink',
+              s.disabled && 'cursor-not-allowed opacity-50 hover:text-ink/55',
+            )}
+          >
+            {s.name}{s.disabled ? ` · ${soon}` : ''}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 grid overflow-hidden rounded-[28px] bg-[#f7f5ef] lg:grid-cols-2">
+        <div className="flex min-h-[420px] flex-col p-8 lg:p-10">
+          <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 rounded-[16px] object-cover" />
+          <h3 className="mt-8 text-[clamp(1.8rem,3vw,2.6rem)] font-[650] leading-[1.1] tracking-[-0.02em] rtl:tracking-normal">{sec.name}</h3>
+          <p className="mt-4 max-w-[42ch] text-[15px] font-medium leading-[1.7] text-ink/65 rtl:leading-[1.9]">{sec.descriptor}</p>
+          <div className="mt-auto grid grid-cols-3 gap-4 pt-12">
+            {workflow.map((item) => (
+              <div key={item}>
+                <p className="text-[clamp(1.1rem,2vw,1.6rem)] font-[650] leading-[1.15] tracking-[-0.02em] rtl:tracking-normal">{item}</p>
+                <p className="mt-2 text-[12px] font-medium uppercase tracking-[0.08em] text-ink/45">{lang === 'ar' ? 'Workflow' : 'Workflow'}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="relative min-h-[320px] lg:min-h-0">
+          {sec.image ? (
+            <img key={sec.id} src={sec.image} alt={sec.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+          ) : (
+            <span className="absolute inset-0 block" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+          )}
+          {sec.disabled && (
+            <span className="absolute end-5 top-5 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
+          )}
+        </div>
       </div>
     </CaseReveal>
   )
@@ -1537,6 +1602,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           </div>
         </CaseReveal>
         <ProblemExpanding c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
+        <ProblemTabsVariant c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
       </V2Section>
 
       {/* 03 Product thinking — responsibilities + architecture */}
