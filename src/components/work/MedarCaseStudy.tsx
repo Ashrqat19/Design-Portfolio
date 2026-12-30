@@ -1420,39 +1420,39 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
             >
               {/* Closed pill: sector image under a dark purple overlay,
                   number at the top, vertical name at the bottom. */}
-              <span aria-hidden="true" className={cn('absolute inset-0', fade, open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
-                {sec.image ? (
-                  <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
-                ) : (
-                  <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
-                )}
-                <span className="absolute inset-0 bg-gradient-to-t from-[#0d0326]/98 via-[#1d055e]/92 to-[#1d055e]/82" />
-                <span dir="ltr" className="mono-label absolute inset-x-0 top-5 text-center font-bold text-white/90 lg:top-6">{pad(i + 1)}</span>
+              <span aria-hidden="true" className={cn('absolute inset-0 bg-[#ececf1]', fade, open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
+                <span dir="ltr" className="mono-label absolute inset-x-0 top-5 text-center font-bold text-ink/40 lg:top-6">{pad(i + 1)}</span>
                 <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-4 lg:flex-col lg:items-center lg:gap-4 lg:p-3 lg:pb-6">
-                  <img src={SECTOR_ICONS[sec.id]} alt="" className="size-10 shrink-0 rounded-[12px] object-cover ring-1 ring-white/40 lg:order-2 lg:size-11" />
-                  <span className="truncate text-[15px] font-bold text-white lg:order-1 lg:overflow-visible lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[17px] lg:tracking-[0.04em] rtl:lg:tracking-normal">{sec.name}</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-electric lg:order-2 lg:size-12">
+                    <img src={SECTOR_ICONS[sec.id]} alt="" className="size-8 rounded-[9px] object-cover lg:size-9" />
+                  </span>
+                  <span className="truncate text-[15px] font-bold text-ink/50 lg:order-1 lg:overflow-visible lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[17px] lg:tracking-[0.04em] rtl:lg:tracking-normal">{sec.name}</span>
                 </span>
               </span>
 
-              {/* Expanded: white, number top, image in an inner
-                  container above the title, icon at the bottom. */}
+              {/* Expanded (2026-12-30 screenshot): light blue gradient
+                  top area, dashboard image in an inner container,
+                  number top-start, white bottom with a lime icon
+                  square beside the title, description once. */}
               <span aria-hidden="true" className={cn('absolute inset-0 bg-white ring-1 ring-inset ring-ink/10', fade, open ? 'opacity-100' : 'pointer-events-none opacity-0')} />
-              <span className={cn('absolute inset-0 z-10 flex flex-col gap-5 p-6 text-ink sm:p-7 lg:p-8', fade, open ? 'translate-y-0 opacity-100 delay-100' : 'pointer-events-none translate-y-3 opacity-0')}>
-                <span className="flex items-center justify-between">
-                  <span dir="ltr" className="mono-label font-bold text-electric">{pad(i + 1)}</span>
+              <span className={cn('absolute inset-0 z-10 flex flex-col text-ink', fade, open ? 'translate-y-0 opacity-100 delay-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+                <span className="relative block min-h-0 flex-1 bg-gradient-to-b from-[#c9dcfb] via-[#dfe9fd] to-[#f4f7ff] p-6 pt-12 sm:p-8 sm:pt-14 lg:p-10 lg:pt-14">
+                  <span dir="ltr" className="mono-label absolute start-6 top-5 font-bold text-ink sm:start-8 lg:start-10">{pad(i + 1)}</span>
                   {sec.disabled && (
-                    <span className="rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
+                    <span className="absolute end-6 top-5 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:end-8 lg:end-10">{soon}</span>
                   )}
+                  <span aria-hidden="true" className="relative block h-full overflow-hidden rounded-[20px] bg-white shadow-[0_18px_45px_rgba(29,5,94,0.14)] ring-1 ring-ink/15">
+                    {sec.image ? (
+                      <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                    ) : (
+                      <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+                    )}
+                  </span>
                 </span>
-                <span aria-hidden="true" className="relative block min-h-0 flex-1 overflow-hidden rounded-[20px] ring-1 ring-ink/10">
-                  {sec.image ? (
-                    <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
-                  ) : (
-                    <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
-                  )}
-                </span>
-                <span className="flex items-end gap-4">
-                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 shrink-0 rounded-[16px] object-cover ring-1 ring-ink/10" />
+                <span className="flex items-center gap-4 bg-white p-6 sm:gap-5 sm:p-7 lg:p-8">
+                  <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-[20px] bg-lime sm:size-20 sm:rounded-[24px]">
+                    <img src={SECTOR_ICONS[sec.id]} alt="" className="size-11 rounded-[12px] object-cover sm:size-14 sm:rounded-[16px]" />
+                  </span>
                   <span className="min-w-0">
                     <span className="block text-[clamp(1.7rem,2.6vw,2.5rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
                     <span className="mt-2 block max-w-[52ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{v.problemShort[i]}</span>
