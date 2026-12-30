@@ -754,10 +754,12 @@ function SectionNav({ items }: { items: readonly (readonly [string, string])[] }
   )
 }
 
-function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; dir: string; heading?: readonly [string, string, string]; minimal?: boolean }) {
+function ProcessDial({ c, dir, heading, minimal, stepsOverride }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; dir: string; heading?: readonly [string, string, string]; minimal?: boolean; stepsOverride?: readonly (readonly [string, string])[] }) {
   const outerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
-  const steps = c.steps
+  const steps = stepsOverride ?? c.steps
+  const stepAngle = 360 / steps.length
+  const ticksPerStep = 36 / steps.length
   // Hysteresis around step thresholds (2026-12-29): the eased progress
   // hovering near a boundary must not flicker the step transition.
   const [active, setActive] = useState(0)
@@ -770,7 +772,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
       return next
     })
   }, [progress, steps.length])
-  const turn = progress * (steps.length - 1) * 60 * (dir === 'rtl' ? 1 : -1)
+  const turn = progress * (steps.length - 1) * stepAngle * (dir === 'rtl' ? 1 : -1)
 
   useEffect(() => {
     const outer = outerRef.current
@@ -831,7 +833,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
   }, [])
 
   return (
-    <div ref={outerRef} className="relative h-[340svh]">
+    <div ref={outerRef} className={cn('relative', steps.length <= 4 ? 'h-[260svh]' : 'h-[340svh]')}>
       {/* Reference structure, adapted: full-height pinned section, left
           column grouped (eyebrow + title + intro, step block, then plain
           progress indicators right after the text — no border pill, not
@@ -901,7 +903,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
                 // Active step tick: electric purple, longer + thicker
                 // than the rest (2026-12-29). It rides to the top marker
                 // as its step becomes active.
-                const activeTick = dir === 'rtl' ? (36 - active * 6) % 36 : active * 6
+                const activeTick = dir === 'rtl' ? (36 - active * ticksPerStep) % 36 : active * ticksPerStep
                 const isActiveTick = i === activeTick
                 return (
                   <span
@@ -914,7 +916,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
                         'absolute left-1/2 top-0 -translate-x-1/2 rounded-full transition-all duration-300',
                         isActiveTick
                           ? 'h-6 w-[3px] bg-electric lg:h-7'
-                          : i % 6 === 0
+                          : i % ticksPerStep === 0
                             ? 'h-4 w-px bg-ink/50'
                             : 'h-2 w-px bg-ink/25',
                       )}
@@ -924,7 +926,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
               })}
               <span className="absolute left-1/2 top-0 z-10 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-electric" />
               {steps.map(([title], i) => {
-                const angle = i * 60 + turn
+                const angle = i * stepAngle + turn
                 // Tangential labels like the reference: they ride the
                 // circle (horizontal at top, vertical at the sides).
                 // Flip in the bottom half so none sits upside-down.
@@ -1016,7 +1018,7 @@ const V2 = {
       ['The design decision', ['One foundation.', 'Different experiences.'], 'Patterns underneath; workflow and identity per sector.'],
       ['The solution', ['A unified', 'ERP ecosystem.'], 'Real MEDAR screens.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable patterns and one master brand, adapted per sector.'],
-      ['The process', ['From concept', 'to product.'], 'Six steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
+      ['The process', ['From concept', 'to product.'], 'Four steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
       ['Closing', ['Still building.'], 'Hotel next.'],
     ],
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
@@ -1028,6 +1030,7 @@ const V2 = {
     patterns: ['Navigation shell', 'Data tables', 'Forms & inputs', 'Buttons & actions', 'Status & states', 'KPI cards', 'Detail views', 'RTL / LTR rules'],
     rtl: ['RTL layout structure', 'Arabic typography', 'Navigation direction', 'Mirrored patterns where appropriate', 'Bilingual consistency'],
     tools: [['ChatGPT', 'Research synthesis and UX writing'], ['Claude', 'Requirements analysis and reasoning'], ['Figma', 'Interface design and shared patterns'], ['AI development tools', 'Prototyping and implementation']],
+    processSteps: [['Discover & Architect', 'Understand the sector\u2019s real daily workflow, then map modules, entities and shared patterns.'], ['System & Design', 'Define shared patterns and RTL rules; shape each workspace around its own work.'], ['Prototype', 'Test flows against real operational density.'], ['Ship & learn', 'Carry design into build, then refine.']],
     brandLabel: 'Master brand',
     brandText: 'One master brand, adapted per sector.',
     nextLabel: 'Next case', backLabel: 'Back to work',
@@ -1055,7 +1058,7 @@ const V2 = {
       ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أنماط في الأسفل؛ وworkflow وهوية لكل قطاع.'],
       ['الحل', ['منظومة ERP', 'موحدة.'], 'شاشات MEDAR حقيقية.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط قابلة لإعادة الاستخدام وmaster brand واحد مكيَّف لكل قطاع.'],
-      ['العملية', ['من الفكرة', 'إلى منتج.'], 'ست خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
+      ['العملية', ['من الفكرة', 'إلى منتج.'], 'أربع خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
       ['الختام', ['ما زال يُبنى.'], 'الفندق تاليًا.'],
     ],
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
@@ -1067,6 +1070,7 @@ const V2 = {
     patterns: ['هيكل التنقل', 'جداول البيانات', 'نماذج ومدخلات', 'أزرار وإجراءات', 'حالة وحالات', 'بطاقات KPI', 'عروض تفاصيل', 'قواعد RTL / LTR'],
     rtl: ['هيكل تخطيط RTL', 'طباعة عربية', 'اتجاه التنقل', 'أنماط معكوسة حيث يناسب', 'اتساق ثنائي اللغة'],
     tools: [['ChatGPT', 'تجميع البحث وكتابة UX'], ['Claude', 'تحليل المتطلبات والتفكير'], ['Figma', 'تصميم الواجهات والأنماط المشتركة'], ['AI development tools', 'النماذج الأولية والتنفيذ']],
+    processSteps: [['Discover & Architect', 'فهم الـ workflow اليومي الحقيقي للقطاع، ثم رسم الـ modules والكيانات والأنماط المشتركة.'], ['System & Design', 'تعريف الأنماط المشتركة وقواعد RTL، وتشكيل كل مساحة حول عملها.'], ['Prototype', 'اختبار التدفقات أمام كثافة تشغيلية حقيقية.'], ['Ship & learn', 'نقل التصميم إلى البناء، ثم التحسين.']],
     brandLabel: 'Master brand',
     brandText: 'Master brand واحد، مكيَّف لكل قطاع.',
     nextLabel: 'الحالة التالية', backLabel: 'العودة للأعمال',
@@ -1545,7 +1549,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       </V2Section>
       )}
 
-      {/* 08 Process — circular dial 6 steps inside the story */}
+      {/* 08 Process — circular dial, 4 merged steps in v2 (live keeps 6) */}
       <section id="medar-v2-process" className="scroll-mt-32 border-t border-ink/10 bg-white">
         {reducedMotion ? (
           <>
@@ -1553,9 +1557,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             <SectionHead eyebrow={v.s[7][0]} title={v.s[7][1]} intro={v.s[7][2]} />
           </div>
           <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-            <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {c.steps.map(([title, text], i) => (
-            <CaseReveal as="li" key={title} delay={(i % 3) * 0.08} y={24} className="border-t border-ink/15 py-7">
+            <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          {v.processSteps.map(([title, text], i) => (
+            <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={24} className="border-t border-ink/15 py-7">
               <span dir="ltr" className="mono-label font-medium text-electric">{pad(i + 1)}</span>
               <h4 className="mt-4 text-[1.35rem] font-bold">{title}</h4>
               <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
@@ -1565,7 +1569,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           </div>
           </>
         ) : (
-          <ProcessDial c={c} dir={dir} minimal heading={[v.s[7][0], v.s[7][1].join(' '), v.s[7][2]]} />
+          <ProcessDial c={c} dir={dir} minimal stepsOverride={v.processSteps} heading={[v.s[7][0], v.s[7][1].join(' '), v.s[7][2]]} />
         )}
         <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <CaseReveal y={20} className="mt-8 flex flex-wrap gap-2">
