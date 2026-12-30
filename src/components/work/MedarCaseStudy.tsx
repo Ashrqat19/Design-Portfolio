@@ -1004,7 +1004,6 @@ const V2 = {
       ['medar-v2-solution', 'Solution'],
       ['medar-v2-system', 'System'],
       ['medar-v2-process', 'Process'],
-      ['medar-v2-outcome', 'Outcome'],
     ],
     heroTitle: ['Building one ERP', 'ecosystem for', 'six industries.'],
     heroSub: 'From business requirements to product architecture, UX strategy, and a live multi-industry ERP experience.',
@@ -1018,8 +1017,7 @@ const V2 = {
       ['The solution', ['A unified', 'ERP ecosystem.'], 'Real MEDAR screens.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable patterns and one master brand, adapted per sector.'],
       ['The process', ['From concept', 'to product.'], 'Six steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
-      ['Outcome', ['From an idea', 'to a live product.'], 'A live MVP on a scalable foundation — ready for validation, hotel next.'],
-      ['Outcome — Closing', ['Still building.', 'Still evolving.'], 'Strategy, architecture, shared patterns, Arabic RTL, and AI-assisted building.'],
+      ['Closing', ['Still building.', 'Still evolving.'], 'Strategy, architecture, shared patterns, Arabic RTL, and AI-assisted building.'],
     ],
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
@@ -1030,7 +1028,6 @@ const V2 = {
     patterns: ['Navigation shell', 'Data tables', 'Forms & inputs', 'Buttons & actions', 'Status & states', 'KPI cards', 'Detail views', 'RTL / LTR rules'],
     rtl: ['RTL layout structure', 'Arabic typography', 'Navigation direction', 'Mirrored patterns where appropriate', 'Bilingual consistency'],
     tools: [['ChatGPT', 'Research synthesis and UX writing'], ['Claude', 'Requirements analysis and reasoning'], ['Figma', 'Interface design and shared patterns'], ['AI development tools', 'Prototyping and implementation']],
-    outcome: ['Six industry directions', '20+ shared operational modules', 'Five workspaces designed, hotel next', 'A functional live MVP — ready for validation'],
     brandLabel: 'Master brand',
     brandText: 'One master brand, adapted per sector.',
     nextLabel: 'Next case', backLabel: 'Back to work',
@@ -1046,7 +1043,6 @@ const V2 = {
       ['medar-v2-solution', 'الحل'],
       ['medar-v2-system', 'النظام'],
       ['medar-v2-process', 'العملية'],
-      ['medar-v2-outcome', 'النتيجة'],
     ],
     heroTitle: ['بناء منظومة ERP', 'واحدة لستة', 'قطاعات.'],
     heroSub: 'من متطلبات الأعمال إلى معمارية المنتج واستراتيجية UX وتجربة ERP حية متعددة القطاعات.',
@@ -1060,8 +1056,7 @@ const V2 = {
       ['الحل', ['منظومة ERP', 'موحدة.'], 'شاشات MEDAR حقيقية.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط قابلة لإعادة الاستخدام وmaster brand واحد مكيَّف لكل قطاع.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'ست خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
-      ['النتيجة', ['من فكرة', 'إلى منتج حي.'], 'Live MVP بأساس قابل للتوسع — جاهز للـ validation، والفندق تاليًا.'],
-      ['النتيجة — الختام', ['ما زال يُبنى.', 'ما زال يتطور.'], 'استراتيجية ومعمارية وأنماط مشتركة وعربي RTL وبناء بمساعدة AI.'],
+      ['الختام', ['ما زال يُبنى.', 'ما زال يتطور.'], 'استراتيجية ومعمارية وأنماط مشتركة وعربي RTL وبناء بمساعدة AI.'],
     ],
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
@@ -1072,7 +1067,6 @@ const V2 = {
     patterns: ['هيكل التنقل', 'جداول البيانات', 'نماذج ومدخلات', 'أزرار وإجراءات', 'حالة وحالات', 'بطاقات KPI', 'عروض تفاصيل', 'قواعد RTL / LTR'],
     rtl: ['هيكل تخطيط RTL', 'طباعة عربية', 'اتجاه التنقل', 'أنماط معكوسة حيث يناسب', 'اتساق ثنائي اللغة'],
     tools: [['ChatGPT', 'تجميع البحث وكتابة UX'], ['Claude', 'تحليل المتطلبات والتفكير'], ['Figma', 'تصميم الواجهات والأنماط المشتركة'], ['AI development tools', 'النماذج الأولية والتنفيذ']],
-    outcome: ['ستة اتجاهات قطاعية', 'أكثر من 20 module تشغيلية مشتركة', 'خمس مساحات مصممة، والفندق تاليًا', 'Live MVP يعمل — جاهز للـ validation'],
     brandLabel: 'Master brand',
     brandText: 'Master brand واحد، مكيَّف لكل قطاع.',
     nextLabel: 'الحالة التالية', backLabel: 'العودة للأعمال',
@@ -1586,25 +1580,15 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </div>
       </section>
 
-      {/* 09 Outcome */}
-      <V2Section id="medar-v2-outcome" head={v.s[8]} dark>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {v.outcome.map((item, i) => (
-            <CaseReveal key={item} delay={i * 0.1} y={28} className={cn('flex min-h-[168px] flex-col justify-end rounded-[24px] p-6', i === 3 ? 'bg-lime text-ink' : 'bg-white/10 text-white ring-1 ring-white/15')}>
-              <p className="pt-8 text-[1.25rem] font-bold leading-[1.35] tracking-[-0.01em] rtl:tracking-normal rtl:leading-[1.6]">{item}</p>
-            </CaseReveal>
-          ))}
-        </div>
-      </V2Section>
 
-      {/* 09 Outcome — closing */}
+      {/* Closing */}
       <section id="medar-v2-closing" className="mt-6 scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <Eyebrow dark>{v.s[9][0]}</Eyebrow>
+          <Eyebrow dark>{v.s[8][0]}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
-            {v.s[9][1].map((l) => <span key={l} className="block">{l}</span>)}
+            {v.s[8][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
-          <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[9][2]}</p>
+          <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[8][2]}</p>
           <nav aria-label="Case study navigation" className="mt-12 grid gap-3 border-t border-white/15 pt-10 sm:grid-cols-2">
             <button type="button" onClick={onClose} className="rounded-[24px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink">
               <span className="mono-label font-medium">{v.backLabel}</span>
