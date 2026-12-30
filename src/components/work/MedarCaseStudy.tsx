@@ -1379,136 +1379,91 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   )
 }
 
-/* Problem tall cards (medar-v2 flag, 2026-12-30): tall rounded
-   cards in the reference style — full-bleed sector image, icon chip
-   + title at the top, workflow line anchored at the bottom, one
-   light text card in the middle — in a pinned horizontal row that
-   scrolls sideways with vertical scroll, exactly like the home
-   Work row. Adapted to the case-study overlay scroller (window
-   scroll never fires here) and pinned under the sticky bars.
-   Sector images are the existing real mockups until Ashrqat sends
-   per-sector images; Hotel has no screen yet, so its card is the
-   gold gradient + Soon badge. Reduced motion: static grid. */
-function ProblemTallScroll({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
-  const outerRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLUListElement>(null)
-  const barRef = useRef<HTMLDivElement>(null)
+/* Problem expanding cards (medar-v2 flag, 2026-12-30): expanded
+   card back to the pre-reference layout — white background, number
+   kept at the top, sector image in an inner rounded container
+   above the title, icon at the bottom beside title + one line.
+   Closed cards keep the reference slim pills: sector image
+   under a dark purple overlay, number at the top, vertical sector
+   name at the bottom. Hover (fine pointers) or click/tap/keyboard
+   focus expands. Sector images are the existing real mockups until
+   Ashrqat sends per-sector images; Hotel has no screen yet, so its
+   gold gradient fills the image container + Soon badge. Mobile:
+   vertical accordion, text above image. Reduced motion: instant
+   switch, no transitions. */
+function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
+  const [active, setActive] = useState(0)
   const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
-  const lightTitle = lang === 'ar' ? 'أساس واحد. ست تجارب مختلفة.' : 'One foundation. Six different experiences.'
-  const lightText = lang === 'ar' ? 'مشترك حيث يساعد. ومختلف حيث يطلب العمل.' : 'Shared where it helps. Different where the work demands it.'
-
-  useEffect(() => {
-    if (reducedMotion) return
-    const outer = outerRef.current
-    const track = trackRef.current
-    if (!outer || !track) return
-    const scroller = outer.closest<HTMLElement>('[data-lenis-prevent]')
-    let raf = 0
-    const update = () => {
-      const navOffset = window.innerWidth >= 768 ? 138 : 130
-      const viewportTop = scroller ? scroller.getBoundingClientRect().top : 0
-      const viewportHeight = scroller ? scroller.clientHeight : window.innerHeight
-      const stickyHeight = viewportHeight - navOffset
-      const travel = Math.max(0, track.scrollWidth - outer.clientWidth)
-      outer.style.height = `${stickyHeight + travel}px`
-      const rect = outer.getBoundingClientRect()
-      const progress = travel > 0 ? Math.min(1, Math.max(0, (viewportTop + navOffset - rect.top) / travel)) : 0
-      // In RTL the row overflows to the left, so it travels the other way.
-      const sign = lang === 'ar' ? 1 : -1
-      track.style.transform = `translate3d(${sign * travel * progress}px, 0, 0)`
-      if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`
-    }
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(update)
-    }
-    update()
-    const target: HTMLElement | Window = scroller ?? window
-    target.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(raf)
-      target.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [lang, reducedMotion])
-
-  const cardSize = reducedMotion
-    ? 'h-[520px] w-full'
-    : 'h-[min(620px,calc(100svh-250px))] min-h-[440px] w-[78vw] shrink-0 sm:w-[46vw] lg:w-[min(30vw,400px)]'
-
-  const sectorCard = (sec: Sector, i: number) => (
-    <li key={sec.id} className={cn('group relative overflow-hidden rounded-[24px] bg-[#1d055e] text-white ring-1 ring-white/10', cardSize)}>
-      {sec.image ? (
-        <img src={sec.image} alt={sec.alt ?? ''} className="absolute inset-0 h-full w-full object-cover object-top" />
-      ) : (
-        <span aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(165deg, ${sec.soft}, #e8c98a 55%, #b45309 130%)` }} />
-      )}
-      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0d0326]/92 via-[#1d055e]/25 to-[#0d0326]/55" />
-      <div className="relative z-10 flex h-full flex-col p-6">
-        <div className="flex items-start justify-between gap-3">
-          <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-11 rounded-[10px] object-cover ring-1 ring-white/40" />
-          {sec.disabled && (
-            <span className="rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
-          )}
-        </div>
-        <p className="mt-4 text-[17px] font-bold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal">
-          {sec.name}
-          <span className="block text-[14px] font-medium text-white/75">{sec.desc}</span>
-        </p>
-        <div className="mt-auto">
-          <p dir="ltr" className="mono-label text-start font-bold text-lime">{pad(i + 1)}</p>
-          <p className="mt-2 text-[clamp(1.35rem,2vw,1.7rem)] font-[650] leading-[1.2] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.5]">{v.problemShort[i]}</p>
-        </div>
-      </div>
-    </li>
-  )
-
-  const lightCard = (
-    <li key="light" className={cn('relative overflow-hidden rounded-[24px] bg-[#eef7d8] text-ink ring-1 ring-ink/10', cardSize)}>
-      <div className="flex h-full flex-col p-6">
-        <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-[10px] bg-lime text-[18px] font-bold text-ink">◆</span>
-        <p className="mt-6 text-[clamp(1.9rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.4]">{lightTitle}</p>
-        <p className="mt-auto max-w-[30ch] text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{lightText}</p>
-      </div>
-    </li>
-  )
-
-  const cards = [
-    ...c.sectors.slice(0, 3).map((sec, i) => sectorCard(sec, i)),
-    lightCard,
-    ...c.sectors.slice(3).map((sec, i) => sectorCard(sec, i + 3)),
-  ]
-
-  if (reducedMotion) {
-    return (
-      <div className="-mx-6 mt-10 rounded-[28px] bg-[#14082e] p-6 md:-mx-14 md:p-10 lg:-mx-20">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={lang === 'ar' ? 'قطاعات MEDAR' : 'MEDAR sectors'}>
-          {cards}
-        </ul>
-      </div>
-    )
-  }
-
+  const transition = reducedMotion ? '' : 'transition-[flex-grow,flex-basis] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
+  const fade = reducedMotion ? '' : 'transition-all duration-500 motion-reduce:transition-none'
   return (
-    <div ref={outerRef} className="relative -mx-6 mt-10 h-[320svh] md:-mx-14 lg:-mx-20">
-      <div className="sticky top-[130px] flex h-[calc(100svh-130px)] flex-col justify-center overflow-hidden rounded-[28px] bg-[#14082e] py-8 md:top-[138px] md:h-[calc(100svh-138px)]">
-        <ul
-          ref={trackRef}
-          aria-label={lang === 'ar' ? 'قطاعات MEDAR' : 'MEDAR sectors'}
-          className="flex w-max items-start gap-3 px-6 will-change-transform md:px-10"
-        >
-          {cards}
-        </ul>
-        <div className="mx-6 mt-8 h-[3px] overflow-hidden rounded-full bg-white/15 md:mx-10" aria-hidden="true">
-          <div
-            ref={barRef}
-            className="h-full w-full origin-left bg-lime rtl:origin-right"
-            style={{ transform: 'scaleX(0)' }}
-          />
-        </div>
+    <CaseReveal y={28} className="mt-10">
+      <div className="flex flex-col gap-3 lg:h-[520px] lg:flex-row" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR' : 'MEDAR sectors'}>
+        {c.sectors.map((sec, i) => {
+          const open = active === i
+          return (
+            <button
+              key={sec.id}
+              type="button"
+              role="tab"
+              aria-selected={open}
+              aria-label={`${sec.name} — ${v.problemShort[i]}`}
+              onClick={() => setActive(i)}
+              onMouseEnter={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(i) }}
+              onFocus={() => setActive(i)}
+              style={{ flexGrow: open ? 7 : 1, flexBasis: 0 }}
+              className={cn(
+                'group relative min-w-0 overflow-hidden rounded-[28px] bg-electric text-start outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                transition,
+                open ? 'min-h-[520px] lg:min-h-0' : 'min-h-[76px] lg:min-h-0',
+              )}
+            >
+              {/* Closed pill: sector image under a dark purple overlay,
+                  number at the top, vertical name at the bottom. */}
+              <span aria-hidden="true" className={cn('absolute inset-0', fade, open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
+                {sec.image ? (
+                  <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                ) : (
+                  <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+                )}
+                <span className="absolute inset-0 bg-gradient-to-t from-[#0d0326]/98 via-[#1d055e]/92 to-[#1d055e]/82" />
+                <span dir="ltr" className="mono-label absolute inset-x-0 top-5 text-center font-bold text-white/90 lg:top-6">{pad(i + 1)}</span>
+                <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-4 lg:flex-col lg:items-center lg:gap-4 lg:p-3 lg:pb-6">
+                  <img src={SECTOR_ICONS[sec.id]} alt="" className="size-10 shrink-0 rounded-[12px] object-cover ring-1 ring-white/40 lg:order-2 lg:size-11" />
+                  <span className="truncate text-[15px] font-bold text-white lg:order-1 lg:overflow-visible lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[17px] lg:tracking-[0.04em] rtl:lg:tracking-normal">{sec.name}</span>
+                </span>
+              </span>
+
+              {/* Expanded: white, number top, image in an inner
+                  container above the title, icon at the bottom. */}
+              <span aria-hidden="true" className={cn('absolute inset-0 bg-white ring-1 ring-inset ring-ink/10', fade, open ? 'opacity-100' : 'pointer-events-none opacity-0')} />
+              <span className={cn('absolute inset-0 z-10 flex flex-col gap-5 p-6 text-ink sm:p-7 lg:p-8', fade, open ? 'translate-y-0 opacity-100 delay-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+                <span className="flex items-center justify-between">
+                  <span dir="ltr" className="mono-label font-bold text-electric">{pad(i + 1)}</span>
+                  {sec.disabled && (
+                    <span className="rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
+                  )}
+                </span>
+                <span aria-hidden="true" className="relative block min-h-0 flex-1 overflow-hidden rounded-[20px] ring-1 ring-ink/10">
+                  {sec.image ? (
+                    <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                  ) : (
+                    <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+                  )}
+                </span>
+                <span className="flex items-end gap-4">
+                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 shrink-0 rounded-[16px] object-cover ring-1 ring-ink/10" />
+                  <span className="min-w-0">
+                    <span className="block text-[clamp(1.7rem,2.6vw,2.5rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
+                    <span className="mt-2 block max-w-[52ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{v.problemShort[i]}</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          )
+        })}
       </div>
-    </div>
+    </CaseReveal>
   )
 }
 
@@ -1577,8 +1532,8 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </div>
       </V2Section>
 
-      {/* 02 Problem — tall sector cards in a pinned horizontal row
-          (2026-12-30 reference), light text card in the middle. */}
+      {/* 02 Problem — expanding sector cards (2026-12-30 GIF):
+          one expanded with its image, rest slim pills. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
@@ -1590,7 +1545,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             <p className="text-ink">{v.problemStatement[3]}</p>
           </div>
         </CaseReveal>
-        <ProblemTallScroll c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
+        <ProblemExpanding c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
       </V2Section>
 
       {/* 03 Product thinking — responsibilities + architecture */}
