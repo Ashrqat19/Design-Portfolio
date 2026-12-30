@@ -99,12 +99,9 @@ const CONTENT = {
     respIntro:
       'I took end-to-end ownership of MEDAR, transforming the initial concept into a live multi-industry ERP product — a live MVP with five sector workspaces designed so far, hotel next, and still building.',
     responsibilities: [
-      ['Product Strategy', 'Product vision, industry requirements, business needs.'],
-      ['Product Architecture', 'Modules and workflows structured across six industries.'],
-      ['UX Strategy', 'Information architecture, journeys, navigation.'],
-      ['UI/UX Design', 'Complex dashboards and data-heavy workflows.'],
-      ['Shared Patterns', 'Reusable elements, consistent patterns, every sector.'],
-      ['Visual Direction', "MEDAR's master visual direction, adapted for each sector."],
+      ['Product Strategy & Architecture', 'Product vision, modules and workflows, six industries.'],
+      ['UX Strategy & UI/UX Design', 'Information architecture, journeys, data-heavy dashboards.'],
+      ['Shared Patterns & Master Brand', 'Reusable patterns, one master brand, adapted per sector.'],
       ['AI-Assisted Product Building', 'Programming foundation + AI-assisted design-to-code, concept to live MVP.'],
     ],
     storyEyebrow: '01 · The story in 30 seconds',
@@ -344,12 +341,9 @@ const CONTENT = {
     respIntro:
       'أخذت ملكية MEDAR من أولها لآخرها، محوّلة الفكرة الأولية إلى منتج ERP متعدد القطاعات حي — live MVP بخمس مساحات قطاعية مصممة حتى الآن، والفندق تاليًا، وما زال يُبنى.',
     responsibilities: [
-      ['Product Strategy', 'رؤية المنتج ومتطلبات القطاعات والأعمال.'],
-      ['Product Architecture', 'هيكلة الـ modules والـ workflows عبر ستة قطاعات.'],
-      ['UX Strategy', 'معمارية معلومات ورحلات وتنقل.'],
-      ['UI/UX Design', 'Dashboards معقدة وworkflows كثيفة البيانات.'],
-      ['Shared Patterns', 'عناصر قابلة لإعادة الاستخدام وأنماط متسقة.'],
-      ['Visual Direction', 'الاتجاه البصري الرئيسي لـ MEDAR، مكيَّفًا لكل قطاع.'],
+      ['Product Strategy & Architecture', 'رؤية المنتج، هيكلة الـ modules والـ workflows، ستة قطاعات.'],
+      ['UX Strategy & UI/UX Design', 'معمارية معلومات، رحلات، dashboards كثيفة البيانات.'],
+      ['Shared Patterns & Master Brand', 'أنماط قابلة لإعادة الاستخدام، master brand واحد، مكيَّف لكل قطاع.'],
       ['AI-Assisted Product Building', 'أساس برمجة + AI-assisted design-to-code، من الفكرة لـ live MVP.'],
     ],
     storyEyebrow: '01 · القصة في 30 ثانية',
@@ -533,12 +527,12 @@ const CONTENT = {
 /* Responsibilities minimal columns (Ashrqat 2026-12-30, her reference):
    vertical divider, small number, large title, small list anchored
    bottom — no cards, no icons, paper background, purple hover title. */
-function RespColumns({ items, brandText }: { items: readonly (readonly [string, string])[]; brandText?: string }) {
+function RespColumns({ items }: { items: readonly (readonly [string, string])[] }) {
   return (
     <ul className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {items.map(([title, text], i) => {
-        const displayTitle = brandText && title === 'Visual Direction' ? 'Master Brand & Visual Direction' : title
-        const body = brandText && title === 'Visual Direction' ? brandText : text
+        const displayTitle = title
+        const body = text
         const lines = body.replace(/\.$/, '').split(/, |، | \+ /).filter(Boolean)
         return (
           <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group flex min-h-[320px] flex-col border-s border-ink/20 ps-6 lg:min-h-[360px]">
@@ -1346,7 +1340,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 03 Product thinking — responsibilities + architecture */}
       <V2Section id="medar-v2-thinking" head={v.s[2]}>
         <div className="">
-          <RespColumns items={c.responsibilities} brandText={v.brandText} />
+          <RespColumns items={c.responsibilities} />
         </div>
       
         <ArchitectureDiagram c={c} lang={lang} />
