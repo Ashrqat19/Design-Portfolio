@@ -1473,7 +1473,9 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
   return (
     <CaseReveal y={28} className="mt-16 border-t border-ink/10 pt-10">
       <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{lang === 'ar' ? 'نسخة ب — تابس' : 'Variant B — Tabs'}</p>
-      <div className="mt-6 flex gap-1 overflow-x-auto rounded-full bg-[#f1f1f3] p-1.5" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR — نسخة التابس' : 'MEDAR sectors — tabs variant'}>
+      {/* Curved dark active tab (2026-12-30 reference): folder-tab
+          shape with concave bottom fillets, icon + white label. */}
+      <div className="-mx-4 mt-6 flex items-end gap-1.5 overflow-x-auto px-4" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR — نسخة التابس' : 'MEDAR sectors — tabs variant'}>
         {c.sectors.map((s, i) => (
           <button
             key={s.id}
@@ -1484,12 +1486,15 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
             disabled={s.disabled}
             onClick={() => { if (!s.disabled) setActive(i) }}
             className={cn(
-              'flex-1 whitespace-nowrap rounded-full px-5 py-3 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-electric',
+              'relative flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-t-[18px] px-5 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric',
               reducedMotion ? '' : 'transition-colors duration-300 motion-reduce:transition-none',
-              active === i ? 'bg-electric text-white' : 'text-ink/55 hover:text-ink',
+              active === i
+                ? "bg-ink py-3.5 text-white before:absolute before:bottom-0 before:-left-4 before:size-4 before:bg-[radial-gradient(circle_at_top_left,transparent_15px,#111111_16px)] before:content-[''] after:absolute after:bottom-0 after:-right-4 after:size-4 after:bg-[radial-gradient(circle_at_top_right,transparent_15px,#111111_16px)] after:content-['']"
+                : 'bg-[#f1f1f3] py-3 text-ink/55 hover:text-ink',
               s.disabled && 'cursor-not-allowed opacity-50 hover:text-ink/55',
             )}
           >
+            <img src={SECTOR_ICONS[s.id]} alt="" aria-hidden="true" className="size-5 shrink-0 rounded-[6px] object-cover" />
             {s.name}{s.disabled ? ` · ${soon}` : ''}
           </button>
         ))}
