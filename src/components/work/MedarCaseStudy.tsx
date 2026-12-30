@@ -1379,21 +1379,23 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   )
 }
 
-/* Problem expanding cards (medar-v2 flag, 2026-12-30, GIF reference):
-   every card wears the same purple brand look; one tall card expanded
-   (~60%) reveals its sector image inside an inner rounded container
-   above the title (not full bleed), icon at the bottom with title +
-   line after it; the rest slim purple pills, icon at the bottom with
-   the sector name above it. Hover (fine pointers) or click/tap/
-   keyboard focus expands. Sector images are the existing real
-   mockups until Ashrqat sends per-sector images; Hotel has no screen
-   yet, so its gold gradient fills the inner container + Soon badge.
-   Mobile: vertical accordion, same interaction. Reduced motion:
-   instant switch, no transitions. */
+/* Problem expanding cards (medar-v2 flag, 2026-12-30, reference
+   image-7be52c47): expanded card is solid brand purple with number
+   top, text column at the start (icon, sector title, one line) and
+   the sector image in an inner rounded container at the end — no
+   Learn more button. Closed cards are slim pills: sector image
+   under a dark purple overlay, number at the top, vertical sector
+   name at the bottom. Hover (fine pointers) or click/tap/keyboard
+   focus expands. Sector images are the existing real mockups until
+   Ashrqat sends per-sector images; Hotel has no screen yet, so its
+   gold gradient fills the image container + Soon badge. Mobile:
+   vertical accordion, text above image. Reduced motion: instant
+   switch, no transitions. */
 function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
   const [active, setActive] = useState(0)
   const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
   const transition = reducedMotion ? '' : 'transition-[flex-grow,flex-basis] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
+  const fade = reducedMotion ? '' : 'transition-all duration-500 motion-reduce:transition-none'
   return (
     <CaseReveal y={28} className="mt-10">
       <div className="flex flex-col gap-3 lg:h-[520px] lg:flex-row" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR' : 'MEDAR sectors'}>
@@ -1409,46 +1411,48 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
               onClick={() => setActive(i)}
               onMouseEnter={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(i) }}
               onFocus={() => setActive(i)}
-              style={{ flexGrow: open ? 6 : 1, flexBasis: 0 }}
+              style={{ flexGrow: open ? 7 : 1, flexBasis: 0 }}
               className={cn(
                 'group relative min-w-0 overflow-hidden rounded-[28px] bg-electric text-start outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
                 transition,
-                open ? 'min-h-[420px] lg:min-h-0' : 'min-h-[76px] lg:min-h-0',
+                open ? 'min-h-[520px] lg:min-h-0' : 'min-h-[76px] lg:min-h-0',
               )}
             >
-              {/* Purple brand base: every card, closed or open, wears
-                  the same purple look. */}
-              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#2a0a8f] via-electric to-[#7b4dff]" />
-              {/* Sector image reveals on expand inside an inner rounded
-                  container above the title — never full bleed. Hotel
-                  (no screen yet) shows its gold gradient there. */}
-              <span aria-hidden="true" className={cn('absolute inset-x-4 top-4 bottom-[136px] overflow-hidden rounded-[20px] ring-1 ring-white/25 sm:inset-x-5 sm:top-5 sm:bottom-[148px]', reducedMotion ? '' : 'transition-all duration-700 motion-reduce:transition-none', open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+              {/* Closed pill: sector image under a dark purple overlay,
+                  number at the top, vertical name at the bottom. */}
+              <span aria-hidden="true" className={cn('absolute inset-0', fade, open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
                 {sec.image ? (
-                  <img src={sec.image} alt="" className="h-full w-full object-cover object-top" />
+                  <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
                 ) : (
-                  <span className="block h-full w-full" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+                  <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
                 )}
+                <span className="absolute inset-0 bg-gradient-to-t from-[#16053f]/95 via-[#2a0a8f]/80 to-[#2a0a8f]/55" />
+                <span dir="ltr" className="mono-label absolute inset-x-0 top-5 text-center font-bold text-white/90 lg:top-6">{pad(i + 1)}</span>
+                <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-4 lg:flex-col lg:items-center lg:gap-4 lg:p-3 lg:pb-6">
+                  <img src={SECTOR_ICONS[sec.id]} alt="" className="size-10 shrink-0 rounded-[12px] object-cover ring-1 ring-white/40 lg:order-2 lg:size-11" />
+                  <span className="truncate text-[15px] font-bold text-white lg:order-1 lg:overflow-visible lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[17px] lg:tracking-[0.04em] rtl:lg:tracking-normal">{sec.name}</span>
+                </span>
               </span>
 
-              {sec.disabled && (
-                <span className={cn('absolute z-10 rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur', open ? 'end-7 top-7 sm:end-8 sm:top-8' : 'end-4 top-4')}>{soon}</span>
-              )}
-
-              {/* Slim pill label: icon at the bottom, sector name after
-                  it (above it, vertical on desktop; beside it on
-                  mobile), white on the purple overlay. */}
-              <span aria-hidden="true" className={cn('absolute inset-x-0 bottom-0 z-10 flex items-center gap-3 p-4 lg:inset-0 lg:flex-col lg:items-center lg:justify-end lg:gap-4 lg:p-3', reducedMotion ? '' : 'transition-opacity duration-500 motion-reduce:transition-none', open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
-                <span className="order-2 truncate text-[15px] font-bold text-white lg:order-1 lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[13px] lg:uppercase lg:tracking-[0.18em] rtl:lg:tracking-normal">{sec.name}</span>
-                <img src={SECTOR_ICONS[sec.id]} alt="" className="order-1 size-11 shrink-0 rounded-[13px] object-cover shadow-[0_8px_20px_rgba(20,16,60,0.35)] ring-1 ring-white/40 lg:order-2 lg:size-12" />
-              </span>
-
-              {/* Expanded content: icon at the bottom, title + one line
-                  after it. */}
-              <span className={cn('absolute inset-x-0 bottom-0 z-10 flex items-end gap-4 p-6 text-white sm:p-7', reducedMotion ? '' : 'transition-all delay-150 duration-500 motion-reduce:transition-none', open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0')}>
-                <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 shrink-0 rounded-[16px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.35)] ring-1 ring-white/40" />
-                <span className="min-w-0">
-                  <span className="block text-[clamp(1.9rem,3vw,2.7rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
-                  <span className="mt-2 block max-w-[38ch] text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">{v.problemShort[i]}</span>
+              {/* Expanded: solid purple, number top, text at the start,
+                  image in an inner rounded container at the end. */}
+              <span aria-hidden="true" className={cn('absolute inset-0 bg-gradient-to-br from-[#7b4dff] via-electric to-[#2a0a8f]', fade, open ? 'opacity-100' : 'pointer-events-none opacity-0')} />
+              <span className={cn('absolute inset-0 z-10 grid grid-rows-[auto_minmax(0,1fr)] gap-5 p-6 text-white sm:p-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-1 lg:gap-7 lg:p-8', fade, open ? 'translate-y-0 opacity-100 delay-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+                <span className="flex min-w-0 flex-col items-start">
+                  <span dir="ltr" className="mono-label font-bold text-white/70">{pad(i + 1)}</span>
+                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="mt-6 size-14 shrink-0 rounded-[16px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.35)] ring-1 ring-white/40 lg:mt-10" />
+                  <span className="mt-5 block text-[clamp(1.9rem,3vw,2.9rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
+                  <span className="mt-3 block max-w-[34ch] text-[15px] font-medium leading-[1.6] text-white/85 rtl:leading-[1.9]">{v.problemShort[i]}</span>
+                  {sec.disabled && (
+                    <span className="mt-5 rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">{soon}</span>
+                  )}
+                </span>
+                <span aria-hidden="true" className="relative block min-h-0 overflow-hidden rounded-[20px] ring-1 ring-white/25">
+                  {sec.image ? (
+                    <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                  ) : (
+                    <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+                  )}
                 </span>
               </span>
             </button>
