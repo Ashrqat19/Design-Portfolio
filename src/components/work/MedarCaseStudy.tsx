@@ -1181,8 +1181,6 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
               white cards, thin gray connectors, colour only in small
               icon squares (purple/lime/sector accents sparingly). */}
           <div className="flex flex-col items-center">
-            <span dir="ltr" className="rounded-full bg-ink px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white">Start</span>
-            <span aria-hidden="true" className="h-5 w-px bg-ink/20" />
             <span className="flex items-center gap-2.5 rounded-[10px] bg-white px-4 py-2.5 text-[13.5px] font-bold text-ink shadow-[0_1px_3px_rgba(0,0,0,0.06)] ring-1 ring-ink/10">
               <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-[7px] bg-electric text-[11px] font-black text-white">M</span>
               {t.root}
@@ -1236,10 +1234,6 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
                 </div>
               </div>
             ))}
-          </div>
-          <div className="mt-6 flex flex-col items-center">
-            <span aria-hidden="true" className="h-5 w-px bg-ink/20" />
-            <span dir="ltr" className="rounded-full bg-ink px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white">End</span>
           </div>
         </div>
       </div>
