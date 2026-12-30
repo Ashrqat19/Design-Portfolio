@@ -1499,29 +1499,39 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
           </button>
         ))}
       </div>
-      <div className="mt-3 grid overflow-hidden rounded-[28px] bg-[#f7f5ef] lg:grid-cols-2">
+      {/* Harmony pass (2026-12-30): panel colour unified with the
+          Solution sector tabs (sector soft tint, one system), image
+          shown whole in an inset container (object-contain, never
+          cropped), workflow items top-aligned on one divider with
+          equal columns and a fixed value height. */}
+      <div
+        className={cn('mt-3 grid overflow-hidden rounded-[28px] lg:grid-cols-2', reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none')}
+        style={{ backgroundColor: sec.soft }}
+      >
         <div className="flex min-h-[420px] flex-col p-8 lg:p-10">
           <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 rounded-[16px] object-cover" />
           <h3 className="mt-8 text-[clamp(1.8rem,3vw,2.6rem)] font-[650] leading-[1.1] tracking-[-0.02em] rtl:tracking-normal">{sec.name}</h3>
           <p className="mt-4 max-w-[42ch] text-[15px] font-medium leading-[1.7] text-ink/65 rtl:leading-[1.9]">{sec.descriptor}</p>
-          <div className="mt-auto grid grid-cols-3 gap-4 pt-12">
+          <div className="mt-auto grid grid-cols-3 gap-6 border-t border-ink/10 pt-6">
             {workflow.map((item) => (
-              <div key={item}>
-                <p className="text-[clamp(1.1rem,2vw,1.6rem)] font-[650] leading-[1.15] tracking-[-0.02em] rtl:tracking-normal">{item}</p>
-                <p className="mt-2 text-[12px] font-medium uppercase tracking-[0.08em] text-ink/45">{lang === 'ar' ? 'Workflow' : 'Workflow'}</p>
+              <div key={item} className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-ink/45">Workflow</p>
+                <p className="mt-2 min-h-[3.25rem] text-[clamp(1rem,1.6vw,1.35rem)] font-[650] leading-[1.2] tracking-[-0.02em] rtl:tracking-normal">{item}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="relative min-h-[320px] lg:min-h-0">
-          {sec.image ? (
-            <img key={sec.id} src={sec.image} alt={sec.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
-          ) : (
-            <span className="absolute inset-0 block" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
-          )}
-          {sec.disabled && (
-            <span className="absolute end-5 top-5 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
-          )}
+        <div className="relative flex items-center p-6 pt-0 sm:p-8 sm:pt-0 lg:p-10 lg:ps-0">
+          <div className="relative w-full overflow-hidden rounded-[20px] bg-white shadow-[0_24px_48px_-24px_rgba(17,17,17,0.35)] ring-1 ring-ink/10">
+            {sec.image ? (
+              <img key={sec.id} src={sec.image} alt={sec.alt} loading="lazy" className="aspect-[16/10] w-full object-contain object-center" />
+            ) : (
+              <span className="block aspect-[16/10] w-full" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+            )}
+            {sec.disabled && (
+              <span className="absolute end-5 top-5 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
+            )}
+          </div>
         </div>
       </div>
     </CaseReveal>
