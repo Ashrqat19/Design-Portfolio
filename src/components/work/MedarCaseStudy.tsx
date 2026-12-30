@@ -984,71 +984,6 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
 
 
 
-/** FLAG DRAFT (?draft=process-zigzag, 2026-12-30): Process as alternating
- *  zigzag cards connected by dashed arrows (Ashrqat's reference), vertical
- *  step-number pill instead of invented durations, existing 6-step copy,
- *  purple/lime identity. Dial live + medar-v2 unchanged. */
-function ProcessZigzag({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar'] }) {
-  const tints = ['bg-[#f0eaff]', 'bg-[#eef7d8]', 'bg-[#f0eaff]', 'bg-white ring-1 ring-ink/10', 'bg-[#eef7d8]', 'bg-[#f0eaff]']
-  return (
-    <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-      <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
-      <ol className="relative mx-auto mt-16 max-w-[980px]">
-        {c.steps.map(([title, text], i) => (
-          <li key={title}>
-            <CaseReveal y={28} className={cn('flex', i % 2 === 1 && 'md:justify-end')}>
-              <article className={cn('flex w-full gap-5 rounded-[28px] p-6 sm:p-8 md:w-[56%]', tints[i])}>
-                <span
-                  dir="ltr"
-                  aria-hidden="true"
-                  className={cn(
-                    'flex shrink-0 items-center justify-center rounded-full px-2.5 py-5 text-[11px] font-bold uppercase tracking-[0.18em] text-white [writing-mode:vertical-rl]',
-                    i % 2 === 0 ? 'bg-electric' : 'bg-ink',
-                  )}
-                >
-                  Step {pad(i + 1)}
-                </span>
-                <div className="py-1">
-                  <h4 className="text-[clamp(1.35rem,2.4vw,1.9rem)] font-medium tracking-[-0.015em]">
-                    <span dir="ltr" className="text-electric">{i + 1}</span> {title}
-                  </h4>
-                  <p className="mt-8 max-w-[42ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9] sm:mt-12">{text}</p>
-                </div>
-              </article>
-            </CaseReveal>
-            {i < c.steps.length - 1 && (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 100 64"
-                preserveAspectRatio="none"
-                className="mx-auto hidden h-16 w-[72%] text-ink/35 rtl:-scale-x-100 md:block"
-                fill="none"
-              >
-                <path
-                  d={i % 2 === 0 ? 'M8 2 H92 V56' : 'M92 2 H8 V56'}
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeDasharray="4 4"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d={i % 2 === 0 ? 'M88 50 L92 58 L96 50' : 'M4 50 L8 58 L12 50'}
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            )}
-            {i < c.steps.length - 1 && (
-              <div aria-hidden="true" className="mx-auto h-10 w-px border-s border-dashed border-ink/35 md:hidden" />
-            )}
-          </li>
-        ))}
-      </ol>
-    </div>
-  )
-}
-
 /** FLAG DRAFT (?draft=medar-v2, 2026-12-29): 11-section upgrade from
  *  Ashrqat's brief, truth-filtered — shared patterns (no DS tokens
  *  claim), master brand included (confirmed by her 2026-12-29),
@@ -1389,57 +1324,77 @@ function FlowsDiagram({ lang }: { lang: 'en' | 'ar' }) {
   )
 }
 
-/* Layered foundation diagram (2026-12-30, Ashrqat: "how" -> building):
-   one wide foundation at the bottom, reusable patterns in the middle,
-   six sector experiences on top with their M icons and colours. */
+/* Layered foundation as zigzag cards (2026-12-30, Ashrqat's reference
+   applied to the building, not Process): foundation -> patterns ->
+   experiences as alternating cards with dashed arrows, vertical layer
+   pill, sector M icons on the top card. */
 function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
   const t = lang === 'ar' ? {
     top: 'كل قطاع يرى تجربته الخاصة: workflowه ومصطلحاته ولونه.',
     mid: 'أنماط تتكرر في كل مكان، فالفرق تتعلم مرة واحدة.',
     base: 'أساس واحد للكل: modules مشتركة 20+، أدوار وصلاحيات، Arabic RTL / English LTR.',
     next: 'التالي',
+    layer: 'Layer',
   } : {
     top: 'Each sector sees its own experience: its workflow, terms, and colour.',
     mid: 'Patterns repeat everywhere, so teams learn once.',
     base: 'One base for all: 20+ shared modules, roles & permissions, Arabic RTL / English LTR.',
     next: 'Next',
+    layer: 'Layer',
   }
+  const cards = [
+    { title: v.flow[0], note: t.base, tint: 'bg-ink text-white', pill: 'bg-electric', noteCls: 'text-white/70' },
+    { title: v.flow[1], note: t.mid, tint: 'bg-[#eef7d8] text-ink', pill: 'bg-ink', noteCls: 'text-ink/65' },
+    { title: v.flow[2], note: t.top, tint: 'bg-[#f0eaff] text-ink', pill: 'bg-electric', noteCls: 'text-ink/65' },
+  ]
   return (
-    <div className="mt-12">
-      <CaseReveal y={24} className="mx-auto max-w-[94%] rounded-t-[28px] bg-white p-6 ring-1 ring-ink/10 sm:p-8 lg:max-w-[88%]">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{v.flow[2]}</h4>
-          <p className="text-[14px] font-medium text-ink/60 rtl:leading-[1.85]">{t.top}</p>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {c.sectors.map((sec) => (
-            <div key={sec.id} className="flex flex-col items-center gap-2.5 rounded-[20px] px-3 py-5 text-center" style={{ backgroundColor: sec.soft }}>
-              <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-12 rounded-[14px] object-cover shadow-[0_8px_18px_rgba(20,16,60,0.16)]" />
-              <span dir="ltr" className="text-[14px] font-bold leading-tight" style={{ color: sec.accent }}>{sec.name}</span>
-              {sec.disabled && <span className="rounded-full bg-ink/70 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{t.next}</span>}
-            </div>
-          ))}
-        </div>
-      </CaseReveal>
-      <CaseReveal delay={0.1} y={24} className="mx-auto max-w-[97%] bg-lime p-6 text-ink ring-1 ring-ink/10 sm:p-8 lg:max-w-[94%]">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{v.flow[1]}</h4>
-          <p className="text-[14px] font-medium text-ink/70 rtl:leading-[1.85]">{t.mid}</p>
-        </div>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {v.patterns.map((pattern) => (
-            <li key={pattern} className="rounded-full bg-white/70 px-4 py-2 text-[13px] font-semibold ring-1 ring-ink/10">{pattern}</li>
-          ))}
-        </ul>
-      </CaseReveal>
-      <CaseReveal delay={0.2} y={24} className="rounded-b-[28px] bg-ink p-6 text-white sm:p-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{v.flow[0]}</h4>
-          <p className="text-[14px] font-medium text-white/70 rtl:leading-[1.85]">{t.base}</p>
-        </div>
-        <p dir="ltr" className="mt-5 text-[13.5px] font-semibold tracking-[0.04em] text-lime">HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+</p>
-      </CaseReveal>
-    </div>
+    <ol className="relative mx-auto mt-12 max-w-[1080px]">
+      {cards.map((card, i) => (
+        <li key={card.title}>
+          <CaseReveal y={28} className={cn('flex', i % 2 === 1 && 'md:justify-end')}>
+            <article className={cn('flex w-full gap-5 rounded-[28px] p-6 sm:p-8 md:w-[72%]', card.tint)}>
+              <span dir="ltr" aria-hidden="true" className={cn('flex shrink-0 items-center justify-center rounded-full px-2.5 py-5 text-[11px] font-bold uppercase tracking-[0.18em] text-white [writing-mode:vertical-rl]', card.pill)}>
+                {t.layer} {pad(i + 1)}
+              </span>
+              <div className="min-w-0 py-1">
+                <h4 className="text-[clamp(1.3rem,2.4vw,1.85rem)] font-medium leading-[1.15] tracking-[-0.015em] rtl:leading-[1.5]">{card.title}</h4>
+                <p className={cn('mt-3 max-w-[52ch] text-[15px] font-medium leading-[1.6] rtl:leading-[1.9]', card.noteCls)}>{card.note}</p>
+                {i === 0 && (
+                  <p dir="ltr" className="mt-6 text-[13.5px] font-semibold tracking-[0.04em] text-lime">HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+</p>
+                )}
+                {i === 1 && (
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {v.patterns.map((pattern) => (
+                      <li key={pattern} className="rounded-full bg-white/75 px-4 py-2 text-[13px] font-semibold ring-1 ring-ink/10">{pattern}</li>
+                    ))}
+                  </ul>
+                )}
+                {i === 2 && (
+                  <div className="mt-6 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+                    {c.sectors.map((sec) => (
+                      <div key={sec.id} className="flex flex-col items-center gap-2 rounded-[18px] bg-white/80 px-2 py-4 text-center ring-1 ring-ink/5">
+                        <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-11 rounded-[12px] object-cover shadow-[0_8px_18px_rgba(20,16,60,0.16)]" />
+                        <span dir="ltr" className="text-[12.5px] font-bold leading-tight" style={{ color: sec.accent }}>{sec.name}</span>
+                        {sec.disabled && <span className="rounded-full bg-ink/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white">{t.next}</span>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          </CaseReveal>
+          {i < cards.length - 1 && (
+            <svg aria-hidden="true" viewBox="0 0 100 64" preserveAspectRatio="none" className="mx-auto hidden h-16 w-[76%] text-ink/35 rtl:-scale-x-100 md:block" fill="none">
+              <path d={i % 2 === 0 ? 'M10 2 H90 V56' : 'M90 2 H10 V56'} stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+              <path d={i % 2 === 0 ? 'M86 50 L90 58 L94 50' : 'M6 50 L10 58 L14 50'} stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            </svg>
+          )}
+          {i < cards.length - 1 && (
+            <div aria-hidden="true" className="mx-auto h-10 w-px border-s border-dashed border-ink/35 md:hidden" />
+          )}
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -1730,7 +1685,6 @@ export default function MedarCaseStudy({
   const processDial = !reducedMotion
   const keyDecisionDraft = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'key-decision'
   const medarV2 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'medar-v2'
-  const processZigzag = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'process-zigzag'
   const c = CONTENT[lang]
   const [sector, setSector] = useState(0)
   const [variety, setVariety] = useState(0)
@@ -2092,11 +2046,7 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 05 — Process (scroll-turned dial, live; static grid if reduced motion) */}
-      {processZigzag ? (
-        <section id="medar-process" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-          <ProcessZigzag c={c} />
-        </section>
-      ) : processDial ? (
+      {processDial ? (
         <section id="medar-process" className="scroll-mt-[130px] border-t border-ink/10 bg-white md:scroll-mt-[138px]">
           <ProcessDial c={c} dir={dir} />
         </section>
