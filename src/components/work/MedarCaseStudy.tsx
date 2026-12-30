@@ -1236,6 +1236,93 @@ function IADiagram({ lang }: { lang: 'en' | 'ar' }) {
   )
 }
 
+
+/* Two flows as detailed UX tree (2026-12-30, Ashrqat: redraw with more
+   detail, same IA diagram style): One foundation root -> Food and
+   Hospital branches -> step parents in sector colour -> outline
+   sub-steps. Generic workflow detail, not feature claims. */
+function FlowsDiagram({ lang }: { lang: 'en' | 'ar' }) {
+  const t = lang === 'ar' ? {
+    root: 'One foundation',
+    branches: [
+      { id: 'food' as const, name: 'Food', color: '#147a3a', steps: [
+        ['طلب', ['أصناف القائمة', 'طاولة / توصيل', 'حالة الطلب']],
+        ['مطبخ', ['قائمة التحضير', 'الوصفة', 'جاهز للتقديم']],
+        ['مخزون', ['خصم من المخزون', 'تنبيه نقص', 'الموردون']],
+        ['فاتورة', ['الدفع', 'الإيصال', 'مبيعات اليوم']],
+      ] as [string, string[]][] },
+      { id: 'hospital' as const, name: 'Hospital', color: '#144a73', steps: [
+        ['موعد', ['جدول الطبيب', 'الحجز', 'قائمة الانتظار']],
+        ['ملف المريض', ['التاريخ المرضي', 'الملفات', 'الزيارات السابقة']],
+        ['زيارة الطبيب', ['التشخيص', 'الروشتة', 'المتابعة']],
+        ['فوترة', ['الخدمات', 'الدفع', 'الإيصال']],
+      ] as [string, string[]][] },
+    ],
+  } : {
+    root: 'One foundation',
+    branches: [
+      { id: 'food' as const, name: 'Food', color: '#147a3a', steps: [
+        ['Order', ['Menu items', 'Table / delivery', 'Order status']],
+        ['Kitchen', ['Preparation queue', 'Recipe', 'Ready to serve']],
+        ['Inventory', ['Stock deduction', 'Low-stock alert', 'Suppliers']],
+        ['Invoice', ['Payment', 'Receipt', 'Daily sales']],
+      ] as [string, string[]][] },
+      { id: 'hospital' as const, name: 'Hospital', color: '#144a73', steps: [
+        ['Appointment', ['Doctor schedule', 'Booking', 'Waiting list']],
+        ['Patient record', ['History', 'Files', 'Past visits']],
+        ['Doctor visit', ['Diagnosis', 'Prescription', 'Follow-up']],
+        ['Billing', ['Services', 'Payment', 'Receipt']],
+      ] as [string, string[]][] },
+    ],
+  }
+  return (
+    <div className="mt-8 overflow-x-auto pb-4 [-webkit-overflow-scrolling:touch]">
+      <div className="min-w-[1020px] px-2">
+        <div className="flex justify-center">
+          <span dir="ltr" className="rounded-[14px] bg-electric px-6 py-3 text-[14px] font-bold text-white shadow-[0_16px_32px_-16px_rgba(79,16,253,0.7)]">{t.root}</span>
+        </div>
+        <div aria-hidden="true" className="relative h-10 w-full">
+          <span className="absolute left-1/2 top-0 h-5 w-px -translate-x-1/2 bg-electric/50" />
+          <span className="absolute left-1/4 right-1/4 top-5 h-px bg-electric/50" />
+        </div>
+        <div className="grid grid-cols-2 gap-10">
+          {t.branches.map((branch) => (
+            <div key={branch.id}>
+              <div className="flex flex-col items-center">
+                <span aria-hidden="true" className="-mt-5 h-5 w-px" style={{ backgroundColor: branch.color + '88' }} />
+                <span className="flex items-center gap-2.5 rounded-[14px] px-5 py-2.5 text-[14px] font-bold text-white" style={{ backgroundColor: branch.color }}>
+                  <img src={SECTOR_ICONS[branch.id]} alt="" aria-hidden="true" className="size-6 rounded-[7px] object-cover" />
+                  <span dir="ltr">{branch.name}</span>
+                </span>
+              </div>
+              <div aria-hidden="true" className="relative h-10 w-full">
+                <span className="absolute left-1/2 top-0 h-5 w-px -translate-x-1/2" style={{ backgroundColor: branch.color + '88' }} />
+                <span className="absolute left-[12.5%] right-[12.5%] top-5 h-px" style={{ backgroundColor: branch.color + '88' }} />
+              </div>
+              <div className="grid grid-cols-4 gap-3">
+                {branch.steps.map(([step, children], i) => (
+                  <div key={step} className="flex flex-col items-stretch">
+                    <span aria-hidden="true" className="mx-auto -mt-5 h-5 w-px" style={{ backgroundColor: branch.color + '88' }} />
+                    <span className="rounded-[14px] px-2 py-3 text-center text-[13px] font-bold leading-tight text-white" style={{ backgroundColor: branch.color }}>
+                      <span dir="ltr" className="me-1.5 opacity-70">{i + 1}</span>{step}
+                    </span>
+                    <span aria-hidden="true" className="mx-auto h-4 w-px" style={{ backgroundColor: branch.color + '66' }} />
+                    <ul className="flex flex-col gap-2">
+                      {children.map((child) => (
+                        <li key={child} className="rounded-[12px] bg-white px-2 py-2.5 text-center text-[12.5px] font-semibold leading-tight text-ink/75" style={{ boxShadow: `inset 0 0 0 1px ${branch.color}73` }}>{child}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /* Solution as Screen-Variety-style accordion (2026-12-29, Ashrqat:
    layout in place of Solution, with current Solution titles/data,
    less text) — all titles visible, image beside, auto-advance. */
@@ -1396,28 +1483,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </div>
         <CaseReveal y={24} className="mt-12">
           <p className="mono-label font-medium text-electric">{v.challengeFlowsLabel}</p>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {v.challengeFlows.map(([sectorId, name, steps, note]) => {
-              const sec = c.sectors.find((x) => x.id === sectorId)
-              return (
-                <div key={sectorId} className="rounded-[28px] bg-white p-7 ring-1 ring-ink/10 sm:p-8">
-                  <div className="flex items-center gap-3.5">
-                    <img src={SECTOR_ICONS[sectorId]} alt="" aria-hidden="true" className="size-11 rounded-[14px] object-cover shadow-[0_8px_20px_rgba(20,16,60,0.14)]" />
-                    <h4 className="text-[1.3rem] font-extrabold uppercase leading-none" style={{ color: sec?.accent }}>{name}</h4>
-                  </div>
-                  <ol className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-3">
-                    {steps.map((step, i) => (
-                      <li key={step} className="flex items-center gap-2.5">
-                        <span className="rounded-full px-4 py-2.5 text-[14px] font-bold text-ink" style={{ backgroundColor: sec?.soft }}>{step}</span>
-                        {i < steps.length - 1 && <span aria-hidden="true" className="text-lg font-bold rtl:rotate-180" style={{ color: sec?.accent }}>→</span>}
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="mt-5 text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{note}</p>
-                </div>
-              )
-            })}
-          </div>
+          <FlowsDiagram lang={lang} />
           <p className="mt-5 text-[14.5px] font-medium text-ink/60 rtl:leading-[1.85]">{v.challengeFlowsNote}</p>
         </CaseReveal>
         <div className="mt-12 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
