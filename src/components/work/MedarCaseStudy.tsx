@@ -1380,11 +1380,14 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
 }
 
 /* Problem expanding cards (medar-v2 flag, 2026-12-30, GIF reference):
-   one tall card expanded (~60%) with sector image, title + line and
-   icon at bottom; the rest slim pills. Hover (fine pointers) or
-   click/tap/keyboard focus expands. Sector images are the existing
-   real mockups until Ashrqat sends per-sector images; Hotel has no
-   screen yet, so its icon carries the expanded card + Soon badge.
+   every card wears the same purple brand look; one tall card expanded
+   (~60%) reveals its sector image inside an inner rounded container
+   above the title (not full bleed), icon at the bottom with title +
+   line after it; the rest slim purple pills, icon at the bottom with
+   the sector name above it. Hover (fine pointers) or click/tap/
+   keyboard focus expands. Sector images are the existing real
+   mockups until Ashrqat sends per-sector images; Hotel has no screen
+   yet, so its gold gradient fills the inner container + Soon badge.
    Mobile: vertical accordion, same interaction. Reduced motion:
    instant switch, no transitions. */
 function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
@@ -1408,40 +1411,45 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
               onFocus={() => setActive(i)}
               style={{ flexGrow: open ? 6 : 1, flexBasis: 0 }}
               className={cn(
-                'group relative min-w-0 overflow-hidden rounded-[28px] bg-[#ececf1] text-start outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                'group relative min-w-0 overflow-hidden rounded-[28px] bg-electric text-start outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
                 transition,
                 open ? 'min-h-[420px] lg:min-h-0' : 'min-h-[76px] lg:min-h-0',
               )}
             >
-              {/* Sector image fills the expanded card; slim pills keep
-                  a soft sector tint so the row still reads by colour. */}
-              {sec.image ? (
-                <img
-                  src={sec.image}
-                  alt=""
-                  aria-hidden="true"
-                  className={cn('absolute inset-0 h-full w-full object-cover object-top', reducedMotion ? '' : 'transition-opacity duration-700 motion-reduce:transition-none', open ? 'opacity-100' : 'opacity-0 lg:opacity-35')}
-                />
-              ) : (
-                <span aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
-              )}
-              <span aria-hidden="true" className={cn('absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent', reducedMotion ? '' : 'transition-opacity duration-700 motion-reduce:transition-none', open ? 'opacity-100' : 'opacity-0')} />
-
-              {sec.disabled && (
-                <span className={cn('absolute end-4 top-4 z-10 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] backdrop-blur', open ? 'bg-ink/70 text-white' : 'bg-white/80 text-ink/70')}>{soon}</span>
-              )}
-
-              {/* Slim pill label: vertical on desktop, horizontal on mobile */}
-              <span aria-hidden="true" className={cn('absolute inset-x-0 bottom-0 z-10 flex items-center gap-3 p-4 lg:inset-0 lg:flex-col lg:justify-end lg:gap-4 lg:p-3', reducedMotion ? '' : 'transition-opacity duration-500 motion-reduce:transition-none', open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
-                <img src={SECTOR_ICONS[sec.id]} alt="" className="size-11 shrink-0 rounded-[13px] object-cover shadow-[0_8px_20px_rgba(20,16,60,0.18)] lg:size-12" />
-                <span className="truncate text-[15px] font-bold text-ink lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[13px] lg:uppercase lg:tracking-[0.18em] rtl:lg:tracking-normal">{sec.name}</span>
+              {/* Purple brand base: every card, closed or open, wears
+                  the same purple look. */}
+              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#2a0a8f] via-electric to-[#7b4dff]" />
+              {/* Sector image reveals on expand inside an inner rounded
+                  container above the title — never full bleed. Hotel
+                  (no screen yet) shows its gold gradient there. */}
+              <span aria-hidden="true" className={cn('absolute inset-x-4 top-4 bottom-[136px] overflow-hidden rounded-[20px] ring-1 ring-white/25 sm:inset-x-5 sm:top-5 sm:bottom-[148px]', reducedMotion ? '' : 'transition-all duration-700 motion-reduce:transition-none', open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+                {sec.image ? (
+                  <img src={sec.image} alt="" className="h-full w-full object-cover object-top" />
+                ) : (
+                  <span className="block h-full w-full" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+                )}
               </span>
 
-              {/* Expanded content: icon bottom, title + one line */}
-              <span className={cn('absolute inset-x-0 bottom-0 z-10 block p-6 text-white sm:p-7', reducedMotion ? '' : 'transition-all delay-150 duration-500 motion-reduce:transition-none', open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0')}>
-                <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 rounded-[16px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.35)] ring-1 ring-white/40" />
-                <span className="mt-4 block text-[clamp(1.9rem,3vw,2.7rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
-                <span className="mt-2 block max-w-[38ch] text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">{v.problemShort[i]}</span>
+              {sec.disabled && (
+                <span className={cn('absolute z-10 rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur', open ? 'end-7 top-7 sm:end-8 sm:top-8' : 'end-4 top-4')}>{soon}</span>
+              )}
+
+              {/* Slim pill label: icon at the bottom, sector name after
+                  it (above it, vertical on desktop; beside it on
+                  mobile), white on the purple overlay. */}
+              <span aria-hidden="true" className={cn('absolute inset-x-0 bottom-0 z-10 flex items-center gap-3 p-4 lg:inset-0 lg:flex-col lg:items-center lg:justify-end lg:gap-4 lg:p-3', reducedMotion ? '' : 'transition-opacity duration-500 motion-reduce:transition-none', open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
+                <span className="order-2 truncate text-[15px] font-bold text-white lg:order-1 lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[13px] lg:uppercase lg:tracking-[0.18em] rtl:lg:tracking-normal">{sec.name}</span>
+                <img src={SECTOR_ICONS[sec.id]} alt="" className="order-1 size-11 shrink-0 rounded-[13px] object-cover shadow-[0_8px_20px_rgba(20,16,60,0.35)] ring-1 ring-white/40 lg:order-2 lg:size-12" />
+              </span>
+
+              {/* Expanded content: icon at the bottom, title + one line
+                  after it. */}
+              <span className={cn('absolute inset-x-0 bottom-0 z-10 flex items-end gap-4 p-6 text-white sm:p-7', reducedMotion ? '' : 'transition-all delay-150 duration-500 motion-reduce:transition-none', open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+                <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 shrink-0 rounded-[16px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.35)] ring-1 ring-white/40" />
+                <span className="min-w-0">
+                  <span className="block text-[clamp(1.9rem,3vw,2.7rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
+                  <span className="mt-2 block max-w-[38ch] text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">{v.problemShort[i]}</span>
+                </span>
               </span>
             </button>
           )
