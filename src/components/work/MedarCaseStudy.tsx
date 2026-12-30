@@ -582,7 +582,7 @@ function SectionHead({
     <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
       <div>
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.25]">
+        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.25]">
           {lines.map((l) => (
             <span key={l} className="block">
               {l}
