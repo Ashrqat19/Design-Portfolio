@@ -1098,20 +1098,14 @@ function V2Section({ id, head, children, dark, white }: { id: string; head: read
    architecture diagram so the two sections do not repeat each other. */
 function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
   const t = lang === 'ar' ? {
-    rejected: 'مرفوض', chosen: 'القرار', why: 'ليه الاختيار ده كسب؟',
-    whyText: 'الاتساق حيث يساعد الفرق على التعلم مرة واحدة، والاختلاف حيث يطلب العمل الحقيقي ذلك — من غير بناء ستة منتجات من الصفر.',
-    shared: 'يبقى مشتركًا', sharedItems: ['هيكل التنقل والأنماط', 'Modules تشغيلية 20+', 'Arabic RTL / English LTR', 'Master brand واحد'],
-    changes: 'يتغير لكل قطاع', changesItems: ['Workflow وقواعد الأعمال', 'الكثافة والأدوار', 'المصطلحات', 'لون وإيقاع المساحة'],
+    rejected: 'مرفوض', chosen: 'القرار',
     options: [
       ['تجربة واحدة متطابقة للكل', 'نفس الشاشات والتدفقات لكل قطاع.', [['أسرع في البناء', true], ['تفرض workflows غريبة على كل قطاع', false], ['تكسر قواعد أعمال حقيقية', false]]],
       ['ستة منتجات منفصلة', 'كل قطاع يتبني لوحده من الصفر.', [['حرية كاملة لكل قطاع', true], ['تكرار HR والمالية والمخزون ست مرات', false], ['لا اتساق ولا تعلم مشترك', false]]],
       ['أساس واحد، تجارب مختلفة', 'أساس وأنـماط مشتركة، وworkflow وهوية لكل قطاع.', [['اتساق يتعلمه الفريق مرة', true], ['مرونة لقواعد كل قطاع', true], ['ينمو قطاعًا بقطاع', true]]],
     ],
   } : {
-    rejected: 'Rejected', chosen: 'The decision', why: 'Why this one wins',
-    whyText: 'Consistency where it lets teams learn once, difference where the real work demands it — without building six products from scratch.',
-    shared: 'Stays shared', sharedItems: ['Navigation shell & patterns', '20+ operational modules', 'Arabic RTL / English LTR', 'One master brand'],
-    changes: 'Changes per sector', changesItems: ['Workflow & business rules', 'Density & roles', 'Terminology', 'Workspace accent & rhythm'],
+    rejected: 'Rejected', chosen: 'The decision',
     options: [
       ['One identical experience for all', 'Same screens and flows for every sector.', [['Fastest to build', true], ['Forces foreign workflows on each sector', false], ['Breaks real business rules', false]]],
       ['Six separate products', 'Each sector built alone, from zero.', [['Total freedom per sector', true], ['HR, finance, inventory rebuilt six times', false], ['No consistency, no shared learning', false]]],
@@ -1139,24 +1133,6 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
             </CaseReveal>
           )
         })}
-      </div>
-      {/* Why this one wins: title + text first, then Shared / Changes cards (scope style chips) */}
-      <CaseReveal y={20} className="mt-10">
-        <h4 className="text-[1.6rem] font-extrabold uppercase leading-[1.1] tracking-[-0.01em] rtl:leading-[1.4]">{t.why}</h4>
-        <p className="mt-3 max-w-[62ch] text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{t.whyText}</p>
-      </CaseReveal>
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {[[t.shared, t.sharedItems, true], [t.changes, t.changesItems, false]].map(([title, items, shared], i) => (
-          <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('flex min-h-[220px] flex-col rounded-[24px] bg-white p-6 ring-1', shared ? 'ring-electric/40 shadow-[0_32px_64px_-40px_rgba(79,16,253,0.55)]' : 'ring-ink/8')}>
-            <span aria-hidden="true" className={cn('grid size-11 place-items-center rounded-full text-[15px] font-bold', shared ? 'bg-lime text-ink' : 'bg-electric/8 text-electric')}>{shared ? '◆' : '◇'}</span>
-            <h5 className="mt-5 text-[17px] font-bold leading-snug rtl:leading-[1.6]">{title as string}</h5>
-            <ul className="mt-auto flex flex-wrap gap-2 pt-8">
-              {(items as string[]).map((x) => (
-                <li key={x} className={cn('rounded-lg px-3 py-1.5 text-[13px] font-medium leading-snug rtl:leading-[1.7]', shared ? 'bg-electric/10 text-electric' : 'bg-ink/5 text-ink/75')}>{x}</li>
-              ))}
-            </ul>
-          </CaseReveal>
-        ))}
       </div>
     </div>
   )
