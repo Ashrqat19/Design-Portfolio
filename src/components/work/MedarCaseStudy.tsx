@@ -1362,7 +1362,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         <div className="">
           <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.responsibilities.map(([title, text], i) => (
-              <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: RESP_TINT }} />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
                 <RespShape index={i} />
@@ -1598,7 +1598,7 @@ export default function MedarCaseStudy({
                 key={title}
                 tabIndex={0}
                 style={{ backgroundColor: RESP_TINT }}
-                className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] p-7 outline-none transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[360px]"
+                className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 outline-none transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[360px]"
               >
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
                 <RespShape index={i} />
