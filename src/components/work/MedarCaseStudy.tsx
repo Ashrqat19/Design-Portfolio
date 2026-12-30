@@ -1638,9 +1638,17 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       <SectionNav items={SHOW_V2_SYSTEM ? v.nav : v.nav.filter(([id]) => id !== 'medar-v2-system')} />
 
-      {/* 01 Overview + stats */}
+      {/* 01 Overview — text first, stats below it (2026-12-30:
+          Ashrqat crossed out the "What it is" label and arrowed the
+          stats block down under the two-column text, EN/AR). */}
       <V2Section id="medar-v2-overview" head={v.s[0]}>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+        <CaseReveal className="mt-10">
+          <div className="grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
+            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.what1}</p>
+            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.what2}</p>
+          </div>
+        </CaseReveal>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
           {v.stats.map(([metric, label], i) => (
             <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-paper p-6">
               <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em] rtl:tracking-normal text-electric">{metric}</p>
@@ -1648,15 +1656,6 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             </CaseReveal>
           ))}
         </div>
-        {/* What it is — two-column text under Overview (2026-12-30,
-            same copy/markup as the live About block, EN/AR). */}
-        <CaseReveal className="mt-12 md:mt-14">
-          <p className="mono-label font-medium text-electric">{c.whatLabel}</p>
-          <div className="mt-5 grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
-            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.what1}</p>
-            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.what2}</p>
-          </div>
-        </CaseReveal>
       </V2Section>
 
       {/* 02 Problem — expanding sector cards (2026-12-30 GIF):
