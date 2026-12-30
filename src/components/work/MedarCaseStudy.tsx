@@ -1426,7 +1426,7 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
                 ) : (
                   <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
                 )}
-                <span className="absolute inset-0 bg-gradient-to-t from-[#16053f]/95 via-[#2a0a8f]/80 to-[#2a0a8f]/55" />
+                <span className="absolute inset-0 bg-gradient-to-t from-[#0d0326]/98 via-[#1d055e]/92 to-[#1d055e]/82" />
                 <span dir="ltr" className="mono-label absolute inset-x-0 top-5 text-center font-bold text-white/90 lg:top-6">{pad(i + 1)}</span>
                 <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-4 lg:flex-col lg:items-center lg:gap-4 lg:p-3 lg:pb-6">
                   <img src={SECTOR_ICONS[sec.id]} alt="" className="size-10 shrink-0 rounded-[12px] object-cover ring-1 ring-white/40 lg:order-2 lg:size-11" />
