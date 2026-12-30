@@ -1362,9 +1362,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         <div className="">
           <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.responsibilities.map(([title, text], i) => (
-              <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 transition-[box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_32px_-24px_rgba(29,5,94,0.35)] motion-reduce:transition-none">
                 <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: RESP_TINT }} />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 motion-reduce:transition-none" />
                 <RespShape index={i} />
                 <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-7 text-electric"><path d={RESP_ICONS[i]} /></svg>
@@ -1598,9 +1598,9 @@ export default function MedarCaseStudy({
                 key={title}
                 tabIndex={0}
                 style={{ backgroundColor: RESP_TINT }}
-                className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 outline-none transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[360px]"
+                className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] border border-[#e3d9ff] p-7 outline-none transition-[box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_32px_-24px_rgba(29,5,94,0.35)] focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none lg:min-h-[360px]"
               >
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
                 <RespShape index={i} />
                 <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
                   <svg
@@ -1643,7 +1643,7 @@ export default function MedarCaseStudy({
               <CaseReveal key={card.num} delay={i * 0.14} y={44}>
                 <div
                   className={cn(
-                    'flex min-h-[440px] flex-col rounded-[36px] p-8 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[540px]',
+                    'flex min-h-[440px] flex-col rounded-[36px] p-8 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)] motion-reduce:transition-none lg:min-h-[540px]',
                     card.cls,
                   )}
                 >
