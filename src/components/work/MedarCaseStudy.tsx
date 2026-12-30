@@ -1323,6 +1323,60 @@ function FlowsDiagram({ lang }: { lang: 'en' | 'ar' }) {
   )
 }
 
+/* Layered foundation diagram (2026-12-30, Ashrqat: "how" -> building):
+   one wide foundation at the bottom, reusable patterns in the middle,
+   six sector experiences on top with their M icons and colours. */
+function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+  const t = lang === 'ar' ? {
+    top: 'كل قطاع يرى تجربته الخاصة: workflowه ومصطلحاته ولونه.',
+    mid: 'أنماط تتكرر في كل مكان، فالفرق تتعلم مرة واحدة.',
+    base: 'أساس واحد للكل: modules مشتركة 20+، أدوار وصلاحيات، Arabic RTL / English LTR.',
+    next: 'التالي',
+  } : {
+    top: 'Each sector sees its own experience: its workflow, terms, and colour.',
+    mid: 'Patterns repeat everywhere, so teams learn once.',
+    base: 'One base for all: 20+ shared modules, roles & permissions, Arabic RTL / English LTR.',
+    next: 'Next',
+  }
+  return (
+    <div className="mt-12">
+      <CaseReveal y={24} className="mx-auto max-w-[94%] rounded-t-[28px] bg-white p-6 ring-1 ring-ink/10 sm:p-8 lg:max-w-[88%]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{v.flow[2]}</h4>
+          <p className="text-[14px] font-medium text-ink/60 rtl:leading-[1.85]">{t.top}</p>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {c.sectors.map((sec) => (
+            <div key={sec.id} className="flex flex-col items-center gap-2.5 rounded-[20px] px-3 py-5 text-center" style={{ backgroundColor: sec.soft }}>
+              <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-12 rounded-[14px] object-cover shadow-[0_8px_18px_rgba(20,16,60,0.16)]" />
+              <span dir="ltr" className="text-[14px] font-bold leading-tight" style={{ color: sec.accent }}>{sec.name}</span>
+              {sec.disabled && <span className="rounded-full bg-ink/70 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{t.next}</span>}
+            </div>
+          ))}
+        </div>
+      </CaseReveal>
+      <CaseReveal delay={0.1} y={24} className="mx-auto max-w-[97%] bg-lime p-6 text-ink ring-1 ring-ink/10 sm:p-8 lg:max-w-[94%]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{v.flow[1]}</h4>
+          <p className="text-[14px] font-medium text-ink/70 rtl:leading-[1.85]">{t.mid}</p>
+        </div>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {v.patterns.map((pattern) => (
+            <li key={pattern} className="rounded-full bg-white/70 px-4 py-2 text-[13px] font-semibold ring-1 ring-ink/10">{pattern}</li>
+          ))}
+        </ul>
+      </CaseReveal>
+      <CaseReveal delay={0.2} y={24} className="rounded-b-[28px] bg-ink p-6 text-white sm:p-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{v.flow[0]}</h4>
+          <p className="text-[14px] font-medium text-white/70 rtl:leading-[1.85]">{t.base}</p>
+        </div>
+        <p dir="ltr" className="mt-5 text-[13.5px] font-semibold tracking-[0.04em] text-lime">HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+</p>
+      </CaseReveal>
+    </div>
+  )
+}
+
 /* Solution as Screen-Variety-style accordion (2026-12-29, Ashrqat:
    layout in place of Solution, with current Solution titles/data,
    less text) — all titles visible, image beside, auto-advance. */
@@ -1486,16 +1540,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           <FlowsDiagram lang={lang} />
           <p className="mt-5 text-[14.5px] font-medium text-ink/60 rtl:leading-[1.85]">{v.challengeFlowsNote}</p>
         </CaseReveal>
-        <div className="mt-12 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
-          {v.flow.map((step, i) => (
-            <div key={step} className="flex flex-1 items-center gap-3">
-              <CaseReveal delay={i * 0.12} y={22} className={cn('flex-1 rounded-[24px] p-7 text-center', i === 1 ? 'bg-lime text-ink' : i === 0 ? 'bg-ink text-white' : 'bg-electric text-white')}>
-                <p className="text-[1.15rem] font-extrabold uppercase leading-[1.2] rtl:leading-[1.5]">{step}</p>
-              </CaseReveal>
-              {i < v.flow.length - 1 && <span aria-hidden="true" className="hidden shrink-0 text-2xl font-bold text-electric lg:block rtl:rotate-180">→</span>}
-            </div>
-          ))}
-        </div>
+        <LayeredDiagram c={c} v={v} lang={lang} />
       </V2Section>
 
       {/* 05 Design decision */}
