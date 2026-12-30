@@ -1485,11 +1485,12 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
             aria-disabled={s.disabled || undefined}
             disabled={s.disabled}
             onClick={() => { if (!s.disabled) setActive(i) }}
+            style={active === i ? { backgroundColor: s.soft, ['--tab-bg' as string]: s.soft } : undefined}
             className={cn(
               'relative flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-t-[18px] px-5 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric',
-              reducedMotion ? '' : 'transition-colors duration-300 motion-reduce:transition-none',
+              reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none',
               active === i
-                ? "bg-ink py-3.5 text-white before:absolute before:bottom-0 before:-left-4 before:size-4 before:bg-[radial-gradient(circle_at_top_left,transparent_15px,#111111_16px)] before:content-[''] after:absolute after:bottom-0 after:-right-4 after:size-4 after:bg-[radial-gradient(circle_at_top_right,transparent_15px,#111111_16px)] after:content-['']"
+                ? "z-10 py-3.5 text-ink before:absolute before:bottom-0 before:-left-4 before:size-4 before:bg-[radial-gradient(circle_at_top_left,transparent_15px,var(--tab-bg)_16px)] before:content-[''] after:absolute after:bottom-0 after:-right-4 after:size-4 after:bg-[radial-gradient(circle_at_top_right,transparent_15px,var(--tab-bg)_16px)] after:content-['']"
                 : 'bg-[#f1f1f3] py-3 text-ink/55 hover:text-ink',
               s.disabled && 'cursor-not-allowed opacity-50 hover:text-ink/55',
             )}
@@ -1505,7 +1506,7 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
           cropped), workflow items top-aligned on one divider with
           equal columns and a fixed value height. */}
       <div
-        className={cn('mt-3 grid overflow-hidden rounded-[28px] lg:grid-cols-2', reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none')}
+        className={cn('grid overflow-hidden rounded-b-[28px] lg:grid-cols-2', reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none')}
         style={{ backgroundColor: sec.soft }}
       >
         <div className="flex min-h-[420px] flex-col p-8 lg:p-10">
