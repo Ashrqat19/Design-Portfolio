@@ -983,6 +983,72 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
 }
 
 
+
+/** FLAG DRAFT (?draft=process-zigzag, 2026-12-30): Process as alternating
+ *  zigzag cards connected by dashed arrows (Ashrqat's reference), vertical
+ *  step-number pill instead of invented durations, existing 6-step copy,
+ *  purple/lime identity. Dial live + medar-v2 unchanged. */
+function ProcessZigzag({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar'] }) {
+  const tints = ['bg-[#f0eaff]', 'bg-[#eef7d8]', 'bg-[#f0eaff]', 'bg-white ring-1 ring-ink/10', 'bg-[#eef7d8]', 'bg-[#f0eaff]']
+  return (
+    <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
+      <SectionHead eyebrow={c.processEyebrow} title={c.processTitle} intro={c.processIntro} />
+      <ol className="relative mx-auto mt-16 max-w-[980px]">
+        {c.steps.map(([title, text], i) => (
+          <li key={title}>
+            <CaseReveal y={28} className={cn('flex', i % 2 === 1 && 'md:justify-end')}>
+              <article className={cn('flex w-full gap-5 rounded-[28px] p-6 sm:p-8 md:w-[56%]', tints[i])}>
+                <span
+                  dir="ltr"
+                  aria-hidden="true"
+                  className={cn(
+                    'flex shrink-0 items-center justify-center rounded-full px-2.5 py-5 text-[11px] font-bold uppercase tracking-[0.18em] text-white [writing-mode:vertical-rl]',
+                    i % 2 === 0 ? 'bg-electric' : 'bg-ink',
+                  )}
+                >
+                  Step {pad(i + 1)}
+                </span>
+                <div className="py-1">
+                  <h4 className="text-[clamp(1.35rem,2.4vw,1.9rem)] font-medium tracking-[-0.015em]">
+                    <span dir="ltr" className="text-electric">{i + 1}</span> {title}
+                  </h4>
+                  <p className="mt-8 max-w-[42ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9] sm:mt-12">{text}</p>
+                </div>
+              </article>
+            </CaseReveal>
+            {i < c.steps.length - 1 && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 64"
+                preserveAspectRatio="none"
+                className="mx-auto hidden h-16 w-[72%] text-ink/35 rtl:-scale-x-100 md:block"
+                fill="none"
+              >
+                <path
+                  d={i % 2 === 0 ? 'M8 2 H92 V56' : 'M92 2 H8 V56'}
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeDasharray="4 4"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d={i % 2 === 0 ? 'M88 50 L92 58 L96 50' : 'M4 50 L8 58 L12 50'}
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            )}
+            {i < c.steps.length - 1 && (
+              <div aria-hidden="true" className="mx-auto h-10 w-px border-s border-dashed border-ink/35 md:hidden" />
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 /** FLAG DRAFT (?draft=medar-v2, 2026-12-29): 11-section upgrade from
  *  Ashrqat's brief, truth-filtered — shared patterns (no DS tokens
  *  claim), master brand included (confirmed by her 2026-12-29),
@@ -1664,6 +1730,7 @@ export default function MedarCaseStudy({
   const processDial = !reducedMotion
   const keyDecisionDraft = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'key-decision'
   const medarV2 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'medar-v2'
+  const processZigzag = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'process-zigzag'
   const c = CONTENT[lang]
   const [sector, setSector] = useState(0)
   const [variety, setVariety] = useState(0)
@@ -2025,7 +2092,11 @@ export default function MedarCaseStudy({
       </section>
 
       {/* 05 — Process (scroll-turned dial, live; static grid if reduced motion) */}
-      {processDial ? (
+      {processZigzag ? (
+        <section id="medar-process" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
+          <ProcessZigzag c={c} />
+        </section>
+      ) : processDial ? (
         <section id="medar-process" className="scroll-mt-[130px] border-t border-ink/10 bg-white md:scroll-mt-[138px]">
           <ProcessDial c={c} dir={dir} />
         </section>
