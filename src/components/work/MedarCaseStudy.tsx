@@ -1270,18 +1270,38 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
   return (
     <div className="bg-paper font-medium text-ink">
-      {/* 01 Hero */}
+      {/* 01 Hero — restored 2026-12-30 to the live shape Ashrqat
+          screenshotted: eyebrow, huge MEDAR. with purple dot, lead on
+          the right, five-column meta row with dividers. */}
       <header className="mx-auto max-w-[1440px] px-6 pb-4 pt-12 md:px-14 md:pt-20 lg:px-20">
-        <Eyebrow>{v.heroEyebrow}</Eyebrow>
-        <h2 id="case-title" className="mt-6 text-[clamp(2.6rem,6.4vw,6rem)] font-[850] uppercase leading-[0.95] tracking-[-0.04em] rtl:leading-[1.25]">
-          {v.heroTitle.map((l) => <span key={l} className="block">{l}</span>)}
-        </h2>
-        <p className="mt-7 max-w-[62ch] text-[clamp(1.1rem,1.7vw,1.45rem)] font-medium leading-[1.45] text-ink/70 rtl:leading-[1.8]">{v.heroSub}</p>
-        <dl className="mt-12 grid grid-cols-2 border-y border-ink/15 lg:grid-cols-3">
-          {v.meta.map(([label, value]) => (
-            <div key={label} className="border-ink/15 px-5 py-5 [&:nth-child(odd)]:ps-0 lg:[&:nth-child(odd)]:ps-5 lg:[&:nth-child(3n+1)]:ps-0">
+        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
+          <div>
+            <Eyebrow>{c.aboutEyebrow}</Eyebrow>
+            <h2 id="case-title" dir="ltr" className="mt-6 text-start text-[clamp(3.9rem,8.6vw,8rem)] font-[850] uppercase leading-[0.86] tracking-[-0.045em]">
+              MEDAR<span className="text-electric">.</span>
+            </h2>
+          </div>
+          <div>
+            <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:leading-[1.6]">{c.aboutLead}</p>
+          </div>
+        </div>
+        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_1.05fr_1.55fr_0.75fr]">
+          {c.meta.map(([label, value], i) => (
+            <div
+              key={label}
+              className={cn(
+                'border-ink/15 px-[18px] py-5',
+                i > 0 && 'border-s',
+                i === 0 && 'ps-0',
+                i === 4 && 'col-span-2 border-t lg:col-span-1 lg:border-t-0',
+                i === 2 && 'border-s-0 ps-0 lg:border-s lg:ps-[18px]',
+              )}
+            >
               <dt className="mono-label font-medium text-ink/55">{label}</dt>
-              <dd className="mt-2.5 text-[1.02rem] font-medium leading-[1.4]">{value}</dd>
+              <dd className="mt-3 flex items-center gap-2.5 text-[clamp(1rem,1.25vw,1.125rem)] font-medium leading-[1.35]">
+                {i === 4 && <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#58b51f]" />}
+                {value}
+              </dd>
             </div>
           ))}
         </dl>
