@@ -1165,61 +1165,73 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
   )
 }
 
-function ArchitectureDiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar' }) {
-  const [active, setActive] = useState(0)
-  const sector = c.sectors[active]
-  const t = lang === 'ar'
-    ? { label: 'معمارية المنتج', hint: 'مرري على قطاع لتري workflow الخاص به مقابل المشترك', core: 'الأساس المشترك', coreItems: ['هيكل التنقل', 'أنماط مشتركة', 'Arabic RTL / English LTR', 'أدوار وصلاحيات', 'Master brand'], shared: 'Modules مشتركة — 20+', own: 'خاص بهذا القطاع', next: 'تاليًا' }
-    : { label: 'Product architecture', hint: 'Hover a sector to see its own workflow vs. what is shared', core: 'One shared core', coreItems: ['Navigation shell', 'Shared patterns', 'Arabic RTL / English LTR', 'Roles & permissions', 'Master brand'], shared: 'Shared modules — 20+', own: 'Unique to this sector', next: 'Next' }
-  const modules = ['HR', 'CRM', 'Finance', 'POS', 'Inventory', 'Projects', 'Fleet']
+/* Information Architecture diagram (2026-12-30, Ashrqat reference
+   image-2b6d37d5): UX sitemap tree — Main dashboard root, purple
+   filled module parents, outline children, connector lines.
+   Sub-items are generic module areas, not feature claims. */
+function IADiagram({ lang }: { lang: 'en' | 'ar' }) {
+  const t = lang === 'ar' ? {
+    label: 'Information Architecture',
+    intro: 'نظّمت بنية المعلومات بحيث تبقى الـ modules المشتركة في مكان واحد معروف، وكل مساحة قطاع تبني فوقها — فالفريق يتعلم التنقل مرة واحدة ويلاقي كل حاجة من غير مجهود.',
+    root: 'Main dashboard',
+    modules: [
+      ['HR', ['الموظفون', 'الحضور', 'الإجازات']],
+      ['CRM', ['العملاء', 'Leads', 'المتابعات']],
+      ['Finance', ['الفواتير', 'المدفوعات', 'التقارير']],
+      ['POS', ['المبيعات', 'الإيصالات', 'الورديات']],
+      ['Inventory', ['الأصناف', 'المخزون', 'المخازن']],
+      ['Projects', ['المهام', 'الجداول الزمنية', 'الفرق']],
+      ['Fleet', ['المركبات', 'السائقون', 'الرحلات']],
+    ] as [string, string[]][],
+    note: 'Modules مشتركة — 20+ تحت نفس البنية، وكل قطاع يضيف الـ workflow الخاص به فوقها.',
+  } : {
+    label: 'Information Architecture',
+    intro: 'I structured the information architecture so the shared modules live in one known place and every sector workspace builds on top — teams learn the navigation once and find everything without effort.',
+    root: 'Main dashboard',
+    modules: [
+      ['HR', ['Employees', 'Attendance', 'Leave']],
+      ['CRM', ['Customers', 'Leads', 'Follow-ups']],
+      ['Finance', ['Invoices', 'Payments', 'Reports']],
+      ['POS', ['Sales', 'Receipts', 'Shifts']],
+      ['Inventory', ['Items', 'Stock', 'Warehouses']],
+      ['Projects', ['Tasks', 'Timelines', 'Teams']],
+      ['Fleet', ['Vehicles', 'Drivers', 'Trips']],
+    ] as [string, string[]][],
+    note: '20+ shared modules under one structure — each sector adds its own workflow on top.',
+  }
   return (
-    <CaseReveal y={30} className="mt-14 overflow-hidden rounded-[28px] bg-ink p-6 text-white sm:p-8 lg:p-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h4 className="text-[1.3rem] font-extrabold uppercase tracking-[-0.01em]">{t.label}</h4>
-        <p className="text-[13.5px] font-medium text-white/60">{t.hint}</p>
-      </div>
-      <div dir="ltr">
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {c.sectors.map((sec, i) => (
-            <button key={sec.id} type="button" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} aria-pressed={active === i}
-              className={cn('rounded-[20px] p-4 text-left outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-lime motion-reduce:transition-none', active === i ? '-translate-y-1 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.7)]' : 'opacity-75 hover:opacity-100')}
-              style={{ backgroundColor: sec.soft, boxShadow: active === i ? `inset 0 0 0 2px ${sec.accent}` : undefined }}>
-              <span className="block size-2.5 rounded-full" style={{ backgroundColor: sec.accent }} />
-              <span className="mt-3 block text-[1.05rem] font-extrabold uppercase leading-none" style={{ color: sec.accent }}>{sec.name}</span>
-              <span dir={lang === 'ar' ? 'rtl' : 'ltr'} className="mt-2 block text-start text-[12.5px] font-medium leading-[1.45] text-ink/65">{sec.desc}{sec.disabled ? ` · ${t.next}` : ''}</span>
-            </button>
-          ))}
-        </div>
-        <svg aria-hidden="true" viewBox="0 0 1200 84" preserveAspectRatio="none" className="hidden h-16 w-full lg:block">
-          {c.sectors.map((sec, i) => {
-            const x = 100 + i * 200
-            const on = active === i
-            return <path key={sec.id} d={`M ${x} 0 V 34 Q ${x} 52 ${x + (600 - x) * 0.35} 58 T 600 84`} fill="none" stroke={on ? sec.accent : 'rgba(255,255,255,0.22)'} strokeWidth={on ? 3.5 : 1.5} className="transition-all duration-300" />
-          })}
-          <circle cx="600" cy="80" r="5" fill="#c6f24e" />
-        </svg>
-        <div className="mx-auto mt-6 max-w-[680px] rounded-[24px] bg-electric p-6 text-center lg:mt-0 sm:p-7">
-          <p dir="ltr" className="text-[clamp(1.6rem,3vw,2.4rem)] font-[800] uppercase leading-none tracking-[-0.02em]">{t.core}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-1.5">
-            {t.coreItems.map((item) => <span key={item} className="rounded-full bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold text-white">{item}</span>)}
+    <CaseReveal y={30} className="mt-16">
+      <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] text-ink">{t.label}</h4>
+      <p className="mt-4 max-w-[72ch] text-[15px] font-medium leading-[1.65] text-ink/70 rtl:leading-[1.9]">{t.intro}</p>
+      <div className="mt-10 overflow-x-auto pb-4 [-webkit-overflow-scrolling:touch]">
+        <div className="min-w-[980px] px-2">
+          {/* Root */}
+          <div className="flex justify-center">
+            <span dir="ltr" className="rounded-[14px] bg-electric px-6 py-3 text-[14px] font-bold text-white shadow-[0_16px_32px_-16px_rgba(79,16,253,0.7)]">{t.root}</span>
+          </div>
+          {/* Stem + bus */}
+          <div aria-hidden="true" className="relative mx-auto h-10 w-full">
+            <span className="absolute left-1/2 top-0 h-5 w-px -translate-x-1/2 bg-electric/50" />
+            <span className="absolute left-[7.14%] right-[7.14%] top-5 h-px bg-electric/50" />
+          </div>
+          {/* Modules */}
+          <div className="grid grid-cols-7 gap-3">
+            {t.modules.map(([name, children]) => (
+              <div key={name} className="flex flex-col items-stretch">
+                <span aria-hidden="true" className="mx-auto -mt-5 h-5 w-px bg-electric/50" />
+                <span dir="ltr" className="rounded-[14px] bg-electric px-2 py-3 text-center text-[13.5px] font-bold text-white">{name}</span>
+                <span aria-hidden="true" className="mx-auto h-4 w-px bg-electric/40" />
+                <ul className="flex flex-col gap-2">
+                  {children.map((child) => (
+                    <li key={child} className="rounded-[12px] bg-white px-2 py-2.5 text-center text-[12.5px] font-semibold text-ink/75 ring-1 ring-electric/45">{child}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-      <div className="mt-8 grid gap-4 border-t border-white/15 pt-6 lg:grid-cols-2">
-        <div>
-          <p className="mono-label font-medium text-lime">{t.own} · {sector.name}</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {c.draftSectorLogic[active].map((chip) => <span key={chip} className="rounded-full px-3 py-1.5 text-[13px] font-semibold text-ink" style={{ backgroundColor: sector.soft }}>{chip}</span>)}
-          </div>
-        </div>
-        <div>
-          <p className="mono-label font-medium text-white/60">{t.shared}</p>
-          <div dir="ltr" className="mt-3 flex flex-wrap gap-1.5">
-            {modules.map((m) => <span key={m} className="rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-white/85">{m}</span>)}
-            <span className="rounded-full bg-lime px-3 py-1.5 text-[13px] font-bold text-ink">20+</span>
-          </div>
-        </div>
-      </div>
+      <p className="mt-2 text-[13.5px] font-medium text-ink/55">{t.note}</p>
     </CaseReveal>
   )
 }
@@ -1369,7 +1381,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           <RespColumns items={c.responsibilities} />
         </div>
       
-        <ArchitectureDiagram c={c} lang={lang} />
+        <IADiagram lang={lang} />
       </V2Section>
 
       {/* 04 Challenge — consistency vs flexibility */}
