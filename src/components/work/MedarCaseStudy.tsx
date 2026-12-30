@@ -58,7 +58,7 @@ const RESP_ICONS = [
 
 /* Pastel bento tints for responsibilities (Teamway-style, 2026-12-29),
    brand colours only, no red/pink — lavender, mint, sky, beige, lilac, sage. */
-const RESP_TINT = '#e7defc'
+const RESP_TINT = '#f6f2ff'
 
 /* Sector icons for the medar-v2 Problem grid (2026-12-29, Ashrqat's
    reference): utensils, cart, graduation cap, mortar, medical cross,
@@ -546,7 +546,9 @@ const CONTENT = {
 } as const
 
 /* Responsibilities pattern (2026-12-29): one colour for all cards,
-   hover turns purple; pattern is only waves / diamond alternating —
+   hover/focus fills solid brand purple gradient two shades lighter
+   (#4f10fd → #7b4dff, Ashrqat 2026-12-30, hover only — resting stays
+   white tinted very light purple #f6f2ff); pattern is only waves / diamond alternating —
    no circles. */
 function RespShape({ index }: { index: number }) {
   const base =
@@ -1328,17 +1330,28 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </div>
       </V2Section>
 
-      {/* 02 Problem — minimal sector cards, same clean style as the
-          decision cards (Ashrqat 2026-12-29 «مينميال زي كدا»): paper
-          rounded card, icon top, name, one short line. Nothing else. */}
+      {/* 02 Problem — sector cards as they were first (2026-12-29
+          «زي ما كانت في الأول», screenshot image-12bb4db0.png): white
+          cards, centred icon + name + descriptor, divider, business-logic
+          line and pastel chips. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.sectors.map((sec, i) => (
-            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className="group relative overflow-hidden rounded-[24px] bg-paper p-8 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(20,16,40,0.25)] motion-reduce:transition-none">
-              {sec.disabled && <span className="absolute end-5 top-5 rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{c.draftNextLabel}</span>}
-              <SectorIcon id={sec.id} color={i % 2 === 0 ? '#1d9e4b' : '#4f10fd'} />
-              <h4 dir="ltr" className="mt-6 text-start text-[1.35rem] font-bold tracking-[-0.01em]">{sec.name}</h4>
-              <p className="mt-2 text-[14.5px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.85]">{v.problemShort[i]}</p>
+            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className="group relative flex flex-col overflow-hidden rounded-[24px] bg-white p-7 ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(20,16,40,0.25)] motion-reduce:transition-none sm:p-8">
+              {sec.disabled && <span className="absolute end-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{c.draftNextLabel}</span>}
+              <div className="flex flex-col items-center text-center">
+                <SectorIcon id={sec.id} color={i % 2 === 0 ? '#1d9e4b' : '#4f10fd'} />
+                <h4 className="mt-4 text-[1.15rem] font-bold tracking-[-0.01em]">{sec.name}</h4>
+                <p className="mt-2 text-[14.5px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.85]">{sec.descriptor}</p>
+              </div>
+              <div className="mt-7 border-t border-ink/10 pt-6">
+                <p className="text-[15px] font-medium leading-[1.55] text-ink/80 rtl:leading-[1.85]">{v.problemShort[i]}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {c.draftSectorLogic[i].map((chip) => (
+                    <span key={chip} className="rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink" style={{ backgroundColor: sec.soft }}>{chip}</span>
+                  ))}
+                </div>
+              </div>
             </CaseReveal>
           ))}
         </div>
@@ -1351,7 +1364,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             {c.responsibilities.map(([title, text], i) => (
               <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: RESP_TINT }} />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-electric to-[#1d055e] opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
                 <RespShape index={i} />
                 <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-7 text-electric"><path d={RESP_ICONS[i]} /></svg>
@@ -1587,7 +1600,7 @@ export default function MedarCaseStudy({
                 style={{ backgroundColor: RESP_TINT }}
                 className="group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] p-7 outline-none transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(29,5,94,0.45)] focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-electric motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[360px]"
               >
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-electric to-[#1d055e] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#4f10fd] to-[#7b4dff] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
                 <RespShape index={i} />
                 <span className="relative flex size-14 items-center justify-center self-start rounded-2xl bg-white shadow-[0_6px_18px_-8px_rgba(20,16,40,0.25)]">
                   <svg
