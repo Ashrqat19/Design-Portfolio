@@ -543,7 +543,7 @@ function RespColumns({ items }: { items: readonly (readonly [string, string])[] 
         return (
           <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group flex min-h-[320px] flex-col border-s border-ink/20 ps-6 lg:min-h-[360px]">
             <span dir="ltr" className="mono-label font-medium text-electric">{String(i + 1).padStart(2, '0')}</span>
-            <h4 dir="ltr" className="mt-10 text-start text-[clamp(1.5rem,2vw,1.9rem)] font-medium leading-[1.12] tracking-[-0.02em] transition-colors duration-500 group-hover:text-electric motion-reduce:transition-none">{displayTitle}</h4>
+            <h4 dir="ltr" className="mt-10 text-start text-[clamp(1.5rem,2vw,1.9rem)] font-medium leading-[1.12] tracking-[-0.02em] rtl:tracking-normal transition-colors duration-500 group-hover:text-electric motion-reduce:transition-none">{displayTitle}</h4>
             <div className="mt-auto pt-14 text-[14px] font-medium leading-[1.6] text-ink/55 rtl:leading-[1.9]">
               {lines.map((line, j) => (
                 <p key={line}>{line}{j < lines.length - 1 ? ',' : '.'}</p>
@@ -582,7 +582,7 @@ function SectionHead({
     <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
       <div>
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:leading-[1.25]">
+        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.25]">
           {lines.map((l) => (
             <span key={l} className="block">
               {l}
@@ -694,7 +694,7 @@ function KeyDecisionDraft({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
               >
                 <span aria-hidden="true" className="absolute -end-8 -top-8 size-24 rounded-full border-[14px] border-white/50 transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
                 <span className="relative flex items-center justify-between gap-3">
-                  <span className="text-[1.35rem] font-extrabold uppercase tracking-[-0.01em]" style={{ color: sec.accent }}>{sec.name}</span>
+                  <span className="text-[1.35rem] font-extrabold uppercase tracking-[-0.01em] rtl:tracking-normal" style={{ color: sec.accent }}>{sec.name}</span>
                   {sec.disabled && <span className="rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">{c.draftNextLabel}</span>}
                 </span>
                 <span className="relative mt-2 block text-[14px] font-medium text-ink/60">{sec.desc}</span>
@@ -842,7 +842,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
           <div className="flex flex-col lg:h-full lg:justify-center lg:py-2">
             <div>
               <Eyebrow>{heading ? heading[0] : c.processEyebrow}</Eyebrow>
-              <h3 className="mt-4 text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:leading-[1.25] lg:mt-6">
+              <h3 className="mt-4 text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.25] lg:mt-6">
                 {heading ? heading[1] : c.processTitle}
               </h3>
               <p className="mt-3 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.85] lg:mt-5 lg:text-[16px]">
@@ -871,7 +871,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
                       {pad(i + 1)} / {pad(steps.length)}
                     </p>
                   )}
-                  <h4 className="mt-2 text-[clamp(1.5rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:leading-[1.35] lg:mt-3">
+                  <h4 className="mt-2 text-[clamp(1.5rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.35] lg:mt-3">
                     {title}
                   </h4>
                   <p className="mt-2 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85] lg:mt-3 lg:text-[17px]">
@@ -952,7 +952,7 @@ function ProcessDial({ c, dir, heading, minimal }: { c: (typeof CONTENT)['en'] |
                   <span
                     key={title}
                     dir="ltr"
-                    className="absolute inset-0 flex items-center justify-center text-[clamp(2.4rem,5vw,4.75rem)] font-[800] leading-none tracking-[-0.04em] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="absolute inset-0 flex items-center justify-center text-[clamp(2.4rem,5vw,4.75rem)] font-[800] leading-none tracking-[-0.03em] rtl:tracking-normal transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
                       opacity: i === active ? 1 : 0,
                       transform: `translateY(${i === active ? 0 : i < active ? -55 : 55}%)`,
@@ -1120,7 +1120,7 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
           return (
             <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink ring-1 ring-ink/10')}>
               <span className={cn('self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]', chosen ? 'bg-lime text-ink' : 'bg-ink/8 text-ink/55')}>{chosen ? t.chosen : t.rejected}</span>
-              <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.01em] rtl:leading-[1.4]">{title as string}</h4>
+              <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.4]">{title as string}</h4>
               <p className={cn('mt-2 text-[14.5px] font-medium leading-[1.55] rtl:leading-[1.85]', chosen ? 'text-white/85' : 'text-ink/65')}>{desc as string}</p>
               <ul className={cn('mt-6 space-y-3 border-t pt-5', chosen ? 'border-white/25' : 'border-ink/10')}>
                 {(rows as [string, boolean][]).map(([row, good]) => (
@@ -1183,7 +1183,7 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
   }
   return (
     <CaseReveal y={30} className="mt-16">
-      <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] text-ink">{t.label}</h4>
+      <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] rtl:tracking-normal text-ink">{t.label}</h4>
       <p className="mt-3 max-w-[72ch] text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{t.intro}</p>
       <div className="mt-8 overflow-hidden rounded-[24px] bg-[#f7f7f8] p-4 ring-1 ring-ink/5 sm:p-6">
         <div className="w-full">
@@ -1355,7 +1355,7 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
               <div key={title} className={cn('relative border-t border-ink/15', i === v.exp.length - 1 && 'border-b')}>
                 <button type="button" aria-expanded={isOpen} onClick={() => auto.select(i)} className="flex w-full items-center gap-4 py-3.5 text-start">
                   <span dir="ltr" className={cn('flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium', isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60')}>{pad(i + 1)}</span>
-                  <span dir="ltr" className={cn('text-start text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em]', isOpen ? 'text-ink' : 'text-ink/55')}>{title}</span>
+                  <span dir="ltr" className={cn('text-start text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em] rtl:tracking-normal', isOpen ? 'text-ink' : 'text-ink/55')}>{title}</span>
                 </button>
                 <div className="grid transition-[grid-template-rows] duration-500 ease-expo" style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}>
                   <div className="overflow-hidden">
@@ -1402,12 +1402,12 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
           <div>
             <Eyebrow>{c.aboutEyebrow}</Eyebrow>
-            <h2 id="case-title" dir="ltr" className="mt-6 text-start text-[clamp(3.9rem,8.6vw,8rem)] font-[850] uppercase leading-[0.86] tracking-[-0.045em]">
+            <h2 id="case-title" dir="ltr" className="mt-6 text-start text-[clamp(3.9rem,8.6vw,8rem)] font-[850] uppercase leading-[0.86] tracking-[-0.03em] rtl:tracking-normal">
               MEDAR<span className="text-electric">.</span>
             </h2>
           </div>
           <div>
-            <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:leading-[1.6]">{c.aboutLead}</p>
+            <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:tracking-normal rtl:leading-[1.6]">{c.aboutLead}</p>
           </div>
         </div>
         <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_1.05fr_1.55fr_0.75fr]">
@@ -1448,7 +1448,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         <div className="mt-10 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
           {v.stats.map(([metric, label], i) => (
             <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-paper p-6">
-              <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.04em] text-electric">{metric}</p>
+              <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em] rtl:tracking-normal text-electric">{metric}</p>
               <p className="mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{label}</p>
             </CaseReveal>
           ))}
@@ -1468,7 +1468,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               </div>
               <div className="mt-auto pt-16">
                 <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-16 rounded-[18px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.16)]" />
-                <h4 className="mt-5 text-[clamp(1.9rem,2.6vw,2.5rem)] font-[650] leading-[1.05] tracking-[-0.03em]">{sec.name}</h4>
+                <h4 className="mt-5 text-[clamp(1.9rem,2.6vw,2.5rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</h4>
                 <p className="mt-3 max-w-[30ch] text-[14.5px] font-medium leading-[1.55] text-ink/55 rtl:leading-[1.85]">{v.problemShort[i]}</p>
               </div>
             </CaseReveal>
@@ -1590,9 +1590,8 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       <V2Section id="medar-v2-outcome" head={v.s[8]} dark>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.outcome.map((item, i) => (
-            <CaseReveal key={item} delay={i * 0.1} y={28} className={cn('flex min-h-[220px] flex-col rounded-[24px] p-6', i === 3 ? 'bg-lime text-ink' : 'bg-white/10 text-white ring-1 ring-white/15')}>
-              <span dir="ltr" className={cn('mono-label font-medium', i === 3 ? 'text-ink/60' : 'text-lime')}>{pad(i + 1)}</span>
-              <p className="mt-auto pt-14 text-[1.25rem] font-bold leading-[1.3] rtl:leading-[1.6]">{item}</p>
+            <CaseReveal key={item} delay={i * 0.1} y={28} className={cn('flex min-h-[168px] flex-col justify-end rounded-[24px] p-6', i === 3 ? 'bg-lime text-ink' : 'bg-white/10 text-white ring-1 ring-white/15')}>
+              <p className="pt-8 text-[1.25rem] font-bold leading-[1.35] tracking-[-0.01em] rtl:tracking-normal rtl:leading-[1.6]">{item}</p>
             </CaseReveal>
           ))}
         </div>
@@ -1602,7 +1601,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       <section id="medar-v2-closing" className="mt-6 scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{v.s[9][0]}</Eyebrow>
-          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:leading-[1.3]">
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
             {v.s[9][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
           <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[9][2]}</p>
@@ -1661,12 +1660,12 @@ export default function MedarCaseStudy({
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
           <div>
             <Eyebrow>{c.aboutEyebrow}</Eyebrow>
-            <h2 id="case-title" dir="ltr" className="mt-6 text-start text-[clamp(3.9rem,8.6vw,8rem)] font-[850] uppercase leading-[0.86] tracking-[-0.045em]">
+            <h2 id="case-title" dir="ltr" className="mt-6 text-start text-[clamp(3.9rem,8.6vw,8rem)] font-[850] uppercase leading-[0.86] tracking-[-0.03em] rtl:tracking-normal">
               MEDAR<span className="text-electric">.</span>
             </h2>
           </div>
           <div>
-            <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:leading-[1.6]">{c.aboutLead}</p>
+            <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:tracking-normal rtl:leading-[1.6]">{c.aboutLead}</p>
           </div>
         </div>
 
@@ -1725,7 +1724,7 @@ export default function MedarCaseStudy({
                   )}
                 >
                 <div className="flex items-start justify-between gap-4">
-                  <span dir="ltr" className="text-[clamp(3.2rem,4.4vw,4.25rem)] font-[650] leading-[0.92] tracking-[-0.045em]">
+                  <span dir="ltr" className="text-[clamp(3.2rem,4.4vw,4.25rem)] font-[650] leading-[0.92] tracking-[-0.03em] rtl:tracking-normal">
                     <CountUp
                       from={0}
                       to={parseInt(card.metric, 10)}
@@ -1740,7 +1739,7 @@ export default function MedarCaseStudy({
                   <p dir="ltr" className={cn('mono-label text-start font-medium', card.numCls)}>
                     {card.num}
                   </p>
-                  <h4 className="mt-3.5 flex min-h-[2.1em] items-end text-[clamp(1.2rem,1.7vw,1.55rem)] font-bold uppercase leading-[1.06] tracking-[-0.018em] rtl:leading-[1.4]">
+                  <h4 className="mt-3.5 flex min-h-[2.1em] items-end text-[clamp(1.2rem,1.7vw,1.55rem)] font-bold uppercase leading-[1.06] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.4]">
                     {card.title}
                   </h4>
                   <p className={cn('mt-3.5 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', card.textCls)}>{card.text}</p>
@@ -1786,7 +1785,7 @@ export default function MedarCaseStudy({
                   </span>
                   <span
                     className={cn(
-                      'mt-7 block text-[clamp(1rem,1.4vw,1.2rem)] font-medium tracking-[-0.01em] transition-transform duration-300',
+                      'mt-7 block text-[clamp(1rem,1.4vw,1.2rem)] font-medium tracking-[-0.01em] rtl:tracking-normal transition-transform duration-300',
                       (isActive || !s.disabled) && 'group-hover:translate-x-[3px] rtl:group-hover:-translate-x-[3px]',
                       isActive && 'translate-x-[3px] rtl:-translate-x-[3px]',
                     )}
@@ -1918,7 +1917,7 @@ export default function MedarCaseStudy({
                       >
                         {pad(i + 1)}
                       </span>
-                      <span className={cn('text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em]', open ? 'text-ink' : 'text-ink/55')}>
+                      <span className={cn('text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em] rtl:tracking-normal', open ? 'text-ink' : 'text-ink/55')}>
                         {v.title}
                       </span>
                     </button>
@@ -1987,7 +1986,7 @@ export default function MedarCaseStudy({
         <div className="mt-10 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 lg:grid-cols-3">
           {c.stats.map(([metric, text], i) => (
             <CaseReveal key={metric} delay={i * 0.12} y={28} className="bg-paper p-6">
-              <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[650] leading-none tracking-[-0.04em] text-electric">
+              <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[650] leading-none tracking-[-0.03em] rtl:tracking-normal text-electric">
                 {metric}
               </p>
               <p className="mt-5 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{text}</p>
@@ -2011,7 +2010,7 @@ export default function MedarCaseStudy({
                   <span dir="ltr" className="mono-label font-medium text-electric">
                     {pad(i + 1)}
                   </span>
-                  <h4 className="mt-4 text-[1.35rem] font-medium tracking-[-0.015em]">{title}</h4>
+                  <h4 className="mt-4 text-[1.35rem] font-medium tracking-[-0.02em] rtl:tracking-normal">{title}</h4>
                   <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
                 </CaseReveal>
               ))}
@@ -2024,7 +2023,7 @@ export default function MedarCaseStudy({
       <section id="medar-status" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{c.statusEyebrow}</Eyebrow>
-          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:leading-[1.3]">
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
             {c.statusTitle.map((l) => (
               <span key={l} className="block">
                 {l}
@@ -2047,7 +2046,7 @@ export default function MedarCaseStudy({
               className="group flex flex-col items-start rounded-[24px] border border-white/15 p-6 text-start transition-colors hover:border-lime"
             >
               <span className="mono-label font-medium text-white/50">{c.prevLabel}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
+              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] rtl:tracking-normal group-hover:text-lime">
                 <Arrow className="rotate-180 rtl:rotate-0" />
                 VLT Brand
               </span>
@@ -2065,7 +2064,7 @@ export default function MedarCaseStudy({
               className="group flex flex-col items-end rounded-[24px] border border-white/15 p-6 text-end transition-colors hover:border-lime"
             >
               <span className="mono-label font-medium text-white/50">{c.nextLabel}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
+              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] rtl:tracking-normal group-hover:text-lime">
                 Karzoun
                 <ArrowSwap />
               </span>
