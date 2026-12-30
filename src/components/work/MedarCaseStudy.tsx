@@ -1523,6 +1523,63 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
   )
 }
 
+/* Solution sector tabs (2026-12-30): same tab system as Problem
+   Variant B — sector tabs on top, colored panel below with the
+   sector screen image. Hotel stays disabled/always closed. */
+function SolutionSectorTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
+  const [active, setActive] = useState(0)
+  const sec = c.sectors[active]
+  const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
+  return (
+    <CaseReveal y={28} className="mt-16 border-t border-ink/10 pt-10">
+      <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{lang === 'ar' ? 'نفس النظام، لكل قطاع' : 'Same system, per sector'}</p>
+      <div className="mt-6 flex gap-1 overflow-x-auto rounded-full bg-[#f1f1f3] p-1.5" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR — الحل' : 'MEDAR sectors — solution'}>
+        {c.sectors.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={active === i}
+            aria-disabled={s.disabled || undefined}
+            disabled={s.disabled}
+            onClick={() => { if (!s.disabled) setActive(i) }}
+            className={cn(
+              'flex-1 whitespace-nowrap rounded-full px-5 py-3 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-electric',
+              reducedMotion ? '' : 'transition-colors duration-300 motion-reduce:transition-none',
+              active === i ? 'bg-electric text-white' : 'text-ink/55 hover:text-ink',
+              s.disabled && 'cursor-not-allowed opacity-50 hover:text-ink/55',
+            )}
+          >
+            {s.name}{s.disabled ? ` · ${soon}` : ''}
+          </button>
+        ))}
+      </div>
+      <div
+        className={cn('mt-3 grid overflow-hidden rounded-[28px] lg:grid-cols-2', reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none')}
+        style={{ backgroundColor: sec.soft }}
+      >
+        <div className="flex min-h-[380px] flex-col p-8 lg:p-10">
+          <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 rounded-[16px] object-cover" />
+          <h3 className="mt-8 text-[clamp(1.8rem,3vw,2.6rem)] font-[650] leading-[1.1] tracking-[-0.02em] rtl:tracking-normal">{sec.name}</h3>
+          <p className="mt-4 max-w-[42ch] text-[16px] font-semibold leading-[1.6] rtl:leading-[1.9]">{sec.solutionLead}</p>
+          <p className="mt-3 max-w-[42ch] text-[15px] font-medium leading-[1.7] text-ink/65 rtl:leading-[1.9]">{sec.solution}</p>
+          <p className="mono-label mt-auto pt-10 font-medium uppercase tracking-[0.14em]" style={{ color: sec.accent }}>{sec.desc}</p>
+        </div>
+        <div className="relative min-h-[320px] p-4 sm:p-6 lg:min-h-0">
+          {sec.image ? (
+            <img key={sec.id} src={sec.image} alt={sec.alt} loading="lazy" className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-[20px] object-cover object-top sm:inset-6 sm:h-[calc(100%-3rem)] sm:w-[calc(100%-3rem)]" />
+          ) : (
+            <span className="absolute inset-4 block rounded-[20px] sm:inset-6" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+          )}
+          {sec.disabled && (
+            <span className="absolute end-9 top-9 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
+          )}
+        </div>
+      </div>
+    </CaseReveal>
+  )
+}
+
 function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
@@ -1586,6 +1643,15 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             </CaseReveal>
           ))}
         </div>
+        {/* What it is — two-column text under Overview (2026-12-30,
+            same copy/markup as the live About block, EN/AR). */}
+        <CaseReveal className="mt-12 md:mt-14">
+          <p className="mono-label font-medium text-electric">{c.whatLabel}</p>
+          <div className="mt-5 grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
+            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.what1}</p>
+            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.what2}</p>
+          </div>
+        </CaseReveal>
       </V2Section>
 
       {/* 02 Problem — expanding sector cards (2026-12-30 GIF):
@@ -1652,6 +1718,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 06 Solution — product experience + RTL */}
       <V2Section id="medar-v2-solution" head={v.s[5]}>
         <SolutionAccordion c={c} v={v} />
+        <SolutionSectorTabs c={c} lang={lang} reducedMotion={reducedMotion} />
       
       </V2Section>
 
