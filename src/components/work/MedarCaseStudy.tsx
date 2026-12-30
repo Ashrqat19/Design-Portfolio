@@ -1011,6 +1011,7 @@ const V2 = {
       ['The process', ['From concept', 'to product.'], 'Four steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
       ['Closing', ['Still building.'], 'Hotel next.'],
     ],
+    problemStatement: ['Problem statement', 'Each industry operates differently.', 'Different workflows, user roles, operational rules, and data structures make it difficult to create one ERP experience that works naturally across every sector.', "The challenge wasn't simply supporting six industries. It was building one scalable foundation without forcing them into the same experience."],
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
     arch: [['Industry experiences', 'Food · Retail · Education · Pharmacy · Hospital · Hotel next'], ['Industry-specific workflows', 'Recipes & production · POS · Students & fees · Batches & expiry · Patients & appointments · Reservations & rooms'], ['Shared modules', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+ in total'], ['Core foundation', 'Navigation shell · Shared patterns · Arabic RTL / English LTR · Roles & permissions']],
@@ -1051,6 +1052,7 @@ const V2 = {
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'أربع خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
       ['الختام', ['ما زال يُبنى.'], 'الفندق تاليًا.'],
     ],
+    problemStatement: ['بيان المشكلة', 'كل قطاع يعمل بطريقة مختلفة.', 'تختلف الـ workflows وأدوار المستخدمين وقواعد التشغيل وبنى البيانات، مما يجعل بناء تجربة ERP واحدة تعمل بطبيعية عبر كل القطاعات أمرًا صعبًا.', 'لم يكن التحدي مجرد دعم ستة قطاعات، بل بناء أساس واحد قابل للتوسع دون فرض التجربة نفسها عليها.'],
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
     arch: [['تجارب القطاعات', 'Food · Retail · Education · Pharmacy · Hospital · Hotel تاليًا'], ['Workflows خاصة بالقطاع', 'وصفات وإنتاج · POS · طلاب ورسوم · دفعات وصلاحية · مرضى ومواعيد · حجوزات وغرف'], ['Modules مشتركة', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · أكثر من 20 إجمالًا'], ['الأساس', 'هيكل تنقل · أنماط مشتركة · Arabic RTL / English LTR · أدوار وصلاحيات']],
@@ -1517,6 +1519,16 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 02 Problem — expanding sector cards (2026-12-30 GIF):
           one expanded with its image, rest slim pills. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
+        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div>
+            <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{v.problemStatement[0]}</p>
+            <h3 className="mt-3 max-w-[18ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.problemStatement[1]}</h3>
+          </div>
+          <div className="space-y-4 text-[15px] font-medium leading-[1.7] text-ink/70 rtl:leading-[1.9]">
+            <p>{v.problemStatement[2]}</p>
+            <p className="text-ink">{v.problemStatement[3]}</p>
+          </div>
+        </CaseReveal>
         <ProblemExpanding c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
       </V2Section>
 
