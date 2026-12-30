@@ -1487,11 +1487,11 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
             onClick={() => { if (!s.disabled) setActive(i) }}
             style={active === i ? { backgroundColor: s.soft, ['--tab-bg' as string]: s.soft } : undefined}
             className={cn(
-              'relative flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-t-[18px] px-5 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric',
+              'relative flex flex-1 items-center gap-2 whitespace-nowrap rounded-t-[18px] px-5 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric',
               reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none',
               active === i
-                ? "z-10 py-3.5 text-ink before:absolute before:bottom-0 before:-left-4 before:size-4 before:bg-[radial-gradient(circle_at_top_left,transparent_15px,var(--tab-bg)_16px)] before:content-[''] after:absolute after:bottom-0 after:-right-4 after:size-4 after:bg-[radial-gradient(circle_at_top_right,transparent_15px,var(--tab-bg)_16px)] after:content-['']"
-                : 'bg-[#f1f1f3] py-3 text-ink/55 hover:text-ink',
+                ? "z-10 justify-start py-3.5 ps-9 text-ink before:absolute before:bottom-0 before:-left-4 before:size-4 before:bg-[radial-gradient(circle_at_top_left,transparent_15px,var(--tab-bg)_16px)] before:content-[''] after:absolute after:bottom-0 after:-right-4 after:size-4 after:bg-[radial-gradient(circle_at_top_right,transparent_15px,var(--tab-bg)_16px)] after:content-['']"
+                : 'justify-center bg-[#f1f1f3] py-3 text-ink/55 hover:text-ink',
               s.disabled && 'cursor-not-allowed opacity-50 hover:text-ink/55',
             )}
           >
