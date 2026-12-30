@@ -1009,15 +1009,15 @@ const V2 = {
     heroSub: 'From business requirements to product architecture, UX strategy, and a live multi-industry ERP experience.',
     meta: [['Role', 'UI/UX Designer, Product Builder, Design Engineer'], ['Timeline', 'Nov 2026 — Present'], ['Product', 'Multi-industry ERP'], ['Scope', 'End-to-end product development'], ['Platform', 'Web application'], ['Status', 'Live MVP · five workspaces designed, hotel next']],
     s: [
-      ['Overview', ['One system.', 'Six industries.'], 'Six industries on 20+ shared modules — owned end to end, from concept to a live MVP.'],
-      ['The problem', ['Six industries.', 'Different business rules.'], 'Different workflows, roles and rules — one system, without forcing identical experiences.'],
+      ['Overview', ['One system.', 'Six industries.'], 'Owned end to end — concept to live MVP.'],
+      ['The problem', ['Six industries.', 'Different business rules.'], 'Workflows, roles and rules change per sector.'],
       ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: workflows, architecture, and what stays shared versus unique.'],
-      ['The challenge', ['Consistency', 'vs. flexibility.'], 'One foundation for six industries — without identical experiences, or rebuilding the system six times.'],
-      ['The design decision', ['One foundation.', 'Different experiences.'], 'A unified foundation and reusable interface patterns underneath; industry-specific modules, distinct sector identities, and consistent interaction patterns on top.'],
+      ['The challenge', ['Consistency', 'vs. flexibility.'], 'Where shared stops and sector-specific begins.'],
+      ['The design decision', ['One foundation.', 'Different experiences.'], 'Patterns underneath; workflow and identity per sector.'],
       ['The solution', ['A unified', 'ERP ecosystem.'], 'Real MEDAR screens.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable patterns and one master brand, adapted per sector.'],
       ['The process', ['From concept', 'to product.'], 'Six steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
-      ['Closing', ['Still building.', 'Still evolving.'], 'Strategy, architecture, shared patterns, Arabic RTL, and AI-assisted building.'],
+      ['Closing', ['Still building.'], 'Hotel next.'],
     ],
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
@@ -1048,15 +1048,15 @@ const V2 = {
     heroSub: 'من متطلبات الأعمال إلى معمارية المنتج واستراتيجية UX وتجربة ERP حية متعددة القطاعات.',
     meta: [['الدور', 'UI/UX Designer, Product Builder, Design Engineer'], ['المدة', 'Nov 2026 — حتى الآن'], ['المنتج', 'ERP متعدد القطاعات'], ['النطاق', 'تطوير منتج من أوله لآخره'], ['المنصة', 'تطبيق ويب'], ['الحالة', 'Live MVP · خمس مساحات مصممة، والفندق تاليًا']],
     s: [
-      ['نظرة عامة', ['نظام واحد.', 'ستة قطاعات.'], 'ستة قطاعات على أكثر من 20 module مشتركة — ملكية كاملة من الفكرة إلى live MVP.'],
-      ['المشكلة', ['ستة قطاعات.', 'قواعد أعمال مختلفة.'], 'Workflows وأدوار وقواعد مختلفة — نظام واحد، من غير تجارب متطابقة بالإجبار.'],
+      ['نظرة عامة', ['نظام واحد.', 'ستة قطاعات.'], 'ملكية كاملة — من الفكرة إلى live MVP.'],
+      ['المشكلة', ['ستة قطاعات.', 'قواعد أعمال مختلفة.'], 'الـ workflows والأدوار والقواعد تتغير لكل قطاع.'],
       ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: workflows ومعمارية، وما يبقى مشتركًا مقابل ما يبقى خاصًا.'],
-      ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'أساس واحد لستة قطاعات — من غير تجارب متطابقة، ولا بناء النظام ست مرات.'],
-      ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أساس موحد وأنماط واجهة قابلة لإعادة الاستخدام في الأسفل؛ وmodules خاصة بكل قطاع وهويات قطاعية مميزة وأنماط تفاعل متسقة في الأعلى.'],
+      ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'أين ينتهي المشترك ويبدأ الخاص بالقطاع.'],
+      ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أنماط في الأسفل؛ وworkflow وهوية لكل قطاع.'],
       ['الحل', ['منظومة ERP', 'موحدة.'], 'شاشات MEDAR حقيقية.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط قابلة لإعادة الاستخدام وmaster brand واحد مكيَّف لكل قطاع.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'ست خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
-      ['الختام', ['ما زال يُبنى.', 'ما زال يتطور.'], 'استراتيجية ومعمارية وأنماط مشتركة وعربي RTL وبناء بمساعدة AI.'],
+      ['الختام', ['ما زال يُبنى.'], 'الفندق تاليًا.'],
     ],
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
@@ -1261,13 +1261,13 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
     base: 'Modules مشتركة 20+، أدوار وصلاحيات، Arabic RTL / English LTR.',
     mid: 'أنماط تتكرر، فالفرق تتعلم مرة واحدة.',
     top: 'كل قطاع يرى workflowه ومصطلحاته ولونه.', next: 'التالي',
-    inCards: [['Food · Retail', 'وصفات · POS · مخزون'], ['Education · Pharmacy', 'طلاب · رسوم · دفعات'], ['Hospital · Hotel', 'مرضى · مواعيد · حجوزات']],
+    inCards: ['Food · Retail', 'Education · Pharmacy', 'Hospital · Hotel'],
   } : {
     inputs: 'Sector inputs', center: 'Shared foundation', outputs: 'Sector experiences',
     base: '20+ shared modules, roles & permissions, Arabic RTL / English LTR.',
     mid: 'Patterns repeat, so teams learn once.',
     top: 'Each sector sees its workflow, terms, and colour.', next: 'Next',
-    inCards: [['Food · Retail', 'Recipes · POS · stock'], ['Education · Pharmacy', 'Students · fees · batches'], ['Hospital · Hotel', 'Patients · appointments · reservations']],
+    inCards: ['Food · Retail', 'Education · Pharmacy', 'Hospital · Hotel'],
   }
   const dots = ['#4f10fd', '#b8e356', '#ff8a3d', '#2a9d8f', '#e94f7a']
   const Connector = () => (
@@ -1285,10 +1285,9 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
           <div>
             <p className="mono-label mb-4 text-center font-bold text-ink/55">{t.inputs}</p>
             <div className="space-y-3">
-              {t.inCards.map(([title, sub]) => (
-                <div key={title} className="rounded-[20px] bg-white p-4 ring-1 ring-ink/10">
+              {t.inCards.map((title) => (
+                <div key={title} className="rounded-[20px] bg-white px-4 py-5 ring-1 ring-ink/10">
                   <p dir="ltr" className="text-[13px] font-bold uppercase tracking-[0.06em]">{title}</p>
-                  <p className="mt-2 rounded-full bg-[#f1f1f3] px-3 py-1.5 text-[12.5px] font-medium text-ink/65">{sub}</p>
                 </div>
               ))}
             </div>
@@ -1569,14 +1568,11 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           <ProcessDial c={c} dir={dir} minimal heading={[v.s[7][0], v.s[7][1].join(' '), v.s[7][2]]} />
         )}
         <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {v.tools.map(([tool, role], i) => (
-            <CaseReveal key={tool} delay={i * 0.08} y={24} className="rounded-[24px] bg-ink p-6 text-white">
-              <h4 dir="ltr" className="text-start text-[1.2rem] font-extrabold">{tool}</h4>
-              <p className="mt-3 text-[14.5px] font-medium leading-[1.55] text-white/75 rtl:leading-[1.85]">{role}</p>
-            </CaseReveal>
+          <CaseReveal y={20} className="mt-8 flex flex-wrap gap-2">
+          {v.tools.map(([tool, role]) => (
+            <span key={tool} className="rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white"><span dir="ltr">{tool}</span><span className="text-white/60"> · {role}</span></span>
           ))}
-        </div>
+        </CaseReveal>
         </div>
       </section>
 
