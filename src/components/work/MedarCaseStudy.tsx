@@ -1467,9 +1467,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 01 Overview + stats */}
       <V2Section id="medar-v2-overview" head={v.s[0]}>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
           {v.stats.map(([metric, label], i) => (
-            <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-paper p-8">
+            <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-paper p-6">
               <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.04em] text-electric">{metric}</p>
               <p className="mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{label}</p>
             </CaseReveal>
@@ -1481,9 +1481,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           screenshot image-b0b72dbf.png): small dash label top, large
           title + one line anchored bottom, minimal. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.sectors.map((sec, i) => (
-            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className={cn('group relative flex min-h-[320px] flex-col rounded-[36px] bg-[#ececf1] p-8 transition-colors duration-500 motion-reduce:transition-none sm:min-h-[360px]', SECTOR_HOVER[sec.id])}>
+            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className={cn('group relative flex min-h-[320px] flex-col rounded-[28px] bg-[#ececf1] p-6 transition-colors duration-500 motion-reduce:transition-none sm:min-h-[360px]', SECTOR_HOVER[sec.id])}>
               <div className="flex items-start justify-between gap-4">
                 <p className="text-[13px] font-semibold text-ink/80">— {sec.desc}</p>
                 {sec.disabled && <span className="rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{c.draftNextLabel}</span>}
@@ -1509,7 +1509,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 04 Challenge — consistency vs flexibility */}
       <V2Section id="medar-v2-challenge" head={v.s[3]}>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.challengeItems.map(([title, text], i) => {
             const labels = lang === 'ar' ? ['سير العمل', 'الأدوار', 'القواعد', 'التوازن'] : ['Workflow', 'Roles', 'Rules', 'Balance']
             const icons = [
@@ -1519,7 +1519,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
             ]
             return (
-              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[20px] bg-[#f1f1f3] p-6">
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[24px] bg-[#f1f1f3] p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div className="relative">
                     <span className="flex size-[72px] items-center justify-center rounded-full bg-white text-ink">{icons[i]}</span>
@@ -1551,7 +1551,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 07 Shared patterns & master brand — temporarily hidden, see SHOW_V2_SYSTEM */}
       {SHOW_V2_SYSTEM && (
       <V2Section id="medar-v2-system" head={v.s[6]} white>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.patterns.map((p, i) => (
             <CaseReveal key={p} delay={(i % 4) * 0.07} y={24} className="rounded-[24px] bg-paper p-6 ring-1 ring-ink/10">
               <div aria-hidden="true" className="flex h-16 items-center gap-2">
@@ -1564,7 +1564,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             </CaseReveal>
           ))}
         </div>
-        <CaseReveal y={24} className="mt-6 rounded-[24px] bg-ink p-8 text-white">
+        <CaseReveal y={24} className="mt-3 rounded-[24px] bg-ink p-6 text-white">
           <p className="mono-label font-medium text-lime">{v.brandLabel}</p>
           <p className="mt-3 max-w-[72ch] text-[16px] font-medium leading-[1.6] text-white/85 rtl:leading-[1.9]">{v.brandText}</p>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -1597,9 +1597,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           <ProcessDial c={c} dir={dir} minimal heading={[v.s[7][0], v.s[7][1].join(' '), v.s[7][2]]} />
         )}
         <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.tools.map(([tool, role], i) => (
-            <CaseReveal key={tool} delay={i * 0.08} y={24} className="rounded-[24px] bg-ink p-7 text-white">
+            <CaseReveal key={tool} delay={i * 0.08} y={24} className="rounded-[24px] bg-ink p-6 text-white">
               <h4 dir="ltr" className="text-start text-[1.2rem] font-extrabold">{tool}</h4>
               <p className="mt-3 text-[14.5px] font-medium leading-[1.55] text-white/75 rtl:leading-[1.85]">{role}</p>
             </CaseReveal>
@@ -1610,9 +1610,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 09 Outcome */}
       <V2Section id="medar-v2-outcome" head={v.s[8]} dark>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.outcome.map((item, i) => (
-            <CaseReveal key={item} delay={i * 0.1} y={28} className={cn('flex min-h-[220px] flex-col rounded-[28px] p-7', i === 3 ? 'bg-lime text-ink' : 'bg-white/10 text-white ring-1 ring-white/15')}>
+            <CaseReveal key={item} delay={i * 0.1} y={28} className={cn('flex min-h-[220px] flex-col rounded-[24px] p-6', i === 3 ? 'bg-lime text-ink' : 'bg-white/10 text-white ring-1 ring-white/15')}>
               <span dir="ltr" className={cn('mono-label font-medium', i === 3 ? 'text-ink/60' : 'text-lime')}>{pad(i + 1)}</span>
               <p className="mt-auto pt-14 text-[1.25rem] font-bold leading-[1.3] rtl:leading-[1.6]">{item}</p>
             </CaseReveal>
@@ -1628,11 +1628,11 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             {v.s[9][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
           <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[9][2]}</p>
-          <nav aria-label="Case study navigation" className="mt-16 grid gap-4 border-t border-white/15 pt-10 sm:grid-cols-2">
-            <button type="button" onClick={onClose} className="rounded-[20px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink">
+          <nav aria-label="Case study navigation" className="mt-12 grid gap-3 border-t border-white/15 pt-10 sm:grid-cols-2">
+            <button type="button" onClick={onClose} className="rounded-[24px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink">
               <span className="mono-label font-medium">{v.backLabel}</span>
             </button>
-            <button type="button" onClick={() => onNavigate('karzoun')} className="group flex flex-col items-end rounded-[20px] border border-white/15 p-6 text-end transition-colors hover:border-lime">
+            <button type="button" onClick={() => onNavigate('karzoun')} className="group flex flex-col items-end rounded-[24px] border border-white/15 p-6 text-end transition-colors hover:border-lime">
               <span className="mono-label font-medium text-white/50">{v.nextLabel}</span>
               <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold group-hover:text-lime">Karzoun <ArrowSwap /></span>
             </button>
@@ -1884,7 +1884,7 @@ export default function MedarCaseStudy({
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={c.decisionEyebrow} title={c.decisionTitle} intro={c.decisionIntro} />
           {keyDecisionDraft ? <KeyDecisionDraft c={c} /> : (<>
-          <div className="mt-12 grid gap-4 lg:grid-cols-2">
+          <div className="mt-10 grid gap-3 lg:grid-cols-2">
             <CaseReveal y={28} className="rounded-[28px] bg-ink p-8 text-white lg:p-10">
               <p className="mono-label font-medium text-lime">{c.sharedLabel}</p>
               <ul className="mt-6 space-y-4">
@@ -2006,9 +2006,9 @@ export default function MedarCaseStudy({
       {/* 04 — System underneath */}
       <section id="medar-system" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 lg:grid-cols-3">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 lg:grid-cols-3">
           {c.stats.map(([metric, text], i) => (
-            <CaseReveal key={metric} delay={i * 0.12} y={28} className="bg-paper p-8">
+            <CaseReveal key={metric} delay={i * 0.12} y={28} className="bg-paper p-6">
               <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[650] leading-none tracking-[-0.04em] text-electric">
                 {metric}
               </p>
@@ -2066,7 +2066,7 @@ export default function MedarCaseStudy({
             <button
               type="button"
               onClick={() => onNavigate('vlt')}
-              className="group flex flex-col items-start rounded-[20px] border border-white/15 p-6 text-start transition-colors hover:border-lime"
+              className="group flex flex-col items-start rounded-[24px] border border-white/15 p-6 text-start transition-colors hover:border-lime"
             >
               <span className="mono-label font-medium text-white/50">{c.prevLabel}</span>
               <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
@@ -2077,14 +2077,14 @@ export default function MedarCaseStudy({
             <button
               type="button"
               onClick={onClose}
-              className="flex flex-col items-center justify-center rounded-[20px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink"
+              className="flex flex-col items-center justify-center rounded-[24px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink"
             >
               <span className="mono-label font-medium">{c.backLabel}</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('karzoun')}
-              className="group flex flex-col items-end rounded-[20px] border border-white/15 p-6 text-end transition-colors hover:border-lime"
+              className="group flex flex-col items-end rounded-[24px] border border-white/15 p-6 text-end transition-colors hover:border-lime"
             >
               <span className="mono-label font-medium text-white/50">{c.nextLabel}</span>
               <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
