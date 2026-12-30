@@ -1538,60 +1538,127 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
   )
 }
 
-/* Solution sector tabs (2026-12-30): same tab system as Problem
-   Variant B — sector tabs on top, colored panel below with the
-   sector screen image. Hotel stays disabled/always closed. */
-function SolutionSectorTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
-  const [active, setActive] = useState(0)
-  const sec = c.sectors[active]
-  const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
+/* Solution — Same System sector tabs copied exactly from the live
+   page (2026-12-30, Ashrqat: copy live, remove the duplicate pill
+   version added earlier). Same column tablist, continuous loader,
+   image panel with glass descriptor/challenge/solution overlay and
+   next-sector button; Hotel disabled/always closed. */
+function SameSystemSectorTabs({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar'] }) {
+  const [sector, setSector] = useState(0)
+  const sectorAuto = useAutoAdvance(sector, c.sectors.length, (i) => !!c.sectors[i].disabled, setSector)
+  const active = c.sectors[sector]
+  const nextIdx = (() => {
+    let i = sector
+    do {
+      i = (i + 1) % c.sectors.length
+    } while (c.sectors[i].disabled)
+    return i
+  })()
   return (
-    <CaseReveal y={28} className="mt-16 border-t border-ink/10 pt-10">
-      <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{lang === 'ar' ? 'نفس النظام، لكل قطاع' : 'Same system, per sector'}</p>
-      <div className="mt-6 flex gap-1 overflow-x-auto rounded-full bg-[#f1f1f3] p-1.5" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR — الحل' : 'MEDAR sectors — solution'}>
-        {c.sectors.map((s, i) => (
+    <div className="mt-16 border-t border-ink/10 pt-14">
+      <style>{`@keyframes medar-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
+      <SectionHead eyebrow={c.sectorsEyebrow} title={c.sectorsTitle} intro={c.sectorsIntro} />
+        <CaseReveal delay={0.1} y={32} className="mt-12"><div ref={sectorAuto.ref} {...sectorAuto.pauseProps}>
+          <div role="tablist" aria-label={c.sectorsEyebrow} className="scrollbar-none flex overflow-x-auto border-y border-ink/15">
+            {c.sectors.map((s, i) => {
+              const isActive = i === sector
+              const isDone = i < sector
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  disabled={s.disabled}
+                  onClick={() => sectorAuto.select(i)}
+                  style={{ ['--tab-accent' as string]: s.accent }}
+                  className={cn(
+                    'group relative min-w-[168px] flex-1 px-4 pb-6 pt-5 text-start transition-colors duration-300 lg:min-w-0',
+                    i > 0 && 'border-s border-ink/15',
+                    s.disabled ? 'cursor-not-allowed opacity-45' : 'hover:bg-white hover:text-ink',
+                    isActive && 'bg-white text-ink',
+                    isDone && !isActive && 'text-ink/45',
+                  )}
+                >
+                  <span
+                    dir="ltr"
+                    className={cn('mono-label block text-start font-medium', !isActive && 'text-ink/45 group-hover:text-[var(--tab-accent)]')}
+                    style={isActive ? { color: s.accent } : undefined}
+                  >
+                    {pad(i + 1)}
+                  </span>
+                  <span
+                    className={cn(
+                      'mt-7 block text-[clamp(1rem,1.4vw,1.2rem)] font-medium tracking-[-0.01em] rtl:tracking-normal transition-transform duration-300',
+                      (isActive || !s.disabled) && 'group-hover:translate-x-[3px] rtl:group-hover:-translate-x-[3px]',
+                      isActive && 'translate-x-[3px] rtl:-translate-x-[3px]',
+                    )}
+                  >
+                    {s.name}
+                  </span>
+                  <span className={cn('mt-1 block text-[12.5px] font-medium', isActive ? 'text-ink/60' : 'text-ink/45')}>{s.desc}</span>
+                  {/* continuous loader segment */}
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
+                    {isDone && (
+                      <span className="absolute inset-0 origin-left bg-[#b9b7b0] transition-colors group-hover:bg-[var(--tab-accent)] rtl:origin-right" />
+                    )}
+                    {isActive && (
+                      <span
+                        key={sectorAuto.cycle}
+                        onAnimationEnd={sectorAuto.next}
+                        className="absolute inset-0 origin-left rtl:origin-right"
+                        style={{
+                          backgroundColor: s.accent,
+                          animation: `medar-fill ${SECTOR_MS}ms linear forwards`,
+                          animationPlayState: sectorAuto.running ? 'running' : 'paused',
+                        }}
+                      />
+                    )}
+                    {!isDone && !isActive && !s.disabled && (
+                      <span className="absolute inset-0 bg-[var(--tab-accent)] opacity-0 transition-opacity group-hover:opacity-55" />
+                    )}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div key={active.id} className="relative mt-8 overflow-hidden rounded-[28px] ring-1 ring-ink/10">
+            <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8]">
+              {active.image ? (
+                <img src={active.image} alt={active.alt} className="absolute inset-0 h-full w-full object-cover" />
+              ) : (
+                <div className="absolute inset-0 flex items-start justify-center pt-16" style={{ backgroundColor: active.soft }}>
+                  <span className="mono-label rounded-full bg-white/80 px-4 py-2 font-medium text-ink/60">{c.placeholder}</span>
+                </div>
+              )}
+              <div className="absolute inset-x-4 bottom-4 grid gap-5 rounded-[24px] border border-white/15 bg-[linear-gradient(135deg,rgba(14,14,20,0.88),rgba(14,14,20,0.76))] p-6 text-white backdrop-blur-xl md:inset-x-8 md:bottom-8 md:grid-cols-[minmax(220px,0.85fr)_1fr_1fr] md:gap-12 md:p-8">
+                <p className="text-[clamp(1.15rem,1.8vw,1.5rem)] font-medium leading-[1.25] rtl:leading-[1.6]">{active.descriptor}</p>
+                <div>
+                  <p className="mono-label font-medium text-lime">{c.challengeLabel}</p>
+                  <p className="mt-2.5 text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">{active.challenge}</p>
+                </div>
+                <div>
+                  <p className="mono-label font-medium text-lime">{c.solutionLabel}</p>
+                  <p className="mt-2.5 text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">
+                    <strong className="font-medium text-white">{active.solutionLead}</strong> {active.solution}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <button
-            key={s.id}
             type="button"
-            role="tab"
-            aria-selected={active === i}
-            aria-disabled={s.disabled || undefined}
-            disabled={s.disabled}
-            onClick={() => { if (!s.disabled) setActive(i) }}
-            className={cn(
-              'flex-1 whitespace-nowrap rounded-full px-5 py-3 text-[15px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-electric',
-              reducedMotion ? '' : 'transition-colors duration-300 motion-reduce:transition-none',
-              active === i ? 'bg-electric text-white' : 'text-ink/55 hover:text-ink',
-              s.disabled && 'cursor-not-allowed opacity-50 hover:text-ink/55',
-            )}
+            onClick={() => sectorAuto.select(nextIdx)}
+            className="group mt-6 inline-flex items-center gap-3 text-[15px] font-medium text-ink/70 transition-colors hover:text-ink"
           >
-            {s.name}{s.disabled ? ` · ${soon}` : ''}
+            {c.nextSector}
+            <span className="font-medium text-ink">{c.sectors[nextIdx].name}</span>
+            <Arrow className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </button>
-        ))}
-      </div>
-      <div
-        className={cn('mt-3 grid overflow-hidden rounded-[28px] lg:grid-cols-2', reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none')}
-        style={{ backgroundColor: sec.soft }}
-      >
-        <div className="flex min-h-[380px] flex-col p-8 lg:p-10">
-          <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 rounded-[16px] object-cover" />
-          <h3 className="mt-8 text-[clamp(1.8rem,3vw,2.6rem)] font-[650] leading-[1.1] tracking-[-0.02em] rtl:tracking-normal">{sec.name}</h3>
-          <p className="mt-4 max-w-[42ch] text-[16px] font-semibold leading-[1.6] rtl:leading-[1.9]">{sec.solutionLead}</p>
-          <p className="mt-3 max-w-[42ch] text-[15px] font-medium leading-[1.7] text-ink/65 rtl:leading-[1.9]">{sec.solution}</p>
-          <p className="mono-label mt-auto pt-10 font-medium uppercase tracking-[0.14em]" style={{ color: sec.accent }}>{sec.desc}</p>
-        </div>
-        <div className="relative min-h-[320px] p-4 sm:p-6 lg:min-h-0">
-          {sec.image ? (
-            <img key={sec.id} src={sec.image} alt={sec.alt} loading="lazy" className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-[20px] object-cover object-top sm:inset-6 sm:h-[calc(100%-3rem)] sm:w-[calc(100%-3rem)]" />
-          ) : (
-            <span className="absolute inset-4 block rounded-[20px] sm:inset-6" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
-          )}
-          {sec.disabled && (
-            <span className="absolute end-9 top-9 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
-          )}
-        </div>
-      </div>
-    </CaseReveal>
+        </div></CaseReveal>
+    </div>
   )
 }
 
@@ -1732,7 +1799,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 06 Solution — product experience + RTL */}
       <V2Section id="medar-v2-solution" head={v.s[5]}>
         <SolutionAccordion c={c} v={v} />
-        <SolutionSectorTabs c={c} lang={lang} reducedMotion={reducedMotion} />
+        <SameSystemSectorTabs c={c} />
       
       </V2Section>
 
