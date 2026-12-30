@@ -1012,7 +1012,7 @@ const V2 = {
       ['Overview', ['One system.', 'Six industries.'], 'MEDAR is a multi-industry ERP ecosystem — Food, Retail, Education, Pharmacy, Hospital, and Hotel next — built on 20+ shared operational modules. I owned the journey from concept to a live MVP: strategy, architecture, UX, interface, master brand, and AI-assisted building.'],
       ['The problem', ['Six industries.', 'Different business rules.'], 'Different workflows, roles and rules — one system, without forcing identical experiences.'],
       ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: understanding business requirements, mapping industry workflows, defining the product architecture, structuring modules, and identifying what is shared versus what must stay unique.'],
-      ['The challenge', ['Consistency', 'vs. flexibility.'], 'How can one ERP foundation support six different industries without forcing them into identical experiences?'],
+      ['The challenge', ['Consistency', 'vs. flexibility.'], 'How can one ERP foundation support six different industries without forcing them into identical experiences? Too much consistency breaks real workflows; too much flexibility rebuilds the same system six times. The work was finding where each one stops.'],
       ['The design decision', ['One foundation.', 'Different experiences.'], 'A unified foundation and reusable interface patterns underneath; industry-specific modules, distinct sector identities, and consistent interaction patterns on top.'],
       ['The solution', ['A unified', 'ERP ecosystem.'], 'Real MEDAR screens.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable interface patterns — navigation, tables, forms, states, RTL rules — and one master brand adapted per sector, keep six industries coherent without forcing them to look identical.'],
@@ -1024,7 +1024,10 @@ const V2 = {
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
     arch: [['Industry experiences', 'Food · Retail · Education · Pharmacy · Hospital · Hotel next'], ['Industry-specific workflows', 'Recipes & production · POS · Students & fees · Batches & expiry · Patients & appointments · Reservations & rooms'], ['Shared modules', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+ in total'], ['Core foundation', 'Navigation shell · Shared patterns · Arabic RTL / English LTR · Roles & permissions']],
     flow: ['Shared foundation', 'Reusable interface patterns', 'Industry-specific experiences'],
-    challengeItems: [['Different workflows', 'Recipes and production are not POS; students and fees are not patients and appointments.'], ['Different roles', 'Cashier, pharmacist, teacher, doctor — each role needs its own density and safe actions.'], ['Different requirements', 'Batches and expiry, reservations and rooms: business rules change per sector.'], ['Consistency without limits', 'Shared where it helps, different where the work demands it — never identical by force.']],
+    challengeItems: [['Different workflows', 'Recipes and production are not POS; students and fees are not patients and appointments. The steps, order, and urgency change per sector.'], ['Different roles', 'Cashier, pharmacist, teacher, doctor — each role needs its own density, permissions, and safe actions.'], ['Different requirements', 'Batches and expiry, reservations and rooms: business rules, statuses, and approvals change per sector.'], ['Consistency has a limit', 'Shared where it helps teams learn once, different where the work demands it — never identical by force.']],
+    challengeFlowsLabel: 'Two flows, one foundation',
+    challengeFlowsNote: 'Different steps on top — the same shared modules (inventory, finance, roles) underneath.',
+    challengeFlows: [['food', 'Food', ['Order', 'Kitchen', 'Inventory', 'Invoice'], 'A recipe deducts stock as the order is prepared.'], ['hospital', 'Hospital', ['Appointment', 'Patient record', 'Doctor visit', 'Billing'], 'A visit builds on the patient history, then bills.']],
     exp: [['Main Dashboard', 'Status before detail: what needs attention now reads first.'], ['Operational Interfaces', 'Tables and forms tuned for daily density and safe actions.'], ['Data & Analytics', 'Performance summaries managers can act on.'], ['Management & Administration', 'Navigation and IA that stay in the same place everywhere.']],
     patterns: ['Navigation shell', 'Data tables', 'Forms & inputs', 'Buttons & actions', 'Status & states', 'KPI cards', 'Detail views', 'RTL / LTR rules'],
     rtl: ['RTL layout structure', 'Arabic typography', 'Navigation direction', 'Mirrored patterns where appropriate', 'Bilingual consistency'],
@@ -1054,7 +1057,7 @@ const V2 = {
       ['نظرة عامة', ['نظام واحد.', 'ستة قطاعات.'], 'MEDAR منظومة ERP متعددة القطاعات — أغذية وتجزئة وتعليم وصيدليات ومستشفيات، والفندق تاليًا — مبنية على أكثر من 20 module تشغيلية مشتركة. ملكت الرحلة من الفكرة إلى live MVP: استراتيجية ومعمارية وUX وواجهات وmaster brand وبناء بمساعدة AI.'],
       ['المشكلة', ['ستة قطاعات.', 'قواعد أعمال مختلفة.'], 'Workflows وأدوار وقواعد مختلفة — نظام واحد، من غير تجارب متطابقة بالإجبار.'],
       ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: فهم متطلبات الأعمال، ورسم workflows كل قطاع، وتحديد معمارية المنتج، وهيكلة الـ modules، وتمييز المشترك مما يجب أن يبقى خاصًا.'],
-      ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'إزاي أساس ERP واحد يدعم ستة قطاعات مختلفة من غير ما يفرض عليها تجارب متطابقة؟'],
+      ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'إزاي أساس ERP واحد يدعم ستة قطاعات مختلفة من غير ما يفرض عليها تجارب متطابقة؟ اتساق زيادة بيكسر workflows حقيقية، ومرونة زيادة بتبني نفس النظام ست مرات. الشغل كان تحديد كل واحد يقف فين.'],
       ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أساس موحد وأنماط واجهة قابلة لإعادة الاستخدام في الأسفل؛ وmodules خاصة بكل قطاع وهويات قطاعية مميزة وأنماط تفاعل متسقة في الأعلى.'],
       ['الحل', ['منظومة ERP', 'موحدة.'], 'شاشات MEDAR حقيقية.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط واجهة قابلة لإعادة الاستخدام — تنقل وجداول ونماذج وحالات وقواعد RTL — وmaster brand واحد مكيَّف لكل قطاع، يبقيان ستة قطاعات متماسكة دون فرض تطابقها.'],
@@ -1066,7 +1069,10 @@ const V2 = {
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
     arch: [['تجارب القطاعات', 'Food · Retail · Education · Pharmacy · Hospital · Hotel تاليًا'], ['Workflows خاصة بالقطاع', 'وصفات وإنتاج · POS · طلاب ورسوم · دفعات وصلاحية · مرضى ومواعيد · حجوزات وغرف'], ['Modules مشتركة', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · أكثر من 20 إجمالًا'], ['الأساس', 'هيكل تنقل · أنماط مشتركة · Arabic RTL / English LTR · أدوار وصلاحيات']],
     flow: ['أساس مشترك', 'أنماط واجهة قابلة لإعادة الاستخدام', 'تجارب خاصة بالقطاع'],
-    challengeItems: [['Workflows مختلفة', 'الوصفات والإنتاج ليست POS؛ والطلاب والرسوم ليست مرضى ومواعيد.'], ['أدوار مختلفة', 'كاشير وصيدلي ومدرس وطبيب — كل دور يحتاج كثافته وإجراءاته الآمنة.'], ['متطلبات مختلفة', 'دفعات وصلاحية، حجوزات وغرف: قواعد الأعمال تتغير لكل قطاع.'], ['اتساق بلا حدود', 'مشترك حيث يفيد، ومختلف حيث يطلب العمل — لا تطابق بالإجبار.']],
+    challengeItems: [['Workflows مختلفة', 'الوصفات والإنتاج ليست POS؛ والطلاب والرسوم ليست مرضى ومواعيد. الخطوات وترتيبها وإلحاحها يتغير لكل قطاع.'], ['أدوار مختلفة', 'كاشير وصيدلي ومدرس وطبيب — كل دور يحتاج كثافته وصلاحياته وإجراءاته الآمنة.'], ['متطلبات مختلفة', 'دفعات وصلاحية، حجوزات وغرف: قواعد الأعمال والحالات والاعتمادات تتغير لكل قطاع.'], ['للاتساق حد', 'مشترك حيث يساعد الفرق تتعلم مرة واحدة، ومختلف حيث يطلب العمل — لا تطابق بالإجبار.']],
+    challengeFlowsLabel: 'تدفقان، أساس واحد',
+    challengeFlowsNote: 'خطوات مختلفة في الأعلى — ونفس الـ modules المشتركة (مخزون، مالية، أدوار) في الأسفل.',
+    challengeFlows: [['food', 'Food', ['طلب', 'مطبخ', 'مخزون', 'فاتورة'], 'الوصفة تخصم من المخزون أثناء تحضير الطلب.'], ['hospital', 'Hospital', ['موعد', 'ملف المريض', 'زيارة الطبيب', 'فوترة'], 'الزيارة تبني على تاريخ المريض، ثم الفوترة.']],
     exp: [['Main Dashboard', 'الحالة قبل التفاصيل: ما يحتاج انتباهًا الآن يُقرأ أولًا.'], ['Operational Interfaces', 'جداول ونماذج مضبوطة لكثافة العمل اليومي وإجراءات آمنة.'], ['Data & Analytics', 'ملخصات أداء يمكن للمديرين التصرف بناءً عليها.'], ['Management & Administration', 'تنقل ومعمارية معلومات في المكان نفسه في كل مكان.']],
     patterns: ['هيكل التنقل', 'جداول البيانات', 'نماذج ومدخلات', 'أزرار وإجراءات', 'حالة وحالات', 'بطاقات KPI', 'عروض تفاصيل', 'قواعد RTL / LTR'],
     rtl: ['هيكل تخطيط RTL', 'طباعة عربية', 'اتجاه التنقل', 'أنماط معكوسة حيث يناسب', 'اتساق ثنائي اللغة'],
@@ -1376,6 +1382,32 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             </CaseReveal>
           ))}
         </div>
+        <CaseReveal y={24} className="mt-12">
+          <p className="mono-label font-medium text-electric">{v.challengeFlowsLabel}</p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {v.challengeFlows.map(([sectorId, name, steps, note]) => {
+              const sec = c.sectors.find((x) => x.id === sectorId)
+              return (
+                <div key={sectorId} className="rounded-[28px] bg-white p-7 ring-1 ring-ink/10 sm:p-8">
+                  <div className="flex items-center gap-3.5">
+                    <img src={SECTOR_ICONS[sectorId]} alt="" aria-hidden="true" className="size-11 rounded-[14px] object-cover shadow-[0_8px_20px_rgba(20,16,60,0.14)]" />
+                    <h4 className="text-[1.3rem] font-extrabold uppercase leading-none" style={{ color: sec?.accent }}>{name}</h4>
+                  </div>
+                  <ol className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-3">
+                    {steps.map((step, i) => (
+                      <li key={step} className="flex items-center gap-2.5">
+                        <span className="rounded-full px-4 py-2.5 text-[14px] font-bold text-ink" style={{ backgroundColor: sec?.soft }}>{step}</span>
+                        {i < steps.length - 1 && <span aria-hidden="true" className="text-lg font-bold rtl:rotate-180" style={{ color: sec?.accent }}>→</span>}
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-5 text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{note}</p>
+                </div>
+              )
+            })}
+          </div>
+          <p className="mt-5 text-[14.5px] font-medium text-ink/60 rtl:leading-[1.85]">{v.challengeFlowsNote}</p>
+        </CaseReveal>
         <div className="mt-12 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
           {v.flow.map((step, i) => (
             <div key={step} className="flex flex-1 items-center gap-3">
