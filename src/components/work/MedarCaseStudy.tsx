@@ -14,6 +14,31 @@ import dashboardRetail from '@/assets/medar/dashboard-retail.avif'
 import inventoryItems from '@/assets/medar/inventory-items.avif'
 import educationDashboard from '@/assets/medar/education-dashboard.webp'
 import pharmacyDashboard from '@/assets/medar/pharmacy-dashboard.webp'
+import foodIcon from '@/assets/medar/sector-icons/food.webp'
+import retailIcon from '@/assets/medar/sector-icons/retail.webp'
+import educationIcon from '@/assets/medar/sector-icons/education.webp'
+import pharmacyIcon from '@/assets/medar/sector-icons/pharmacy.webp'
+import hospitalIcon from '@/assets/medar/sector-icons/hospital.webp'
+import hotelIcon from '@/assets/medar/sector-icons/hotel.webp'
+
+const SECTOR_ICONS: Record<string, string> = {
+  food: foodIcon,
+  retail: retailIcon,
+  education: educationIcon,
+  pharmacy: pharmacyIcon,
+  hospital: hospitalIcon,
+  hotel: hotelIcon,
+}
+
+/* Problem-card hover tint follows each sector icon colour (light tint). */
+const SECTOR_HOVER: Record<string, string> = {
+  food: 'hover:bg-[#dcf5d8]',
+  retail: 'hover:bg-[#d8ecfb]',
+  education: 'hover:bg-[#e7defc]',
+  pharmacy: 'hover:bg-[#d2f2e4]',
+  hospital: 'hover:bg-[#f3e0e6]',
+  hotel: 'hover:bg-[#f7ead0]',
+}
 
 /* Approved MEDAR Draft 1 (2026-12-25): About the Project opener, story in
    30 seconds, sector tabs with continuous loader + Challenge/Solution
@@ -44,25 +69,6 @@ interface Variety {
   alt: string
 }
 
-
-/* Sector icons for the medar-v2 Problem grid (2026-12-29, Ashrqat's
-   reference): utensils, cart, graduation cap, mortar, medical cross,
-   service bell — alternating brand green / electric purple. */
-function SectorIcon({ id, color }: { id: string; color: string }) {
-  const paths: Record<string, ReactNode> = {
-    food: <><path d="M4 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M8 2v20" /><path d="M20 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></>,
-    retail: <><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></>,
-    education: <><path d="m22 10-10-5L2 10l10 5 10-5Z" /><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5" /><path d="M22 10v6" /></>,
-    pharmacy: <><path d="m14.5 9.5 5-6" /><path d="M3 12h18" /><path d="M5 12a7 7 0 0 0 14 0" /><path d="M9 21h6" /></>,
-    hospital: <><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8v8M8 12h8" /></>,
-    hotel: <><path d="M12 7a7 7 0 0 1 7 7v3H5v-3a7 7 0 0 1 7-7Z" /><path d="M3 21h18" /><path d="M12 7V5" /><path d="M10 5h4" /></>,
-  }
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-10">
-      {paths[id]}
-    </svg>
-  )
-}
 
 const SECTOR_MS = 6000
 const VARIETY_MS = 6000
@@ -1336,13 +1342,13 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.sectors.map((sec, i) => (
-            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className="group relative flex min-h-[400px] flex-col rounded-[36px] bg-[#ececf1] p-8 transition-colors duration-500 hover:bg-[#e7defc] motion-reduce:transition-none sm:min-h-[440px]">
+            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className={cn('group relative flex min-h-[320px] flex-col rounded-[36px] bg-[#ececf1] p-8 transition-colors duration-500 motion-reduce:transition-none sm:min-h-[360px]', SECTOR_HOVER[sec.id])}>
               <div className="flex items-start justify-between gap-4">
                 <p className="text-[13px] font-semibold text-ink/80">— {sec.desc}</p>
                 {sec.disabled && <span className="rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{c.draftNextLabel}</span>}
               </div>
-              <div className="mt-auto pt-24">
-                <SectorIcon id={sec.id} color={i % 2 === 0 ? '#1d9e4b' : '#4f10fd'} />
+              <div className="mt-auto pt-16">
+                <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-16 rounded-[18px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.16)]" />
                 <h4 className="mt-5 text-[clamp(1.9rem,2.6vw,2.5rem)] font-[650] leading-[1.05] tracking-[-0.03em]">{sec.name}</h4>
                 <p className="mt-3 max-w-[30ch] text-[14.5px] font-medium leading-[1.55] text-ink/55 rtl:leading-[1.85]">{v.problemShort[i]}</p>
               </div>
@@ -1603,7 +1609,7 @@ export default function MedarCaseStudy({
                   </span>
                   <span className={cn('mono-label mt-2 shrink-0 rounded-full px-3.5 py-2 font-medium', card.badgeCls)}>{card.badge}</span>
                 </div>
-                <div className="mt-auto pt-24">
+                <div className="mt-auto pt-16">
                   <p dir="ltr" className={cn('mono-label text-start font-medium', card.numCls)}>
                     {card.num}
                   </p>
