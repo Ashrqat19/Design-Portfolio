@@ -1160,85 +1160,106 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
   )
 }
 
-/* Information Architecture diagram (2026-12-30, Ashrqat reference
-   image-2b6d37d5; corrected same day — "Main dashboard" tree was not
-   realistic): real MEDAR structure — one workspace root branching to
-   sector workspaces (five designed, hotel next) and the shared
-   modules every sector builds on. Generic module names only. */
+/* Information Architecture diagram (2026-12-30): detailed real IA
+   mapped from the live MEDAR demo by Ashrqat — Portal sector selector
+   -> five active sector workspaces + Hotel soon, each with its real
+   modules (Hospital grouped). Tree, horizontal scroll on small screens. */
 function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar' }) {
-  const t = lang === 'ar' ? {
+  const ar = lang === 'ar'
+  const t = ar ? {
     label: 'Information Architecture',
-    intro: 'بنية MEDAR الحقيقية: مساحة عمل واحدة، جواها مساحات القطاعات — خمسة مصممة والفندق تاليًا — وكلها مبنية على نفس الـ modules المشتركة، فالتنقل يتعلم مرة واحدة.',
-    root: 'MEDAR workspace',
-    sectorsLabel: 'مساحات القطاعات',
-    sectorsNote: 'خمس مساحات مصممة — والفندق تاليًا. كل مساحة لها workflowها ومصطلحاتها ولونها.',
-    modulesLabel: 'Modules مشتركة',
-    modulesNote: '20+ module تشغيلية مشتركة تحت كل القطاعات — نفس الأماكن ونفس الأنماط.',
-    next: 'التالي',
+    intro: 'الـ IA الحقيقي من الـ demo: بوابة اختيار القطاع تفتح خمس مساحات قطاعات شغالة — والفندق قريبًا — وكل مساحة لها modulesها الحقيقية.',
+    root: 'Portal — اختيار القطاع', next: 'قريبًا',
+    note: 'نفس البوابة ونفس الأنماط، لكن كل قطاع له modulesه ومصطلحاته.',
   } : {
     label: 'Information Architecture',
-    intro: 'The real MEDAR structure: one workspace holding the sector workspaces — five designed, hotel next — all built on the same shared modules, so navigation is learned once.',
-    root: 'MEDAR workspace',
-    sectorsLabel: 'Sector workspaces',
-    sectorsNote: 'Five workspaces designed — hotel next. Each with its own workflow, terms, and colour.',
-    modulesLabel: 'Shared modules',
-    modulesNote: '20+ shared operational modules under every sector — same places, same patterns.',
-    next: 'Next',
+    intro: 'The real IA from the demo: a Portal sector selector opening five active sector workspaces — Hotel soon — each with its real modules.',
+    root: 'Portal — Sector selector', next: 'Soon',
+    note: 'Same portal, same patterns — each sector with its own modules and terms.',
   }
-  const modules = ['HR', 'CRM', 'Finance', 'POS', 'Inventory', 'Projects', 'Fleet']
+  type Node = string | { group: string; items: string[] }
+  const tree: Record<string, Node[]> = ar ? {
+    food: ['لوحة القيادة', 'المبيعات والطلبات', 'الأصناف', 'الإنتاج', 'المستودع — خام / مجمد', 'المشتريات', 'المصروفات', 'التقارير', 'المستخدمون', 'الإعدادات'],
+    retail: ['لوحة القيادة', 'كاشير POS', 'الأصناف والفروع', 'المشتريات', 'التقارير', 'المستخدمون', 'الإعدادات'],
+    education: ['لوحة القيادة', 'الطلاب', 'الفصول', 'الحضور', 'الرسوم', 'التقارير', 'المستخدمون', 'الإعدادات'],
+    pharmacy: ['لوحة القيادة', 'POS', 'الأدوية والصلاحية', 'الوصفات', 'المشتريات', 'التقارير', 'المستخدمون', 'الإعدادات'],
+    hospital: ['نظرة عامة',
+      { group: 'إكلينيكي', items: ['المرضى', 'الأطباء', 'التمريض', 'المواعيد', 'التنويم', 'الطوارئ', 'الملف الطبي EMR'] },
+      { group: 'التشخيص', items: ['المختبر', 'الأشعة'] },
+      { group: 'التشغيل', items: ['الصيدلية', 'المخزون', 'غرف العمليات', 'المعدات'] },
+      { group: 'الإدارة', items: ['الفوترة', 'التأمين', 'الموارد البشرية', 'الأقسام', 'المرافق'] },
+      'التحليلات', 'النظام'],
+    hotel: [],
+  } : {
+    food: ['Dashboard', 'Sales & Orders', 'Items', 'Production', 'Warehouse — Raw / Frozen', 'Purchases', 'Expenses', 'Reports', 'Users', 'Settings'],
+    retail: ['Dashboard', 'POS Cashier', 'Items & Branches', 'Purchases', 'Reports', 'Users', 'Settings'],
+    education: ['Dashboard', 'Students', 'Classes', 'Attendance', 'Fees', 'Reports', 'Users', 'Settings'],
+    pharmacy: ['Dashboard', 'POS', 'Drugs & Expiry', 'Prescriptions', 'Purchases', 'Reports', 'Users', 'Settings'],
+    hospital: ['Overview',
+      { group: 'Clinical', items: ['Patients', 'Doctors', 'Nursing', 'Appointments', 'Inpatient', 'Emergency', 'EMR'] },
+      { group: 'Diagnostics', items: ['Lab', 'Radiology'] },
+      { group: 'Operations', items: ['Pharmacy', 'Inventory', 'OR', 'Equipment'] },
+      { group: 'Admin', items: ['Billing', 'Insurance', 'HR', 'Departments', 'Facilities'] },
+      'Analytics', 'System'],
+    hotel: [],
+  }
   return (
     <CaseReveal y={30} className="mt-16">
       <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] text-ink">{t.label}</h4>
       <p className="mt-4 max-w-[72ch] text-[15px] font-medium leading-[1.65] text-ink/70 rtl:leading-[1.9]">{t.intro}</p>
-      <div className="mt-10">
-        {/* Root */}
-        <div className="flex justify-center">
-          <span dir="ltr" className="rounded-[14px] bg-electric px-6 py-3 text-[14px] font-bold text-white shadow-[0_16px_32px_-16px_rgba(79,16,253,0.7)]">{t.root}</span>
-        </div>
-        {/* Stem + bus to the two branches */}
-        <div aria-hidden="true" className="relative mx-auto hidden h-10 w-full lg:block">
-          <span className="absolute left-1/2 top-0 h-5 w-px -translate-x-1/2 bg-electric/50" />
-          <span className="absolute left-[30%] right-[18%] top-5 h-px bg-electric/50" />
-          <span className="absolute left-[30%] top-5 h-5 w-px bg-electric/50" />
-          <span className="absolute right-[18%] top-5 h-5 w-px bg-electric/50" />
-        </div>
-        <div className="mt-8 grid gap-10 lg:mt-0 lg:grid-cols-[1.65fr_1fr] lg:gap-14">
-          {/* Sector workspaces */}
-          <div>
-            <div className="flex justify-center">
-              <span className="rounded-[14px] bg-ink px-5 py-2.5 text-[13.5px] font-bold text-white">{t.sectorsLabel}</span>
-            </div>
-            <span aria-hidden="true" className="mx-auto hidden h-5 w-px bg-ink/30 lg:block" />
-            <div className="mt-4 grid grid-cols-2 gap-3 lg:mt-0 sm:grid-cols-3">
-              {c.sectors.map((sec) => (
-                <div key={sec.id} className="rounded-[18px] bg-white p-4 ring-1 ring-ink/10" style={{ boxShadow: `inset 0 0 0 1px ${sec.accent}40` }}>
-                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-10 rounded-[12px] object-cover" />
-                  <p dir="ltr" className="mt-3 flex items-center gap-2 text-start text-[14px] font-bold" style={{ color: sec.accent }}>
-                    {sec.name}
-                    {sec.disabled && <span className="rounded-full bg-ink/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white">{t.next}</span>}
-                  </p>
-                  <p className="mt-1 text-[12.5px] font-medium leading-snug text-ink/60">{sec.desc}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 text-[13.5px] font-medium text-ink/55">{t.sectorsNote}</p>
+      <div className="mt-10 overflow-x-auto pb-4 [scrollbar-width:thin]">
+        <div className="min-w-[1480px]">
+          {/* Root: Portal sector selector */}
+          <div className="flex justify-center">
+            <span className="rounded-[14px] bg-electric px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_16px_32px_-16px_rgba(79,16,253,0.7)]">{t.root}</span>
           </div>
-          {/* Shared modules */}
-          <div>
-            <div className="flex justify-center">
-              <span className="rounded-[14px] bg-electric px-5 py-2.5 text-[13.5px] font-bold text-white">{t.modulesLabel}</span>
-            </div>
-            <span aria-hidden="true" className="mx-auto hidden h-5 w-px bg-electric/40 lg:block" />
-            <ul className="mt-4 flex flex-col gap-2 lg:mt-0">
-              {modules.map((m) => (
-                <li key={m} dir="ltr" className="rounded-[12px] bg-white px-4 py-2.5 text-center text-[13px] font-semibold text-ink/75 ring-1 ring-electric/45">{m}</li>
-              ))}
-              <li dir="ltr" className="rounded-[12px] bg-[#f4f6ff] px-4 py-2.5 text-center text-[13px] font-bold text-electric ring-1 ring-electric/25">20+ in total</li>
-            </ul>
-            <p className="mt-4 text-[13.5px] font-medium text-ink/55">{t.modulesNote}</p>
+          {/* Stem + bus across the six sector columns */}
+          <div aria-hidden="true" className="relative h-12">
+            <span className="absolute left-1/2 top-0 h-6 w-px -translate-x-1/2 bg-electric/50" />
+            <span className="absolute left-[8.33%] right-[8.33%] top-6 h-px bg-electric/50" />
+            {[8.33, 25, 41.66, 58.33, 75, 91.66].map((x) => (
+              <span key={x} className="absolute top-6 h-6 w-px bg-electric/50" style={{ left: `${x}%` }} />
+            ))}
+          </div>
+          <div dir="ltr" className="grid grid-cols-6 gap-5">
+            {c.sectors.map((sec) => (
+              <div key={sec.id}>
+                {/* Sector header */}
+                <div className="flex items-center gap-3 rounded-[16px] px-4 py-3 text-white" style={{ background: sec.accent }}>
+                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-9 shrink-0 rounded-[10px] object-cover ring-1 ring-white/40" />
+                  <span className="text-[15px] font-bold leading-tight">{sec.name}</span>
+                  {sec.disabled && <span className="ms-auto rounded-full bg-white/25 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em]">{t.next}</span>}
+                </div>
+                {/* Module nodes */}
+                <div className="relative ms-5 mt-3 space-y-2 border-s ps-4" style={{ borderColor: `${sec.accent}55` }}>
+                  {sec.disabled ? (
+                    <p className="rounded-[12px] border border-dashed px-3.5 py-3 text-center text-[12.5px] font-semibold" style={{ borderColor: `${sec.accent}80`, color: sec.accent }}>{t.next}</p>
+                  ) : tree[sec.id].map((node) => typeof node === 'string' ? (
+                    <p key={node} dir={ar ? 'rtl' : 'ltr'} className="relative rounded-[12px] bg-white px-3.5 py-2.5 text-[13px] font-semibold text-ink/80 ring-1" style={{ ['--tw-ring-color' as string]: `${sec.accent}66` }}>
+                      <span aria-hidden="true" className="absolute -start-4 top-1/2 h-px w-4" style={{ background: `${sec.accent}55` }} />
+                      {node}
+                    </p>
+                  ) : (
+                    <div key={node.group} className="relative">
+                      <span aria-hidden="true" className="absolute -start-4 top-4 h-px w-4" style={{ background: `${sec.accent}55` }} />
+                      <p dir={ar ? 'rtl' : 'ltr'} className="rounded-[12px] px-3.5 py-2.5 text-[13px] font-bold" style={{ background: sec.soft, color: sec.accent }}>{node.group}</p>
+                      <div className="ms-3 mt-1.5 space-y-1.5 border-s ps-3" style={{ borderColor: `${sec.accent}44` }}>
+                        {node.items.map((item) => (
+                          <p key={item} dir={ar ? 'rtl' : 'ltr'} className="relative rounded-[10px] bg-white px-3 py-2 text-[12.5px] font-medium text-ink/75 ring-1" style={{ ['--tw-ring-color' as string]: `${sec.accent}44` }}>
+                            <span aria-hidden="true" className="absolute -start-3 top-1/2 h-px w-3" style={{ background: `${sec.accent}44` }} />
+                            {item}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
+      <p className="mt-2 text-[13.5px] font-medium text-ink/55">{t.note}</p>
     </CaseReveal>
   )
 }
