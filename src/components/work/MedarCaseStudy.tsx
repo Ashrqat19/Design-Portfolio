@@ -30,16 +30,6 @@ const SECTOR_ICONS: Record<string, string> = {
   hotel: hotelIcon,
 }
 
-/* Problem-card hover tint follows each sector icon colour (light tint). */
-const SECTOR_HOVER: Record<string, string> = {
-  food: 'hover:bg-[#dcf5d8]',
-  retail: 'hover:bg-[#d8ecfb]',
-  education: 'hover:bg-[#e7defc]',
-  pharmacy: 'hover:bg-[#d2f2e4]',
-  hospital: 'hover:bg-[#f3e0e6]',
-  hotel: 'hover:bg-[#f7ead0]',
-}
-
 /* Approved MEDAR Draft 1 (2026-12-25): About the Project opener, story in
    30 seconds, sector tabs with continuous loader + Challenge/Solution
    overlay, screen-variety accordion, system, process, current status.
@@ -1387,6 +1377,78 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   )
 }
 
+/* Problem expanding cards (medar-v2 flag, 2026-12-30, GIF reference):
+   one tall card expanded (~60%) with sector image, title + line and
+   icon at bottom; the rest slim pills. Hover (fine pointers) or
+   click/tap/keyboard focus expands. Sector images are the existing
+   real mockups until Ashrqat sends per-sector images; Hotel has no
+   screen yet, so its icon carries the expanded card + Soon badge.
+   Mobile: vertical accordion, same interaction. Reduced motion:
+   instant switch, no transitions. */
+function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
+  const [active, setActive] = useState(0)
+  const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
+  const transition = reducedMotion ? '' : 'transition-[flex-grow,flex-basis] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
+  return (
+    <CaseReveal y={28} className="mt-10">
+      <div className="flex flex-col gap-3 lg:h-[520px] lg:flex-row" role="tablist" aria-label={lang === 'ar' ? 'قطاعات MEDAR' : 'MEDAR sectors'}>
+        {c.sectors.map((sec, i) => {
+          const open = active === i
+          return (
+            <button
+              key={sec.id}
+              type="button"
+              role="tab"
+              aria-selected={open}
+              aria-label={`${sec.name} — ${v.problemShort[i]}`}
+              onClick={() => setActive(i)}
+              onMouseEnter={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(i) }}
+              onFocus={() => setActive(i)}
+              style={{ flexGrow: open ? 6 : 1, flexBasis: 0 }}
+              className={cn(
+                'group relative min-w-0 overflow-hidden rounded-[28px] bg-[#ececf1] text-start outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                transition,
+                open ? 'min-h-[420px] lg:min-h-0' : 'min-h-[76px] lg:min-h-0',
+              )}
+            >
+              {/* Sector image fills the expanded card; slim pills keep
+                  a soft sector tint so the row still reads by colour. */}
+              {sec.image ? (
+                <img
+                  src={sec.image}
+                  alt=""
+                  aria-hidden="true"
+                  className={cn('absolute inset-0 h-full w-full object-cover object-top', reducedMotion ? '' : 'transition-opacity duration-700 motion-reduce:transition-none', open ? 'opacity-100' : 'opacity-0 lg:opacity-35')}
+                />
+              ) : (
+                <span aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
+              )}
+              <span aria-hidden="true" className={cn('absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent', reducedMotion ? '' : 'transition-opacity duration-700 motion-reduce:transition-none', open ? 'opacity-100' : 'opacity-0')} />
+
+              {sec.disabled && (
+                <span className={cn('absolute end-4 top-4 z-10 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] backdrop-blur', open ? 'bg-ink/70 text-white' : 'bg-white/80 text-ink/70')}>{soon}</span>
+              )}
+
+              {/* Slim pill label: vertical on desktop, horizontal on mobile */}
+              <span aria-hidden="true" className={cn('absolute inset-x-0 bottom-0 z-10 flex items-center gap-3 p-4 lg:inset-0 lg:flex-col lg:justify-end lg:gap-4 lg:p-3', reducedMotion ? '' : 'transition-opacity duration-500 motion-reduce:transition-none', open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
+                <img src={SECTOR_ICONS[sec.id]} alt="" className="size-11 shrink-0 rounded-[13px] object-cover shadow-[0_8px_20px_rgba(20,16,60,0.18)] lg:size-12" />
+                <span className="truncate text-[15px] font-bold text-ink lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[13px] lg:uppercase lg:tracking-[0.18em] rtl:lg:tracking-normal">{sec.name}</span>
+              </span>
+
+              {/* Expanded content: icon bottom, title + one line */}
+              <span className={cn('absolute inset-x-0 bottom-0 z-10 block p-6 text-white sm:p-7', reducedMotion ? '' : 'transition-all delay-150 duration-500 motion-reduce:transition-none', open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+                <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 rounded-[16px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.35)] ring-1 ring-white/40" />
+                <span className="mt-4 block text-[clamp(1.9rem,3vw,2.7rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
+                <span className="mt-2 block max-w-[38ch] text-[14.5px] font-medium leading-[1.55] text-white/85 rtl:leading-[1.85]">{v.problemShort[i]}</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </CaseReveal>
+  )
+}
+
 function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
@@ -1452,25 +1514,10 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </div>
       </V2Section>
 
-      {/* 02 Problem — tall rounded sector cards (2026-12-30,
-          screenshot image-b0b72dbf.png): small dash label top, large
-          title + one line anchored bottom, minimal. */}
+      {/* 02 Problem — expanding sector cards (2026-12-30 GIF):
+          one expanded with its image, rest slim pills. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {c.sectors.map((sec, i) => (
-            <CaseReveal key={sec.id} delay={(i % 3) * 0.08} y={26} className={cn('group relative flex min-h-[320px] flex-col rounded-[28px] bg-[#ececf1] p-6 transition-colors duration-500 motion-reduce:transition-none sm:min-h-[360px]', SECTOR_HOVER[sec.id])}>
-              <div className="flex items-start justify-between gap-4">
-                <p className="text-[13px] font-semibold text-ink/80">— {sec.desc}</p>
-                {sec.disabled && <span className="rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{c.draftNextLabel}</span>}
-              </div>
-              <div className="mt-auto pt-16">
-                <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-16 rounded-[18px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.16)]" />
-                <h4 className="mt-5 text-[clamp(1.9rem,2.6vw,2.5rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</h4>
-                <p className="mt-3 max-w-[30ch] text-[14.5px] font-medium leading-[1.55] text-ink/55 rtl:leading-[1.85]">{v.problemShort[i]}</p>
-              </div>
-            </CaseReveal>
-          ))}
-        </div>
+        <ProblemExpanding c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
       </V2Section>
 
       {/* 03 Product thinking — responsibilities + architecture */}
