@@ -1510,12 +1510,30 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 04 Challenge — consistency vs flexibility */}
       <V2Section id="medar-v2-challenge" head={v.s[3]}>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {v.challengeItems.map(([title, text], i) => (
-            <CaseReveal key={title} delay={i * 0.08} y={24} className="rounded-[24px] bg-white p-7 ring-1 ring-ink/10">
-              <h4 className="text-[1.2rem] font-bold leading-[1.25]">{title}</h4>
-              <p className="mt-3 text-[14.5px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.85]">{text}</p>
-            </CaseReveal>
-          ))}
+          {v.challengeItems.map(([title, text], i) => {
+            const labels = lang === 'ar' ? ['سير العمل', 'الأدوار', 'القواعد', 'التوازن'] : ['Workflow', 'Roles', 'Rules', 'Balance']
+            const icons = [
+              <svg key="w" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><circle cx="5" cy="6" r="2.2" /><circle cx="19" cy="12" r="2.2" /><circle cx="5" cy="18" r="2.2" /><path d="M7.2 6h6a3.8 3.8 0 0 1 3.8 3.8M7.2 18h6a3.8 3.8 0 0 0 3.8-3.8" /></svg>,
+              <svg key="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.6 2.5 1.9 2.9 4" /></svg>,
+              <svg key="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="m8.5 10 1.6 1.6 3-3.2M8.5 16.5h7" /></svg>,
+              <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
+            ]
+            return (
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[20px] bg-[#f1f1f3] p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="relative">
+                    <span className="absolute -top-1 start-0 text-[12px] font-medium text-ink/60">{i + 1}</span>
+                    <span className="mt-3 flex size-[72px] items-center justify-center rounded-full bg-white text-ink">{icons[i]}</span>
+                  </div>
+                  <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-ink/60">{labels[i]}</span>
+                </div>
+                <div className="mt-auto pt-14">
+                  <h4 className="text-[1.2rem] font-bold leading-[1.25]">{title}</h4>
+                  <p className="mt-2.5 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
+                </div>
+              </CaseReveal>
+            )
+          })}
         </div>
         <LayeredDiagram c={c} v={v} lang={lang} />
       </V2Section>
