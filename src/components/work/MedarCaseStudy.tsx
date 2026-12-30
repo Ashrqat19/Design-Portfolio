@@ -1379,11 +1379,11 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   )
 }
 
-/* Problem expanding cards (medar-v2 flag, 2026-12-30, reference
-   image-7be52c47): expanded card is solid brand purple with number
-   top, text column at the start (icon, sector title, one line) and
-   the sector image in an inner rounded container at the end — no
-   Learn more button. Closed cards are slim pills: sector image
+/* Problem expanding cards (medar-v2 flag, 2026-12-30): expanded
+   card back to the pre-reference layout — white background, number
+   kept at the top, sector image in an inner rounded container
+   above the title, icon at the bottom beside title + one line.
+   Closed cards keep the reference slim pills: sector image
    under a dark purple overlay, number at the top, vertical sector
    name at the bottom. Hover (fine pointers) or click/tap/keyboard
    focus expands. Sector images are the existing real mockups until
@@ -1434,25 +1434,29 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
                 </span>
               </span>
 
-              {/* Expanded: solid purple, number top, text at the start,
-                  image in an inner rounded container at the end. */}
-              <span aria-hidden="true" className={cn('absolute inset-0 bg-gradient-to-br from-[#7b4dff] via-electric to-[#2a0a8f]', fade, open ? 'opacity-100' : 'pointer-events-none opacity-0')} />
-              <span className={cn('absolute inset-0 z-10 grid grid-rows-[auto_minmax(0,1fr)] gap-5 p-6 text-white sm:p-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-1 lg:gap-7 lg:p-8', fade, open ? 'translate-y-0 opacity-100 delay-100' : 'pointer-events-none translate-y-3 opacity-0')}>
-                <span className="flex min-w-0 flex-col items-start">
-                  <span dir="ltr" className="mono-label font-bold text-white/70">{pad(i + 1)}</span>
-                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="mt-6 size-14 shrink-0 rounded-[16px] object-cover shadow-[0_10px_24px_rgba(20,16,60,0.35)] ring-1 ring-white/40 lg:mt-10" />
-                  <span className="mt-5 block text-[clamp(1.9rem,3vw,2.9rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
-                  <span className="mt-3 block max-w-[34ch] text-[15px] font-medium leading-[1.6] text-white/85 rtl:leading-[1.9]">{v.problemShort[i]}</span>
+              {/* Expanded: white, number top, image in an inner
+                  container above the title, icon at the bottom. */}
+              <span aria-hidden="true" className={cn('absolute inset-0 bg-white ring-1 ring-inset ring-ink/10', fade, open ? 'opacity-100' : 'pointer-events-none opacity-0')} />
+              <span className={cn('absolute inset-0 z-10 flex flex-col gap-5 p-6 text-ink sm:p-7 lg:p-8', fade, open ? 'translate-y-0 opacity-100 delay-100' : 'pointer-events-none translate-y-3 opacity-0')}>
+                <span className="flex items-center justify-between">
+                  <span dir="ltr" className="mono-label font-bold text-electric">{pad(i + 1)}</span>
                   {sec.disabled && (
-                    <span className="mt-5 rounded-full bg-ink/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">{soon}</span>
+                    <span className="rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
                   )}
                 </span>
-                <span aria-hidden="true" className="relative block min-h-0 overflow-hidden rounded-[20px] ring-1 ring-white/25">
+                <span aria-hidden="true" className="relative block min-h-0 flex-1 overflow-hidden rounded-[20px] ring-1 ring-ink/10">
                   {sec.image ? (
                     <img src={sec.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
                   ) : (
                     <span className="absolute inset-0" style={{ background: `linear-gradient(160deg, ${sec.soft}, #f7ead0 70%)` }} />
                   )}
+                </span>
+                <span className="flex items-end gap-4">
+                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-14 shrink-0 rounded-[16px] object-cover ring-1 ring-ink/10" />
+                  <span className="min-w-0">
+                    <span className="block text-[clamp(1.7rem,2.6vw,2.5rem)] font-[650] leading-[1.05] tracking-[-0.03em] rtl:tracking-normal">{sec.name}</span>
+                    <span className="mt-2 block max-w-[52ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{v.problemShort[i]}</span>
+                  </span>
                 </span>
               </span>
             </button>
