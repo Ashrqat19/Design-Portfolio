@@ -1206,47 +1206,59 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
   return (
     <CaseReveal y={30} className="mt-16">
       <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] text-ink">{t.label}</h4>
-      <p className="mt-4 max-w-[72ch] text-[15px] font-medium leading-[1.65] text-ink/70 rtl:leading-[1.9]">{t.intro}</p>
-      <div className="mt-10 overflow-x-auto pb-4 [scrollbar-width:thin]">
-        <div className="min-w-[1480px]">
-          {/* Root: Portal sector selector */}
-          <div className="flex justify-center">
-            <span className="rounded-[14px] bg-electric px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_16px_32px_-16px_rgba(79,16,253,0.7)]">{t.root}</span>
+      <p className="mt-3 max-w-[72ch] text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{t.intro}</p>
+      <div className="mt-8 overflow-x-auto rounded-[24px] bg-[#f7f7f8] p-5 ring-1 ring-ink/5 [scrollbar-width:thin] sm:p-7">
+        <div className="min-w-[1240px]">
+          {/* Start -> Portal root, compact minimal like her reference:
+              white cards, thin gray connectors, colour only in small
+              icon squares (purple/lime/sector accents sparingly). */}
+          <div className="flex flex-col items-center">
+            <span dir="ltr" className="rounded-full bg-ink px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white">Start</span>
+            <span aria-hidden="true" className="h-5 w-px bg-ink/20" />
+            <span className="flex items-center gap-2.5 rounded-[10px] bg-white px-4 py-2.5 text-[13.5px] font-bold text-ink shadow-[0_1px_3px_rgba(0,0,0,0.06)] ring-1 ring-ink/10">
+              <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-[7px] bg-electric text-[11px] font-black text-white">M</span>
+              {t.root}
+              <span aria-hidden="true" className="size-2 rounded-[3px] bg-lime ring-1 ring-ink/10" />
+            </span>
           </div>
-          {/* Stem + bus across the six sector columns */}
-          <div aria-hidden="true" className="relative h-12">
-            <span className="absolute left-1/2 top-0 h-6 w-px -translate-x-1/2 bg-electric/50" />
-            <span className="absolute left-[8.33%] right-[8.33%] top-6 h-px bg-electric/50" />
+          <div aria-hidden="true" className="relative h-9">
+            <span className="absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 bg-ink/20" />
+            <span className="absolute left-[8.33%] right-[8.33%] top-4 h-px bg-ink/20" />
             {[8.33, 25, 41.66, 58.33, 75, 91.66].map((x) => (
-              <span key={x} className="absolute top-6 h-6 w-px bg-electric/50" style={{ left: `${x}%` }} />
+              <span key={x} className="absolute top-4 h-5 w-px bg-ink/20" style={{ left: `${x}%` }} />
             ))}
           </div>
-          <div dir="ltr" className="grid grid-cols-6 gap-5">
+          <div dir="ltr" className="grid grid-cols-6 gap-3">
             {c.sectors.map((sec) => (
               <div key={sec.id}>
-                {/* Sector header */}
-                <div className="flex items-center gap-3 rounded-[16px] px-4 py-3 text-white" style={{ background: sec.accent }}>
-                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-9 shrink-0 rounded-[10px] object-cover ring-1 ring-white/40" />
-                  <span className="text-[15px] font-bold leading-tight">{sec.name}</span>
-                  {sec.disabled && <span className="ms-auto rounded-full bg-white/25 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em]">{t.next}</span>}
+                <div className="flex items-center gap-2 rounded-[10px] bg-white px-3 py-2 shadow-[0_1px_3px_rgba(0,0,0,0.06)] ring-1 ring-ink/10">
+                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-6 shrink-0 rounded-[7px] object-cover" />
+                  <span className="text-[12.5px] font-bold leading-tight text-ink">{sec.name}</span>
+                  {sec.disabled
+                    ? <span className="ms-auto rounded-full bg-ink/5 px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.12em] text-ink/55">{t.next}</span>
+                    : <span aria-hidden="true" className="ms-auto size-1.5 shrink-0 rounded-full" style={{ background: sec.accent }} />}
                 </div>
-                {/* Module nodes */}
-                <div className="relative ms-5 mt-3 space-y-2 border-s ps-4" style={{ borderColor: `${sec.accent}55` }}>
+                <div className="relative ms-3 mt-2 space-y-1.5 border-s border-ink/15 ps-3">
                   {sec.disabled ? (
-                    <p className="rounded-[12px] border border-dashed px-3.5 py-3 text-center text-[12.5px] font-semibold" style={{ borderColor: `${sec.accent}80`, color: sec.accent }}>{t.next}</p>
+                    <p className="rounded-[8px] border border-dashed border-ink/20 bg-white/60 px-2.5 py-2 text-center text-[11.5px] font-semibold text-ink/50">{t.next}</p>
                   ) : tree[sec.id].map((node) => typeof node === 'string' ? (
-                    <p key={node} dir={ar ? 'rtl' : 'ltr'} className="relative rounded-[12px] bg-white px-3.5 py-2.5 text-[13px] font-semibold text-ink/80 ring-1" style={{ ['--tw-ring-color' as string]: `${sec.accent}66` }}>
-                      <span aria-hidden="true" className="absolute -start-4 top-1/2 h-px w-4" style={{ background: `${sec.accent}55` }} />
+                    <p key={node} dir={ar ? 'rtl' : 'ltr'} className="relative flex items-center gap-2 rounded-[8px] bg-white px-2.5 py-1.5 text-[11.5px] font-medium leading-tight text-ink/75 ring-1 ring-ink/10">
+                      <span aria-hidden="true" className="absolute -start-3 top-1/2 h-px w-3 bg-ink/15" />
+                      <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[4px]" style={{ background: sec.soft }} />
                       {node}
                     </p>
                   ) : (
                     <div key={node.group} className="relative">
-                      <span aria-hidden="true" className="absolute -start-4 top-4 h-px w-4" style={{ background: `${sec.accent}55` }} />
-                      <p dir={ar ? 'rtl' : 'ltr'} className="rounded-[12px] px-3.5 py-2.5 text-[13px] font-bold" style={{ background: sec.soft, color: sec.accent }}>{node.group}</p>
-                      <div className="ms-3 mt-1.5 space-y-1.5 border-s ps-3" style={{ borderColor: `${sec.accent}44` }}>
+                      <span aria-hidden="true" className="absolute -start-3 top-3.5 h-px w-3 bg-ink/15" />
+                      <p dir={ar ? 'rtl' : 'ltr'} className="flex items-center gap-2 rounded-[8px] bg-white px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink/60 ring-1 ring-ink/10">
+                        <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[4px]" style={{ background: sec.accent }} />
+                        {node.group}
+                      </p>
+                      <div className="ms-2.5 mt-1.5 space-y-1.5 border-s border-ink/15 ps-2.5">
                         {node.items.map((item) => (
-                          <p key={item} dir={ar ? 'rtl' : 'ltr'} className="relative rounded-[10px] bg-white px-3 py-2 text-[12.5px] font-medium text-ink/75 ring-1" style={{ ['--tw-ring-color' as string]: `${sec.accent}44` }}>
-                            <span aria-hidden="true" className="absolute -start-3 top-1/2 h-px w-3" style={{ background: `${sec.accent}44` }} />
+                          <p key={item} dir={ar ? 'rtl' : 'ltr'} className="relative flex items-center gap-2 rounded-[8px] bg-white px-2.5 py-1.5 text-[11.5px] font-medium leading-tight text-ink/75 ring-1 ring-ink/10">
+                            <span aria-hidden="true" className="absolute -start-2.5 top-1/2 h-px w-2.5 bg-ink/15" />
+                            <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[4px]" style={{ background: sec.soft }} />
                             {item}
                           </p>
                         ))}
@@ -1257,9 +1269,13 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
               </div>
             ))}
           </div>
+          <div className="mt-6 flex flex-col items-center">
+            <span aria-hidden="true" className="h-5 w-px bg-ink/20" />
+            <span dir="ltr" className="rounded-full bg-ink px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white">End</span>
+          </div>
         </div>
       </div>
-      <p className="mt-2 text-[13.5px] font-medium text-ink/55">{t.note}</p>
+      <p className="mt-3 text-[13px] font-medium text-ink/55">{t.note}</p>
     </CaseReveal>
   )
 }
