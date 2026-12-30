@@ -1140,34 +1140,16 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
           )
         })}
       </div>
-      {/* Why this one wins — scope style: top bar, tick lines, white cards with chips */}
-      <CaseReveal y={20} className="mt-10 rounded-[24px] bg-white px-6 py-6 ring-1 ring-ink/8 sm:px-8">
-        <div className="grid gap-6 sm:grid-cols-3">
-          {[t.why, t.shared, t.changes].map((title, i) => (
-            <div key={title} className="text-center">
-              <p className={cn('text-[17px] font-bold leading-snug rtl:leading-[1.6]', i === 0 ? 'text-electric' : 'text-ink')}>{title}</p>
-              <p aria-hidden="true" className="mt-2 flex items-center justify-center gap-3">
-                <span className="h-px w-8 bg-ink/15" />
-                <span className={cn('size-1.5 rounded-full', i === 0 ? 'bg-lime ring-1 ring-ink/20' : 'bg-electric/60')} />
-                <span className="h-px w-8 bg-ink/15" />
-              </p>
-            </div>
-          ))}
-        </div>
+      {/* Why this one wins: title + text first, then Shared / Changes cards (scope style chips) */}
+      <CaseReveal y={20} className="mt-10">
+        <h4 className="text-[1.6rem] font-extrabold uppercase leading-[1.1] tracking-[-0.01em] rtl:leading-[1.4]">{t.why}</h4>
+        <p className="mt-3 max-w-[62ch] text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{t.whyText}</p>
       </CaseReveal>
-      <div aria-hidden="true" className="flex h-16 items-end justify-between px-2 sm:h-20">
-        {[38,64,22,52,80,30,58,44,70,26,62,48,84,34,56,24,68,42,76,28,60,50,36,72,46,82,32,54,66,40].map((h, i) => (
-          <span key={i} className={cn('w-px', i % 7 === 3 ? 'bg-electric/50' : 'bg-ink/15')} style={{ height: `${h}%` }} />
-        ))}
-      </div>
-      <div className="grid gap-3 lg:grid-cols-3">
-        <CaseReveal y={28} className="flex min-h-[260px] flex-col rounded-[24px] bg-white p-6 ring-2 ring-electric shadow-[0_32px_64px_-40px_rgba(79,16,253,0.55)]">
-          <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-electric text-[15px] font-bold text-white">✓</span>
-          <p className="mt-auto pt-8 text-[15px] font-medium leading-[1.6] text-ink/75 rtl:leading-[1.85]">{t.whyText}</p>
-        </CaseReveal>
-        {[[t.sharedItems, true], [t.changesItems, false]].map(([items, shared], i) => (
-          <CaseReveal key={i} delay={(i + 1) * 0.1} y={28} className="flex min-h-[260px] flex-col rounded-[24px] bg-white p-6 ring-1 ring-ink/8">
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {[[t.shared, t.sharedItems, true], [t.changes, t.changesItems, false]].map(([title, items, shared], i) => (
+          <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('flex min-h-[220px] flex-col rounded-[24px] bg-white p-6 ring-1', shared ? 'ring-electric/40 shadow-[0_32px_64px_-40px_rgba(79,16,253,0.55)]' : 'ring-ink/8')}>
             <span aria-hidden="true" className={cn('grid size-11 place-items-center rounded-full text-[15px] font-bold', shared ? 'bg-lime text-ink' : 'bg-electric/8 text-electric')}>{shared ? '◆' : '◇'}</span>
+            <h5 className="mt-5 text-[17px] font-bold leading-snug rtl:leading-[1.6]">{title as string}</h5>
             <ul className="mt-auto flex flex-wrap gap-2 pt-8">
               {(items as string[]).map((x) => (
                 <li key={x} className={cn('rounded-lg px-3 py-1.5 text-[13px] font-medium leading-snug rtl:leading-[1.7]', shared ? 'bg-electric/10 text-electric' : 'bg-ink/5 text-ink/75')}>{x}</li>
