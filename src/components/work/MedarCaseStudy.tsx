@@ -1120,41 +1120,19 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
   }
   return (
     <div className="mt-10">
-      {/* Scope-style top bar: three option titles over tick lines */}
-      <CaseReveal y={20} className="rounded-[24px] bg-white px-6 py-6 ring-1 ring-ink/8 sm:px-8">
-        <div className="grid gap-6 sm:grid-cols-3">
-          {t.options.map(([title], i) => {
-            const chosen = i === 2
-            return (
-              <div key={title as string} className="text-center">
-                <p className={cn('text-[17px] font-bold leading-snug rtl:leading-[1.6]', chosen ? 'text-electric' : 'text-ink')}>{title as string}</p>
-                <p className="mt-2 flex items-center justify-center gap-3 text-[12px] font-medium uppercase tracking-[0.12em] text-ink/45">
-                  <span aria-hidden="true" className="h-px w-8 bg-ink/15" />
-                  {chosen ? t.chosen : t.rejected}
-                  <span aria-hidden="true" className="h-px w-8 bg-ink/15" />
-                </p>
-              </div>
-            )
-          })}
-        </div>
-      </CaseReveal>
-      {/* tick lines */}
-      <div aria-hidden="true" className="flex h-16 items-end justify-between px-2 sm:h-20">
-        {[38,64,22,52,80,30,58,44,70,26,62,48,84,34,56,24,68,42,76,28,60,50,36,72,46,82,32,54,66,40].map((h, i) => (
-          <span key={i} className={cn('w-px', i % 7 === 3 ? 'bg-electric/50' : 'bg-ink/15')} style={{ height: `${h}%` }} />
-        ))}
-      </div>
       <div className="grid gap-3 lg:grid-cols-3">
         {t.options.map(([title, desc, rows], i) => {
           const chosen = i === 2
           return (
-            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex min-h-[320px] flex-col rounded-[24px] bg-white p-6', chosen ? 'ring-2 ring-electric shadow-[0_32px_64px_-40px_rgba(79,16,253,0.55)]' : 'ring-1 ring-ink/8')}>
-              <span aria-hidden="true" className={cn('grid size-11 place-items-center rounded-full text-[15px] font-bold', chosen ? 'bg-electric text-white' : 'bg-electric/8 text-electric')}>{chosen ? '✓' : '✕'}</span>
-              <p className={cn('mt-5 text-[14.5px] font-medium leading-[1.55] rtl:leading-[1.85]', chosen ? 'text-ink/75' : 'text-ink/60')}>{desc as string}</p>
-              <ul className="mt-auto flex flex-wrap gap-2 pt-8">
+            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink ring-1 ring-ink/10')}>
+              <span className={cn('self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]', chosen ? 'bg-lime text-ink' : 'bg-ink/8 text-ink/55')}>{chosen ? t.chosen : t.rejected}</span>
+              <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.01em] rtl:leading-[1.4]">{title as string}</h4>
+              <p className={cn('mt-2 text-[14.5px] font-medium leading-[1.55] rtl:leading-[1.85]', chosen ? 'text-white/85' : 'text-ink/65')}>{desc as string}</p>
+              <ul className={cn('mt-6 space-y-3 border-t pt-5', chosen ? 'border-white/25' : 'border-ink/10')}>
                 {(rows as [string, boolean][]).map(([row, good]) => (
-                  <li key={row} className={cn('rounded-lg px-3 py-1.5 text-[13px] font-medium leading-snug rtl:leading-[1.7]', good ? (chosen ? 'bg-electric/10 text-electric' : 'bg-ink/5 text-ink/75') : 'bg-ink/5 text-ink/45 line-through decoration-ink/30')}>
-                    <span aria-hidden="true" className="me-1.5 font-bold">{good ? '✓' : '✕'}</span>{row}
+                  <li key={row} className="flex items-start gap-3 text-[14.5px] font-medium leading-[1.5] rtl:leading-[1.8]">
+                    <span aria-hidden="true" className={cn('mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold', good ? (chosen ? 'bg-lime text-ink' : 'bg-electric/10 text-electric') : 'bg-ink/8 text-ink/45')}>{good ? '✓' : '✕'}</span>
+                    <span className={good ? '' : chosen ? '' : 'text-ink/55'}>{row}</span>
                   </li>
                 ))}
               </ul>
@@ -1162,22 +1140,42 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
           )
         })}
       </div>
-      <CaseReveal y={24} className="mt-3 rounded-[24px] bg-ink p-6 text-white">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-          <div>
-            <h4 className="text-[1.25rem] font-extrabold uppercase">{t.why}</h4>
-            <p className="mt-3 text-[15px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.85]">{t.whyText}</p>
-          </div>
-          <div>
-            <p className="mono-label font-medium text-lime">{t.shared}</p>
-            <ul className="mt-3 space-y-2 text-[14.5px] font-medium text-white/85">{t.sharedItems.map((x) => <li key={x} className="flex gap-2.5"><span aria-hidden="true" className="mt-[9px] size-[6px] shrink-0 rotate-45 bg-lime" />{x}</li>)}</ul>
-          </div>
-          <div>
-            <p className="mono-label font-medium text-white/55">{t.changes}</p>
-            <ul className="mt-3 space-y-2 text-[14.5px] font-medium text-white/85">{t.changesItems.map((x) => <li key={x} className="flex gap-2.5"><span aria-hidden="true" className="mt-[9px] size-[6px] shrink-0 rotate-45 bg-electric ring-1 ring-white/40" />{x}</li>)}</ul>
-          </div>
+      {/* Why this one wins — scope style: top bar, tick lines, white cards with chips */}
+      <CaseReveal y={20} className="mt-10 rounded-[24px] bg-white px-6 py-6 ring-1 ring-ink/8 sm:px-8">
+        <div className="grid gap-6 sm:grid-cols-3">
+          {[t.why, t.shared, t.changes].map((title, i) => (
+            <div key={title} className="text-center">
+              <p className={cn('text-[17px] font-bold leading-snug rtl:leading-[1.6]', i === 0 ? 'text-electric' : 'text-ink')}>{title}</p>
+              <p aria-hidden="true" className="mt-2 flex items-center justify-center gap-3">
+                <span className="h-px w-8 bg-ink/15" />
+                <span className={cn('size-1.5 rounded-full', i === 0 ? 'bg-lime ring-1 ring-ink/20' : 'bg-electric/60')} />
+                <span className="h-px w-8 bg-ink/15" />
+              </p>
+            </div>
+          ))}
         </div>
       </CaseReveal>
+      <div aria-hidden="true" className="flex h-16 items-end justify-between px-2 sm:h-20">
+        {[38,64,22,52,80,30,58,44,70,26,62,48,84,34,56,24,68,42,76,28,60,50,36,72,46,82,32,54,66,40].map((h, i) => (
+          <span key={i} className={cn('w-px', i % 7 === 3 ? 'bg-electric/50' : 'bg-ink/15')} style={{ height: `${h}%` }} />
+        ))}
+      </div>
+      <div className="grid gap-3 lg:grid-cols-3">
+        <CaseReveal y={28} className="flex min-h-[260px] flex-col rounded-[24px] bg-white p-6 ring-2 ring-electric shadow-[0_32px_64px_-40px_rgba(79,16,253,0.55)]">
+          <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-electric text-[15px] font-bold text-white">✓</span>
+          <p className="mt-auto pt-8 text-[15px] font-medium leading-[1.6] text-ink/75 rtl:leading-[1.85]">{t.whyText}</p>
+        </CaseReveal>
+        {[[t.sharedItems, true], [t.changesItems, false]].map(([items, shared], i) => (
+          <CaseReveal key={i} delay={(i + 1) * 0.1} y={28} className="flex min-h-[260px] flex-col rounded-[24px] bg-white p-6 ring-1 ring-ink/8">
+            <span aria-hidden="true" className={cn('grid size-11 place-items-center rounded-full text-[15px] font-bold', shared ? 'bg-lime text-ink' : 'bg-electric/8 text-electric')}>{shared ? '◆' : '◇'}</span>
+            <ul className="mt-auto flex flex-wrap gap-2 pt-8">
+              {(items as string[]).map((x) => (
+                <li key={x} className={cn('rounded-lg px-3 py-1.5 text-[13px] font-medium leading-snug rtl:leading-[1.7]', shared ? 'bg-electric/10 text-electric' : 'bg-ink/5 text-ink/75')}>{x}</li>
+              ))}
+            </ul>
+          </CaseReveal>
+        ))}
+      </div>
     </div>
   )
 }
