@@ -4,6 +4,7 @@ import { useLang } from '@/i18n/useLang'
 // repo, so these are typographic wordmarks, not fake logos.
 // Divider style from her reference: grid cells, thin lines, small diamond
 // nodes at intersections — on light paper (not dark), marquee kept.
+// Wordmarks rest gray and appear in colour on hover.
 const COMPANIES = ['MEDAR', 'Karzoun', 'DXwand', 'LARSA', 'Hamdan Awards', 'Inventor', 'Experience IT']
 
 function Diamond({ className = '' }: { className?: string }) {
@@ -34,7 +35,7 @@ export default function WorkedWith() {
             <li
               key={`${name}-${i}`}
               aria-hidden={i >= COMPANIES.length || undefined}
-              className="relative flex w-[240px] shrink-0 items-center justify-center border-s border-electric/25 px-6 py-10 first:border-s-0 md:w-[320px] md:px-8 md:py-12"
+              className="group/cell relative flex w-[240px] shrink-0 items-center justify-center border-s border-electric/25 px-6 py-10 first:border-s-0 md:w-[320px] md:px-8 md:py-12"
             >
               {i > 0 && (
                 <>
@@ -43,8 +44,10 @@ export default function WorkedWith() {
                 </>
               )}
               <span
-                className={`whitespace-nowrap text-center text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium leading-[0.95] tracking-[-0.025em] ${
-                  i % 2 === 0 ? 'text-electric' : 'text-ink'
+                className={`whitespace-nowrap text-center text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium leading-[0.95] tracking-[-0.025em] text-[#9aa0a6] opacity-70 transition-[color,opacity] duration-500 ease-out group-hover/cell:opacity-100 group-focus-within/cell:opacity-100 motion-reduce:transition-none ${
+                  i % 2 === 0
+                    ? 'group-hover/cell:text-electric group-focus-within/cell:text-electric'
+                    : 'group-hover/cell:text-ink group-focus-within/cell:text-ink'
                 }`}
               >
                 {name}
