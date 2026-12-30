@@ -1026,9 +1026,6 @@ const V2 = {
     arch: [['Industry experiences', 'Food · Retail · Education · Pharmacy · Hospital · Hotel next'], ['Industry-specific workflows', 'Recipes & production · POS · Students & fees · Batches & expiry · Patients & appointments · Reservations & rooms'], ['Shared modules', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+ in total'], ['Core foundation', 'Navigation shell · Shared patterns · Arabic RTL / English LTR · Roles & permissions']],
     flow: ['Shared foundation', 'Reusable interface patterns', 'Industry-specific experiences'],
     challengeItems: [['Different workflows', 'Recipes and production are not POS; students and fees are not patients and appointments. The steps, order, and urgency change per sector.'], ['Different roles', 'Cashier, pharmacist, teacher, doctor — each role needs its own density, permissions, and safe actions.'], ['Different requirements', 'Batches and expiry, reservations and rooms: business rules, statuses, and approvals change per sector.'], ['Consistency has a limit', 'Shared where it helps teams learn once, different where the work demands it — never identical by force.']],
-    challengeFlowsLabel: 'Two flows, one foundation',
-    challengeFlowsNote: 'Different steps on top — the same shared modules (inventory, finance, roles) underneath.',
-    challengeFlows: [['food', 'Food', ['Order', 'Kitchen', 'Inventory', 'Invoice'], 'A recipe deducts stock as the order is prepared.'], ['hospital', 'Hospital', ['Appointment', 'Patient record', 'Doctor visit', 'Billing'], 'A visit builds on the patient history, then bills.']],
     exp: [['Main Dashboard', 'Status before detail: what needs attention now reads first.'], ['Operational Interfaces', 'Tables and forms tuned for daily density and safe actions.'], ['Data & Analytics', 'Performance summaries managers can act on.'], ['Management & Administration', 'Navigation and IA that stay in the same place everywhere.']],
     patterns: ['Navigation shell', 'Data tables', 'Forms & inputs', 'Buttons & actions', 'Status & states', 'KPI cards', 'Detail views', 'RTL / LTR rules'],
     rtl: ['RTL layout structure', 'Arabic typography', 'Navigation direction', 'Mirrored patterns where appropriate', 'Bilingual consistency'],
@@ -1071,9 +1068,6 @@ const V2 = {
     arch: [['تجارب القطاعات', 'Food · Retail · Education · Pharmacy · Hospital · Hotel تاليًا'], ['Workflows خاصة بالقطاع', 'وصفات وإنتاج · POS · طلاب ورسوم · دفعات وصلاحية · مرضى ومواعيد · حجوزات وغرف'], ['Modules مشتركة', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · أكثر من 20 إجمالًا'], ['الأساس', 'هيكل تنقل · أنماط مشتركة · Arabic RTL / English LTR · أدوار وصلاحيات']],
     flow: ['أساس مشترك', 'أنماط واجهة قابلة لإعادة الاستخدام', 'تجارب خاصة بالقطاع'],
     challengeItems: [['Workflows مختلفة', 'الوصفات والإنتاج ليست POS؛ والطلاب والرسوم ليست مرضى ومواعيد. الخطوات وترتيبها وإلحاحها يتغير لكل قطاع.'], ['أدوار مختلفة', 'كاشير وصيدلي ومدرس وطبيب — كل دور يحتاج كثافته وصلاحياته وإجراءاته الآمنة.'], ['متطلبات مختلفة', 'دفعات وصلاحية، حجوزات وغرف: قواعد الأعمال والحالات والاعتمادات تتغير لكل قطاع.'], ['للاتساق حد', 'مشترك حيث يساعد الفرق تتعلم مرة واحدة، ومختلف حيث يطلب العمل — لا تطابق بالإجبار.']],
-    challengeFlowsLabel: 'تدفقان، أساس واحد',
-    challengeFlowsNote: 'خطوات مختلفة في الأعلى — ونفس الـ modules المشتركة (مخزون، مالية، أدوار) في الأسفل.',
-    challengeFlows: [['food', 'Food', ['طلب', 'مطبخ', 'مخزون', 'فاتورة'], 'الوصفة تخصم من المخزون أثناء تحضير الطلب.'], ['hospital', 'Hospital', ['موعد', 'ملف المريض', 'زيارة الطبيب', 'فوترة'], 'الزيارة تبني على تاريخ المريض، ثم الفوترة.']],
     exp: [['Main Dashboard', 'الحالة قبل التفاصيل: ما يحتاج انتباهًا الآن يُقرأ أولًا.'], ['Operational Interfaces', 'جداول ونماذج مضبوطة لكثافة العمل اليومي وإجراءات آمنة.'], ['Data & Analytics', 'ملخصات أداء يمكن للمديرين التصرف بناءً عليها.'], ['Management & Administration', 'تنقل ومعمارية معلومات في المكان نفسه في كل مكان.']],
     patterns: ['هيكل التنقل', 'جداول البيانات', 'نماذج ومدخلات', 'أزرار وإجراءات', 'حالة وحالات', 'بطاقات KPI', 'عروض تفاصيل', 'قواعد RTL / LTR'],
     rtl: ['هيكل تخطيط RTL', 'طباعة عربية', 'اتجاه التنقل', 'أنماط معكوسة حيث يناسب', 'اتساق ثنائي اللغة'],
@@ -1167,160 +1161,85 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
 }
 
 /* Information Architecture diagram (2026-12-30, Ashrqat reference
-   image-2b6d37d5): UX sitemap tree — Main dashboard root, purple
-   filled module parents, outline children, connector lines.
-   Sub-items are generic module areas, not feature claims. */
-function IADiagram({ lang }: { lang: 'en' | 'ar' }) {
+   image-2b6d37d5; corrected same day — "Main dashboard" tree was not
+   realistic): real MEDAR structure — one workspace root branching to
+   sector workspaces (five designed, hotel next) and the shared
+   modules every sector builds on. Generic module names only. */
+function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar' }) {
   const t = lang === 'ar' ? {
     label: 'Information Architecture',
-    intro: 'نظّمت بنية المعلومات بحيث تبقى الـ modules المشتركة في مكان واحد معروف، وكل مساحة قطاع تبني فوقها — فالفريق يتعلم التنقل مرة واحدة ويلاقي كل حاجة من غير مجهود.',
-    root: 'Main dashboard',
-    modules: [
-      ['HR', ['الموظفون', 'الحضور', 'الإجازات']],
-      ['CRM', ['العملاء', 'Leads', 'المتابعات']],
-      ['Finance', ['الفواتير', 'المدفوعات', 'التقارير']],
-      ['POS', ['المبيعات', 'الإيصالات', 'الورديات']],
-      ['Inventory', ['الأصناف', 'المخزون', 'المخازن']],
-      ['Projects', ['المهام', 'الجداول الزمنية', 'الفرق']],
-      ['Fleet', ['المركبات', 'السائقون', 'الرحلات']],
-    ] as [string, string[]][],
-    note: 'Modules مشتركة — 20+ تحت نفس البنية، وكل قطاع يضيف الـ workflow الخاص به فوقها.',
+    intro: 'بنية MEDAR الحقيقية: مساحة عمل واحدة، جواها مساحات القطاعات — خمسة مصممة والفندق تاليًا — وكلها مبنية على نفس الـ modules المشتركة، فالتنقل يتعلم مرة واحدة.',
+    root: 'MEDAR workspace',
+    sectorsLabel: 'مساحات القطاعات',
+    sectorsNote: 'خمس مساحات مصممة — والفندق تاليًا. كل مساحة لها workflowها ومصطلحاتها ولونها.',
+    modulesLabel: 'Modules مشتركة',
+    modulesNote: '20+ module تشغيلية مشتركة تحت كل القطاعات — نفس الأماكن ونفس الأنماط.',
+    next: 'التالي',
   } : {
     label: 'Information Architecture',
-    intro: 'I structured the information architecture so the shared modules live in one known place and every sector workspace builds on top — teams learn the navigation once and find everything without effort.',
-    root: 'Main dashboard',
-    modules: [
-      ['HR', ['Employees', 'Attendance', 'Leave']],
-      ['CRM', ['Customers', 'Leads', 'Follow-ups']],
-      ['Finance', ['Invoices', 'Payments', 'Reports']],
-      ['POS', ['Sales', 'Receipts', 'Shifts']],
-      ['Inventory', ['Items', 'Stock', 'Warehouses']],
-      ['Projects', ['Tasks', 'Timelines', 'Teams']],
-      ['Fleet', ['Vehicles', 'Drivers', 'Trips']],
-    ] as [string, string[]][],
-    note: '20+ shared modules under one structure — each sector adds its own workflow on top.',
+    intro: 'The real MEDAR structure: one workspace holding the sector workspaces — five designed, hotel next — all built on the same shared modules, so navigation is learned once.',
+    root: 'MEDAR workspace',
+    sectorsLabel: 'Sector workspaces',
+    sectorsNote: 'Five workspaces designed — hotel next. Each with its own workflow, terms, and colour.',
+    modulesLabel: 'Shared modules',
+    modulesNote: '20+ shared operational modules under every sector — same places, same patterns.',
+    next: 'Next',
   }
+  const modules = ['HR', 'CRM', 'Finance', 'POS', 'Inventory', 'Projects', 'Fleet']
   return (
     <CaseReveal y={30} className="mt-16">
       <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] text-ink">{t.label}</h4>
       <p className="mt-4 max-w-[72ch] text-[15px] font-medium leading-[1.65] text-ink/70 rtl:leading-[1.9]">{t.intro}</p>
-      <div className="mt-10 overflow-x-auto pb-4 [-webkit-overflow-scrolling:touch]">
-        <div className="min-w-[980px] px-2">
-          {/* Root */}
-          <div className="flex justify-center">
-            <span dir="ltr" className="rounded-[14px] bg-electric px-6 py-3 text-[14px] font-bold text-white shadow-[0_16px_32px_-16px_rgba(79,16,253,0.7)]">{t.root}</span>
-          </div>
-          {/* Stem + bus */}
-          <div aria-hidden="true" className="relative mx-auto h-10 w-full">
-            <span className="absolute left-1/2 top-0 h-5 w-px -translate-x-1/2 bg-electric/50" />
-            <span className="absolute left-[7.14%] right-[7.14%] top-5 h-px bg-electric/50" />
-          </div>
-          {/* Modules */}
-          <div className="grid grid-cols-7 gap-3">
-            {t.modules.map(([name, children]) => (
-              <div key={name} className="flex flex-col items-stretch">
-                <span aria-hidden="true" className="mx-auto -mt-5 h-5 w-px bg-electric/50" />
-                <span dir="ltr" className="rounded-[14px] bg-electric px-2 py-3 text-center text-[13.5px] font-bold text-white">{name}</span>
-                <span aria-hidden="true" className="mx-auto h-4 w-px bg-electric/40" />
-                <ul className="flex flex-col gap-2">
-                  {children.map((child) => (
-                    <li key={child} className="rounded-[12px] bg-white px-2 py-2.5 text-center text-[12.5px] font-semibold text-ink/75 ring-1 ring-electric/45">{child}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <p className="mt-2 text-[13.5px] font-medium text-ink/55">{t.note}</p>
-    </CaseReveal>
-  )
-}
-
-
-/* Two flows as detailed UX tree (2026-12-30, Ashrqat: redraw with more
-   detail, same IA diagram style): One foundation root -> Food and
-   Hospital branches -> step parents in sector colour -> outline
-   sub-steps. Generic workflow detail, not feature claims. */
-function FlowsDiagram({ lang }: { lang: 'en' | 'ar' }) {
-  const t = lang === 'ar' ? {
-    root: 'One foundation',
-    branches: [
-      { id: 'food' as const, name: 'Food', color: '#147a3a', steps: [
-        ['طلب', ['أصناف القائمة', 'طاولة / توصيل', 'حالة الطلب']],
-        ['مطبخ', ['قائمة التحضير', 'الوصفة', 'جاهز للتقديم']],
-        ['مخزون', ['خصم من المخزون', 'تنبيه نقص', 'الموردون']],
-        ['فاتورة', ['الدفع', 'الإيصال', 'مبيعات اليوم']],
-      ] as [string, string[]][] },
-      { id: 'hospital' as const, name: 'Hospital', color: '#144a73', steps: [
-        ['موعد', ['جدول الطبيب', 'الحجز', 'قائمة الانتظار']],
-        ['ملف المريض', ['التاريخ المرضي', 'الملفات', 'الزيارات السابقة']],
-        ['زيارة الطبيب', ['التشخيص', 'الروشتة', 'المتابعة']],
-        ['فوترة', ['الخدمات', 'الدفع', 'الإيصال']],
-      ] as [string, string[]][] },
-    ],
-  } : {
-    root: 'One foundation',
-    branches: [
-      { id: 'food' as const, name: 'Food', color: '#147a3a', steps: [
-        ['Order', ['Menu items', 'Table / delivery', 'Order status']],
-        ['Kitchen', ['Preparation queue', 'Recipe', 'Ready to serve']],
-        ['Inventory', ['Stock deduction', 'Low-stock alert', 'Suppliers']],
-        ['Invoice', ['Payment', 'Receipt', 'Daily sales']],
-      ] as [string, string[]][] },
-      { id: 'hospital' as const, name: 'Hospital', color: '#144a73', steps: [
-        ['Appointment', ['Doctor schedule', 'Booking', 'Waiting list']],
-        ['Patient record', ['History', 'Files', 'Past visits']],
-        ['Doctor visit', ['Diagnosis', 'Prescription', 'Follow-up']],
-        ['Billing', ['Services', 'Payment', 'Receipt']],
-      ] as [string, string[]][] },
-    ],
-  }
-  return (
-    <div className="mt-8 overflow-x-auto pb-4 [-webkit-overflow-scrolling:touch]">
-      <div className="min-w-[1020px] px-2">
+      <div className="mt-10">
+        {/* Root */}
         <div className="flex justify-center">
           <span dir="ltr" className="rounded-[14px] bg-electric px-6 py-3 text-[14px] font-bold text-white shadow-[0_16px_32px_-16px_rgba(79,16,253,0.7)]">{t.root}</span>
         </div>
-        <div aria-hidden="true" className="relative h-10 w-full">
+        {/* Stem + bus to the two branches */}
+        <div aria-hidden="true" className="relative mx-auto hidden h-10 w-full lg:block">
           <span className="absolute left-1/2 top-0 h-5 w-px -translate-x-1/2 bg-electric/50" />
-          <span className="absolute left-1/4 right-1/4 top-5 h-px bg-electric/50" />
+          <span className="absolute left-[30%] right-[18%] top-5 h-px bg-electric/50" />
+          <span className="absolute left-[30%] top-5 h-5 w-px bg-electric/50" />
+          <span className="absolute right-[18%] top-5 h-5 w-px bg-electric/50" />
         </div>
-        <div className="grid grid-cols-2 gap-10">
-          {t.branches.map((branch) => (
-            <div key={branch.id}>
-              <div className="flex flex-col items-center">
-                <span aria-hidden="true" className="-mt-5 h-5 w-px" style={{ backgroundColor: branch.color + '88' }} />
-                <span className="flex items-center gap-2.5 rounded-[14px] px-5 py-2.5 text-[14px] font-bold text-white" style={{ backgroundColor: branch.color }}>
-                  <img src={SECTOR_ICONS[branch.id]} alt="" aria-hidden="true" className="size-6 rounded-[7px] object-cover" />
-                  <span dir="ltr">{branch.name}</span>
-                </span>
-              </div>
-              <div aria-hidden="true" className="relative h-10 w-full">
-                <span className="absolute left-1/2 top-0 h-5 w-px -translate-x-1/2" style={{ backgroundColor: branch.color + '88' }} />
-                <span className="absolute left-[12.5%] right-[12.5%] top-5 h-px" style={{ backgroundColor: branch.color + '88' }} />
-              </div>
-              <div className="grid grid-cols-4 gap-3">
-                {branch.steps.map(([step, children], i) => (
-                  <div key={step} className="flex flex-col items-stretch">
-                    <span aria-hidden="true" className="mx-auto -mt-5 h-5 w-px" style={{ backgroundColor: branch.color + '88' }} />
-                    <span className="rounded-[14px] px-2 py-3 text-center text-[13px] font-bold leading-tight text-white" style={{ backgroundColor: branch.color }}>
-                      <span dir="ltr" className="me-1.5 opacity-70">{i + 1}</span>{step}
-                    </span>
-                    <span aria-hidden="true" className="mx-auto h-4 w-px" style={{ backgroundColor: branch.color + '66' }} />
-                    <ul className="flex flex-col gap-2">
-                      {children.map((child) => (
-                        <li key={child} className="rounded-[12px] bg-white px-2 py-2.5 text-center text-[12.5px] font-semibold leading-tight text-ink/75" style={{ boxShadow: `inset 0 0 0 1px ${branch.color}73` }}>{child}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+        <div className="mt-8 grid gap-10 lg:mt-0 lg:grid-cols-[1.65fr_1fr] lg:gap-14">
+          {/* Sector workspaces */}
+          <div>
+            <div className="flex justify-center">
+              <span className="rounded-[14px] bg-ink px-5 py-2.5 text-[13.5px] font-bold text-white">{t.sectorsLabel}</span>
             </div>
-          ))}
+            <span aria-hidden="true" className="mx-auto hidden h-5 w-px bg-ink/30 lg:block" />
+            <div className="mt-4 grid grid-cols-2 gap-3 lg:mt-0 sm:grid-cols-3">
+              {c.sectors.map((sec) => (
+                <div key={sec.id} className="rounded-[18px] bg-white p-4 ring-1 ring-ink/10" style={{ boxShadow: `inset 0 0 0 1px ${sec.accent}40` }}>
+                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-10 rounded-[12px] object-cover" />
+                  <p dir="ltr" className="mt-3 flex items-center gap-2 text-start text-[14px] font-bold" style={{ color: sec.accent }}>
+                    {sec.name}
+                    {sec.disabled && <span className="rounded-full bg-ink/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white">{t.next}</span>}
+                  </p>
+                  <p className="mt-1 text-[12.5px] font-medium leading-snug text-ink/60">{sec.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-[13.5px] font-medium text-ink/55">{t.sectorsNote}</p>
+          </div>
+          {/* Shared modules */}
+          <div>
+            <div className="flex justify-center">
+              <span className="rounded-[14px] bg-electric px-5 py-2.5 text-[13.5px] font-bold text-white">{t.modulesLabel}</span>
+            </div>
+            <span aria-hidden="true" className="mx-auto hidden h-5 w-px bg-electric/40 lg:block" />
+            <ul className="mt-4 flex flex-col gap-2 lg:mt-0">
+              {modules.map((m) => (
+                <li key={m} dir="ltr" className="rounded-[12px] bg-white px-4 py-2.5 text-center text-[13px] font-semibold text-ink/75 ring-1 ring-electric/45">{m}</li>
+              ))}
+              <li dir="ltr" className="rounded-[12px] bg-[#f4f6ff] px-4 py-2.5 text-center text-[13px] font-bold text-electric ring-1 ring-electric/25">20+ in total</li>
+            </ul>
+            <p className="mt-4 text-[13.5px] font-medium text-ink/55">{t.modulesNote}</p>
+          </div>
         </div>
       </div>
-    </div>
+    </CaseReveal>
   )
 }
 
@@ -1548,7 +1467,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           <RespColumns items={c.responsibilities} />
         </div>
       
-        <IADiagram lang={lang} />
+        <IADiagram c={c} lang={lang} />
       </V2Section>
 
       {/* 04 Challenge — consistency vs flexibility */}
@@ -1561,11 +1480,6 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             </CaseReveal>
           ))}
         </div>
-        <CaseReveal y={24} className="mt-12">
-          <p className="mono-label font-medium text-electric">{v.challengeFlowsLabel}</p>
-          <FlowsDiagram lang={lang} />
-          <p className="mt-5 text-[14.5px] font-medium text-ink/60 rtl:leading-[1.85]">{v.challengeFlowsNote}</p>
-        </CaseReveal>
         <LayeredDiagram c={c} v={v} lang={lang} />
       </V2Section>
 
