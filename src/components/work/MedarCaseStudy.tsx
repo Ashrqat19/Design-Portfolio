@@ -1382,7 +1382,7 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
 /* Problem expanding cards (medar-v2 flag, 2026-12-30): implemented
    from Ashrqat's Figma frame 12:7 — expanded card 720×560 in the
    design, sector image full-bleed across the top 72% fading into
-   #fbfbfb, number top-start, bare sector icon (103px, rounded 28)
+   #fbfbfb, number top-start, bare sector icon (56px, rounded 16)
    beside a 30px title + 16px line at the bottom, 16px padding.
    No borders/rings anywhere (her direction 2026-12-30, closed
    pills included). Closed cards: light gray slim pills, number at
@@ -1424,7 +1424,7 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
               <span aria-hidden="true" className={cn('absolute inset-0 bg-[#ececf1]', fade, open ? 'pointer-events-none opacity-0' : 'opacity-100')}>
                 <span dir="ltr" className="mono-label absolute inset-x-0 top-5 text-center font-bold text-ink/40 lg:top-6">{pad(i + 1)}</span>
                 <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-4 lg:flex-col lg:items-center lg:gap-4 lg:p-3 lg:pb-6">
-                  <img src={SECTOR_ICONS[sec.id]} alt="" className="size-11 shrink-0 rounded-[12px] object-cover lg:order-2 lg:size-12" />
+                  <img src={SECTOR_ICONS[sec.id]} alt="" className="size-12 shrink-0 rounded-[14px] object-cover lg:order-2 lg:size-14 lg:rounded-[16px]" />
                   <span className="truncate text-[15px] font-bold text-ink/50 lg:order-1 lg:overflow-visible lg:[writing-mode:vertical-rl] lg:rotate-180 lg:text-[17px] lg:tracking-[0.04em] rtl:lg:tracking-normal">{sec.name}</span>
                 </span>
               </span>
@@ -1432,7 +1432,7 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
               {/* Expanded — Figma 12:7 exactly: image full-bleed
                   across the top 72.32%, gradient fading to #fbfbfb
                   by 74.821%, 16px padding, bottom row gap-2 with
-                  the 103px bare sector icon, 30px title, 16px
+                  the 56px bare sector icon, 30px title, 16px
                   #666673 line (once), number 14px at top-start.
                   No border (removed at her direction). */}
               <span className={cn('absolute inset-0 z-10 flex flex-col justify-end overflow-hidden bg-[#fbfbfb] p-4 text-ink', fade, open ? 'translate-y-0 opacity-100 delay-100' : 'pointer-events-none translate-y-3 opacity-0')}>
@@ -1449,7 +1449,7 @@ function ProblemExpanding({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)['
                   <span className="absolute end-4 top-[26px] z-10 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{soon}</span>
                 )}
                 <span className="relative z-10 flex w-full items-center gap-2">
-                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-[72px] shrink-0 rounded-[20px] object-cover sm:size-[88px] sm:rounded-[24px] lg:size-[103px] lg:rounded-[28px]" />
+                  <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-[40px] shrink-0 rounded-[12px] object-cover sm:size-[48px] sm:rounded-[14px] lg:size-[56px] lg:rounded-[16px]" />
                   <span className="min-w-0 flex-1 py-2">
                     <span className="block text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[#0d0a1a] rtl:tracking-normal">{sec.name}</span>
                     <span className="mt-2 block text-[16px] font-normal leading-[1.5] text-[#666673] rtl:leading-[1.9]">{v.problemShort[i]}</span>
