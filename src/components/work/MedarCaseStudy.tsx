@@ -579,7 +579,7 @@ function SectionHead({
   const lines = Array.isArray(title) ? title : [title]
   return (
     <CaseReveal y={26}>
-    <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:gap-10">
+    <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
       <div>
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
         <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:leading-[1.25]">
@@ -590,7 +590,7 @@ function SectionHead({
           ))}
         </h3>
       </div>
-      <p className={cn('max-w-[52ch] text-[16px] font-medium leading-[1.55] rtl:leading-[1.85]', dark ? 'text-white/65' : 'text-ink/60')}>
+      <p className={cn('max-w-[42ch] text-[16px] font-medium leading-[1.55] rtl:leading-[1.85]', dark ? 'text-white/65' : 'text-ink/60')}>
         {intro}
       </p>
     </div>
@@ -1010,16 +1010,16 @@ const V2 = {
     heroSub: 'From business requirements to product architecture, UX strategy, and a live multi-industry ERP experience.',
     meta: [['Role', 'UI/UX Designer, Product Builder, Design Engineer'], ['Timeline', 'Nov 2026 — Present'], ['Product', 'Multi-industry ERP'], ['Scope', 'End-to-end product development'], ['Platform', 'Web application'], ['Status', 'Live MVP · five workspaces designed, hotel next']],
     s: [
-      ['Overview', ['One system.', 'Six industries.'], 'MEDAR is a multi-industry ERP ecosystem — Food, Retail, Education, Pharmacy, Hospital, and Hotel next — built on 20+ shared operational modules. I owned the journey from concept to a live MVP: strategy, architecture, UX, interface, master brand, and AI-assisted building.'],
+      ['Overview', ['One system.', 'Six industries.'], 'Six industries on 20+ shared modules — owned end to end, from concept to a live MVP.'],
       ['The problem', ['Six industries.', 'Different business rules.'], 'Different workflows, roles and rules — one system, without forcing identical experiences.'],
-      ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: understanding business requirements, mapping industry workflows, defining the product architecture, structuring modules, and identifying what is shared versus what must stay unique.'],
-      ['The challenge', ['Consistency', 'vs. flexibility.'], 'How can one ERP foundation support six different industries without forcing them into identical experiences? Too much consistency breaks real workflows; too much flexibility rebuilds the same system six times. The work was finding where each one stops.'],
+      ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: workflows, architecture, and what stays shared versus unique.'],
+      ['The challenge', ['Consistency', 'vs. flexibility.'], 'One foundation for six industries — without identical experiences, or rebuilding the system six times.'],
       ['The design decision', ['One foundation.', 'Different experiences.'], 'A unified foundation and reusable interface patterns underneath; industry-specific modules, distinct sector identities, and consistent interaction patterns on top.'],
       ['The solution', ['A unified', 'ERP ecosystem.'], 'Real MEDAR screens.'],
-      ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable interface patterns — navigation, tables, forms, states, RTL rules — and one master brand adapted per sector, keep six industries coherent without forcing them to look identical.'],
+      ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable patterns and one master brand, adapted per sector.'],
       ['The process', ['From concept', 'to product.'], 'Six steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
-      ['Outcome', ['From an idea', 'to a live product.'], 'Delivered a live MVP with a scalable product foundation designed to support multiple industries and future product expansion — ready for validation and market adoption stages, with no claim of actual users yet.'],
-      ['Outcome — Closing', ['Still building.', 'Still evolving.'], 'MEDAR is the intersection of product strategy, complex UX architecture, shared patterns, master brand, Arabic RTL, and AI-assisted product development.'],
+      ['Outcome', ['From an idea', 'to a live product.'], 'A live MVP on a scalable foundation — ready for validation, hotel next.'],
+      ['Outcome — Closing', ['Still building.', 'Still evolving.'], 'Strategy, architecture, shared patterns, Arabic RTL, and AI-assisted building.'],
     ],
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
@@ -1052,16 +1052,16 @@ const V2 = {
     heroSub: 'من متطلبات الأعمال إلى معمارية المنتج واستراتيجية UX وتجربة ERP حية متعددة القطاعات.',
     meta: [['الدور', 'UI/UX Designer, Product Builder, Design Engineer'], ['المدة', 'Nov 2026 — حتى الآن'], ['المنتج', 'ERP متعدد القطاعات'], ['النطاق', 'تطوير منتج من أوله لآخره'], ['المنصة', 'تطبيق ويب'], ['الحالة', 'Live MVP · خمس مساحات مصممة، والفندق تاليًا']],
     s: [
-      ['نظرة عامة', ['نظام واحد.', 'ستة قطاعات.'], 'MEDAR منظومة ERP متعددة القطاعات — أغذية وتجزئة وتعليم وصيدليات ومستشفيات، والفندق تاليًا — مبنية على أكثر من 20 module تشغيلية مشتركة. ملكت الرحلة من الفكرة إلى live MVP: استراتيجية ومعمارية وUX وواجهات وmaster brand وبناء بمساعدة AI.'],
+      ['نظرة عامة', ['نظام واحد.', 'ستة قطاعات.'], 'ستة قطاعات على أكثر من 20 module مشتركة — ملكية كاملة من الفكرة إلى live MVP.'],
       ['المشكلة', ['ستة قطاعات.', 'قواعد أعمال مختلفة.'], 'Workflows وأدوار وقواعد مختلفة — نظام واحد، من غير تجارب متطابقة بالإجبار.'],
-      ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: فهم متطلبات الأعمال، ورسم workflows كل قطاع، وتحديد معمارية المنتج، وهيكلة الـ modules، وتمييز المشترك مما يجب أن يبقى خاصًا.'],
-      ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'إزاي أساس ERP واحد يدعم ستة قطاعات مختلفة من غير ما يفرض عليها تجارب متطابقة؟ اتساق زيادة بيكسر workflows حقيقية، ومرونة زيادة بتبني نفس النظام ست مرات. الشغل كان تحديد كل واحد يقف فين.'],
+      ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: workflows ومعمارية، وما يبقى مشتركًا مقابل ما يبقى خاصًا.'],
+      ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'أساس واحد لستة قطاعات — من غير تجارب متطابقة، ولا بناء النظام ست مرات.'],
       ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أساس موحد وأنماط واجهة قابلة لإعادة الاستخدام في الأسفل؛ وmodules خاصة بكل قطاع وهويات قطاعية مميزة وأنماط تفاعل متسقة في الأعلى.'],
       ['الحل', ['منظومة ERP', 'موحدة.'], 'شاشات MEDAR حقيقية.'],
-      ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط واجهة قابلة لإعادة الاستخدام — تنقل وجداول ونماذج وحالات وقواعد RTL — وmaster brand واحد مكيَّف لكل قطاع، يبقيان ستة قطاعات متماسكة دون فرض تطابقها.'],
+      ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط قابلة لإعادة الاستخدام وmaster brand واحد مكيَّف لكل قطاع.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'ست خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
-      ['النتيجة', ['من فكرة', 'إلى منتج حي.'], 'تم تسليم live MVP بأساس منتج قابل للتوسع مصمم لدعم قطاعات متعددة وتوسع مستقبلي — جاهز لمراحل الـ validation والـ market adoption، دون ادعاء مستخدمين فعليين بعد.'],
-      ['النتيجة — الختام', ['ما زال يُبنى.', 'ما زال يتطور.'], 'MEDAR تقاطع استراتيجية المنتج ومعمارية UX المعقدة والأنماط المشتركة والـ master brand والعربي RTL والتطوير بمساعدة AI.'],
+      ['النتيجة', ['من فكرة', 'إلى منتج حي.'], 'Live MVP بأساس قابل للتوسع — جاهز للـ validation، والفندق تاليًا.'],
+      ['النتيجة — الختام', ['ما زال يُبنى.', 'ما زال يتطور.'], 'استراتيجية ومعمارية وأنماط مشتركة وعربي RTL وبناء بمساعدة AI.'],
     ],
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
