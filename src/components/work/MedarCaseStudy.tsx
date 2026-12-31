@@ -1174,12 +1174,12 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
   const ar = lang === 'ar'
   const t = ar ? {
     label: 'Information Architecture',
-    intro: 'الـ IA الحقيقي من الـ demo: بوابة اختيار القطاع تفتح خمس مساحات قطاعات شغالة — والفندق قريبًا — وكل مساحة لها modulesها الحقيقية.',
+    intro: 'الـ IA الحقيقي من الـ demo — العلامة البنفسجية هي الـ shared foundation.',
     root: 'Portal — اختيار القطاع', next: 'قريبًا',
     note: 'نفس البوابة ونفس الأنماط، لكن كل قطاع له modulesه ومصطلحاته.',
   } : {
     label: 'Information Architecture',
-    intro: 'The real IA from the demo: a Portal sector selector opening five active sector workspaces — Hotel soon — each with its real modules.',
+    intro: 'The real IA from the demo — purple marks the shared foundation.',
     root: 'Portal — Sector selector', next: 'Soon',
     note: 'Same portal, same patterns — each sector with its own modules and terms.',
   }
@@ -1209,10 +1209,35 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
       'Analytics', 'System'],
     hotel: [],
   }
+  /* Shared foundation, from the real IA names only: Dashboard, Reports,
+     Users and Settings repeat across Food, Retail, Education and
+     Pharmacy; Purchases repeats in Food, Retail and Pharmacy; POS in
+     Retail and Pharmacy; Items in Food and Retail. Hospital uses its
+     own names (Overview, Analytics, System), so nothing there is
+     marked shared. */
+  const shared = new Set([
+    'Dashboard', 'Reports', 'Users', 'Settings', 'Purchases',
+    'POS', 'POS Cashier', 'Items', 'Items & Branches',
+    'لوحة القيادة', 'التقارير', 'المستخدمون', 'الإعدادات', 'المشتريات',
+    'كاشير POS', 'الأصناف', 'الأصناف والفروع',
+  ])
+  const legend = ar
+    ? { shared: 'الأساس المشترك', specific: 'خاص بالقطاع' }
+    : { shared: 'Shared foundation', specific: 'Sector-specific' }
   return (
     <CaseReveal y={30} className="mt-16">
       <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] rtl:tracking-normal text-ink">{t.label}</h4>
       <p className="mt-3 max-w-[72ch] text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{t.intro}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-semibold text-ink/65">
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="size-3.5 rounded-[4px] bg-electric" />
+          {legend.shared}
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="size-3.5 rounded-[4px] bg-ink/10 ring-1 ring-ink/10" />
+          {legend.specific}
+        </span>
+      </div>
       <div className="mt-8 overflow-hidden rounded-[24px] bg-[#f7f7f8] p-4 ring-1 ring-ink/5 sm:p-6">
         <div className="w-full">
           {/* Start -> Portal root, compact minimal like her reference:
@@ -1246,9 +1271,9 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
                   {sec.disabled ? (
                     <p className="rounded-[8px] border border-dashed border-ink/20 bg-white/60 px-2.5 py-2 text-center text-[11.5px] font-semibold text-ink/50">{t.next}</p>
                   ) : tree[sec.id].map((node) => typeof node === 'string' ? (
-                    <p key={node} dir={ar ? 'rtl' : 'ltr'} className="relative flex items-center gap-2 rounded-[8px] bg-white px-2 py-1 text-[10.5px] font-medium leading-tight text-ink/75 ring-1 ring-ink/10">
+                    <p key={node} dir={ar ? 'rtl' : 'ltr'} title={shared.has(node) ? legend.shared : undefined} className={`relative flex items-center gap-2 rounded-[8px] px-2 py-1 text-[10.5px] leading-tight ring-1 ${shared.has(node) ? 'bg-[#f2edff] font-semibold text-ink ring-electric/25' : 'bg-white font-medium text-ink/75 ring-ink/10'}`}>
                       <span aria-hidden="true" className="absolute -start-3 top-1/2 h-px w-3 bg-ink/15" />
-                      <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[4px]" style={{ background: sec.soft }} />
+                      <span aria-hidden="true" className={`size-3.5 shrink-0 rounded-[4px] ${shared.has(node) ? 'bg-electric' : ''}`} style={shared.has(node) ? undefined : { background: sec.soft }} />
                       {node}
                     </p>
                   ) : (
@@ -1275,7 +1300,6 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
           </div>
         </div>
       </div>
-      <p className="mt-3 text-[13px] font-medium text-ink/55">{t.note}</p>
     </CaseReveal>
   )
 }
