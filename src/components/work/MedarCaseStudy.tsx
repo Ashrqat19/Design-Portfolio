@@ -1015,8 +1015,11 @@ const V2 = {
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
     problemQuotes: [
       ['food', 'Food & Kitchens', 'Kitchen operations', [['Recipes, stock and ', 0], ['kitchen orders', 1], [' live apart — ', 0], ['every order means checking twice.', 1]]],
+      ['retail', 'Retail', 'Store & branch operations', [['The till says one thing, ', 0], ['branch stock says another', 1], [' — so the shelf is ', 0], ['checked by hand.', 1]]],
+      ['education', 'Education', 'Academy administration', [['Students, attendance and fees', 1], [' live in separate lists, so ', 0], ['every term starts with re-checking.', 1]]],
       ['pharmacy', 'Pharmacy', 'Pharmacy dispensing', [['Expiry dates hide in spreadsheets', 1], [' until stock is already ', 0], ['wasted or dispensed late.', 1]]],
       ['hospital', 'Hospital', 'Hospital admissions', [['Patients, appointments and departments', 1], [' each keep their own list, so ', 0], ['no one sees the full day.', 1]]],
+      ['hotel', 'Hotel · Soon', 'Front desk operations', [['Reservations, room status and housekeeping', 1], [' change all day, so ', 0], ['the front desk never sees one true picture.', 1]]],
     ],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
     arch: [['Industry experiences', 'Food · Retail · Education · Pharmacy · Hospital · Hotel next'], ['Industry-specific workflows', 'Recipes & production · POS · Students & fees · Batches & expiry · Patients & appointments · Reservations & rooms'], ['Shared modules', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+ in total'], ['Core foundation', 'Navigation shell · Shared patterns · Arabic RTL / English LTR · Roles & permissions']],
@@ -1061,8 +1064,11 @@ const V2 = {
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
     problemQuotes: [
       ['food', 'Food & Kitchens', 'تشغيل المطابخ', [['الوصفات والمخزون و', 0], ['طلبات المطبخ', 1], [' في أماكن منفصلة — ', 0], ['كل طلب يعني مراجعة مرتين.', 1]]],
+      ['retail', 'Retail', 'تشغيل المتاجر والفروع', [['الكاشير بيقول حاجة، و', 0], ['مخزون الفرع بيقول حاجة تانية', 1], [' — فالرف بيتراجع ', 0], ['باليد.', 1]]],
+      ['education', 'Education', 'إدارة الأكاديمية', [['الطلاب والحضور والمصروفات', 1], [' في قوائم منفصلة، فكل ترم يبدأ ', 0], ['بمراجعة من الأول.', 1]]],
       ['pharmacy', 'Pharmacy', 'صرف الصيدلية', [['تواريخ الصلاحية مختفية في جداول', 1], [' لحد ما المخزون يبقى ', 0], ['هالك أو يتصرف متأخر.', 1]]],
       ['hospital', 'Hospital', 'استقبال المستشفى', [['المرضى والمواعيد والأقسام', 1], [' كل واحد بقائمته، فـ', 0], ['محدش شايف اليوم كله.', 1]]],
+      ['hotel', 'Hotel · قريبًا', 'عمليات الاستقبال', [['الحجوزات وحالة الغرف وhousekeeping', 1], [' بتتغير طول اليوم، فـ', 0], ['الاستقبال ما بيشوفش صورة واحدة صح.', 1]]],
     ],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
     arch: [['تجارب القطاعات', 'Food · Retail · Education · Pharmacy · Hospital · Hotel تاليًا'], ['Workflows خاصة بالقطاع', 'وصفات وإنتاج · POS · طلاب ورسوم · دفعات وصلاحية · مرضى ومواعيد · حجوزات وغرف'], ['Modules مشتركة', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · أكثر من 20 إجمالًا'], ['الأساس', 'هيكل تنقل · أنماط مشتركة · Arabic RTL / English LTR · أدوار وصلاحيات']],
@@ -1481,14 +1487,17 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
    testimonials: sector icon instead of an avatar, role labels only. */
 function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
   return (
-    <div className="mt-10 grid gap-3 md:grid-cols-3">
+    <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {v.problemQuotes.map(([sectorId, sectorName, role, quote], i) => {
         const sec = c.sectors.find((s) => s.id === sectorId)
         return (
-          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className="flex min-h-[420px] flex-col rounded-[24px] bg-[#faf7ef] p-7">
+          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className={cn('flex min-h-[340px] flex-col rounded-[24px] p-7 lg:min-h-[420px]', sectorId === 'hotel' ? 'bg-[#fbfaf6]' : 'bg-[#faf7ef]')}>
             <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: sec?.accent ?? '#4f10fd' }} />
               {lang === 'ar' ? 'المشكلة' : 'Problem'}
+              {sectorId === 'hotel' && (
+                <span className="ms-auto rounded-full bg-[#f7ecd9] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#b45309]">{lang === 'ar' ? 'قريبًا' : 'Soon'}</span>
+              )}
             </p>
             <blockquote className="mt-auto pt-20 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">
               <span aria-hidden="true" className="text-ink/40">“</span>
