@@ -221,7 +221,11 @@ export function SolutionAccordion({ items }: { items: readonly AccordionItem[] }
 
 /* Closing thumbnails: the open case studies in Work order, excluding
    the project itself (Ashrqat, 2026-12-31 — a page never thumbnails
-   itself). Coming-soon studies do not appear. */
+   itself). Coming-soon studies do not appear. Two balanced columns at
+   every width above mobile, exactly like MEDAR's own More work grid —
+   with only two other open studies, a third column made these
+   thumbnails smaller here than on MEDAR (Ashrqat, 2026-12-31:
+   «ليه حجمهم مختلف ف كل صفحة»). */
 export function ClosingThumbs({
   currentId,
   onNavigate,
@@ -235,7 +239,7 @@ export function ClosingThumbs({
   return (
     <>
       <p className="mono-label mt-14 font-medium text-white/60">{MORE_WORK_LABEL[lang]}</p>
-      <ul className="mt-5 grid grid-cols-1 gap-x-3 gap-y-8 min-[560px]:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-8 min-[560px]:grid-cols-2">
         {ids.map((id, i) => {
           const project = t.work.projects[id]
           return (
