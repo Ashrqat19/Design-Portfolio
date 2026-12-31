@@ -127,8 +127,6 @@ const CONTENT = {
     strategyTitle: ['Structure first.', 'Screens second.'],
     strategyIntro:
       'Before interfaces, the product needed a skeleton: how information is organised, how users flow through it, and how navigation holds it together.',
-    flowLabel: 'From requirements to interface',
-    flow: ['Requirements', 'User needs', 'User flows', 'Information architecture', 'Navigation logic', 'Product interface'],
     iaLabel: 'Core product structure',
     ia: [
       ['Dashboards', 'Complex data, structured for scanning and decisions.'],
@@ -307,8 +305,6 @@ const CONTENT = {
     strategyTitle: ['الهيكل الأول.', 'الشاشات بعدين.'],
     strategyIntro:
       'قبل الواجهات، المنتج كان محتاج هيكل: المعلومات بتتنظم إزاي، والمستخدم بيتدفق فيها إزاي، والتنقل ماسكها مع بعض إزاي.',
-    flowLabel: 'من المتطلبات للواجهة',
-    flow: ['المتطلبات', 'احتياجات المستخدم', 'تدفقات الاستخدام', 'معمارية المعلومات', 'منطق التنقل', 'واجهة المنتج'],
     iaLabel: 'هيكل المنتج الأساسي',
     ia: [
       ['اللوحات', 'بيانات معقدة منظمة للمسح السريع واتخاذ القرار.'],
@@ -795,7 +791,7 @@ export default function KarzounCaseStudy({
         </div>
       </section>
 
-      {/* 03 Thinking — responsibilities, flow, core structure. On the
+      {/* 03 Thinking — responsibilities and core structure. On the
           batch1 draft the responsibilities already sit in Problem
           (its merged overview), so they are not repeated here. */}
       <section id="kz-thinking" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
@@ -806,30 +802,10 @@ export default function KarzounCaseStudy({
             <RespList items={c.responsibilities} />
           </>
         )}
-        <p className="mono-label mt-14 font-medium text-electric">{c.flowLabel}</p>
-        <ol className="mt-5 flex flex-wrap items-stretch gap-2.5">
-          {c.flow.map((step, i) => (
-            <li key={step} className="flex min-w-0 items-stretch gap-2.5">
-              <span
-                className={cn(
-                  'flex min-h-[64px] items-center rounded-[24px] px-5 py-3 text-[15px] font-medium leading-snug',
-                  i === c.flow.length - 1 ? 'bg-electric text-white' : 'bg-[#fdfbf3] text-ink',
-                )}
-              >
-                {step}
-              </span>
-              {i < c.flow.length - 1 && (
-                <span aria-hidden="true" className="flex items-center text-ink/35 rtl:rotate-180">
-                  →
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
         <p className="mono-label mt-14 font-medium text-electric">{c.iaLabel}</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {c.ia.map(([title, text], i) => (
-            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#faf7ef] p-6">
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#fffdf7] p-6">
               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: CARD_ICON_COLORS[i] }} />
               <h4 className="mt-8 text-[1.2rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
               <p className="mt-3 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
