@@ -8,7 +8,6 @@ import heroInbox from '@/assets/karzoun-hero-inbox.svg'
 import dashboardContacts from '@/assets/karzoun-dashboard-contacts.svg'
 import complexWorkflows from '@/assets/karzoun-complex-workflows.svg'
 import administrativeChannel from '@/assets/karzoun-administrative-channel.svg'
-import systemComponents from '@/assets/karzoun-system-components.svg'
 import insightsDashboard from '@/assets/karzoun-insights.svg'
 import {
   ClosingThumbs,
@@ -69,7 +68,6 @@ const CONTENT = {
       'Karzoun Broadcast setup screen in a mockup frame: new campaign steps and channel choices',
       'Karzoun Edit Channel screen in a mockup frame: channel and bot setup controls',
     ],
-    systemAlt: 'Karzoun design system components: modules grid, navigation states, table component and button states',
     overviewEyebrow: '01 · Project overview',
     overviewTitle: ['From requirements', 'to a product foundation.'],
     overviewIntro:
@@ -187,7 +185,6 @@ const CONTENT = {
       ['Components', 'Reusable UI elements with their states, ready to compose.'],
       ['Responsive patterns', 'Layouts that adapt cleanly instead of breaking at smaller widths.'],
     ],
-    systemCaption: 'Karzoun design system — modules, navigation states, table and button components',
     aiEyebrow: '06 · AI-assisted product workflow',
     aiTitle: ['AI as accelerator.', 'Design as the driver.'],
     aiIntro:
@@ -247,7 +244,6 @@ const CONTENT = {
       'شاشة إعداد Broadcast في Karzoun داخل إطار موكب: خطوات حملة جديدة واختيارات القنوات',
       'شاشة Edit Channel في Karzoun داخل إطار موكب: تحكمات إعداد القناة والبوت',
     ],
-    systemAlt: 'مكونات نظام تصميم Karzoun: شبكة الوحدات وحالات التنقل ومكوّن الجدول وحالات الأزرار',
     overviewEyebrow: '01 · نظرة عامة على المشروع',
     overviewTitle: ['من المتطلبات', 'لأساس منتج.'],
     overviewIntro:
@@ -365,7 +361,6 @@ const CONTENT = {
       ['المكونات', 'عناصر واجهة قابلة لإعادة الاستخدام بحالاتها، جاهزة للتركيب.'],
       ['أنماط responsive', 'تخطيطات بتتكيف بنظافة بدل ما تتكسر عند العروض الأصغر.'],
     ],
-    systemCaption: 'نظام تصميم Karzoun — الوحدات وحالات التنقل ومكوّن الجدول والأزرار',
     aiEyebrow: '06 · سير عمل منتج مدعوم بالذكاء الاصطناعي',
     aiTitle: ['الذكاء الاصطناعي مسرّع.', 'والتصميم هو السائق.'],
     aiIntro:
@@ -1193,21 +1188,17 @@ export default function KarzounCaseStudy({
             </h4>
             <p className="mt-3 max-w-[72ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{c.systemIntro}</p>
           </CaseReveal>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {c.systemItems.map(([title, text], i) => (
-              <CaseReveal key={title} delay={(i % 3) * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#fdfbf3] p-6">
+              <CaseReveal key={title} delay={(i % 3) * 0.08} y={24} className="flex min-h-[132px] min-w-0 flex-col rounded-[20px] bg-[#fdfbf3] p-4 sm:p-5">
                 <span dir="ltr" className="mono-label font-medium text-electric">
                   {pad(i + 1)}
                 </span>
-                <h4 className="mt-4 text-[1.25rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
-                <p className="mt-2.5 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
+                <h4 className="mt-2.5 text-[1.05rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
+                <p className="mt-1.5 text-[13.5px] font-medium leading-[1.5] text-ink/65 rtl:leading-[1.8]">{text}</p>
               </CaseReveal>
             ))}
           </div>
-          <CaseReveal className="mt-4">
-            <ScreenImage src={systemComponents} alt={c.systemAlt} />
-            <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{c.systemCaption}</figcaption>
-          </CaseReveal>
         </div>
       </section>
 
