@@ -1,3 +1,4 @@
+import { useState, type ReactNode } from 'react'
 import { useLang } from '@/i18n/useLang'
 import type { ProjectId } from '@/content/types'
 import { cn, pad } from '@/lib/cn'
@@ -185,6 +186,109 @@ function ScreenPlaceholder({
         <span className={cn('mono-label font-medium leading-relaxed', dark ? 'text-white/40' : 'text-ink/45')}>{note}</span>
       </div>
     </figure>
+  )
+}
+
+/* IDSC Solution in MEDAR's live accordion style (Ashrqat, 2026-12-31:
+   «وفي IDSC كمان» — same عرض as Karzoun): numbered-circle item list
+   in one column, the real phone screen in the opposite panel swapping
+   with the open item, Purpose / UX problem / Design decision under
+   the open title. Scoped to IDSC only — every other project on this
+   shared template keeps the full-width SolutionAccordion above. */
+const IDSC_PANEL_TINTS = ['#e6e0fd', '#eef7d6', '#fdeee3']
+
+function IdscSolutionAccordion({
+  items,
+  renderVisual,
+}: {
+  items: readonly {
+    name: string
+    rows: readonly (readonly [string, string])[]
+  }[]
+  renderVisual: (i: number) => ReactNode
+}) {
+  const [open, setOpen] = useState(0)
+  const active = items[open]
+  return (
+    <CaseReveal delay={0.1} y={32} className="mt-12">
+      <div className="grid gap-10 lg:grid-cols-[minmax(320px,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+        <div className="flex min-w-0 flex-col">
+          {items.map((item, i) => {
+            const isOpen = i === open
+            return (
+              <div
+                key={item.name}
+                className={cn(
+                  'relative flex flex-col justify-center transition-[flex-grow] duration-500 ease-expo motion-reduce:transition-none lg:flex-1',
+                  i > 0 && 'border-t border-ink/15',
+                )}
+                style={{ flexGrow: isOpen ? 2 : 1 }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`idsc-solution-panel-${i}`}
+                  onClick={() => setOpen(i)}
+                  className="flex w-full items-center gap-4 rounded-[8px] py-3.5 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
+                >
+                  <span
+                    dir="ltr"
+                    className={cn(
+                      'flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium',
+                      isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60',
+                    )}
+                  >
+                    {pad(i + 1)}
+                  </span>
+                  <span
+                    className={cn(
+                      'min-w-0 text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium leading-tight tracking-[-0.015em] [overflow-wrap:anywhere] rtl:leading-[1.5] rtl:tracking-normal',
+                      isOpen ? 'text-ink' : 'text-ink/55',
+                    )}
+                  >
+                    {item.name}
+                  </span>
+                </button>
+                <div
+                  id={`idsc-solution-panel-${i}`}
+                  aria-hidden={!isOpen}
+                  className="grid transition-[grid-template-rows] duration-500 ease-expo motion-reduce:transition-none"
+                  style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="pb-5 ps-10">
+                      <dl className="space-y-4">
+                        {item.rows.map(([label, text]) => (
+                          <div key={label} className="min-w-0">
+                            <dt className="mono-label font-medium text-ink/50">{label}</dt>
+                            <dd className="mt-1.5 max-w-[52ch] text-[14.5px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">
+                              {text}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                      {isOpen && <div className="mt-5 lg:hidden">{renderVisual(i)}</div>}
+                    </div>
+                  </div>
+                </div>
+                {isOpen && (
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-electric" />
+                )}
+              </div>
+            )
+          })}
+        </div>
+        <div
+          className="relative hidden min-w-0 flex-col overflow-hidden rounded-[28px] p-6 ring-1 ring-ink/10 transition-colors duration-700 motion-reduce:transition-none lg:flex"
+          style={{ backgroundColor: IDSC_PANEL_TINTS[open % IDSC_PANEL_TINTS.length] }}
+        >
+          <div className="flex flex-1 items-center justify-center py-2">{renderVisual(open)}</div>
+          <span className="mono-label mt-5 self-start rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">
+            <span dir="ltr">{pad(open + 1)}</span> · {active.name}
+          </span>
+        </div>
+      </div>
+    </CaseReveal>
   )
 }
 
@@ -424,17 +528,31 @@ export default function ProjectCaseStudy({
       <section id={`${id}-solution`} className="scroll-mt-36 border-t border-ink/10">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[4]} title={c.productTitle} intro={c.productIntro} />
-          <SolutionAccordion
-            items={c.screens.map((screen, i) => ({
-              name: screen.name,
-              visual: screenVisual(i),
-              rows: [
-                [c.purposeLabel, screen.purpose],
-                [c.problemLabel, screen.problem],
-                [c.decisionLabel, screen.decision],
-              ] as const,
-            }))}
-          />
+          {id === 'idsc-app' ? (
+            <IdscSolutionAccordion
+              renderVisual={screenVisual}
+              items={c.screens.map((screen) => ({
+                name: screen.name,
+                rows: [
+                  [c.purposeLabel, screen.purpose],
+                  [c.problemLabel, screen.problem],
+                  [c.decisionLabel, screen.decision],
+                ] as const,
+              }))}
+            />
+          ) : (
+            <SolutionAccordion
+              items={c.screens.map((screen, i) => ({
+                name: screen.name,
+                visual: screenVisual(i),
+                rows: [
+                  [c.purposeLabel, screen.purpose],
+                  [c.problemLabel, screen.problem],
+                  [c.decisionLabel, screen.decision],
+                ] as const,
+              }))}
+            />
+          )}
           <CaseReveal y={24} className="mt-16">
             <h4 className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-[650] leading-[1.15] tracking-[-0.02em] rtl:leading-[1.5] rtl:tracking-normal">
               {c.systemTitle.join(' ')}
