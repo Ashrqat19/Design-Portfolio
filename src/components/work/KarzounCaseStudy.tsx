@@ -148,11 +148,6 @@ const CONTENT = {
       ['Landing pages', 'Conversion-focused entry points in the same visual language.'],
     ],
     decisionsLabel: 'Key UX decisions',
-    decisions: [
-      ['Architecture before UI', 'Mapping structure and flows first, so complexity was absorbed by the system — not pushed onto the user.'],
-      ['Navigation as a system', 'One predictable navigation logic across the product, instead of a new pattern per area.'],
-      ['Patterns over one-offs', 'Every recurring problem solved once, as a reusable pattern, then applied everywhere.'],
-    ],
     productEyebrow: '04 · Designing the product',
     productTitle: ['The interface', 'is the evidence.'],
     productIntro:
@@ -331,11 +326,6 @@ const CONTENT = {
       ['صفحات الهبوط', 'نقاط دخول موجهة للتحويل بنفس اللغة البصرية.'],
     ],
     decisionsLabel: 'قرارات UX أساسية',
-    decisions: [
-      ['المعمارية قبل الواجهة', 'رسم الهيكل والتدفقات الأول، فالتعقيد امتصه النظام — مش اتدفع على المستخدم.'],
-      ['التنقل كنظام', 'منطق تنقل واحد متوقع عبر المنتج، بدل نمط جديد لكل منطقة.'],
-      ['أنماط بدل حلول استثنائية', 'كل مشكلة متكررة اتحلت مرة واحدة كنمط قابل لإعادة الاستخدام، وبعدين اتطبقت في كل مكان.'],
-    ],
     productEyebrow: '04 · تصميم المنتج',
     productTitle: ['الواجهة', 'هي الدليل.'],
     productIntro:
@@ -1155,17 +1145,6 @@ export default function KarzounCaseStudy({
                 {title}
               </h4>
               <p className="mt-2 text-[13px] font-medium leading-[1.5] text-ink/65 rtl:leading-[1.8]">{text}</p>
-            </CaseReveal>
-          ))}
-        </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {c.decisions.map(([title, text], i) => (
-            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-w-0 flex-col rounded-[24px] bg-paper p-6 text-ink ring-1 ring-ink/15">
-              <span dir="ltr" className="mono-label self-start rounded-full bg-ink/8 px-3 py-1 font-medium text-ink/65">
-                {pad(i + 1)}
-              </span>
-              <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.5] rtl:tracking-normal">{title}</h4>
-              <p className="mt-2 text-[14.5px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
             </CaseReveal>
           ))}
         </div>
