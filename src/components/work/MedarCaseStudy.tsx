@@ -1994,7 +1994,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onNavigate }: { c: (typeof CONTE
             <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:tracking-normal rtl:leading-[1.6]">{c.aboutLead}</p>
           </div>
         </div>
-        <dl className="mt-14 grid grid-cols-2 border-t border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_1.05fr_1.55fr_0.75fr]">
+        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_1.05fr_1.55fr_0.75fr]">
           {c.meta.map(([label, value], i) => (
             <div
               key={label}

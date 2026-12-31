@@ -269,7 +269,7 @@ export default function ProjectCaseStudy({
           </div>
         </div>
 
-        <dl className="mt-14 grid grid-cols-2 border-t border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]">
+        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]">
           {c.meta.map(([label, value], i) => (
             <div
               key={label}

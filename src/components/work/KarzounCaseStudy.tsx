@@ -708,7 +708,7 @@ export default function KarzounCaseStudy({
 
         <dl
           className={cn(
-            'mt-14 grid grid-cols-2 border-t border-ink/15 md:mt-[72px]',
+            'mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px]',
             isBatch1
               ? 'lg:grid-cols-[0.95fr_0.85fr_1fr_1.25fr_1.7fr_1.45fr]'
               : 'lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]',
