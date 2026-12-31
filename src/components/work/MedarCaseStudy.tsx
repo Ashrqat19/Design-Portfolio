@@ -525,7 +525,7 @@ const CONTENT = {
 /* Responsibilities minimal columns (Ashrqat 2026-12-30, her reference):
    vertical divider, small number, large title, small list anchored
    bottom — no cards, no icons, paper background, purple hover title. */
-function RespColumns({ items }: { items: readonly (readonly [string, string])[] }) {
+function RespColumns({ items, compact }: { items: readonly (readonly [string, string])[]; compact?: boolean }) {
   return (
     <ul className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {items.map(([title, text], i) => {
@@ -533,7 +533,7 @@ function RespColumns({ items }: { items: readonly (readonly [string, string])[] 
         const body = text
         const lines = body.replace(/\.$/, '').split(/, |، | \+ /).filter(Boolean)
         return (
-          <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className="group flex min-h-[320px] flex-col border-s border-ink/20 ps-6 lg:min-h-[360px]">
+          <CaseReveal as="li" key={title} delay={(i % 4) * 0.08} y={26} className={cn('group flex flex-col border-s border-ink/20 ps-6', compact ? 'sm:min-h-[320px] lg:min-h-[360px]' : 'min-h-[320px] lg:min-h-[360px]')}>
             <span dir="ltr" className="mono-label font-medium text-electric">{String(i + 1).padStart(2, '0')}</span>
             <h4 dir="ltr" className="mt-10 text-start text-[clamp(1.5rem,2vw,1.9rem)] font-medium leading-[1.12] tracking-[-0.02em] rtl:tracking-normal transition-colors duration-500 group-hover:text-electric motion-reduce:transition-none">{displayTitle}</h4>
             <div className="mt-auto pt-14 text-[14px] font-medium leading-[1.6] text-ink/55 rtl:leading-[1.9]">
@@ -1150,15 +1150,15 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
         {t.options.map(([title, desc, rows], i) => {
           const chosen = i === 2
           return (
-            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink ring-1 ring-ink/10')}>
-              <span className={cn('self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]', chosen ? 'bg-lime text-ink' : 'bg-ink/8 text-ink/55')}>{chosen ? t.chosen : t.rejected}</span>
+            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink shadow-[0_1px_2px_rgba(17,17,17,0.05),0_16px_40px_-24px_rgba(17,17,17,0.22)] ring-1 ring-ink/15')}>
+              <span className={cn('self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]', chosen ? 'bg-lime text-ink' : 'bg-ink/8 text-ink/65')}>{chosen ? t.chosen : t.rejected}</span>
               <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.4]">{title as string}</h4>
               <p className={cn('mt-2 text-[14.5px] font-medium leading-[1.55] rtl:leading-[1.85]', chosen ? 'text-white/85' : 'text-ink/65')}>{desc as string}</p>
               <ul className={cn('mt-6 space-y-3 border-t pt-5', chosen ? 'border-white/25' : 'border-ink/10')}>
                 {(rows as [string, boolean][]).map(([row, good]) => (
                   <li key={row} className="flex items-start gap-3 text-[14.5px] font-medium leading-[1.5] rtl:leading-[1.8]">
-                    <span aria-hidden="true" className={cn('mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold', good ? (chosen ? 'bg-lime text-ink' : 'bg-electric/10 text-electric') : 'bg-ink/8 text-ink/45')}>{good ? '✓' : '✕'}</span>
-                    <span className={good ? '' : chosen ? '' : 'text-ink/55'}>{row}</span>
+                    <span aria-hidden="true" className={cn('mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold', good ? (chosen ? 'bg-lime text-ink' : 'bg-electric/10 text-electric') : 'bg-ink/8 text-ink/60')}>{good ? '✓' : '✕'}</span>
+                    <span className={good ? '' : chosen ? '' : 'text-ink/65'}>{row}</span>
                   </li>
                 ))}
               </ul>
@@ -1217,7 +1217,7 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
     <CaseReveal y={30} className="mt-16">
       <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] rtl:tracking-normal text-ink">{t.label}</h4>
       <p className="mt-3 max-w-[72ch] text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{t.intro}</p>
-      <div className="mt-8 overflow-hidden rounded-[24px] bg-[#f7f7f8] p-4 ring-1 ring-ink/5 sm:p-6">
+      <div className="mt-8 overflow-hidden rounded-[24px] bg-[#f7f7f8] p-4 ring-1 ring-ink/10 sm:p-6">
         <div className="w-full">
           {/* Start -> Portal root, compact minimal like her reference:
               white cards, thin gray connectors, colour only in small
@@ -1318,7 +1318,7 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
             <p className="mono-label mb-4 text-center font-bold text-ink/55">{t.inputs}</p>
             <div className="space-y-3">
               {t.inCards.map((title) => (
-                <div key={title} className="rounded-[20px] bg-white px-4 py-5 ring-1 ring-ink/10">
+                <div key={title} className="rounded-[20px] bg-white px-4 py-5 shadow-[0_1px_2px_rgba(17,17,17,0.05),0_16px_40px_-24px_rgba(17,17,17,0.22)] ring-1 ring-ink/15">
                   <p dir="ltr" className="text-[13px] font-bold uppercase tracking-[0.06em]">{title}</p>
                 </div>
               ))}
@@ -1327,7 +1327,7 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
           <Connector />
           <div>
             <p dir="ltr" className="mono-label mx-auto w-fit rounded-full bg-electric px-4 py-1.5 font-bold text-white">{t.center}</p>
-            <div className="mt-4 rounded-[22px] bg-white p-5 ring-1 ring-electric/15">
+            <div className="mt-4 rounded-[22px] bg-white p-5 shadow-[0_1px_2px_rgba(17,17,17,0.05),0_16px_40px_-24px_rgba(17,17,17,0.22)] ring-1 ring-ink/15">
               <h4 className="text-[clamp(1.2rem,2vw,1.6rem)] font-medium leading-tight rtl:leading-[1.5]">{v.flow[0]}</h4>
               <p className="mt-2 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{t.base}</p>
               <p dir="ltr" className="mt-4 text-[12.5px] font-semibold text-electric">HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+</p>
@@ -1343,11 +1343,11 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
           <Connector />
           <div>
             <p className="mono-label mb-4 text-center font-bold text-ink/55">{t.outputs}</p>
-            <div className="rounded-[24px] bg-white p-4 ring-1 ring-ink/10">
+            <div className="rounded-[24px] bg-white p-4 shadow-[0_1px_2px_rgba(17,17,17,0.05),0_16px_40px_-24px_rgba(17,17,17,0.22)] ring-1 ring-ink/15">
               <p className="text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{t.top}</p>
               <div className="mt-4 space-y-2">
                 {c.sectors.map((sec) => (
-                  <div key={sec.id} className="flex items-center gap-3 rounded-[16px] bg-[#f8f9ff] px-3 py-2.5 ring-1 ring-ink/5">
+                  <div key={sec.id} className="flex items-center gap-3 rounded-[16px] bg-[#f8f9ff] px-3 py-2.5 ring-1 ring-ink/10">
                     <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-9 rounded-[10px] object-cover" />
                     <span dir="ltr" className="text-[13.5px] font-bold" style={{ color: sec.accent }}>{sec.name}</span>
                     {sec.disabled && <span className="ms-auto rounded-full bg-ink/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white">{t.next}</span>}
@@ -1558,7 +1558,7 @@ function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en']
       {items.map(([sectorId, sectorName, role, quote], i) => {
         const sec = c.sectors.find((s) => s.id === sectorId)
         return (
-          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[24px] bg-[#fbfaf6] p-7 lg:min-h-[420px]">
+          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className="flex min-h-[300px] flex-col rounded-[24px] bg-white p-7 shadow-[0_1px_2px_rgba(17,17,17,0.05),0_16px_40px_-24px_rgba(17,17,17,0.22)] ring-1 ring-ink/15 sm:min-h-[340px] lg:min-h-[420px]">
             <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: sec?.accent ?? '#4f10fd' }} />
               {label}
@@ -1566,18 +1566,18 @@ function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en']
                 <span className="ms-auto rounded-full bg-[#f7ecd9] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#b45309]">{lang === 'ar' ? 'قريبًا' : 'Soon'}</span>
               )}
             </p>
-            <blockquote className="mt-auto pt-20 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">
-              <span aria-hidden="true" className="text-ink/40">“</span>
+            <blockquote className="mt-auto pt-12 lg:pt-20 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">
+              <span aria-hidden="true" className="text-ink/45">“</span>
               {quote.map(([text, strong], j) => (
-                <span key={j} className={strong ? 'text-ink' : 'text-ink/40'}>{text}</span>
+                <span key={j} className={strong ? 'text-ink' : 'text-ink/55'}>{text}</span>
               ))}
-              <span aria-hidden="true" className="text-ink/40">”</span>
+              <span aria-hidden="true" className="text-ink/45">”</span>
             </blockquote>
             <div className="mt-10 flex items-center gap-3">
               <img src={SECTOR_ICONS[sectorId]} alt="" aria-hidden="true" className="size-11 shrink-0 rounded-full object-cover" />
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-semibold leading-[1.3] text-ink">{role}</p>
-                <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/50">{sectorName}</p>
+                <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/60">{sectorName}</p>
               </div>
             </div>
           </CaseReveal>
@@ -1770,7 +1770,7 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
    version added earlier). Same column tablist, continuous loader,
    image panel with glass descriptor/challenge/solution overlay and
    next-sector button; Hotel disabled/always closed. */
-function SameSystemSectorTabs({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar'] }) {
+function SameSystemSectorTabs({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar' }) {
   const [sector, setSector] = useState(0)
   const sectorAuto = useAutoAdvance(sector, c.sectors.length, (i) => !!c.sectors[i].disabled, setSector)
   const active = c.sectors[sector]
@@ -1784,7 +1784,7 @@ function SameSystemSectorTabs({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   return (
     <div className="mt-16 border-t border-ink/10 pt-14">
       <style>{`@keyframes medar-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
-      <SectionHead eyebrow={c.sectorsEyebrow} title={c.sectorsTitle} intro={c.sectorsIntro} />
+      <SectionHead eyebrow={lang === 'ar' ? 'قطاعًا بقطاع' : 'Sector by sector'} title={c.sectorsTitle} intro={c.sectorsIntro} />
         <CaseReveal delay={0.1} y={32} className="mt-12"><div ref={sectorAuto.ref} {...sectorAuto.pauseProps}>
           <div role="tablist" aria-label={c.sectorsEyebrow} className="scrollbar-none flex overflow-x-auto border-y border-ink/15">
             {c.sectors.map((s, i) => {
@@ -1804,12 +1804,12 @@ function SameSystemSectorTabs({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTE
                     i > 0 && 'border-s border-ink/15',
                     s.disabled ? 'cursor-not-allowed opacity-45' : 'hover:bg-white hover:text-ink',
                     isActive && 'bg-white text-ink',
-                    isDone && !isActive && 'text-ink/45',
+                    isDone && !isActive && 'text-ink/60',
                   )}
                 >
                   <span
                     dir="ltr"
-                    className={cn('mono-label block text-start font-medium', !isActive && 'text-ink/45 group-hover:text-[var(--tab-accent)]')}
+                    className={cn('mono-label block text-start font-medium', !isActive && 'text-ink/60 group-hover:text-[var(--tab-accent)]')}
                     style={isActive ? { color: s.accent } : undefined}
                   >
                     {pad(i + 1)}
@@ -1823,7 +1823,7 @@ function SameSystemSectorTabs({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTE
                   >
                     {s.name}
                   </span>
-                  <span className={cn('mt-1 block text-[12.5px] font-medium', isActive ? 'text-ink/60' : 'text-ink/45')}>{s.desc}</span>
+                  <span className={cn('mt-1 block text-[12.5px] font-medium', isActive ? 'text-ink/65' : 'text-ink/60')}>{s.desc}</span>
                   {/* continuous loader segment */}
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
                     {isDone && (
@@ -1919,7 +1919,6 @@ function MedarProblemParked({ c, lang, reducedMotion }: { c: (typeof CONTENT)['e
 function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const { t } = useLang()
-  const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
   return (
     <div className="bg-paper font-medium text-ink">
       {/* 01 Hero — restored 2026-12-30 to the live shape Ashrqat
@@ -1945,7 +1944,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
                 'border-ink/15 px-[18px] py-5',
                 i > 0 && 'border-s',
                 i === 0 && 'ps-0',
-                i === 4 && 'col-span-2 border-t lg:col-span-1 lg:border-t-0',
+                i === 4 && 'col-span-2 border-s-0 border-t ps-0 lg:col-span-1 lg:border-s lg:border-t-0 lg:ps-[18px]',
                 i === 2 && 'border-s-0 ps-0 lg:border-s lg:ps-[18px]',
               )}
             >
@@ -1973,7 +1972,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </CaseReveal>
         <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
           {v.stats.map(([metric, label], i) => (
-            <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-paper p-6">
+            <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-white p-6">
               <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em] rtl:tracking-normal text-electric">{metric}</p>
               <p className="mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{label}</p>
             </CaseReveal>
@@ -1991,12 +1990,12 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 02 Problem — statement + six sector quote cards. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
-        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
           <div>
             <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{v.problemStatement[0]}</p>
-            <h3 className="mt-3 max-w-[18ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.problemStatement[1]}</h3>
+            <h3 className="mt-3 max-w-[24ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.problemStatement[1]}</h3>
           </div>
-          <div className="space-y-4 text-[15px] font-medium leading-[1.7] text-ink/70 rtl:leading-[1.9]">
+          <div className="max-w-[42ch] space-y-4 self-end text-[14px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.8]">
             <p>{v.problemStatement[2]}</p>
             <p className="text-ink">{v.problemStatement[3]}</p>
           </div>
@@ -2009,9 +2008,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 03 Product thinking — responsibilities + architecture */}
       <V2Section id="medar-v2-thinking" head={v.s[2]}>
-        <div className="">
-          <RespColumns items={c.responsibilities} />
-        </div>
+        <RespColumns items={c.responsibilities} compact />
       
         <IADiagram c={c} lang={lang} />
       </V2Section>
@@ -2042,9 +2039,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
                  so the card hugs its content with no empty tail; the
                  grid stretch keeps all four the same height, and the
                  Arabic copy still fits without clipping. */
-              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] flex-col rounded-[24px] bg-[#fbfaf6] p-6 lg:min-h-[260px]">
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] flex-col rounded-[24px] bg-white p-6 shadow-[0_1px_2px_rgba(17,17,17,0.05),0_16px_40px_-24px_rgba(17,17,17,0.22)] ring-1 ring-ink/15 lg:min-h-[260px]">
                 <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
-                  <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white [&>svg]:size-6" style={{ color: colors[i] }}>{icons[i]}</span>
+                  <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full ring-1 ring-ink/5 [&>svg]:size-6" style={{ color: colors[i], backgroundColor: `${colors[i]}14` }}>{icons[i]}</span>
                   {labels[i]}
                 </p>
                 <div className="mt-6">
@@ -2078,7 +2075,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </CaseReveal>
         <SolutionQuoteCards c={c} v={v} lang={lang} />
         <SolutionAccordion c={c} v={v} />
-        <SameSystemSectorTabs c={c} />
+        <SameSystemSectorTabs c={c} lang={lang} />
       
       </V2Section>
 
@@ -2141,7 +2138,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
 
       {/* Closing */}
-      <section id="medar-v2-closing" className="mt-6 scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
+      <section id="medar-v2-closing" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{v.s[8][0]}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
@@ -2153,7 +2150,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               three open case studies — MEDAR, Karzoun, IDSC App — in Work
               order, real covers via ProjectVisual. Coming-soon studies
               (NOTO, Climate Partners, EasyPrep) do not appear here. */}
-          <p className="mono-label mt-14 font-medium text-white/50">{v.moreLabel}</p>
+          <p className="mono-label mt-14 font-medium text-white/60">{v.moreLabel}</p>
           <ul className="mt-5 grid grid-cols-1 gap-x-3 gap-y-8 min-[560px]:grid-cols-3">
             {PROJECT_ORDER.filter((id) => !isComingSoon(id)).map((id, i) => {
               const project = t.work.projects[id]
@@ -2175,7 +2172,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
                     <span>
                       <span className="block text-[20px] font-bold leading-tight">{project.cardName ?? project.name}</span>
                       <span className="mt-1.5 block text-[14px] font-medium leading-snug text-white/60">{project.category}</span>
-                      <span className="mono-label mt-2 block text-white/40">{project.role}</span>
+                      <span className="mono-label mt-2 block text-white/55">{project.role}</span>
                     </span>
                     {!soon && <ArrowSwap className="mt-1 shrink-0 text-white/50 transition-colors group-hover:text-lime" />}
                   </span>
@@ -2377,12 +2374,12 @@ export default function MedarCaseStudy({
                     i > 0 && 'border-s border-ink/15',
                     s.disabled ? 'cursor-not-allowed opacity-45' : 'hover:bg-white hover:text-ink',
                     isActive && 'bg-white text-ink',
-                    isDone && !isActive && 'text-ink/45',
+                    isDone && !isActive && 'text-ink/60',
                   )}
                 >
                   <span
                     dir="ltr"
-                    className={cn('mono-label block text-start font-medium', !isActive && 'text-ink/45 group-hover:text-[var(--tab-accent)]')}
+                    className={cn('mono-label block text-start font-medium', !isActive && 'text-ink/60 group-hover:text-[var(--tab-accent)]')}
                     style={isActive ? { color: s.accent } : undefined}
                   >
                     {pad(i + 1)}
@@ -2396,7 +2393,7 @@ export default function MedarCaseStudy({
                   >
                     {s.name}
                   </span>
-                  <span className={cn('mt-1 block text-[12.5px] font-medium', isActive ? 'text-ink/60' : 'text-ink/45')}>{s.desc}</span>
+                  <span className={cn('mt-1 block text-[12.5px] font-medium', isActive ? 'text-ink/65' : 'text-ink/60')}>{s.desc}</span>
                   {/* continuous loader segment */}
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
                     {isDone && (
