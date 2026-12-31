@@ -1013,6 +1013,11 @@ const V2 = {
     ],
     problemStatement: ['Problem statement', 'Each industry operates differently.', 'Different workflows, user roles, operational rules, and data structures make it difficult to create one ERP experience that works naturally across every sector.', "The challenge wasn't simply supporting six industries. It was building one scalable foundation without forcing them into the same experience."],
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
+    problemQuotes: [
+      ['food', 'Food & Kitchens', 'Kitchen operations', [['Recipes, stock and ', 0], ['kitchen orders', 1], [' live apart — ', 0], ['every order means checking twice.', 1]]],
+      ['pharmacy', 'Pharmacy', 'Pharmacy dispensing', [['Expiry dates hide in spreadsheets', 1], [' until stock is already ', 0], ['wasted or dispensed late.', 1]]],
+      ['hospital', 'Hospital', 'Hospital admissions', [['Patients, appointments and departments', 1], [' each keep their own list, so ', 0], ['no one sees the full day.', 1]]],
+    ],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
     arch: [['Industry experiences', 'Food · Retail · Education · Pharmacy · Hospital · Hotel next'], ['Industry-specific workflows', 'Recipes & production · POS · Students & fees · Batches & expiry · Patients & appointments · Reservations & rooms'], ['Shared modules', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+ in total'], ['Core foundation', 'Navigation shell · Shared patterns · Arabic RTL / English LTR · Roles & permissions']],
     flow: ['Shared foundation', 'Reusable interface patterns', 'Industry-specific experiences'],
@@ -1054,6 +1059,11 @@ const V2 = {
     ],
     problemStatement: ['بيان المشكلة', 'كل قطاع يعمل بطريقة مختلفة.', 'تختلف الـ workflows وأدوار المستخدمين وقواعد التشغيل وبنى البيانات، مما يجعل بناء تجربة ERP واحدة تعمل بطبيعية عبر كل القطاعات أمرًا صعبًا.', 'لم يكن التحدي مجرد دعم ستة قطاعات، بل بناء أساس واحد قابل للتوسع دون فرض التجربة نفسها عليها.'],
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
+    problemQuotes: [
+      ['food', 'Food & Kitchens', 'تشغيل المطابخ', [['الوصفات والمخزون و', 0], ['طلبات المطبخ', 1], [' في أماكن منفصلة — ', 0], ['كل طلب يعني مراجعة مرتين.', 1]]],
+      ['pharmacy', 'Pharmacy', 'صرف الصيدلية', [['تواريخ الصلاحية مختفية في جداول', 1], [' لحد ما المخزون يبقى ', 0], ['هالك أو يتصرف متأخر.', 1]]],
+      ['hospital', 'Hospital', 'استقبال المستشفى', [['المرضى والمواعيد والأقسام', 1], [' كل واحد بقائمته، فـ', 0], ['محدش شايف اليوم كله.', 1]]],
+    ],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
     arch: [['تجارب القطاعات', 'Food · Retail · Education · Pharmacy · Hospital · Hotel تاليًا'], ['Workflows خاصة بالقطاع', 'وصفات وإنتاج · POS · طلاب ورسوم · دفعات وصلاحية · مرضى ومواعيد · حجوزات وغرف'], ['Modules مشتركة', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · أكثر من 20 إجمالًا'], ['الأساس', 'هيكل تنقل · أنماط مشتركة · Arabic RTL / English LTR · أدوار وصلاحيات']],
     flow: ['أساس مشترك', 'أنماط واجهة قابلة لإعادة الاستخدام', 'تجارب خاصة بالقطاع'],
@@ -1370,6 +1380,42 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
         </div>
       </div>
     </CaseReveal>
+  )
+}
+
+/* Problem quote cards (medar-v2 flag, 2026-12-31): reference style —
+   cream card, coloured dot + Problem label, pain quote with strong /
+   muted words, generic role at the bottom. No fake people or
+   testimonials: sector icon instead of an avatar, role labels only. */
+function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+  return (
+    <div className="mt-10 grid gap-3 md:grid-cols-3">
+      {v.problemQuotes.map(([sectorId, sectorName, role, quote], i) => {
+        const sec = c.sectors.find((s) => s.id === sectorId)
+        return (
+          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className="flex min-h-[420px] flex-col rounded-[24px] bg-[#faf7ef] p-7">
+            <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
+              <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: sec?.accent ?? '#4f10fd' }} />
+              {lang === 'ar' ? 'المشكلة' : 'Problem'}
+            </p>
+            <blockquote className="mt-auto pt-20 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">
+              <span aria-hidden="true" className="text-ink/40">“</span>
+              {quote.map(([text, strong], j) => (
+                <span key={j} className={strong ? 'text-ink' : 'text-ink/40'}>{text}</span>
+              ))}
+              <span aria-hidden="true" className="text-ink/40">”</span>
+            </blockquote>
+            <div className="mt-10 flex items-center gap-3">
+              <img src={SECTOR_ICONS[sectorId]} alt="" aria-hidden="true" className="size-11 shrink-0 rounded-full object-cover" />
+              <div className="min-w-0">
+                <p className="truncate text-[15px] font-semibold leading-[1.3] text-ink">{role}</p>
+                <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/50">{sectorName}</p>
+              </div>
+            </div>
+          </CaseReveal>
+        )
+      })}
+    </div>
   )
 }
 
@@ -1749,6 +1795,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             <p className="text-ink">{v.problemStatement[3]}</p>
           </div>
         </CaseReveal>
+        <ProblemQuoteCards c={c} v={v} lang={lang} />
         <ProblemExpanding c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
         <ProblemTabsVariant c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
       </V2Section>
