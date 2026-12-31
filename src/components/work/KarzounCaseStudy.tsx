@@ -587,17 +587,43 @@ const OVERVIEW = {
   en: {
     intro:
       'An omnichannel SaaS product spanning 14+ modules and 8 channel integrations, with an AI Copilot — structured as one experience rather than a set of separate tools.',
-    bodies: [
-      'As Senior UI/UX Designer, I led product UX strategy and information architecture, translating dense business requirements into user flows, dashboards, administrative interfaces, and conversion-focused landing pages.',
-      'Alongside the product itself, I built an MVP design system from scratch — reusable components, design tokens, and responsive patterns — so new work inherited consistency instead of starting again.',
+    /* Responsibilities re-presented as three ownership axes
+       (Ashrqat, 2026-12-31: «قدم المعلومة بسياق تاني») instead of
+       the flat nine-item list; every documented item is kept,
+       grouped, with less text. Shown once, here in Overview. */
+    respLabel: 'What I owned',
+    axes: [
+      [
+        'Strategy & structure',
+        'Product UX strategy and information architecture — translating user needs and dense requirements into flows, with navigation and workflows simplified across the product.',
+      ],
+      [
+        'Product & system',
+        'A scalable SaaS experience across complex dashboards, administrative interfaces, and conversion-focused landing pages, on an MVP design system built from scratch: reusable components, design tokens, and responsive patterns.',
+      ],
+      [
+        'Delivery & speed',
+        'An AI-assisted workflow across research synthesis, wireframing, UX writing, and prototyping — faster iteration without handing design decisions to the tools.',
+      ],
     ],
   },
   ar: {
     intro:
       'منتج SaaS متعدد القنوات بيضم أكثر من 14 وحدة و8 تكاملات قنوات وAI Copilot — منظم كتجربة واحدة، مش مجموعة أدوات منفصلة.',
-    bodies: [
-      'كمصممة UI/UX أولى، قدت استراتيجية UX للمنتج ومعمارية المعلومات، وترجمت متطلبات Business كثيفة لتدفقات استخدام ولوحات وواجهات إدارية وصفحات هبوط موجهة للتحويل.',
-      'وجنب المنتج نفسه، بنيت نظام تصميم MVP من الصفر — مكونات قابلة لإعادة الاستخدام وdesign tokens وأنماط responsive — فالشغل الجديد ورث الاتساق بدل ما يبدأ من جديد.',
+    respLabel: 'اللي كنت أملكه',
+    axes: [
+      [
+        'الاستراتيجية والبنية',
+        'استراتيجية UX للمنتج ومعمارية المعلومات — ترجمة احتياجات المستخدمين ومتطلبات كثيفة لتدفقات استخدام، مع تبسيط التنقل وسير العمل عبر المنتج.',
+      ],
+      [
+        'المنتج والنظام',
+        'تجربة SaaS قابلة للتوسع عبر لوحات معقدة وواجهات إدارية وصفحات هبوط موجهة للتحويل، على نظام تصميم MVP اتبنى من الصفر: مكونات قابلة لإعادة الاستخدام وdesign tokens وأنماط responsive.',
+      ],
+      [
+        'التسليم والسرعة',
+        'سير عمل مدعوم بالذكاء الاصطناعي عبر توليف البحث والwireframing وكتابة UX والنماذج الأولية — تكرار أسرع من غير ما قرارات التصميم تتسلم للأدوات.',
+      ],
     ],
   },
 } as const
@@ -949,11 +975,28 @@ export default function KarzounCaseStudy({
     ['kz-process', navLabels[5]],
   ] as const
 
-  const overviewBodies = (
-    <div className="grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
-      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{ov.bodies[0]}</p>
-      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{ov.bodies[1]}</p>
-    </div>
+  const overviewAxes = (
+    <>
+      <p className="mono-label font-medium text-electric">{ov.respLabel}</p>
+      <div className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        {ov.axes.map(([title, text], i) => (
+          <CaseReveal
+            key={title}
+            delay={i * 0.08}
+            y={24}
+            className="group min-w-0 border-s border-ink/20 ps-6"
+          >
+            <span dir="ltr" className="mono-label font-medium text-electric">
+              {pad(i + 1)}
+            </span>
+            <h4 className="mt-3 text-[clamp(1.15rem,1.6vw,1.4rem)] font-[850] leading-[1.15] tracking-[-0.015em] transition-colors duration-500 group-hover:text-electric motion-reduce:transition-none rtl:leading-[1.5] rtl:tracking-normal">
+              {title}
+            </h4>
+            <p className="mt-2.5 text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{text}</p>
+          </CaseReveal>
+        ))}
+      </div>
+    </>
   )
   const heroVisual = (
     <CaseReveal y={36}>
@@ -1023,7 +1066,7 @@ export default function KarzounCaseStudy({
           the image is not repeated. */}
       <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] pt-[clamp(36px,4.5vw,56px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={eb[0]} title={c.overviewTitle} intro={ov.intro} />
-        <CaseReveal className="mt-10">{overviewBodies}</CaseReveal>
+        <CaseReveal className="mt-10">{overviewAxes}</CaseReveal>
         <div className="mt-12 md:mt-14">{heroVisual}</div>
       </section>
 
