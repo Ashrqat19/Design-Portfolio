@@ -2231,13 +2231,14 @@ function MedarV2({ c, lang, dir, reducedMotion, onNavigate }: { c: (typeof CONTE
             <Arrow direction="up-right" />
           </a>
 
-          {/* Live projects as thumbnails (Ashrqat, 2026-12-31): only the
-              three open case studies — MEDAR, Karzoun, IDSC App — in Work
-              order, real covers via ProjectVisual. Coming-soon studies
-              (NOTO, Climate Partners, EasyPrep) do not appear here. */}
+          {/* Live projects as thumbnails (Ashrqat, 2026-12-31): the other
+              open case studies — Karzoun and IDSC App — in Work order,
+              real covers via ProjectVisual. MEDAR itself is excluded
+              (this is its page) and coming-soon studies (NOTO, Climate
+              Partners, EasyPrep) do not appear here. */}
           <p className="mono-label mt-14 font-medium text-white/60">{v.moreLabel}</p>
-          <ul className="mt-5 grid grid-cols-1 gap-x-3 gap-y-8 min-[560px]:grid-cols-3">
-            {PROJECT_ORDER.filter((id) => !isComingSoon(id)).map((id, i) => {
+          <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-8 min-[560px]:grid-cols-2">
+            {PROJECT_ORDER.filter((id) => id !== 'medar' && !isComingSoon(id)).map((id, i) => {
               const project = t.work.projects[id]
               const soon = isComingSoon(id)
               const thumb = (
