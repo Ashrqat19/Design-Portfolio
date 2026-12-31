@@ -1111,9 +1111,9 @@ const V2 = {
   },
 } as const
 
-function V2Section({ id, head, children, dark, white, oneLine }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean; oneLine?: boolean }) {
+function V2Section({ id, head, children, dark, white, oneLine, noDivider }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean; oneLine?: boolean; noDivider?: boolean }) {
   return (
-    <section id={id} className={cn(dark ? 'mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink text-white md:mx-6' : white ? 'scroll-mt-32 border-t border-ink/10 bg-white' : 'scroll-mt-36 border-t border-ink/10')}>
+    <section id={id} className={cn(dark ? 'mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink text-white md:mx-6' : white ? 'scroll-mt-32 border-t border-ink/10 bg-white' : noDivider ? 'scroll-mt-36' : 'scroll-mt-36 border-t border-ink/10')}>
       <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={head[0]} title={head[1]} intro={head[2]} dark={dark} oneLine={oneLine} />
         {children}
@@ -2019,7 +2019,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       </V2Section>
 
       {/* 04 Challenge — consistency vs flexibility */}
-      <V2Section id="medar-v2-challenge" head={v.s[3]}>
+      <V2Section id="medar-v2-challenge" head={v.s[3]} noDivider>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.challengeItems.map(([title, text], i) => {
             const labels = lang === 'ar' ? ['سير العمل', 'الأدوار', 'القواعد', 'التوازن'] : ['Workflow', 'Roles', 'Rules', 'Balance']
@@ -2044,7 +2044,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
                  so the card hugs its content with no empty tail; the
                  grid stretch keeps all four the same height, and the
                  Arabic copy still fits without clipping. */
-              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] flex-col rounded-[24px] bg-[#faf7ef] p-6 lg:min-h-[260px]">
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] flex-col rounded-[24px] bg-[#fdfbf3] p-6 lg:min-h-[260px]">
                 <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
                   <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white [&>svg]:size-6" style={{ color: colors[i] }}>{icons[i]}</span>
                   {labels[i]}
