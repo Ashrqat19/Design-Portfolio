@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Registered so the MEDAR hero tab fillets can transition their colour
+   in step with the panel behind them (custom properties only
+   interpolate when typed). */
+@property --tab-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 /* ------------------------------------------------------------------
    Design tokens — Ashrqat Maher® identity
    ------------------------------------------------------------------ */

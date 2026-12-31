@@ -1453,7 +1453,17 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
         role="tablist"
         aria-label={lang === 'ar' ? 'قطاعات MEDAR' : 'MEDAR sectors'}
         onKeyDown={onKeyDown}
-        className="mt-3 flex items-end gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden"
+        /* --tab-bg is the active sector's soft colour, inherited by the
+           tab fillets. It transitions with the same 700ms ease as the
+           panel so the fillet/panel seam never shows mid-switch.
+           gap-3 (12px) is exactly the fillet width: with the old 4px
+           gap the fillet painted over the neighbouring tab and left a
+           black step where that tab's bottom edge resumed. */
+        style={{ ['--tab-bg' as string]: sec.soft }}
+        className={cn(
+          'mt-3 flex items-end gap-3 overflow-x-auto px-4 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden',
+          reducedMotion ? '' : '[transition:--tab-bg_700ms_ease-out] motion-reduce:transition-none',
+        )}
       >
         {c.sectors.map((s, i) => (
           <button
@@ -1468,7 +1478,7 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
             disabled={s.disabled}
             tabIndex={active === i ? 0 : -1}
             onClick={() => select(i)}
-            style={{ ['--tab-bg' as string]: s.soft, ...(active === i ? { backgroundColor: s.soft } : {}) }}
+            style={active === i ? { backgroundColor: s.soft } : undefined}
             className={cn(
               /* Keyboard focus = electric bar along the top edge only.
                  A full inset ring drew a straight bottom line across
@@ -1476,8 +1486,14 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
                  screenshot, 2026-12-31). focus-visible keeps it off
                  mouse/touch entirely. */
               'relative flex min-w-[148px] flex-1 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-t-[14px] px-5 py-3 text-[14px] font-medium outline-none focus-visible:shadow-[inset_0_3px_0_0_#4f10fd] md:min-w-[160px] md:px-6',
-              "before:pointer-events-none before:absolute before:bottom-0 before:-left-3 before:size-3 before:bg-[radial-gradient(circle_at_top_left,transparent_11px,var(--tab-bg)_12px)] before:opacity-0 before:content-[''] after:pointer-events-none after:absolute after:bottom-0 after:-right-3 after:size-3 after:bg-[radial-gradient(circle_at_top_right,transparent_11px,var(--tab-bg)_12px)] after:opacity-0 after:content-['']",
-              reducedMotion ? '' : 'before:transition-opacity before:duration-700 before:ease-out after:transition-opacity after:duration-700 after:ease-out motion-reduce:before:transition-none motion-reduce:after:transition-none',
+              /* Fillet curve, same 12px shape as before. Hard gradient
+                 stop (12px -> 12px): the old 11px -> 12px ramp
+                 interpolated from transparent black, drawing a grey
+                 fringe around the curve (her screenshot, 2026-12-31).
+                 No opacity fade either — a half-faded pastel fillet
+                 over the black bar reads grey mid-switch; the colour
+                 itself transitions via --tab-bg instead. */
+              "before:pointer-events-none before:absolute before:bottom-0 before:-left-3 before:size-3 before:bg-[radial-gradient(circle_at_top_left,transparent_12px,var(--tab-bg)_12px)] before:opacity-0 before:content-[''] after:pointer-events-none after:absolute after:bottom-0 after:-right-3 after:size-3 after:bg-[radial-gradient(circle_at_top_right,transparent_12px,var(--tab-bg)_12px)] after:opacity-0 after:content-['']",
               fade,
               active === i
                 ? 'z-10 text-ink before:opacity-100 after:opacity-100'
