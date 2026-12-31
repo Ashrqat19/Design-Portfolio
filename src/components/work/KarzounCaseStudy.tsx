@@ -628,18 +628,38 @@ const INSIGHTS = {
       'Insights had to turn dense, segment-by-segment analytics into views teams could scan and decide from — without turning every new question into a new dashboard.',
     alt: 'Karzoun Insights Inbox Overview dashboard in a mockup frame: conversations by status, message volume, response time trend and total messages charts, with the dashboards list beside them',
     caption: 'Karzoun Insights — Inbox Overview, one of four analytics dashboards',
+    /* Quote segments [text, strong] mirror MEDAR's Problem cards:
+       key phrases dark, the rest muted. Concatenated, they are the
+       exact documented card texts. */
     cards: [
       [
         'Why it was hard',
-        'Data density, multiple customer segments, and several ways of reading the same performance all competed on one surface. The layout had to stay scannable while the questions kept changing.',
+        [
+          ['Data density, multiple customer segments', 1],
+          [', and several ways of reading the same performance ', 0],
+          ['all competed on one surface. ', 1],
+          ['The layout had to stay scannable ', 0],
+          ['while the questions kept changing.', 1],
+        ],
       ],
       [
         'The decision',
-        'A flexible Insights layout that lets analytics views switch by customer segment — the structure stays familiar while the data lens changes.',
+        [
+          ['A flexible Insights layout ', 1],
+          ['that lets analytics views ', 0],
+          ['switch by customer segment ', 1],
+          ['— the structure stays familiar while ', 0],
+          ['the data lens changes.', 1],
+        ],
       ],
       [
         'What it covered',
-        '4 analytics dashboards and 11 data visualizations: Inbox Overview, Contact Analytics, Sales Performance, and Automation Insights.',
+        [
+          ['4 analytics dashboards ', 1],
+          ['and ', 0],
+          ['11 data visualizations: ', 1],
+          ['Inbox Overview, Contact Analytics, Sales Performance, and Automation Insights.', 0],
+        ],
       ],
     ],
   },
@@ -654,15 +674,32 @@ const INSIGHTS = {
     cards: [
       [
         'ليه كانت صعبة',
-        'كثافة بيانات، وشرائح عملاء متعددة، وطرق مختلفة لقراءة نفس الأداء، كلها بتتنافس على سطح واحد. التخطيط كان لازم يفضل قابل للمسح بسرعة بينما الأسئلة بتتغير.',
+        [
+          ['كثافة بيانات، وشرائح عملاء متعددة،', 1],
+          [' وطرق مختلفة لقراءة نفس الأداء، ', 0],
+          ['كلها بتتنافس على سطح واحد. ', 1],
+          ['التخطيط كان لازم يفضل قابل للمسح بسرعة ', 0],
+          ['بينما الأسئلة بتتغير.', 1],
+        ],
       ],
       [
         'القرار',
-        'تخطيط Insights مرن يخلي عروض التحليلات تتبدل حسب شريحة العميل — البنية تفضل مألوفة بينما عدسة البيانات تتغير.',
+        [
+          ['تخطيط Insights مرن ', 1],
+          ['يخلي عروض التحليلات ', 0],
+          ['تتبدل حسب شريحة العميل ', 1],
+          ['— البنية تفضل مألوفة بينما ', 0],
+          ['عدسة البيانات تتغير.', 1],
+        ],
       ],
       [
         'غطت إيه',
-        '4 لوحات تحليلات و11 تصورًا للبيانات: Inbox Overview وContact Analytics وSales Performance وAutomation Insights.',
+        [
+          ['4 لوحات تحليلات ', 1],
+          ['و', 0],
+          ['11 تصورًا للبيانات: ', 1],
+          ['Inbox Overview وContact Analytics وSales Performance وAutomation Insights.', 0],
+        ],
       ],
     ],
   },
@@ -1212,40 +1249,54 @@ export default function KarzounCaseStudy({
             <ScreenImage src={insightsDashboard} alt={ins.alt} />
             <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{ins.caption}</figcaption>
           </CaseReveal>
-          {/* Insights cards in the Problem colour style (Ashrqat,
-              2026-12-31: «خليهم كروت زي بتاعة البرومبلم»): electric,
-              lime, then black, with contrast-safe badges and text. */}
+          {/* Insights cards in MEDAR's Problem-card style (Ashrqat,
+              2026-12-31, correcting the colour version: «قصدي دول»):
+              cream rounded cards, coloured dot + label on top, the
+              card text large at the bottom as a quote with key
+              phrases dark and the rest muted, then a footer with a
+              coloured circular mark, the card title, and Insights. */}
           <div className="mt-10 grid gap-3 md:grid-cols-3">
-            {ins.cards.map(([title, text], i) => (
+            {ins.cards.map(([title, quote], i) => (
               <CaseReveal
                 key={title}
                 delay={i * 0.08}
                 y={24}
-                className={cn(
-                  'flex min-h-[220px] min-w-0 flex-col rounded-[24px] p-6',
-                  ['bg-electric text-white', 'bg-lime text-ink', 'bg-[#17171c] text-white ring-1 ring-white/15'][i],
-                )}
+                className="flex min-h-[320px] min-w-0 flex-col rounded-[24px] bg-[#f4edda] p-7 sm:min-h-[360px] lg:min-h-[400px]"
               >
-                <span
-                  dir="ltr"
-                  className={cn(
-                    'mono-label self-start rounded-full px-3 py-1.5 font-medium',
-                    ['bg-lime text-ink', 'bg-white text-ink', 'bg-lime text-ink'][i],
-                  )}
-                >
-                  {pad(i + 1)}
-                </span>
-                <h4 className="mt-5 text-[clamp(1.25rem,1.8vw,1.55rem)] font-semibold leading-snug tracking-[-0.015em] [overflow-wrap:anywhere] rtl:leading-[1.55] rtl:tracking-normal">
-                  {title}
-                </h4>
-                <p
-                  className={cn(
-                    'mt-3 text-[15px] font-medium leading-[1.6] rtl:leading-[1.9]',
-                    ['text-white/90', 'text-ink/80', 'text-white/80'][i],
-                  )}
-                >
-                  {text}
+                <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
+                  <span
+                    aria-hidden="true"
+                    className="size-3 shrink-0 rounded-full"
+                    style={{ backgroundColor: ['#12805c', '#0e7cc4', '#6d28d9'][i] }}
+                  />
+                  Insights
+                  <span dir="ltr" className="mono-label ms-auto font-medium text-ink/45">
+                    {pad(i + 1)}
+                  </span>
                 </p>
+                <blockquote className="mt-auto pt-12 text-[clamp(1.3rem,1.8vw,1.6rem)] font-medium leading-[1.45] tracking-[-0.01em] [overflow-wrap:anywhere] rtl:leading-[1.85] rtl:tracking-normal lg:pt-16">
+                  <span aria-hidden="true" className="text-ink/40">“</span>
+                  {quote.map(([text, strong], j) => (
+                    <span key={j} className={strong ? 'text-ink' : 'text-ink/45'}>
+                      {text}
+                    </span>
+                  ))}
+                  <span aria-hidden="true" className="text-ink/40">”</span>
+                </blockquote>
+                <div className="mt-10 flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    dir="ltr"
+                    className="mono-label flex size-11 shrink-0 items-center justify-center rounded-full font-semibold text-white"
+                    style={{ backgroundColor: ['#12805c', '#0e7cc4', '#6d28d9'][i] }}
+                  >
+                    {pad(i + 1)}
+                  </span>
+                  <div className="min-w-0">
+                    <h4 className="truncate text-[15px] font-semibold leading-[1.3] text-ink">{title}</h4>
+                    <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/50">Karzoun Insights</p>
+                  </div>
+                </div>
               </CaseReveal>
             ))}
           </div>
