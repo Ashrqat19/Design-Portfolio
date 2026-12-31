@@ -1139,7 +1139,7 @@ export default function KarzounCaseStudy({
             <div className="grid items-end gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
               <div className="min-w-0">
                 <Eyebrow>{eb[4]}</Eyebrow>
-                <h3 className="mt-3 text-[clamp(1.65rem,3vw,2.6rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
+                <h3 className="mt-3 text-[clamp(1.65rem,3vw,2.6rem)] font-[850] uppercase leading-[0.98] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
                   {c.productTitle.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -1245,7 +1245,7 @@ export default function KarzounCaseStudy({
       <section id="kz-closing" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{`08${eb[6].slice(2)}`}</Eyebrow>
-          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-[850] uppercase leading-[0.94] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
             {c.outcomeTitle.map((l) => (
               <span key={l} className="block">
                 {l}
