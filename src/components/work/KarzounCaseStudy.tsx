@@ -610,11 +610,11 @@ function ScreenPlaceholder({
    untouched. Content is unchanged. */
 const CARD_ICON_COLORS = ['#4f10fd', '#2a9d8f', '#ff8a3d', '#e94f7a', '#4f10fd']
 const CARD_ICONS = [
-  <svg key="w" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><circle cx="5" cy="6" r="2.2" /><circle cx="19" cy="12" r="2.2" /><circle cx="5" cy="18" r="2.2" /><path d="M7.2 6h6a3.8 3.8 0 0 1 3.8 3.8M7.2 18h6a3.8 3.8 0 0 0 3.8-3.8" /></svg>,
-  <svg key="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.6 2.5 1.9 2.9 4" /></svg>,
-  <svg key="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="m8.5 10 1.6 1.6 3-3.2M8.5 16.5h7" /></svg>,
-  <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
-  <svg key="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><path d="M4 20V10m8 10V4m8 16v-8" /><path d="M2.5 20h19" /></svg>,
+  <svg key="w" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5"><circle cx="5" cy="6" r="2.2" /><circle cx="19" cy="12" r="2.2" /><circle cx="5" cy="18" r="2.2" /><path d="M7.2 6h6a3.8 3.8 0 0 1 3.8 3.8M7.2 18h6a3.8 3.8 0 0 0 3.8-3.8" /></svg>,
+  <svg key="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.6 2.5 1.9 2.9 4" /></svg>,
+  <svg key="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="m8.5 10 1.6 1.6 3-3.2M8.5 16.5h7" /></svg>,
+  <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
+  <svg key="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5"><path d="M4 20V10m8 10V4m8 16v-8" /><path d="M2.5 20h19" /></svg>,
 ]
 
 /* Responsibilities as MEDAR divider columns: side rule, electric
@@ -822,21 +822,21 @@ export default function KarzounCaseStudy({
       {/* 04 Challenge & Decision merged. */}
       <section id="kz-challenge" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={eb[3]} title={c.decisionsLabel} />
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {c.challengePoints.map(([title, text], i) => (
-            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] min-w-0 flex-col rounded-[24px] bg-[#fdfbf3] p-6 lg:min-h-[260px]">
-              <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
-                <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white" style={{ color: CARD_ICON_COLORS[i] }}>
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[176px] min-w-0 flex-col rounded-[20px] bg-[#fdfbf3] p-4 sm:p-5 lg:min-h-[188px]">
+              <p className="flex items-center gap-2.5 text-[13px] font-medium text-ink">
+                <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white" style={{ color: CARD_ICON_COLORS[i] }}>
                   {CARD_ICONS[i]}
                 </span>
                 <span dir="ltr" className="mono-label font-medium text-ink/70">
                   {pad(i + 1)}
                 </span>
               </p>
-              <h4 className="mt-6 text-[clamp(1.15rem,1.5vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.8]">
+              <h4 className="mt-4 text-[clamp(1.02rem,1.25vw,1.15rem)] font-medium leading-[1.35] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.7]">
                 {title}
               </h4>
-              <p className="mt-3 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
+              <p className="mt-2 text-[13px] font-medium leading-[1.5] text-ink/65 rtl:leading-[1.8]">{text}</p>
             </CaseReveal>
           ))}
         </div>
