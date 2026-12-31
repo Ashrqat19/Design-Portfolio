@@ -1218,7 +1218,7 @@ export const IDSC_CONTENT = {
     heroName: 'IDSC APP',
     heroHeadline: 'Economic data, made readable.',
     heroLead:
-      "A mobile application designed for Egypt's Information and Decision Support Center (IDSC), transforming complex economic data, reports, indicators, and multimedia content into an accessible and intuitive mobile experience.",
+      "A mobile app for Egypt's IDSC, turning complex economic data into a clear, intuitive experience.",
     heroStatus: 'Sole UI/UX Designer — Mobile App · 2026',
     meta: [
       ['Role', 'Sole UI/UX Designer — Mobile App'],
@@ -1387,7 +1387,7 @@ export const IDSC_CONTENT = {
     heroName: 'IDSC APP',
     heroHeadline: 'بيانات اقتصادية، سهلة القراءة.',
     heroLead:
-      'تطبيق موبايل مصمم لمركز المعلومات ودعم اتخاذ القرار (IDSC) في مصر، بيحوّل البيانات والتقارير والمؤشرات الاقتصادية المعقدة والمحتوى متعدد الوسائط لتجربة موبايل سهلة وبديهية.',
+      'تطبيق موبايل لمركز المعلومات ودعم اتخاذ القرار (IDSC) في مصر، بيحوّل البيانات الاقتصادية المعقدة لتجربة واضحة وسهلة.',
     heroStatus: 'UI/UX designer وحيدة — تطبيق موبايل · 2026',
     meta: [
       ['الدور', 'UI/UX designer وحيدة — تطبيق موبايل'],
