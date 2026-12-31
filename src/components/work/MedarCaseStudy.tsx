@@ -5,6 +5,8 @@ import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import ArrowSwap from '@/components/ui/ArrowSwap'
 import CaseReveal from './CaseReveal'
+import ProjectVisual from './ProjectVisual'
+import { PROJECT_ORDER, isComingSoon } from '@/content/projects'
 import CountUp from '@/components/ui/CountUp'
 import useMediaQuery from '@/hooks/useMediaQuery'
 import hospitalDashboard from '@/assets/medar/hospital-dashboard.png'
@@ -1046,6 +1048,7 @@ const V2 = {
     brandLabel: 'Master brand',
     brandText: 'One master brand, adapted per sector.',
     nextLabel: 'Next case', backLabel: 'Back to work',
+    moreLabel: 'More work',
   },
   ar: {
     heroEyebrow: 'MEDAR',
@@ -1104,6 +1107,7 @@ const V2 = {
     brandLabel: 'Master brand',
     brandText: 'Master brand واحد، مكيَّف لكل قطاع.',
     nextLabel: 'الحالة التالية', backLabel: 'العودة للأعمال',
+    moreLabel: 'أعمال أخرى',
   },
 } as const
 
@@ -1914,6 +1918,7 @@ function MedarProblemParked({ c, lang, reducedMotion }: { c: (typeof CONTENT)['e
 
 function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
+  const { t } = useLang()
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
   return (
     <div className="bg-paper font-medium text-ink">
@@ -2143,6 +2148,65 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             {v.s[8][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
           <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[8][2]}</p>
+
+          {/* Live projects as thumbnails (Ashrqat, 2026-12-31): only the
+              three open case studies — MEDAR, Karzoun, IDSC App — in Work
+              order, real covers via ProjectVisual. Coming-soon studies
+              (NOTO, Climate Partners, EasyPrep) do not appear here. */}
+          <p className="mono-label mt-14 font-medium text-white/50">{v.moreLabel}</p>
+          <ul className="mt-5 grid grid-cols-1 gap-x-3 gap-y-8 min-[560px]:grid-cols-3">
+            {PROJECT_ORDER.filter((id) => !isComingSoon(id)).map((id, i) => {
+              const project = t.work.projects[id]
+              const soon = isComingSoon(id)
+              const thumb = (
+                <>
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-[20px] ring-1 ring-white/10">
+                    <span className="absolute inset-0 transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.045] motion-reduce:transition-none">
+                      <ProjectVisual id={id} sectors={project.sectors} />
+                    </span>
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent opacity-0 transition-opacity duration-700 ease-expo group-hover:opacity-100" />
+                    {soon && (
+                      <span className="absolute right-3 top-3 z-10 rounded-full border border-white/25 bg-ink/45 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur-md rtl:tracking-normal">
+                        {t.work.comingSoon}
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-4 flex items-start justify-between gap-3">
+                    <span>
+                      <span className="block text-[20px] font-bold leading-tight">{project.cardName ?? project.name}</span>
+                      <span className="mt-1.5 block text-[14px] font-medium leading-snug text-white/60">{project.category}</span>
+                      <span className="mono-label mt-2 block text-white/40">{project.role}</span>
+                    </span>
+                    {!soon && <ArrowSwap className="mt-1 shrink-0 text-white/50 transition-colors group-hover:text-lime" />}
+                  </span>
+                </>
+              )
+              return (
+                <li key={id}>
+                  <CaseReveal delay={(i % 5) * 0.07} y={24}>
+                    {soon ? (
+                      <div aria-label={`${project.name} — ${t.work.comingSoon}`} className="group block cursor-default">
+                        {thumb}
+                      </div>
+                    ) : (
+                      <a
+                        href={`/work/${id}`}
+                        aria-label={`${project.name} — ${t.work.viewCase}`}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          onNavigate(id)
+                        }}
+                        className="group block rounded-[20px] focus-visible:outline-offset-[6px]"
+                      >
+                        {thumb}
+                      </a>
+                    )}
+                  </CaseReveal>
+                </li>
+              )
+            })}
+          </ul>
+
           <nav aria-label="Case study navigation" className="mt-12 grid gap-3 border-t border-white/15 pt-10 sm:grid-cols-2">
             <button type="button" onClick={onClose} className="rounded-[24px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink">
               <span className="mono-label font-medium">{v.backLabel}</span>
