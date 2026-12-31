@@ -645,14 +645,16 @@ function RespList({ items }: { items: readonly string[] }) {
   )
 }
 
-/* Solution as reference-style tabs (Ashrqat, 2026-12-31:
-   «اعرضه بالشكل دا احسن solution»): a top row of three tabs —
-   title + short purpose, hairline dividers, selected tab clearly
-   marked — over one large panel with the selected item's Purpose /
-   UX problem / Design decision beside its real mockup screen.
-   Full keyboard tabs pattern; mobile tabs scroll horizontally and
-   the panel stacks text then image. Scoped to Karzoun only. */
-const SOLUTION_PANEL_TINTS = ['#f3f0fe', '#f6f9e8', '#fdf3ea']
+/* Solution tabs in the old MEDAR sector-row style (Ashrqat,
+   2026-12-31: «بدل دا» + «و العرض للي تحتها ابيض»): straight
+   cream cells with hairline dividers, small number over title and
+   short purpose, selected cell white with electric number and a
+   thick electric bottom rule — no rounded container and no
+   lavender selected fill. The display panel below is white and
+   carries the selected item's Purpose / UX problem / Design
+   decision beside its real mockup screen. Full keyboard tabs
+   pattern; mobile tabs scroll horizontally and the panel stacks
+   text then image. Scoped to Karzoun only. */
 
 function KarzounSolutionTabs({
   items,
@@ -684,67 +686,77 @@ function KarzounSolutionTabs({
 
   return (
     <CaseReveal delay={0.1} y={32} className="mt-12">
-      <div className="overflow-hidden rounded-[28px] bg-white/50 ring-1 ring-ink/10">
-        <div
-          role="tablist"
-          aria-label="Solution"
-          className="flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible"
-        >
-          {items.map((item, i) => {
-            const isOpen = i === open
-            return (
-              <button
-                key={item.name}
-                ref={(el) => {
-                  tabRefs.current[i] = el
-                }}
-                type="button"
-                role="tab"
-                id={`kz-solution-tab-${i}`}
-                aria-selected={isOpen}
-                aria-controls={`kz-solution-panel-${i}`}
-                tabIndex={isOpen ? 0 : -1}
-                onClick={() => setOpen(i)}
-                onKeyDown={(e) => onKeyDown(e, i)}
+      <div
+        role="tablist"
+        aria-label="Solution"
+        className="scrollbar-none flex snap-x snap-mandatory overflow-x-auto border-y border-ink/15 md:grid md:grid-cols-3 md:overflow-visible"
+      >
+        {items.map((item, i) => {
+          const isOpen = i === open
+          return (
+            <button
+              key={item.name}
+              ref={(el) => {
+                tabRefs.current[i] = el
+              }}
+              type="button"
+              role="tab"
+              id={`kz-solution-tab-${i}`}
+              aria-selected={isOpen}
+              aria-controls={`kz-solution-panel-${i}`}
+              tabIndex={isOpen ? 0 : -1}
+              onClick={() => setOpen(i)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+              className={cn(
+                'group relative min-w-[260px] flex-1 snap-start px-6 pb-6 pt-5 text-start transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-electric motion-reduce:transition-none md:min-w-0',
+                i > 0 && 'border-s border-ink/15',
+                isOpen ? 'bg-white text-ink' : 'bg-[#faf7ef] text-ink/60 hover:bg-white hover:text-ink',
+              )}
+            >
+              <span
+                dir="ltr"
                 className={cn(
-                  'relative min-w-[248px] flex-1 snap-start px-6 pb-7 pt-6 text-start transition-colors duration-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-electric motion-reduce:transition-none md:min-w-0',
-                  i > 0 && 'border-s border-ink/10',
-                  isOpen ? 'bg-electric/[0.055]' : 'hover:bg-ink/[0.025]',
+                  'mono-label block text-start font-medium transition-colors duration-300 motion-reduce:transition-none',
+                  isOpen ? 'text-electric' : 'text-ink/50 group-hover:text-electric',
                 )}
               >
-                <span dir="ltr" className={cn('mono-label font-medium', isOpen ? 'text-electric' : 'text-ink/40')}>
-                  {pad(i + 1)}
-                </span>
-                <span
-                  className={cn(
-                    'mt-2.5 block text-[clamp(1.1rem,1.6vw,1.35rem)] leading-tight tracking-[-0.015em] rtl:leading-[1.5] rtl:tracking-normal',
-                    isOpen ? 'font-semibold text-ink' : 'font-medium text-ink/55',
-                  )}
-                >
-                  {item.name}
-                </span>
-                <span
-                  className={cn(
-                    'mt-2 block text-[13.5px] font-medium leading-[1.55] rtl:leading-[1.85]',
-                    isOpen ? 'text-ink/70' : 'text-ink/45',
-                  )}
-                >
-                  {item.rows[0][1]}
-                </span>
-                {isOpen && (
-                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-electric" />
+                {pad(i + 1)}
+              </span>
+              <span
+                className={cn(
+                  'mt-7 block text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-tight tracking-[-0.01em] transition-transform duration-300 motion-reduce:transition-none rtl:leading-[1.5] rtl:tracking-normal',
+                  'group-hover:translate-x-[3px] rtl:group-hover:-translate-x-[3px]',
+                  isOpen && 'translate-x-[3px] text-ink rtl:-translate-x-[3px]',
                 )}
-              </button>
-            )
-          })}
-        </div>
-        <div
-          role="tabpanel"
-          id={`kz-solution-panel-${open}`}
-          aria-labelledby={`kz-solution-tab-${open}`}
-          className="grid gap-10 border-t border-ink/10 p-6 transition-colors duration-700 motion-reduce:transition-none sm:p-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-14"
-          style={{ backgroundColor: SOLUTION_PANEL_TINTS[open % SOLUTION_PANEL_TINTS.length] }}
-        >
+              >
+                {item.name}
+              </span>
+              <span
+                className={cn(
+                  'mt-1.5 block text-[13px] font-medium leading-[1.55] rtl:leading-[1.85]',
+                  isOpen ? 'text-ink/65' : 'text-ink/55',
+                )}
+              >
+                {item.rows[0][1]}
+              </span>
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-ink/10">
+                <span
+                  className={cn(
+                    'absolute inset-0 bg-electric transition-opacity duration-300 motion-reduce:transition-none',
+                    isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-55',
+                  )}
+                />
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      <div
+        role="tabpanel"
+        id={`kz-solution-panel-${open}`}
+        aria-labelledby={`kz-solution-tab-${open}`}
+        className="mt-8 grid gap-10 overflow-hidden rounded-[28px] bg-white p-6 ring-1 ring-ink/10 sm:p-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-14"
+      >
           <div className="min-w-0 self-center">
             <span className="mono-label font-medium text-electric">
               <span dir="ltr">{pad(open + 1)}</span> · {active.name}
@@ -769,7 +781,6 @@ function KarzounSolutionTabs({
               <span dir="ltr">{pad(open + 1)}</span> · {active.name}
             </span>
           </div>
-        </div>
       </div>
     </CaseReveal>
   )
