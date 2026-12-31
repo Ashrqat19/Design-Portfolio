@@ -2018,20 +2018,21 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               <svg key="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="m8.5 10 1.6 1.6 3-3.2M8.5 16.5h7" /></svg>,
               <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
             ]
-            const dots = ['#4f10fd', '#2a9d8f', '#ff8a3d', '#e94f7a']
+            const colors = ['#4f10fd', '#2a9d8f', '#ff8a3d', '#e94f7a']
             return (
-              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[24px] bg-[#faf7ef] p-7 lg:min-h-[420px]">
-                <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
-                  <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: dots[i] }} />
+              /* Icon sits where the coloured dot was (her direction,
+                 2026-12-31): icon in the dot's colour on a white
+                 circle beside the label, and the old bottom
+                 icon+label row is gone so nothing repeats. Height
+                 trimmed by that row so no dead space is left. */
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[300px] flex-col rounded-[24px] bg-[#faf7ef] p-7 lg:min-h-[360px]">
+                <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
+                  <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white [&>svg]:size-6" style={{ color: colors[i] }}>{icons[i]}</span>
                   {labels[i]}
                 </p>
-                <div className="mt-auto pt-16">
+                <div className="mt-auto pt-12">
                   <h4 className="text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">{title}</h4>
                   <p className="mt-3 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
-                </div>
-                <div className="mt-10 flex items-center gap-3">
-                  <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-ink [&>svg]:size-6">{icons[i]}</span>
-                  <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/50">{labels[i]}</p>
                 </div>
               </CaseReveal>
             )
