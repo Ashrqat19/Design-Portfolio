@@ -1212,21 +1212,40 @@ export default function KarzounCaseStudy({
             <ScreenImage src={insightsDashboard} alt={ins.alt} />
             <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{ins.caption}</figcaption>
           </CaseReveal>
+          {/* Insights cards in the Problem colour style (Ashrqat,
+              2026-12-31: «خليهم كروت زي بتاعة البرومبلم»): electric,
+              lime, then black, with contrast-safe badges and text. */}
           <div className="mt-10 grid gap-3 md:grid-cols-3">
             {ins.cards.map(([title, text], i) => (
               <CaseReveal
                 key={title}
                 delay={i * 0.08}
                 y={24}
-                className="flex min-h-[220px] min-w-0 flex-col rounded-[24px] bg-white p-6 ring-1 ring-ink/10"
+                className={cn(
+                  'flex min-h-[220px] min-w-0 flex-col rounded-[24px] p-6',
+                  ['bg-electric text-white', 'bg-lime text-ink', 'bg-[#17171c] text-white ring-1 ring-white/15'][i],
+                )}
               >
-                <span dir="ltr" className="mono-label font-medium text-electric">
+                <span
+                  dir="ltr"
+                  className={cn(
+                    'mono-label self-start rounded-full px-3 py-1.5 font-medium',
+                    ['bg-lime text-ink', 'bg-white text-ink', 'bg-lime text-ink'][i],
+                  )}
+                >
                   {pad(i + 1)}
                 </span>
                 <h4 className="mt-5 text-[clamp(1.25rem,1.8vw,1.55rem)] font-semibold leading-snug tracking-[-0.015em] [overflow-wrap:anywhere] rtl:leading-[1.55] rtl:tracking-normal">
                   {title}
                 </h4>
-                <p className="mt-3 text-[15px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.9]">{text}</p>
+                <p
+                  className={cn(
+                    'mt-3 text-[15px] font-medium leading-[1.6] rtl:leading-[1.9]',
+                    ['text-white/90', 'text-ink/80', 'text-white/80'][i],
+                  )}
+                >
+                  {text}
+                </p>
               </CaseReveal>
             ))}
           </div>
