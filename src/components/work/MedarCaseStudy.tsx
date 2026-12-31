@@ -1452,7 +1452,12 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
             onClick={() => select(i)}
             style={{ ['--tab-bg' as string]: s.soft, ...(active === i ? { backgroundColor: s.soft } : {}) }}
             className={cn(
-              'relative flex min-w-[148px] flex-1 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-t-[14px] px-5 py-3 text-[14px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric md:min-w-[160px] md:px-6',
+              /* Keyboard focus = electric bar along the top edge only.
+                 A full inset ring drew a straight bottom line across
+                 the fillets, breaking the tab/panel merge (her
+                 screenshot, 2026-12-31). focus-visible keeps it off
+                 mouse/touch entirely. */
+              'relative flex min-w-[148px] flex-1 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-t-[14px] px-5 py-3 text-[14px] font-medium outline-none focus-visible:shadow-[inset_0_3px_0_0_#4f10fd] md:min-w-[160px] md:px-6',
               "before:pointer-events-none before:absolute before:bottom-0 before:-left-3 before:size-3 before:bg-[radial-gradient(circle_at_top_left,transparent_11px,var(--tab-bg)_12px)] before:opacity-0 before:content-[''] after:pointer-events-none after:absolute after:bottom-0 after:-right-3 after:size-3 after:bg-[radial-gradient(circle_at_top_right,transparent_11px,var(--tab-bg)_12px)] after:opacity-0 after:content-['']",
               reducedMotion ? '' : 'before:transition-opacity before:duration-700 before:ease-out after:transition-opacity after:duration-700 after:ease-out motion-reduce:before:transition-none motion-reduce:after:transition-none',
               fade,
