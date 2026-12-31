@@ -24,9 +24,10 @@ import {
    Decision merged, Solution accordion + design-system foundation,
    Process, dark Closing with current status + open-project
    thumbnails excluding Karzoun itself). Existing content rearranged
-   only; the batch1 draft flag keeps its own content overrides and
-   its overview-merged-into-problem behaviour, still draft until
-   Ashrqat sends the real screens.
+   only; batch 1 content (sharper positioning, documented scope,
+   overview merged into Problem) merged live 2026-12-31 at
+   Ashrqat's direction once the real screens were published, and
+   ?draft=karzoun-batch1 remains a safe alias of the same page.
    Facts are hers: Senior UI/UX Designer, Nov 2025 – Mar 2026, UAE,
    SaaS web application, MVP design system from scratch, delivery
    roadmap accelerated from an estimated 12+ months to under 6 months
@@ -406,11 +407,11 @@ const CONTENT = {
   },
 } as const
 
-/* Batch 1 draft (?draft=karzoun-batch1 only, 2026-12-29): sharper hero
+/* Batch 1 (drafted 2026-12-29 on ?draft=karzoun-batch1, merged live
+   2026-12-31; the flag is now an alias of the default page): sharper hero
    positioning, documented meta/scope, overview merged into the
    challenge, launch-adjacent wording softened, and the roadmap outcome
-   stated explicitly as a team + AI-assisted effort. The normal page
-   without the flag renders CONTENT exactly as before. Facts stay within
+   stated explicitly as a team + AI-assisted effort. Facts stay within
    Ashrqat's brief/CV: 14+ modules, 8 channel integrations, AI Copilot,
    MVP design system, 12+ months estimated to under 6 months. */
 const BATCH1 = {
@@ -770,12 +771,11 @@ export default function KarzounCaseStudy({
   onNavigate: (id: ProjectId) => void
 }) {
   const { lang } = useLang()
-  const isBatch1 =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('draft') === 'karzoun-batch1'
-  const c = (isBatch1
-    ? { ...CONTENT[lang], ...BATCH1[lang] }
-    : CONTENT[lang]) as unknown as typeof CONTENT.en
+  // Batch 1 merged live 2026-12-31 («ادمجي دفعة 1 لايف دلوقت»):
+  // its content and overview-merged-into-Problem behaviour are now
+  // the default page, and ?draft=karzoun-batch1 is a safe alias.
+  const isBatch1 = true
+  const c = { ...CONTENT[lang], ...BATCH1[lang] } as unknown as typeof CONTENT.en
   const eb = STRUCTURE_EYEBROWS[lang]
   const navLabels = STRUCTURE_NAV[lang]
   const navItems = (
@@ -855,14 +855,13 @@ export default function KarzounCaseStudy({
             </div>
           ))}
         </dl>
-        {/* Batch1 draft keeps its visual right after the hero, since
-            its Overview is merged into the Problem section below. */}
+        {/* Hero visual right after the hero, since Overview is merged
+            into the Problem section below (batch 1, merged live). */}
         {isBatch1 && <div className="mt-9 md:mt-12">{heroVisual}</div>}
       </header>
 
-      {/* 01 Overview — text first, hero visual below it. Skipped on
-          the batch1 draft, where the overview copy merges into the
-          Problem section exactly as before. */}
+      {/* Overview copy merges into the Problem section below
+          (batch 1, merged live 2026-12-31). */}
       {!isBatch1 && (
         <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] pt-[clamp(36px,4.5vw,56px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[0]} title={c.overviewTitle} intro={c.overviewIntro} />
@@ -920,9 +919,8 @@ export default function KarzounCaseStudy({
         </div>
       </section>
 
-      {/* 03 Thinking — responsibilities and core structure. On the
-          batch1 draft the responsibilities already sit in Problem
-          (its merged overview), so they are not repeated here. */}
+      {/* 03 Thinking — core structure; responsibilities already sit
+          in Problem (merged overview), so not repeated here. */}
       <section id="kz-thinking" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={eb[2]} title={c.strategyTitle} intro={c.strategyIntro} />
         {!isBatch1 && (
