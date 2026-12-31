@@ -1021,6 +1021,15 @@ const V2 = {
       ['hospital', 'Hospital', 'Hospital admissions', [['Patients, appointments and departments', 1], [' each keep their own list, so ', 0], ['no one sees the full day.', 1]]],
       ['hotel', 'Hotel · Soon', 'Front desk operations', [['Reservations, room status and housekeeping', 1], [' change all day, so ', 0], ['the front desk never sees one true picture.', 1]]],
     ],
+    solutionStatement: ['Solution statement', 'One foundation. Six experiences.', 'Shared modules, navigation, and Arabic RTL rules stay in one place — each sector workspace is then shaped around its own workflow, roles, and terms.', 'Teams learn the system once; the work still feels native to their sector.'],
+    solutionCards: [
+      ['food', 'Food & Kitchens', 'Kitchen operations', [['Recipes drive production, ', 1], ['production moves stock, and ', 0], ['POS orders land in the same flow.', 1]]],
+      ['retail', 'Retail', 'Store & branch operations', [['One stock picture across branches, ', 1], ['so the till and the shelf ', 0], ['finally agree.', 1]]],
+      ['education', 'Education', 'Academy administration', [['Students, attendance and fees ', 1], ['in one record, so ', 0], ['every term starts ready.', 1]]],
+      ['pharmacy', 'Pharmacy', 'Pharmacy dispensing', [['Batches and expiry tracked by the system, ', 1], ['so stock is dispensed ', 0], ['before it is wasted.', 1]]],
+      ['hospital', 'Hospital', 'Hospital admissions', [['Patients, appointments and departments ', 1], ['connected, so ', 0], ['the full day is visible.', 1]]],
+      ['hotel', 'Hotel · Soon', 'Front desk operations', [['Reservations, room status and housekeeping ', 1], ['in one picture for ', 0], ['the front desk.', 1]]],
+    ],
     stats: [['06', 'Industry directions'], ['20+', 'Shared operational modules'], ['01', 'Unified product foundation'], ['Live', 'MVP — five workspaces designed, hotel next']],
     arch: [['Industry experiences', 'Food · Retail · Education · Pharmacy · Hospital · Hotel next'], ['Industry-specific workflows', 'Recipes & production · POS · Students & fees · Batches & expiry · Patients & appointments · Reservations & rooms'], ['Shared modules', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+ in total'], ['Core foundation', 'Navigation shell · Shared patterns · Arabic RTL / English LTR · Roles & permissions']],
     flow: ['Shared foundation', 'Reusable interface patterns', 'Industry-specific experiences'],
@@ -1069,6 +1078,15 @@ const V2 = {
       ['pharmacy', 'Pharmacy', 'صرف الصيدلية', [['تواريخ الصلاحية مختفية في جداول', 1], [' لحد ما المخزون يبقى ', 0], ['هالك أو يتصرف متأخر.', 1]]],
       ['hospital', 'Hospital', 'استقبال المستشفى', [['المرضى والمواعيد والأقسام', 1], [' كل واحد بقائمته، فـ', 0], ['محدش شايف اليوم كله.', 1]]],
       ['hotel', 'Hotel · قريبًا', 'عمليات الاستقبال', [['الحجوزات وحالة الغرف وhousekeeping', 1], [' بتتغير طول اليوم، فـ', 0], ['الاستقبال ما بيشوفش صورة واحدة صح.', 1]]],
+    ],
+    solutionStatement: ['بيان الحل', 'أساس واحد. ست تجارب.', 'الـ modules المشتركة والتنقل وقواعد Arabic RTL في مكان واحد — وكل مساحة قطاع تتشكل حول الـ workflow والأدوار والمصطلحات الخاصة به.', 'الفرق تتعلم النظام مرة واحدة، والعمل يفضل طبيعيًا لقطاعهم.'],
+    solutionCards: [
+      ['food', 'Food & Kitchens', 'تشغيل المطابخ', [['الوصفات تقود الإنتاج، ', 1], ['والإنتاج يحرّك المخزون، و', 0], ['طلبات POS في نفس التدفق.', 1]]],
+      ['retail', 'Retail', 'تشغيل المتاجر والفروع', [['صورة مخزون واحدة عبر الفروع، ', 1], ['فالكاشير والرف ', 0], ['يتفقوا أخيرًا.', 1]]],
+      ['education', 'Education', 'إدارة الأكاديمية', [['الطلاب والحضور والمصروفات ', 1], ['في سجل واحد، فكل ترم يبدأ ', 0], ['جاهزًا.', 1]]],
+      ['pharmacy', 'Pharmacy', 'صرف الصيدلية', [['الدفعات والصلاحية يتتبعها النظام، ', 1], ['فالمخزون يتصرف ', 0], ['قبل ما يهلك.', 1]]],
+      ['hospital', 'Hospital', 'استقبال المستشفى', [['المرضى والمواعيد والأقسام ', 1], ['مترابطة، فـ', 0], ['اليوم كله يبقى باين.', 1]]],
+      ['hotel', 'Hotel · قريبًا', 'عمليات الاستقبال', [['الحجوزات وحالة الغرف وhousekeeping ', 1], ['في صورة واحدة لـ', 0], ['الاستقبال.', 1]]],
     ],
     stats: [['06', 'اتجاهات قطاعية'], ['20+', 'module تشغيلية مشتركة'], ['01', 'أساس منتج موحد'], ['Live', 'MVP — خمس مساحات مصممة، والفندق تاليًا']],
     arch: [['تجارب القطاعات', 'Food · Retail · Education · Pharmacy · Hospital · Hotel تاليًا'], ['Workflows خاصة بالقطاع', 'وصفات وإنتاج · POS · طلاب ورسوم · دفعات وصلاحية · مرضى ومواعيد · حجوزات وغرف'], ['Modules مشتركة', 'HR · CRM · Finance · POS · Inventory · Projects · Fleet · أكثر من 20 إجمالًا'], ['الأساس', 'هيكل تنقل · أنماط مشتركة · Arabic RTL / English LTR · أدوار وصلاحيات']],
@@ -1510,16 +1528,16 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
    cream card, coloured dot + Problem label, pain quote with strong /
    muted words, generic role at the bottom. No fake people or
    testimonials: sector icon instead of an avatar, role labels only. */
-function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; items: readonly (readonly [string, string, string, readonly (readonly [string, number])[]])[]; lang: 'en' | 'ar'; label: string }) {
   return (
     <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {v.problemQuotes.map(([sectorId, sectorName, role, quote], i) => {
+      {items.map(([sectorId, sectorName, role, quote], i) => {
         const sec = c.sectors.find((s) => s.id === sectorId)
         return (
           <CaseReveal key={sectorId} delay={i * 0.08} y={24} className={cn('flex min-h-[340px] flex-col rounded-[24px] p-7 lg:min-h-[420px]', sectorId === 'hotel' ? 'bg-[#fbfaf6]' : 'bg-[#faf7ef]')}>
             <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: sec?.accent ?? '#4f10fd' }} />
-              {lang === 'ar' ? 'المشكلة' : 'Problem'}
+              {label}
               {sectorId === 'hotel' && (
                 <span className="ms-auto rounded-full bg-[#f7ecd9] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#b45309]">{lang === 'ar' ? 'قريبًا' : 'Soon'}</span>
               )}
@@ -1543,6 +1561,18 @@ function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof
       })}
     </div>
   )
+}
+
+function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+  return <SectorQuoteCards c={c} items={v.problemQuotes} lang={lang} label={lang === 'ar' ? 'المشكلة' : 'Problem'} />
+}
+
+/* Solution cards (medar-v2 flag, 2026-12-31): same cream quote-card
+   style as Problem, one answer card per sector mirroring its problem
+   card. Hotel answers in the same voice with its Soon badge — the
+   workspace itself is not built yet. */
+function SolutionQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+  return <SectorQuoteCards c={c} items={v.solutionCards} lang={lang} label={lang === 'ar' ? 'الحل' : 'Solution'} />
 }
 
 /* Problem expanding cards (medar-v2 flag, 2026-12-30): implemented
@@ -1972,17 +2002,20 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               <svg key="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="m8.5 10 1.6 1.6 3-3.2M8.5 16.5h7" /></svg>,
               <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
             ]
+            const dots = ['#4f10fd', '#2a9d8f', '#ff8a3d', '#e94f7a']
             return (
-              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[24px] bg-[#f1f1f3] p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="relative">
-                    <span className="flex size-[72px] items-center justify-center rounded-full bg-white text-ink">{icons[i]}</span>
-                  </div>
-                  <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-ink/60">{labels[i]}</span>
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[24px] bg-[#faf7ef] p-7 lg:min-h-[420px]">
+                <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
+                  <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: dots[i] }} />
+                  {labels[i]}
+                </p>
+                <div className="mt-auto pt-16">
+                  <h4 className="text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">{title}</h4>
+                  <p className="mt-3 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
                 </div>
-                <div className="mt-auto pt-14">
-                  <h4 className="flex min-h-[3.75rem] items-end text-[1.2rem] font-bold leading-[1.25]">{title}</h4>
-                  <p className="mt-2.5 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
+                <div className="mt-10 flex items-center gap-3">
+                  <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-ink [&>svg]:size-6">{icons[i]}</span>
+                  <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/50">{labels[i]}</p>
                 </div>
               </CaseReveal>
             )
@@ -1996,8 +2029,20 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         <DecisionAlternatives lang={lang} />
       </V2Section>
 
-      {/* 06 Solution — product experience + RTL */}
+      {/* 06 Solution — statement + six sector solution cards, then
+          the existing product experience + sector tabs unchanged. */}
       <V2Section id="medar-v2-solution" head={v.s[5]}>
+        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div>
+            <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{v.solutionStatement[0]}</p>
+            <h3 className="mt-3 max-w-[18ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.solutionStatement[1]}</h3>
+          </div>
+          <div className="space-y-4 text-[15px] font-medium leading-[1.7] text-ink/70 rtl:leading-[1.9]">
+            <p>{v.solutionStatement[2]}</p>
+            <p className="text-ink">{v.solutionStatement[3]}</p>
+          </div>
+        </CaseReveal>
+        <SolutionQuoteCards c={c} v={v} lang={lang} />
         <SolutionAccordion c={c} v={v} />
         <SameSystemSectorTabs c={c} />
       
