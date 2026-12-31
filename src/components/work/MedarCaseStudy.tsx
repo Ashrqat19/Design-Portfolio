@@ -1175,7 +1175,7 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
         {t.options.map(([title, desc, rows], i) => {
           const chosen = i === 2
           return (
-            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink ring-1 ring-ink/10')}>
+            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink ring-1 ring-ink/15')}>
               <span className={cn('self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]', chosen ? 'bg-lime text-ink' : 'bg-ink/8 text-ink/65')}>{chosen ? t.chosen : t.rejected}</span>
               <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.4]">{title as string}</h4>
               <p className={cn('mt-2 text-[14.5px] font-medium leading-[1.55] rtl:leading-[1.85]', chosen ? 'text-white/85' : 'text-ink/65')}>{desc as string}</p>
@@ -1974,7 +1974,7 @@ function MedarProblemParked({ c, lang, reducedMotion }: { c: (typeof CONTENT)['e
   )
 }
 
-function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
+function MedarV2({ c, lang, dir, reducedMotion, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const { t } = useLang()
   return (
@@ -2125,7 +2125,12 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             {lang === 'ar' ? 'قرار التصميم' : 'The design decision'}
           </h4>
         </CaseReveal>
-        <div className="mt-6 rounded-[28px] bg-white p-6 md:p-8 [&>div]:mt-0">
+        {/* No white panel behind the alternatives (Ashrqat,
+            2026-12-31: «شيل الخلفية») — cards sit directly on the
+            section background; rejected cards keep their paper
+            colour with a slightly stronger ring so their edge
+            still reads against the paper section. */}
+        <div className="mt-6 [&>div]:mt-0">
           <DecisionAlternatives lang={lang} />
         </div>
       </V2Section>
@@ -2210,7 +2215,14 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* Closing */}
       <section id="medar-v2-closing" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <Eyebrow dark>{v.s[7][0]}</Eyebrow>
+          {/* Closing label kept deliberately prominent (Ashrqat,
+              2026-12-31): "Still building." alone did not read as the
+              case-study closing, so the label is full white and bolder
+              than the other section eyebrows on the dark background. */}
+          <p className="mono-label flex items-center gap-2.5 text-[13px] font-bold text-white">
+            <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full bg-electric" />
+            {v.s[7][0]}
+          </p>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
             {v.s[7][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
@@ -2273,16 +2285,6 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               )
             })}
           </ul>
-
-          <nav aria-label="Case study navigation" className="mt-12 grid gap-3 border-t border-white/15 pt-10 sm:grid-cols-2">
-            <button type="button" onClick={onClose} className="rounded-[24px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink">
-              <span className="mono-label font-medium">{v.backLabel}</span>
-            </button>
-            <button type="button" onClick={() => onNavigate('karzoun')} className="group flex flex-col items-end rounded-[24px] border border-white/15 p-6 text-end transition-colors hover:border-lime">
-              <span className="mono-label font-medium text-white/50">{v.nextLabel}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold group-hover:text-lime">Karzoun <ArrowSwap /></span>
-            </button>
-          </nav>
         </CaseReveal>
       </section>
     </div>
@@ -2320,7 +2322,7 @@ export default function MedarCaseStudy({
   })()
 
   if (problemParked) return <MedarProblemParked c={c} lang={lang} reducedMotion={reducedMotion} />
-  if (medarV2) return <MedarV2 c={c} lang={lang} dir={dir} reducedMotion={reducedMotion} onClose={onClose} onNavigate={onNavigate} />
+  if (medarV2) return <MedarV2 c={c} lang={lang} dir={dir} reducedMotion={reducedMotion} onNavigate={onNavigate} />
 
   return (
     <div className="bg-paper font-medium text-ink">
