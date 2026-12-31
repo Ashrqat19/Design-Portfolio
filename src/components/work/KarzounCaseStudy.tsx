@@ -2,15 +2,26 @@ import { useLang } from '@/i18n/useLang'
 import type { ProjectId } from '@/content/types'
 import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
-import ArrowSwap from '@/components/ui/ArrowSwap'
 import CaseReveal from './CaseReveal'
+import {
+  ClosingThumbs,
+  DelayedSectionNav,
+  Eyebrow,
+  SectionHead,
+  SolutionAccordion,
+  STRUCTURE_EYEBROWS,
+  STRUCTURE_NAV,
+} from './CaseStructure'
 
 /* Karzoun case study — rebuilt 2026-12-26 from Ashrqat's own detailed
-   prompt (9 sections: Hero, Overview, Challenge, Strategy & UX
-   Architecture, Designing the Product, Design System, AI-Assisted
-   Workflow, Outcome, Final Showcase), dressed in the exact MEDAR /
-   portfolio rhythm: paper About header, hairline meta strip, numbered
-   sections alternating paper/white, dark story panel, ink closing.
+   prompt, restructured 2026-12-31 into the live MEDAR structure
+   (Overview + visual, delayed nav, Problem, Thinking, Challenge &
+   Decision merged, Solution accordion + design-system foundation,
+   Process, dark Closing with current status + open-project
+   thumbnails excluding Karzoun itself). Existing content rearranged
+   only; the batch1 draft flag keeps its own content overrides and
+   its overview-merged-into-problem behaviour, still draft until
+   Ashrqat sends the real screens.
    Facts are hers: Senior UI/UX Designer, Nov 2025 – Mar 2026, UAE,
    SaaS web application, MVP design system from scratch, delivery
    roadmap accelerated from an estimated 12+ months to under 6 months
@@ -553,48 +564,6 @@ const BATCH1 = {
   },
 } as const
 
-function Eyebrow({ children, dark }: { children: string; dark?: boolean }) {
-  return (
-    <p className={cn('mono-label flex items-center gap-2.5 font-medium', dark ? 'text-white/60' : 'text-ink/55')}>
-      <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full bg-electric" />
-      <span className="min-w-0">{children}</span>
-    </p>
-  )
-}
-
-function SectionHead({
-  eyebrow,
-  title,
-  intro,
-  dark,
-}: {
-  eyebrow: string
-  title: string | readonly string[]
-  intro: string
-  dark?: boolean
-}) {
-  const lines = Array.isArray(title) ? title : [title]
-  return (
-    <CaseReveal y={26}>
-    <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:gap-10">
-      <div className="min-w-0">
-        <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.25]">
-          {lines.map((l) => (
-            <span key={l} className="block">
-              {l}
-            </span>
-          ))}
-        </h3>
-      </div>
-      <p className={cn('max-w-[52ch] text-[16px] font-medium leading-[1.55] rtl:leading-[1.85]', dark ? 'text-white/65' : 'text-ink/60')}>
-        {intro}
-      </p>
-    </div>
-    </CaseReveal>
-  )
-}
-
 /* Honest placeholder frame for real Karzoun screens — labelled, never
    invented UI presented as the product. */
 function ScreenPlaceholder({
@@ -635,7 +604,6 @@ function ScreenPlaceholder({
 }
 
 export default function KarzounCaseStudy({
-  onClose,
   onNavigate,
 }: {
   onClose: () => void
@@ -648,14 +616,35 @@ export default function KarzounCaseStudy({
   const c = (isBatch1
     ? { ...CONTENT[lang], ...BATCH1[lang] }
     : CONTENT[lang]) as unknown as typeof CONTENT.en
+  const eb = STRUCTURE_EYEBROWS[lang]
+  const navLabels = STRUCTURE_NAV[lang]
+  const navItems = (
+    [
+      ['kz-overview', navLabels[0]],
+      ['kz-problem', navLabels[1]],
+      ['kz-thinking', navLabels[2]],
+      ['kz-challenge', navLabels[3]],
+      ['kz-solution', navLabels[4]],
+      ['kz-process', navLabels[5]],
+    ] as const
+  ).filter(([id]) => !isBatch1 || id !== 'kz-overview')
 
-  const jump = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  const overviewBodies = (
+    <div className="grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
+      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.overviewBody1}</p>
+      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.overviewBody2}</p>
+    </div>
+  )
+  const heroVisual = (
+    <CaseReveal y={36}>
+      <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} />
+      <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{c.heroCaption}</figcaption>
+    </CaseReveal>
+  )
 
   return (
     <div className="overflow-x-clip bg-paper font-medium text-ink">
-      {/* 01 — Hero / project introduction, same opening rhythm as MEDAR */}
+      {/* Hero — same opening rhythm as MEDAR */}
       <header className="mx-auto max-w-[1440px] px-6 pb-4 pt-12 md:px-14 md:pt-20 lg:px-20">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] lg:gap-24">
           <div className="min-w-0">
@@ -706,81 +695,43 @@ export default function KarzounCaseStudy({
             </div>
           ))}
         </dl>
-
-        <CaseReveal className="mt-12 md:mt-14">
-          <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} />
-          <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{c.heroCaption}</figcaption>
-        </CaseReveal>
+        {/* Batch1 draft keeps its visual right after the hero, since
+            its Overview is merged into the Problem section below. */}
+        {isBatch1 && <div className="mt-12 md:mt-14">{heroVisual}</div>}
       </header>
 
-      {/* Sticky section navigation */}
-      <nav
-        aria-label="Karzoun sections"
-        className="sticky top-[68px] z-20 mt-14 border-y border-ink/10 bg-paper/90 backdrop-blur-md md:top-[76px]"
-      >
-        <div className="scrollbar-none mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-6 py-2.5 md:px-14 lg:px-20">
-          {c.nav.map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => jump(id)}
-              className="mono-label min-h-10 shrink-0 rounded-full px-4 font-medium text-ink/60 transition-colors hover:bg-ink hover:text-white"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </nav>
-
-      {/* 01 — Project overview (merged into the challenge on the batch1 draft) */}
+      {/* 01 Overview — text first, hero visual below it. Skipped on
+          the batch1 draft, where the overview copy merges into the
+          Problem section exactly as before. */}
       {!isBatch1 && (
-      <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-        <SectionHead eyebrow={c.overviewEyebrow} title={c.overviewTitle} intro={c.overviewIntro} />
-        <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-24">
-          <div className="min-w-0 space-y-6">
-            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.overviewBody1}</p>
-            <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.overviewBody2}</p>
-          </div>
-          <div className="min-w-0">
-            <p className="mono-label font-medium text-electric">{c.respLabel}</p>
-            <ul className="mt-5 border-t border-ink/15">
-              {c.responsibilities.map((r, i) => (
-                <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-ink/15 py-3.5">
-                  <span dir="ltr" className="mono-label shrink-0 font-medium text-electric">
-                    {pad(i + 1)}
-                  </span>
-                  <span className="min-w-0 text-[15.5px] font-medium leading-snug rtl:leading-[1.8]">{r}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+        <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <SectionHead eyebrow={eb[0]} title={c.overviewTitle} intro={c.overviewIntro} />
+          <CaseReveal className="mt-10">{overviewBodies}</CaseReveal>
+          <div className="mt-12 md:mt-14">{heroVisual}</div>
+        </section>
       )}
 
-      {/* 02 — The challenge */}
-      <section id="kz-challenge" className="mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink py-[clamp(72px,9vw,120px)] text-white md:mx-6">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <SectionHead eyebrow={c.challengeEyebrow} title={c.challengeTitle} intro={c.challengeIntro} dark />
+      {/* Project nav appears only after Overview + hero visual. */}
+      <DelayedSectionNav label="Karzoun sections" items={navItems} />
+
+      {/* 02 Problem — statement + story cards on white. */}
+      <section id="kz-problem" className="scroll-mt-32 border-t border-ink/10 bg-white">
+        <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <SectionHead eyebrow={eb[1]} title={c.challengeTitle} intro={c.challengeIntro} />
           {isBatch1 && (
-            <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-24">
-              <div className="min-w-0 space-y-6">
-                <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-white/90 rtl:leading-[1.9]">{c.overviewBody1}</p>
-                <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-white/60 rtl:leading-[1.9]">{c.overviewBody2}</p>
-              </div>
-              <div className="min-w-0">
-                <p className="mono-label font-medium text-lime">{c.respLabel}</p>
-                <ul className="mt-5 border-t border-white/15">
-                  {c.responsibilities.map((r, i) => (
-                    <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-white/15 py-3.5">
-                      <span dir="ltr" className="mono-label shrink-0 font-medium text-lime">
-                        {pad(i + 1)}
-                      </span>
-                      <span className="min-w-0 text-[15.5px] font-medium leading-snug text-white/85 rtl:leading-[1.8]">{r}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="mt-12">
+              {overviewBodies}
+              <p className="mono-label mt-12 font-medium text-electric">{c.respLabel}</p>
+              <ul className="mt-5 grid gap-x-10 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-3">
+                {c.responsibilities.map((r, i) => (
+                  <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-ink/15 py-3.5">
+                    <span dir="ltr" className="mono-label shrink-0 font-medium text-electric">
+                      {pad(i + 1)}
+                    </span>
+                    <span className="min-w-0 text-[15.5px] font-medium leading-snug rtl:leading-[1.8]">{r}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
@@ -788,7 +739,7 @@ export default function KarzounCaseStudy({
               <CaseReveal
                 key={card.num}
                 delay={i * 0.08}
-                className={cn('flex min-h-[400px] min-w-0 flex-col rounded-[36px] p-7 sm:p-8 lg:min-h-[500px]', card.cls)}
+                className={cn('flex min-h-[360px] min-w-0 flex-col rounded-[36px] p-7 sm:p-8 lg:min-h-[440px]', card.cls)}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <span dir="ltr" className="text-[clamp(3rem,4.4vw,4.25rem)] font-[650] leading-[1] tracking-[-0.045em]">
@@ -810,23 +761,29 @@ export default function KarzounCaseStudy({
               </CaseReveal>
             ))}
           </div>
-          <div className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {c.challengePoints.map(([title, text], i) => (
-              <div key={title} className="min-w-0 border-t border-white/15 py-7">
-                <span dir="ltr" className="mono-label font-medium text-lime">
-                  {pad(i + 1)}
-                </span>
-                <h4 className="mt-4 text-[1.35rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
-                <p className="mt-2 text-[15px] font-medium leading-[1.55] text-white/65 rtl:leading-[1.85]">{text}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* 03 — Product strategy & UX architecture */}
-      <section id="kz-strategy" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-        <SectionHead eyebrow={c.strategyEyebrow} title={c.strategyTitle} intro={c.strategyIntro} />
+      {/* 03 Thinking — responsibilities, flow, core structure. On the
+          batch1 draft the responsibilities already sit in Problem
+          (its merged overview), so they are not repeated here. */}
+      <section id="kz-thinking" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+        <SectionHead eyebrow={eb[2]} title={c.strategyTitle} intro={c.strategyIntro} />
+        {!isBatch1 && (
+          <>
+            <p className="mono-label mt-14 font-medium text-electric">{c.respLabel}</p>
+            <ul className="mt-5 grid gap-x-10 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-3">
+              {c.responsibilities.map((r, i) => (
+                <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-ink/15 py-3.5">
+                  <span dir="ltr" className="mono-label shrink-0 font-medium text-electric">
+                    {pad(i + 1)}
+                  </span>
+                  <span className="min-w-0 text-[15.5px] font-medium leading-snug rtl:leading-[1.8]">{r}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <p className="mono-label mt-14 font-medium text-electric">{c.flowLabel}</p>
         <ol className="mt-5 flex flex-wrap items-stretch gap-2.5">
           {c.flow.map((step, i) => (
@@ -856,8 +813,25 @@ export default function KarzounCaseStudy({
             </div>
           ))}
         </div>
-        <p className="mono-label mt-14 font-medium text-electric">{c.decisionsLabel}</p>
-        <div className="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      </section>
+
+      {/* 04 Challenge & Decision merged. */}
+      <section id="kz-challenge" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+        <SectionHead eyebrow={eb[3]} title={c.decisionsLabel} />
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {c.challengePoints.map(([title, text], i) => (
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#fdfbf3] p-6 ring-1 ring-ink/5">
+              <span dir="ltr" className="mono-label font-medium text-electric">
+                {pad(i + 1)}
+              </span>
+              <h4 className="mt-5 text-[clamp(1.15rem,1.5vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.8]">
+                {title}
+              </h4>
+              <p className="mt-3 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
+            </CaseReveal>
+          ))}
+        </div>
+        <div className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {c.decisions.map(([title, text], i) => (
             <div key={title} className="min-w-0 border-t border-ink/15 py-7">
               <span dir="ltr" className="mono-label font-medium text-electric">
@@ -870,120 +844,87 @@ export default function KarzounCaseStudy({
         </div>
       </section>
 
-      {/* 04 — Designing the product */}
-      <section id="kz-product" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <SectionHead eyebrow={c.productEyebrow} title={c.productTitle} intro={c.productIntro} />
-          <div className="mt-16 space-y-20 md:space-y-24">
-            {c.screens.map((screen, i) => (
-              <div key={screen.name} className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.8fr)] lg:gap-16">
-                <CaseReveal className={cn('min-w-0', i % 2 === 1 && 'lg:order-2')}>
-                  <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} className="bg-paper" />
-                </CaseReveal>
-                <div className={cn('min-w-0', i % 2 === 1 && 'lg:order-1')}>
-                  <span dir="ltr" className="mono-label font-medium text-electric">
-                    {pad(i + 1)}
-                  </span>
-                  <h4 className="mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.12] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.4]">
-                    {screen.name}
-                  </h4>
-                  <dl className="mt-7 space-y-5">
-                    {[
-                      [c.purposeLabel, screen.purpose],
-                      [c.problemLabel, screen.problem],
-                      [c.decisionLabel, screen.decision],
-                    ].map(([label, text]) => (
-                      <div key={label} className="min-w-0 border-t border-ink/12 pt-4">
-                        <dt className="mono-label font-medium text-ink/50">{label}</dt>
-                        <dd className="mt-2 text-[15.5px] font-medium leading-[1.55] text-ink/75 rtl:leading-[1.85]">{text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
+      {/* 05 Solution — screen placeholders accordion (real screens
+          still to come), design-system foundation under it. */}
+      <section id="kz-solution" className="scroll-mt-36 border-t border-ink/10">
+        <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <SectionHead eyebrow={eb[4]} title={c.productTitle} intro={c.productIntro} />
+          <SolutionAccordion
+            items={c.screens.map((screen) => ({
+              name: screen.name,
+              visual: <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} className="bg-paper" />,
+              rows: [
+                [c.purposeLabel, screen.purpose],
+                [c.problemLabel, screen.problem],
+                [c.decisionLabel, screen.decision],
+              ] as const,
+            }))}
+          />
+          <CaseReveal y={24} className="mt-16">
+            <h4 className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-[650] leading-[1.15] tracking-[-0.02em] rtl:leading-[1.5] rtl:tracking-normal">
+              {c.systemTitle.join(' ')}
+            </h4>
+            <p className="mt-3 max-w-[72ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{c.systemIntro}</p>
+          </CaseReveal>
+          <div className="mt-8 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-3">
+            {c.systemItems.map(([title, text], i) => (
+              <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
+                <span dir="ltr" className="mono-label font-medium text-electric">
+                  {pad(i + 1)}
+                </span>
+                <h4 className="mt-4 text-[1.25rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
+                <p className="mt-2.5 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
               </div>
             ))}
           </div>
+          <CaseReveal className="mt-4">
+            <ScreenPlaceholder label={c.screenPlaceholder} note={c.systemCaption} />
+          </CaseReveal>
         </div>
       </section>
 
-      {/* 05 — Building the design system */}
-      <section id="kz-system" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-        <SectionHead eyebrow={c.systemEyebrow} title={c.systemTitle} intro={c.systemIntro} />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-3">
-          {c.systemItems.map(([title, text], i) => (
-            <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
-              <span dir="ltr" className="mono-label font-medium text-electric">
-                {pad(i + 1)}
-              </span>
-              <h4 className="mt-4 text-[1.25rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
-              <p className="mt-2.5 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
-            </div>
-          ))}
-        </div>
-        <CaseReveal className="mt-4">
-          <ScreenPlaceholder label={c.screenPlaceholder} note={c.systemCaption} />
-        </CaseReveal>
-      </section>
-
-      {/* 06 — AI-assisted product workflow */}
-      <section id="kz-ai" className="scroll-mt-32 border-t border-ink/10 bg-white py-[clamp(72px,9vw,120px)]">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <SectionHead eyebrow={c.aiEyebrow} title={c.aiTitle} intro={c.aiIntro} />
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 06 Process — AI-assisted workflow steps on white. */}
+      <section id="kz-process" className="scroll-mt-32 border-t border-ink/10 bg-white">
+        <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <SectionHead eyebrow={eb[5]} title={c.aiTitle} intro={c.aiIntro} />
+          <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
             {c.aiTools.map(([tool, text], i) => (
-              <CaseReveal
-                key={tool}
-                delay={i * 0.07}
-                className={cn(
-                  'flex min-h-[260px] min-w-0 flex-col rounded-[28px] p-6 sm:p-7',
-                  i === 0 && 'bg-[#5d3fd3] text-white',
-                  i === 1 && 'bg-lime text-ink',
-                  i === 2 && 'bg-[#17171c] text-white ring-1 ring-ink/15',
-                  i === 3 && 'bg-paper text-ink ring-1 ring-ink/12',
-                )}
-              >
-                <span dir="ltr" className={cn('mono-label font-medium', i === 1 || i === 3 ? 'text-electric' : 'text-lime')}>
+              <CaseReveal as="li" key={tool} delay={(i % 4) * 0.08} y={24} className="min-w-0 border-t border-ink/15 py-7">
+                <span dir="ltr" className="mono-label font-medium text-electric">
                   {pad(i + 1)}
                 </span>
-                <h4 dir="ltr" className="mt-auto pt-14 text-start text-[1.5rem] font-medium leading-tight tracking-[-0.02em]">
+                <h4 dir="ltr" className="mt-4 text-start text-[1.35rem] font-bold leading-snug">
                   {tool}
                 </h4>
-                <p className={cn('mt-2.5 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', i === 0 || i === 2 ? 'text-white/80' : 'text-ink/70')}>
-                  {text}
-                </p>
+                <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
               </CaseReveal>
             ))}
-          </div>
+          </ol>
           <p className="mt-10 max-w-[72ch] text-[16px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.9]">{c.aiNote}</p>
         </div>
       </section>
 
-      {/* 07 — Outcome & impact */}
-      <section id="kz-outcome" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-        <SectionHead eyebrow={c.outcomeEyebrow} title={c.outcomeTitle} intro={c.outcomeIntro} />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
-          {c.outcomes.map(([title, text]) => (
-            <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
-              <h4 className="text-[clamp(1.25rem,1.8vw,1.6rem)] font-medium leading-snug tracking-[-0.02em] text-electric [overflow-wrap:anywhere]">
-                {title}
-              </h4>
-              <p className="mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 08 — Final showcase + closing, same ink ending as MEDAR */}
-      <section className="bg-ink py-[clamp(72px,9vw,120px)] text-white">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <SectionHead eyebrow={c.showcaseEyebrow} title={c.showcaseTitle} intro={c.closing} dark />
-          <div className="mt-14 grid gap-4 lg:grid-cols-2">
-            <CaseReveal className="min-w-0">
-              <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} dark />
-            </CaseReveal>
-            <CaseReveal delay={0.08} className="min-w-0">
-              <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} dark />
-            </CaseReveal>
+      {/* Closing — current status, outcomes, more work thumbnails. */}
+      <section id="kz-closing" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
+        <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
+          <Eyebrow dark>{eb[6]}</Eyebrow>
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
+            {c.outcomeTitle.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+          </h3>
+          <p className="mt-8 max-w-[60ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{c.outcomeIntro}</p>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-white/15 ring-1 ring-white/15 sm:grid-cols-2 lg:grid-cols-4">
+            {c.outcomes.map(([title, text]) => (
+              <div key={title} className="min-w-0 bg-ink p-6 sm:p-8">
+                <h4 className="text-[clamp(1.25rem,1.8vw,1.6rem)] font-medium leading-snug tracking-[-0.02em] text-lime [overflow-wrap:anywhere]">
+                  {title}
+                </h4>
+                <p className="mt-4 text-[15px] font-medium leading-[1.55] text-white/70 rtl:leading-[1.85]">{text}</p>
+              </div>
+            ))}
           </div>
           <p className="mt-12 max-w-[60ch] text-[clamp(1.25rem,2vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.015em] text-white/90 rtl:leading-[1.7]">
             {c.closing}
@@ -997,39 +938,8 @@ export default function KarzounCaseStudy({
               <Arrow direction="up-right" />
             </a>
           </div>
-
-          <nav aria-label="Case study navigation" className="mt-20 grid gap-4 border-t border-white/15 pt-10 sm:grid-cols-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('medar')}
-              className="group flex min-w-0 flex-col items-start rounded-[20px] border border-white/15 p-6 text-start transition-colors hover:border-lime"
-            >
-              <span className="mono-label font-medium text-white/50">{c.prevLabel}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
-                <Arrow className="rotate-180 rtl:rotate-0" />
-                MEDAR
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex min-w-0 flex-col items-center justify-center rounded-[20px] bg-white/10 p-6 text-center transition-colors hover:bg-white hover:text-ink"
-            >
-              <span className="mono-label font-medium">{c.backLabel}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('noto')}
-              className="group flex min-w-0 flex-col items-end rounded-[20px] border border-white/15 p-6 text-end transition-colors hover:border-lime"
-            >
-              <span className="mono-label font-medium text-white/50">{c.nextLabel}</span>
-              <span className="mt-3 inline-flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] group-hover:text-lime">
-                NOTO
-                <ArrowSwap />
-              </span>
-            </button>
-          </nav>
-        </div>
+          <ClosingThumbs currentId="karzoun" onNavigate={onNavigate} />
+        </CaseReveal>
       </section>
     </div>
   )
