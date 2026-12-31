@@ -1040,7 +1040,7 @@ const V2 = {
       ['The solution', ['A unified ERP ecosystem.'], 'Shared modules, navigation and Arabic RTL in one place; each workspace shaped around its workflow, roles and terms — learned once, native to its sector.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable patterns and one master brand, adapted per sector.'],
       ['The process', ['From concept', 'to product.'], 'Four steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
-      ['Closing', ['Still building.'], 'Hotel next.'],
+      ['07 \u00b7 Current status', ['Still building.', 'Five sectors in.'], 'So far: a live MVP with five sector workspaces designed on 20+ shared operational modules, Arabic RTL and English LTR as equals, hotel next, and still building. I am happy to walk through the architecture, the shared modules and the sector decisions in detail.'],
     ],
     problemStatement: ['Problem statement', 'Each industry operates differently.', 'Different workflows, user roles, operational rules, and data structures make it difficult to create one ERP experience that works naturally across every sector.', "The challenge wasn't simply supporting six industries. It was building one scalable foundation without forcing them into the same experience."],
     problemIntro: 'Workflows, roles, rules and data structures change per sector — so one ERP has to share a foundation without forcing the same experience on everyone.',
@@ -1098,7 +1098,7 @@ const V2 = {
       ['الحل', ['منظومة ERP موحدة.'], 'الـ modules المشتركة والتنقل وArabic RTL في مكان واحد؛ وكل مساحة تتشكل حول الـ workflow والأدوار والمصطلحات الخاصة بها — تُتعلم مرة وتبقى طبيعية لقطاعها.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط قابلة لإعادة الاستخدام وmaster brand واحد مكيَّف لكل قطاع.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'أربع خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
-      ['الختام', ['ما زال يُبنى.'], 'الفندق تاليًا.'],
+      ['07 \u00b7 الحالة الحالية', ['ما زال يُبنى.', 'خمسة قطاعات مصممة.'], 'حتى الآن: live MVP بخمس مساحات قطاعية مصممة على أكثر من 20 module تشغيلية مشتركة، والعربي RTL والإنجليزي LTR كاتجاهين متساويين، والفندق تاليًا، وما زال يُبنى. يسعدني أن أستعرض المعمارية والـ modules المشتركة وقرارات القطاعات بالتفصيل.'],
     ],
     problemStatement: ['بيان المشكلة', 'كل قطاع يعمل بطريقة مختلفة.', 'تختلف الـ workflows وأدوار المستخدمين وقواعد التشغيل وبنى البيانات، مما يجعل بناء تجربة ERP واحدة تعمل بطبيعية عبر كل القطاعات أمرًا صعبًا.', 'لم يكن التحدي مجرد دعم ستة قطاعات، بل بناء أساس واحد قابل للتوسع دون فرض التجربة نفسها عليها.'],
     problemIntro: 'الـ workflows والأدوار والقواعد وبنى البيانات تتغير لكل قطاع — فالأساس يبقى واحد من غير ما يفرض التجربة نفسها على الكل.',
@@ -2215,18 +2215,21 @@ function MedarV2({ c, lang, dir, reducedMotion, onNavigate }: { c: (typeof CONTE
       {/* Closing */}
       <section id="medar-v2-closing" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          {/* Closing label kept deliberately prominent (Ashrqat,
-              2026-12-31): "Still building." alone did not read as the
-              case-study closing, so the label is full white and bolder
-              than the other section eyebrows on the dark background. */}
-          <p className="mono-label flex items-center gap-2.5 text-[13px] font-bold text-white">
-            <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full bg-electric" />
-            {v.s[7][0]}
-          </p>
-          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
+          {/* Closing mirrors the previous live current-status section
+              (Ashrqat, 2026-12-31): she found the live section clearer
+              as a whole than a prominent Closing label. */}
+          <Eyebrow dark>{v.s[7][0]}</Eyebrow>
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
             {v.s[7][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
-          <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[7][2]}</p>
+          <p className="mt-8 max-w-[60ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[7][2]}</p>
+          <a
+            href="mailto:ashrqat.m19@gmail.com?subject=MEDAR%20walkthrough"
+            className="mt-10 inline-flex items-center gap-3 rounded-full bg-lime px-7 py-3.5 text-[15px] font-medium text-ink transition-transform hover:-translate-y-0.5"
+          >
+            {c.walkthrough}
+            <Arrow direction="up-right" />
+          </a>
 
           {/* Live projects as thumbnails (Ashrqat, 2026-12-31): only the
               three open case studies — MEDAR, Karzoun, IDSC App — in Work
@@ -2305,7 +2308,10 @@ export default function MedarCaseStudy({
   // still works harmlessly. Reduced motion keeps the static grid.
   const processDial = !reducedMotion
   const keyDecisionDraft = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'key-decision'
-  const medarV2 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'medar-v2'
+  const draftParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('draft') : null
+  // v2 went live 2026-12-31 (Ashrqat approved); previous live page
+  // preserved internally at ?draft=medar-live-old.
+  const medarLiveOld = draftParam === 'medar-live-old'
   const problemParked = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'medar-problem-parked'
   const c = CONTENT[lang]
   const [sector, setSector] = useState(0)
@@ -2322,7 +2328,7 @@ export default function MedarCaseStudy({
   })()
 
   if (problemParked) return <MedarProblemParked c={c} lang={lang} reducedMotion={reducedMotion} />
-  if (medarV2) return <MedarV2 c={c} lang={lang} dir={dir} reducedMotion={reducedMotion} onNavigate={onNavigate} />
+  if (!medarLiveOld) return <MedarV2 c={c} lang={lang} dir={dir} reducedMotion={reducedMotion} onNavigate={onNavigate} />
 
   return (
     <div className="bg-paper font-medium text-ink">
