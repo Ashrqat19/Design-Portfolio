@@ -88,7 +88,7 @@ const CONTENT = {
         num: '01 — The starting point',
         title: 'A complex product, a long road.',
         text: 'Complex requirements, multiple workflows, and a delivery roadmap estimated at more than twelve months.',
-        cls: 'bg-[#5d3fd3] text-white',
+        cls: 'bg-electric text-white',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/90',
@@ -266,7 +266,7 @@ const CONTENT = {
         num: '01 — The starting point',
         title: 'منتج معقد، وطريق طويل.',
         text: 'متطلبات معقدة، وسير عمل متعدد، وخارطة طريق تسليم مقدرة بأكثر من اثني عشر شهرًا.',
-        cls: 'bg-[#5d3fd3] text-white',
+        cls: 'bg-electric text-white',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/90',
@@ -430,7 +430,7 @@ const BATCH1 = {
         num: '01 — The starting point',
         title: 'A complex product, a long road.',
         text: '14+ modules, 8 channel integrations, and an AI Copilot — on a delivery roadmap estimated at more than twelve months.',
-        cls: 'bg-[#5d3fd3] text-white',
+        cls: 'bg-electric text-white',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/90',
@@ -510,7 +510,7 @@ const BATCH1 = {
         num: '01 — The starting point',
         title: 'منتج معقد، وطريق طويل.',
         text: 'أكثر من 14 وحدة، و8 تكاملات قنوات، وAI Copilot — على خارطة طريق تسليم مقدرة بأكثر من اثني عشر شهرًا.',
-        cls: 'bg-[#5d3fd3] text-white',
+        cls: 'bg-electric text-white',
         badgeCls: 'bg-lime text-ink',
         numCls: 'text-lime',
         textCls: 'text-white/90',
@@ -601,8 +601,8 @@ function ScreenPlaceholder({
 
 
 /* MEDAR live card system, applied to Karzoun at Ashrqat's direction
-   (2026-12-31: «خلي كرزون بنظام كروت زي مدار»): Problem cream
-   #faf7ef, Challenge lighter #fdfbf3 with a coloured icon on a white
+   (2026-12-31: «خلي كرزون بنظام كروت زي مدار»): Challenge lighter
+   #fdfbf3 with a coloured icon on a white
    circle, Decision paper cards with a hairline ring, responsibilities
    as divider columns — all rounded-[24px], gap-3, no border/shadow
    except where MEDAR itself uses a ring. Scoped to this file only;
@@ -747,7 +747,9 @@ export default function KarzounCaseStudy({
       {/* Project nav appears only after Overview + hero visual. */}
       <DelayedSectionNav label="Karzoun sections" items={navItems} />
 
-      {/* 02 Problem — statement + story cards on white. */}
+      {/* 02 Problem — statement + story cards in the IDSC colour
+          style (electric / lime / black) at Ashrqat's direction
+          (2026-12-31), this section only. */}
       <section id="kz-problem" className="scroll-mt-32 border-t border-ink/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[1]} title={c.challengeTitle} intro={c.challengeIntro} />
@@ -763,27 +765,27 @@ export default function KarzounCaseStudy({
               <CaseReveal
                 key={card.num}
                 delay={i * 0.08}
-                className="flex min-h-[320px] min-w-0 flex-col rounded-[24px] bg-[#faf7ef] p-7 text-ink sm:min-h-[360px] lg:min-h-[420px]"
+                className={cn('flex min-h-[320px] min-w-0 flex-col rounded-[24px] p-7 sm:min-h-[360px] lg:min-h-[420px]', card.cls)}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="flex min-w-0 items-center gap-2.5 text-[15px] font-medium text-ink">
-                    <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: CARD_ICON_COLORS[i] }} />
-                    <span dir="ltr" className="mono-label font-medium text-ink/70">
+                  <p className="flex min-w-0 items-center gap-2.5 text-[15px] font-medium">
+                    <span aria-hidden="true" className={cn('size-3 shrink-0 rounded-full', i === 1 ? 'bg-electric' : 'bg-lime')} />
+                    <span dir="ltr" className={cn('mono-label font-medium', card.numCls)}>
                       {card.num}
                     </span>
                   </p>
-                  <span className="mono-label max-w-full rounded-full bg-white px-3 py-1.5 text-center font-medium leading-snug text-ink/70">
+                  <span className={cn('mono-label max-w-full rounded-full px-3 py-1.5 text-center font-medium leading-snug', card.badgeCls)}>
                     {card.badge}
                   </span>
                 </div>
                 <div className="mt-auto pt-14 lg:pt-20">
-                  <span dir="ltr" className="block text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em] text-electric">
+                  <span dir="ltr" className="block text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em]">
                     {card.metric}
                   </span>
                   <h4 className="mt-4 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.35] tracking-[-0.01em] [overflow-wrap:anywhere] rtl:leading-[1.7] rtl:tracking-normal">
                     {card.title}
                   </h4>
-                  <p className="mt-3 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{card.text}</p>
+                  <p className={cn('mt-3 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', card.textCls)}>{card.text}</p>
                 </div>
               </CaseReveal>
             ))}
