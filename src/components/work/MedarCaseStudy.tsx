@@ -1989,10 +1989,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </CaseReveal>
       </div>
 
-      {/* 02 Problem — statement only (restructure 2026-12-31: the six
-          sector quote cards left the flag so sectors appear once, in
-          the hero tabs; ProblemQuoteCards stays in code, exported
-          above, ready to restore). */}
+      {/* 02 Problem — statement + the six sector quote cards
+          (restored 2026-12-31 at Ashrqat's direction: she never
+          asked for the Problem cards to leave). */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
           <div>
@@ -2004,6 +2003,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             <p className="text-ink">{v.problemStatement[3]}</p>
           </div>
         </CaseReveal>
+        <ProblemQuoteCards c={c} v={v} lang={lang} />
         {/* Parked 2026-12-31 at Ashrqat's direction: the expanding
             cards + Variant B tabs moved to the hidden internal
             ?draft=medar-problem-parked page, not worked on this phase. */}
