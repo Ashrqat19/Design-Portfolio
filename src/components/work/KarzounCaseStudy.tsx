@@ -578,6 +578,30 @@ const BATCH1 = {
   },
 } as const
 
+/* Overview restored (Ashrqat, 2026-12-31: «overview missing»):
+   batch 1 had merged it into Problem, leaving the page without a
+   clear opening section. Documented positioning and a concise
+   account of her responsibilities only; the Problem section below
+   keeps its own challenge copy without repeating these paragraphs. */
+const OVERVIEW = {
+  en: {
+    intro:
+      'An omnichannel SaaS product spanning 14+ modules and 8 channel integrations, with an AI Copilot — structured as one experience rather than a set of separate tools.',
+    bodies: [
+      'As Senior UI/UX Designer, I led product UX strategy and information architecture, translating dense business requirements into user flows, dashboards, administrative interfaces, and conversion-focused landing pages.',
+      'Alongside the product itself, I built an MVP design system from scratch — reusable components, design tokens, and responsive patterns — so new work inherited consistency instead of starting again.',
+    ],
+  },
+  ar: {
+    intro:
+      'منتج SaaS متعدد القنوات بيضم أكثر من 14 وحدة و8 تكاملات قنوات وAI Copilot — منظم كتجربة واحدة، مش مجموعة أدوات منفصلة.',
+    bodies: [
+      'كمصممة UI/UX أولى، قدت استراتيجية UX للمنتج ومعمارية المعلومات، وترجمت متطلبات Business كثيفة لتدفقات استخدام ولوحات وواجهات إدارية وصفحات هبوط موجهة للتحويل.',
+      'وجنب المنتج نفسه، بنيت نظام تصميم MVP من الصفر — مكونات قابلة لإعادة الاستخدام وdesign tokens وأنماط responsive — فالشغل الجديد ورث الاتساق بدل ما يبدأ من جديد.',
+    ],
+  },
+} as const
+
 /* Insights spotlight (Ashrqat, 2026-12-31: «عايزة اضيف سكشن
    مخصوص لدي انها اصعب نقطة اشتغلنا عليها»): a dedicated section
    after Solution for the hardest point the team worked on.
@@ -639,6 +663,48 @@ const INSIGHTS = {
    Dashboard slot is a single image reference so the Lovable
    Insights screen can replace it in a follow-up batch. */
 const SOLUTION_IMAGES = [dashboardContacts, complexWorkflows, administrativeChannel]
+
+/* Supporting numbers under each Solution item (Ashrqat, 2026-12-31:
+   «عايزين نضيف ارقام تدعم المشروع مكان البلوكات اللي ضفتها»).
+   Documented scope only, matched to each item: analytics scale for
+   the dashboard, channels/modules/team roadmap for workflows, and
+   the design-system foundation for admin. No new metrics. */
+const SOLUTION_STATS = {
+  en: [
+    [
+      ['4', 'analytics dashboards'],
+      ['11', 'data visualizations'],
+      ['14+', 'product modules'],
+    ],
+    [
+      ['8', 'channel integrations'],
+      ['14+', 'product modules'],
+      ['12+ → <6', 'team roadmap, months'],
+    ],
+    [
+      ['1', 'MVP design system'],
+      ['8', 'channel integrations'],
+      ['14+', 'product modules'],
+    ],
+  ],
+  ar: [
+    [
+      ['4', 'لوحات تحليلات'],
+      ['11', 'تصورًا للبيانات'],
+      ['14+', 'وحدة في المنتج'],
+    ],
+    [
+      ['8', 'تكاملات قنوات'],
+      ['14+', 'وحدة في المنتج'],
+      ['12+ → <6', 'خارطة طريق الفريق، بالشهور'],
+    ],
+    [
+      ['1', 'نظام تصميم MVP'],
+      ['8', 'تكاملات قنوات'],
+      ['14+', 'وحدة في المنتج'],
+    ],
+  ],
+} as const
 
 function ScreenImage({
   src,
@@ -710,7 +776,10 @@ function RespList({ items }: { items: readonly string[] }) {
    fill. The white display panel attaches directly below the row
    with no gap, ring, border or rounded corners, and carries the
    selected item's Purpose / UX problem / Design decision beside
-   its real mockup screen. Full keyboard tabs pattern; mobile tabs
+   its real mockup screen. The item title is not repeated inside
+   the panel — the selected tab already names it — and documented
+   supporting numbers fill the space under the text column
+   (Ashrqat, 2026-12-31). Full keyboard tabs pattern; mobile tabs
    scroll horizontally and the panel stacks text then image.
    Scoped to Karzoun only. */
 
@@ -720,6 +789,7 @@ function KarzounSolutionTabs({
   items: readonly {
     name: string
     rows: readonly (readonly [string, string])[]
+    stats: readonly (readonly [string, string])[]
     image: string
     alt: string
   }[]
@@ -743,7 +813,7 @@ function KarzounSolutionTabs({
   }
 
   return (
-    <CaseReveal delay={0.1} y={32} className="mt-12">
+    <CaseReveal delay={0.1} y={32} className="mt-7">
       <div
         role="tablist"
         aria-label="Solution"
@@ -815,16 +885,10 @@ function KarzounSolutionTabs({
         aria-labelledby={`kz-solution-tab-${open}`}
         className="grid gap-10 overflow-hidden bg-white p-6 sm:p-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-14"
       >
-          <div className="min-w-0 self-center">
-            <span className="mono-label font-medium text-electric">
-              <span dir="ltr">{pad(open + 1)}</span> · {active.name}
-            </span>
-            <h3 className="mt-4 text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.025em] rtl:leading-[1.35] rtl:tracking-normal">
-              {active.name}
-            </h3>
-            <dl className="mt-8 space-y-6">
+          <div className="flex min-w-0 flex-col justify-center">
+            <dl className="space-y-5">
               {active.rows.map(([label, text]) => (
-                <div key={label} className="min-w-0 border-t border-ink/10 pt-4 first:border-t-0 first:pt-0">
+                <div key={label} className="min-w-0 border-t border-ink/10 pt-3.5 first:border-t-0 first:pt-0">
                   <dt className="mono-label font-medium text-electric">{label}</dt>
                   <dd className="mt-1.5 max-w-[52ch] text-[15.5px] font-medium leading-[1.6] text-ink/80 rtl:leading-[1.9]">
                     {text}
@@ -832,12 +896,27 @@ function KarzounSolutionTabs({
                 </div>
               ))}
             </dl>
+            <dl className="mt-8 grid grid-cols-3 border-t border-ink/10 pt-6">
+              {active.stats.map(([value, label], i) => (
+                <div
+                  key={label}
+                  className={cn('min-w-0', i > 0 && 'border-s border-ink/10 ps-4 sm:ps-5')}
+                >
+                  <dd
+                    dir="ltr"
+                    className="text-start text-[clamp(1.35rem,2.4vw,1.9rem)] font-[800] leading-none tracking-[-0.02em] text-electric"
+                  >
+                    {value}
+                  </dd>
+                  <dt className="mt-2 text-[11px] font-medium leading-[1.45] text-ink/60 rtl:leading-[1.7] sm:text-[12px]">
+                    {label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="relative min-w-0 self-center">
             <ScreenImage src={active.image} alt={active.alt} />
-            <span className="mono-label absolute bottom-4 start-4 rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">
-              <span dir="ltr">{pad(open + 1)}</span> · {active.name}
-            </span>
           </div>
       </div>
     </CaseReveal>
@@ -858,23 +937,22 @@ export default function KarzounCaseStudy({
   const c = { ...CONTENT[lang], ...BATCH1[lang] } as unknown as typeof CONTENT.en
   const eb = STRUCTURE_EYEBROWS[lang]
   const ins = INSIGHTS[lang]
+  const ov = OVERVIEW[lang]
   const navLabels = STRUCTURE_NAV[lang]
-  const navItems = (
-    [
-      ['kz-overview', navLabels[0]],
-      ['kz-problem', navLabels[1]],
-      ['kz-thinking', navLabels[2]],
-      ['kz-challenge', navLabels[3]],
-      ['kz-solution', navLabels[4]],
-      ['kz-insights', ins.navLabel],
-      ['kz-process', navLabels[5]],
-    ] as const
-  ).filter(([id]) => !isBatch1 || id !== 'kz-overview')
+  const navItems = [
+    ['kz-overview', navLabels[0]],
+    ['kz-problem', navLabels[1]],
+    ['kz-thinking', navLabels[2]],
+    ['kz-challenge', navLabels[3]],
+    ['kz-solution', navLabels[4]],
+    ['kz-insights', ins.navLabel],
+    ['kz-process', navLabels[5]],
+  ] as const
 
   const overviewBodies = (
     <div className="grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
-      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.overviewBody1}</p>
-      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.overviewBody2}</p>
+      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{ov.bodies[0]}</p>
+      <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{ov.bodies[1]}</p>
     </div>
   )
   const heroVisual = (
@@ -937,20 +1015,17 @@ export default function KarzounCaseStudy({
             </div>
           ))}
         </dl>
-        {/* Hero visual right after the hero, since Overview is merged
-            into the Problem section below (batch 1, merged live). */}
-        {isBatch1 && <div className="mt-9 md:mt-12">{heroVisual}</div>}
       </header>
 
-      {/* Overview copy merges into the Problem section below
-          (batch 1, merged live 2026-12-31). */}
-      {!isBatch1 && (
-        <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] pt-[clamp(36px,4.5vw,56px)] md:px-14 lg:px-20">
-          <SectionHead eyebrow={eb[0]} title={c.overviewTitle} intro={c.overviewIntro} />
-          <CaseReveal className="mt-10">{overviewBodies}</CaseReveal>
-          <div className="mt-12 md:mt-14">{heroVisual}</div>
-        </section>
-      )}
+      {/* 01 Overview — restored 2026-12-31 («overview missing»)
+          after batch 1 had merged it into Problem. Positioning and
+          responsibilities in brief, with the hero mockup here so
+          the image is not repeated. */}
+      <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] pt-[clamp(36px,4.5vw,56px)] md:px-14 lg:px-20">
+        <SectionHead eyebrow={eb[0]} title={c.overviewTitle} intro={ov.intro} />
+        <CaseReveal className="mt-10">{overviewBodies}</CaseReveal>
+        <div className="mt-12 md:mt-14">{heroVisual}</div>
+      </section>
 
       {/* Project nav appears only after Overview + hero visual. */}
       <DelayedSectionNav label="Karzoun sections" items={navItems} />
@@ -961,13 +1036,6 @@ export default function KarzounCaseStudy({
       <section id="kz-problem" className="scroll-mt-32 border-t border-ink/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[1]} title={c.challengeTitle} intro={c.challengeIntro} />
-          {isBatch1 && (
-            <div className="mt-12">
-              {overviewBodies}
-              <p className="mono-label mt-12 font-medium text-electric">{c.respLabel}</p>
-              <RespList items={c.responsibilities} />
-            </div>
-          )}
           <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {c.story.map((card, i) => (
               <CaseReveal
@@ -1063,13 +1131,33 @@ export default function KarzounCaseStudy({
       {/* 05 Solution — real-screen accordion, design-system
           foundation under it. */}
       <section id="kz-solution" className="scroll-mt-36 border-t border-ink/10">
-        <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-          <SectionHead eyebrow={eb[4]} title={c.productTitle} intro={c.productIntro} />
+        <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] pt-[clamp(44px,6vw,72px)] md:px-14 lg:px-20">
+          {/* Compact Solution header (Ashrqat, 2026-12-31: «اعمل
+              الهيدر كومبكت اكتر»): same eyebrow/title/intro system
+              as the other sections, smaller and tighter. */}
+          <CaseReveal y={26}>
+            <div className="grid items-end gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
+              <div className="min-w-0">
+                <Eyebrow>{eb[4]}</Eyebrow>
+                <h3 className="mt-3 text-[clamp(1.65rem,3vw,2.6rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
+                  {c.productTitle.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </h3>
+              </div>
+              <p className="max-w-[42ch] self-end text-[13.5px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.8] lg:pb-[0.3em]">
+                {c.productIntro}
+              </p>
+            </div>
+          </CaseReveal>
           <KarzounSolutionTabs
             items={c.screens.map((screen, i) => ({
               name: screen.name,
               image: SOLUTION_IMAGES[i % SOLUTION_IMAGES.length],
               alt: c.screenAlts[i % c.screenAlts.length],
+              stats: SOLUTION_STATS[lang][i % SOLUTION_STATS[lang].length],
               rows: [
                 [c.purposeLabel, screen.purpose],
                 [c.problemLabel, screen.problem],
