@@ -1150,7 +1150,7 @@ function DecisionAlternatives({ lang }: { lang: 'en' | 'ar' }) {
         {t.options.map(([title, desc, rows], i) => {
           const chosen = i === 2
           return (
-            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white lg:-translate-y-3' : 'bg-[#f1ece3] text-ink')}>
+            <CaseReveal key={title as string} delay={i * 0.1} y={28} className={cn('relative flex flex-col rounded-[24px] p-6', chosen ? 'bg-electric text-white shadow-[0_32px_64px_-32px_rgba(79,16,253,0.65)] lg:-translate-y-3' : 'bg-paper text-ink ring-1 ring-ink/10')}>
               <span className={cn('self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]', chosen ? 'bg-lime text-ink' : 'bg-ink/8 text-ink/65')}>{chosen ? t.chosen : t.rejected}</span>
               <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.4]">{title as string}</h4>
               <p className={cn('mt-2 text-[14.5px] font-medium leading-[1.55] rtl:leading-[1.85]', chosen ? 'text-white/85' : 'text-ink/65')}>{desc as string}</p>
@@ -1217,7 +1217,7 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
     <CaseReveal y={30} className="mt-16">
       <h4 dir="ltr" className="text-start text-[clamp(1.6rem,3vw,2.4rem)] font-[700] tracking-[-0.02em] rtl:tracking-normal text-ink">{t.label}</h4>
       <p className="mt-3 max-w-[72ch] text-[14.5px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{t.intro}</p>
-      <div className="mt-8 overflow-hidden rounded-[24px] bg-[#f7f7f8] p-4 ring-1 ring-ink/10 sm:p-6">
+      <div className="mt-8 overflow-hidden rounded-[24px] bg-[#f7f7f8] p-4 ring-1 ring-ink/5 sm:p-6">
         <div className="w-full">
           {/* Start -> Portal root, compact minimal like her reference:
               white cards, thin gray connectors, colour only in small
@@ -1318,7 +1318,7 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
             <p className="mono-label mb-4 text-center font-bold text-ink/55">{t.inputs}</p>
             <div className="space-y-3">
               {t.inCards.map((title) => (
-                <div key={title} className="rounded-[20px] bg-[#e8e2f7] px-4 py-5">
+                <div key={title} className="rounded-[20px] bg-white px-4 py-5 ring-1 ring-ink/10">
                   <p dir="ltr" className="text-[13px] font-bold uppercase tracking-[0.06em]">{title}</p>
                 </div>
               ))}
@@ -1327,27 +1327,27 @@ function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CO
           <Connector />
           <div>
             <p dir="ltr" className="mono-label mx-auto w-fit rounded-full bg-electric px-4 py-1.5 font-bold text-white">{t.center}</p>
-            <div className="mt-4 rounded-[22px] bg-[#e6deff] p-5">
+            <div className="mt-4 rounded-[22px] bg-white p-5 ring-1 ring-electric/15">
               <h4 className="text-[clamp(1.2rem,2vw,1.6rem)] font-medium leading-tight rtl:leading-[1.5]">{v.flow[0]}</h4>
               <p className="mt-2 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{t.base}</p>
               <p dir="ltr" className="mt-4 text-[12.5px] font-semibold text-electric">HR · CRM · Finance · POS · Inventory · Projects · Fleet · 20+</p>
             </div>
-            <div className="mt-3 rounded-[22px] bg-[#e4f0c8] p-5">
+            <div className="mt-3 rounded-[22px] bg-[#eef7d8] p-5 ring-1 ring-ink/10">
               <h4 className="text-[clamp(1.2rem,2vw,1.6rem)] font-medium leading-tight rtl:leading-[1.5]">{v.flow[1]}</h4>
               <p className="mt-2 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{t.mid}</p>
               <ul className="mt-4 flex flex-wrap gap-1.5">
-                {v.patterns.map((pattern) => <li key={pattern} className="rounded-full bg-white px-3 py-1 text-[12px] font-semibold">{pattern}</li>)}
+                {v.patterns.map((pattern) => <li key={pattern} className="rounded-full bg-white/80 px-3 py-1 text-[12px] font-semibold ring-1 ring-ink/10">{pattern}</li>)}
               </ul>
             </div>
           </div>
           <Connector />
           <div>
             <p className="mono-label mb-4 text-center font-bold text-ink/55">{t.outputs}</p>
-            <div className="rounded-[24px] bg-[#d9edeb] p-4">
+            <div className="rounded-[24px] bg-white p-4 ring-1 ring-ink/10">
               <p className="text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.9]">{t.top}</p>
               <div className="mt-4 space-y-2">
                 {c.sectors.map((sec) => (
-                  <div key={sec.id} className="flex items-center gap-3 rounded-[16px] bg-white px-3 py-2.5">
+                  <div key={sec.id} className="flex items-center gap-3 rounded-[16px] bg-[#f8f9ff] px-3 py-2.5 ring-1 ring-ink/5">
                     <img src={SECTOR_ICONS[sec.id]} alt="" aria-hidden="true" className="size-9 rounded-[10px] object-cover" />
                     <span dir="ltr" className="text-[13.5px] font-bold" style={{ color: sec.accent }}>{sec.name}</span>
                     {sec.disabled && <span className="ms-auto rounded-full bg-ink/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white">{t.next}</span>}
@@ -1552,7 +1552,7 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
 }
 
 /* Problem quote cards (medar-v2 flag, 2026-12-31): reference style —
-   white card, coloured dot + Problem label, pain quote with strong /
+   cream card, coloured dot + Problem label, pain quote with strong /
    muted words, generic role at the bottom. No fake people or
    testimonials: sector icon instead of an avatar, role labels only. */
 function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; items: readonly (readonly [string, string, string, readonly (readonly [string, number])[]])[]; lang: 'en' | 'ar'; label: string }) {
@@ -1560,32 +1560,27 @@ function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en']
     <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(([sectorId, sectorName, role, quote], i) => {
         const sec = c.sectors.find((s) => s.id === sectorId)
-        /* Coloured white tints (her direction, 2026-12-31): each card
-           is a light tint of its sector colour (~16% accent on white)
-           so cards read coloured and separate from the section
-           background by hue, with no border and no shadow. */
-        const tints: Record<string, string> = { food: 'bg-[#d9eadf]', retail: 'bg-[#d8e8f1]', education: 'bg-[#e8ddf9]', pharmacy: 'bg-[#d8eae8]', hospital: 'bg-[#d9e2e9]', hotel: 'bg-[#f3e3d8]' }
         return (
-          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className={cn('flex min-h-[300px] flex-col rounded-[24px] p-7 sm:min-h-[340px] lg:min-h-[420px]', tints[sectorId] ?? 'bg-[#f1ecff]')}>
+          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className={cn('flex min-h-[300px] flex-col rounded-[24px] p-7 sm:min-h-[340px] lg:min-h-[420px]', sectorId === 'hotel' ? 'bg-[#fbfaf6]' : 'bg-[#faf7ef]')}>
             <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: sec?.accent ?? '#4f10fd' }} />
               {label}
               {sectorId === 'hotel' && (
-                <span className="ms-auto rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#b45309]">{lang === 'ar' ? 'قريبًا' : 'Soon'}</span>
+                <span className="ms-auto rounded-full bg-[#f7ecd9] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#b45309]">{lang === 'ar' ? 'قريبًا' : 'Soon'}</span>
               )}
             </p>
             <blockquote className="mt-auto pt-12 lg:pt-20 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">
-              <span aria-hidden="true" className="text-ink/45">“</span>
+              <span aria-hidden="true" className="text-ink/40">“</span>
               {quote.map(([text, strong], j) => (
-                <span key={j} className={strong ? 'text-ink' : 'text-ink/60'}>{text}</span>
+                <span key={j} className={strong ? 'text-ink' : 'text-ink/40'}>{text}</span>
               ))}
-              <span aria-hidden="true" className="text-ink/45">”</span>
+              <span aria-hidden="true" className="text-ink/40">”</span>
             </blockquote>
             <div className="mt-10 flex items-center gap-3">
               <img src={SECTOR_ICONS[sectorId]} alt="" aria-hidden="true" className="size-11 shrink-0 rounded-full object-cover" />
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-semibold leading-[1.3] text-ink">{role}</p>
-                <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/65">{sectorName}</p>
+                <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/50">{sectorName}</p>
               </div>
             </div>
           </CaseReveal>
@@ -1599,7 +1594,7 @@ function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof
   return <SectorQuoteCards c={c} items={v.problemQuotes} lang={lang} label={lang === 'ar' ? 'المشكلة' : 'Problem'} />
 }
 
-/* Solution cards (medar-v2 flag, 2026-12-31): same white quote-card
+/* Solution cards (medar-v2 flag, 2026-12-31): same cream quote-card
    style as Problem, one answer card per sector mirroring its problem
    card. Hotel answers in the same voice with its Soon badge — the
    workspace itself is not built yet. */
@@ -1978,9 +1973,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.9]">{c.what2}</p>
           </div>
         </CaseReveal>
-        <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-paper sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
           {v.stats.map(([metric, label], i) => (
-            <CaseReveal key={label} delay={i * 0.1} y={28} className={cn('p-6', ['bg-[#e6deff]', 'bg-[#d9edeb]', 'bg-[#ffe5d4]', 'bg-[#fbdfe7]'][i] ?? 'bg-white')}>
+            <CaseReveal key={label} delay={i * 0.1} y={28} className="bg-paper p-6">
               <p dir="ltr" className="text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em] rtl:tracking-normal text-electric">{metric}</p>
               <p className="mt-4 text-[15px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">{label}</p>
             </CaseReveal>
@@ -2033,7 +2028,6 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-7"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
             ]
             const colors = ['#4f10fd', '#2a9d8f', '#ff8a3d', '#e94f7a']
-            const tints = ['bg-[#e6deff]', 'bg-[#d9edeb]', 'bg-[#ffe5d4]', 'bg-[#fbdfe7]']
             return (
               /* Icon sits where the coloured dot was (her direction,
                  2026-12-31): icon in the dot's colour on a white
@@ -2048,7 +2042,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
                  so the card hugs its content with no empty tail; the
                  grid stretch keeps all four the same height, and the
                  Arabic copy still fits without clipping. */
-              <CaseReveal key={title} delay={i * 0.08} y={24} className={cn('flex min-h-[240px] flex-col rounded-[24px] p-6 lg:min-h-[260px]', tints[i])}>
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] flex-col rounded-[24px] bg-[#faf7ef] p-6 lg:min-h-[260px]">
                 <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
                   <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white [&>svg]:size-6" style={{ color: colors[i] }}>{icons[i]}</span>
                   {labels[i]}
