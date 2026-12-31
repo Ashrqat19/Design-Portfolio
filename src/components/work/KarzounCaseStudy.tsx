@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { useLang } from '@/i18n/useLang'
 import type { ProjectId } from '@/content/types'
 import { cn, pad } from '@/lib/cn'
@@ -645,19 +645,16 @@ function RespList({ items }: { items: readonly string[] }) {
   )
 }
 
-/* Solution in MEDAR's live accordion style (Ashrqat, 2026-12-31:
-   «اعرض دي بطريقة مدار»): numbered-circle item list in one column,
-   the screen panel in the opposite column swapping with the open
-   item, and Purpose / UX problem / Design decision under the open
-   title instead of a side column. Mirrors MEDAR's SolutionAccordion
-   (columns, circle numbers, open/closed states, electric line under
-   the open item, dividers only between items); no auto-advance —
-   one item stays open, every title always visible. Placeholders stay
-   labelled until Ashrqat sends the real screens. Scoped to Karzoun;
-   the shared CaseStructure accordion and other studies untouched. */
-const SOLUTION_PANEL_TINTS = ['#e6e0fd', '#eef7d6', '#fdeee3']
+/* Solution as reference-style tabs (Ashrqat, 2026-12-31:
+   «اعرضه بالشكل دا احسن solution»): a top row of three tabs —
+   title + short purpose, hairline dividers, selected tab clearly
+   marked — over one large panel with the selected item's Purpose /
+   UX problem / Design decision beside its real mockup screen.
+   Full keyboard tabs pattern; mobile tabs scroll horizontally and
+   the panel stacks text then image. Scoped to Karzoun only. */
+const SOLUTION_PANEL_TINTS = ['#f3f0fe', '#f6f9e8', '#fdf3ea']
 
-function KarzounSolutionAccordion({
+function KarzounSolutionTabs({
   items,
 }: {
   items: readonly {
@@ -668,96 +665,110 @@ function KarzounSolutionAccordion({
   }[]
 }) {
   const [open, setOpen] = useState(0)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const active = items[open]
+
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl'
+    let next: number | null = null
+    if (e.key === 'ArrowRight') next = (i + (rtl ? -1 : 1) + items.length) % items.length
+    else if (e.key === 'ArrowLeft') next = (i + (rtl ? 1 : -1) + items.length) % items.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = items.length - 1
+    if (next !== null) {
+      e.preventDefault()
+      setOpen(next)
+      tabRefs.current[next]?.focus()
+    }
+  }
+
   return (
     <CaseReveal delay={0.1} y={32} className="mt-12">
-      <div className="grid gap-10 lg:grid-cols-[minmax(320px,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
-        <div className="flex min-w-0 flex-col">
+      <div className="overflow-hidden rounded-[28px] bg-white/50 ring-1 ring-ink/10">
+        <div
+          role="tablist"
+          aria-label="Solution"
+          className="flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible"
+        >
           {items.map((item, i) => {
             const isOpen = i === open
             return (
-              <div
+              <button
                 key={item.name}
+                ref={(el) => {
+                  tabRefs.current[i] = el
+                }}
+                type="button"
+                role="tab"
+                id={`kz-solution-tab-${i}`}
+                aria-selected={isOpen}
+                aria-controls={`kz-solution-panel-${i}`}
+                tabIndex={isOpen ? 0 : -1}
+                onClick={() => setOpen(i)}
+                onKeyDown={(e) => onKeyDown(e, i)}
                 className={cn(
-                  'relative flex flex-col justify-center transition-[flex-grow] duration-500 ease-expo motion-reduce:transition-none',
-                  i > 0 && 'border-t border-ink/15',
-                  // Ashrqat, 2026-12-31: «صغر المسافات وزود مساحة
-                  // المفتوح عشان يشد العين للقراية» — closed items
-                  // hug their titles, the open item absorbs the
-                  // column's extra height and breathes.
-                  isOpen && 'rounded-[20px] bg-electric/[0.045] px-5 lg:flex-1',
+                  'relative min-w-[248px] flex-1 snap-start px-6 pb-7 pt-6 text-start transition-colors duration-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-electric motion-reduce:transition-none md:min-w-0',
+                  i > 0 && 'border-s border-ink/10',
+                  isOpen ? 'bg-electric/[0.055]' : 'hover:bg-ink/[0.025]',
                 )}
               >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`kz-solution-panel-${i}`}
-                  onClick={() => setOpen(i)}
+                <span dir="ltr" className={cn('mono-label font-medium', isOpen ? 'text-electric' : 'text-ink/40')}>
+                  {pad(i + 1)}
+                </span>
+                <span
                   className={cn(
-                    'flex w-full items-center gap-4 rounded-[8px] text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric',
-                    isOpen ? 'pb-2 pt-6' : 'py-2.5',
+                    'mt-2.5 block text-[clamp(1.1rem,1.6vw,1.35rem)] leading-tight tracking-[-0.015em] rtl:leading-[1.5] rtl:tracking-normal',
+                    isOpen ? 'font-semibold text-ink' : 'font-medium text-ink/55',
                   )}
                 >
-                  <span
-                    dir="ltr"
-                    className={cn(
-                      'flex shrink-0 items-center justify-center rounded-full font-medium transition-all duration-500 motion-reduce:transition-none',
-                      isOpen ? 'size-7 bg-electric text-[11.5px] text-white' : 'size-6 bg-ink/10 text-[10.5px] text-ink/60',
-                    )}
-                  >
-                    {pad(i + 1)}
-                  </span>
-                  <span
-                    className={cn(
-                      'min-w-0 leading-tight tracking-[-0.015em] [overflow-wrap:anywhere] rtl:leading-[1.5] rtl:tracking-normal',
-                      isOpen
-                        ? 'text-[clamp(1.35rem,2.2vw,1.8rem)] font-semibold text-ink'
-                        : 'text-[clamp(1.05rem,1.6vw,1.3rem)] font-medium text-ink/55',
-                    )}
-                  >
-                    {item.name}
-                  </span>
-                </button>
-                <div
-                  id={`kz-solution-panel-${i}`}
-                  aria-hidden={!isOpen}
-                  className="grid transition-[grid-template-rows] duration-500 ease-expo motion-reduce:transition-none"
-                  style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
+                  {item.name}
+                </span>
+                <span
+                  className={cn(
+                    'mt-2 block text-[13.5px] font-medium leading-[1.55] rtl:leading-[1.85]',
+                    isOpen ? 'text-ink/70' : 'text-ink/45',
+                  )}
                 >
-                  <div className="min-h-0 overflow-hidden">
-                    <div className="pb-7 ps-11 pt-1">
-                      <dl className="space-y-5">
-                        {item.rows.map(([label, text]) => (
-                          <div key={label} className="min-w-0">
-                            <dt className="mono-label font-medium text-electric">{label}</dt>
-                            <dd className="mt-1.5 max-w-[52ch] text-[15.5px] font-medium leading-[1.6] text-ink/80 rtl:leading-[1.9]">
-                              {text}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                      <div className="mt-5 lg:hidden">
-                        <ScreenImage src={item.image} alt={item.alt} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  {item.rows[0][1]}
+                </span>
                 {isOpen && (
-                  <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-[3px] rounded-full bg-electric" />
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-electric" />
                 )}
-              </div>
+              </button>
             )
           })}
         </div>
         <div
-          className="relative hidden min-w-0 flex-col overflow-hidden rounded-[28px] p-6 ring-1 ring-ink/10 transition-colors duration-700 motion-reduce:transition-none lg:flex"
+          role="tabpanel"
+          id={`kz-solution-panel-${open}`}
+          aria-labelledby={`kz-solution-tab-${open}`}
+          className="grid gap-10 border-t border-ink/10 p-6 transition-colors duration-700 motion-reduce:transition-none sm:p-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-14"
           style={{ backgroundColor: SOLUTION_PANEL_TINTS[open % SOLUTION_PANEL_TINTS.length] }}
         >
-          <ScreenImage src={active.image} alt={active.alt} />
-          <div aria-hidden="true" className="min-h-5 flex-1" />
-          <span className="mono-label self-start rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">
-            <span dir="ltr">{pad(open + 1)}</span> · {active.name}
-          </span>
+          <div className="min-w-0 self-center">
+            <span className="mono-label font-medium text-electric">
+              <span dir="ltr">{pad(open + 1)}</span> · {active.name}
+            </span>
+            <h3 className="mt-4 text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.025em] rtl:leading-[1.35] rtl:tracking-normal">
+              {active.name}
+            </h3>
+            <dl className="mt-8 space-y-6">
+              {active.rows.map(([label, text]) => (
+                <div key={label} className="min-w-0 border-t border-ink/10 pt-4 first:border-t-0 first:pt-0">
+                  <dt className="mono-label font-medium text-electric">{label}</dt>
+                  <dd className="mt-1.5 max-w-[52ch] text-[15.5px] font-medium leading-[1.6] text-ink/80 rtl:leading-[1.9]">
+                    {text}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="relative min-w-0 self-center">
+            <ScreenImage src={active.image} alt={active.alt} />
+            <span className="mono-label absolute bottom-4 start-4 rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">
+              <span dir="ltr">{pad(open + 1)}</span> · {active.name}
+            </span>
+          </div>
         </div>
       </div>
     </CaseReveal>
@@ -983,7 +994,7 @@ export default function KarzounCaseStudy({
       <section id="kz-solution" className="scroll-mt-36 border-t border-ink/10">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[4]} title={c.productTitle} intro={c.productIntro} />
-          <KarzounSolutionAccordion
+          <KarzounSolutionTabs
             items={c.screens.map((screen, i) => ({
               name: screen.name,
               image: SOLUTION_IMAGES[i % SOLUTION_IMAGES.length],
