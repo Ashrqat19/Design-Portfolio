@@ -1251,7 +1251,7 @@ export default function KarzounCaseStudy({
                 key={title}
                 delay={i * 0.08}
                 y={24}
-                className="flex min-h-[320px] min-w-0 flex-col rounded-[24px] bg-[#f4edda] p-7 sm:min-h-[360px] lg:min-h-[400px]"
+                className="flex min-h-[280px] min-w-0 flex-col rounded-[24px] bg-[#f4edda] p-7 sm:min-h-[320px] lg:min-h-[340px]"
               >
                 <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
                   <span
@@ -1259,7 +1259,7 @@ export default function KarzounCaseStudy({
                     className="size-3 shrink-0 rounded-full"
                     style={{ backgroundColor: ['#12805c', '#0e7cc4', '#6d28d9'][i] }}
                   />
-                  Insights
+                  <span className="font-semibold">{title}</span>
                   <span dir="ltr" className="mono-label ms-auto font-medium text-ink/45">
                     {pad(i + 1)}
                   </span>
@@ -1273,20 +1273,6 @@ export default function KarzounCaseStudy({
                   ))}
                   <span aria-hidden="true" className="text-ink/40">”</span>
                 </blockquote>
-                <div className="mt-10 flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    dir="ltr"
-                    className="mono-label flex size-11 shrink-0 items-center justify-center rounded-full font-semibold text-white"
-                    style={{ backgroundColor: ['#12805c', '#0e7cc4', '#6d28d9'][i] }}
-                  >
-                    {pad(i + 1)}
-                  </span>
-                  <div className="min-w-0">
-                    <h4 className="truncate text-[15px] font-semibold leading-[1.3] text-ink">{title}</h4>
-                    <p className="truncate text-[13px] font-medium leading-[1.4] text-ink/50">Karzoun Insights</p>
-                  </div>
-                </div>
               </CaseReveal>
             ))}
           </div>
