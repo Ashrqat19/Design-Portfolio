@@ -9,6 +9,7 @@ import dashboardContacts from '@/assets/karzoun-dashboard-contacts.svg'
 import complexWorkflows from '@/assets/karzoun-complex-workflows.svg'
 import administrativeChannel from '@/assets/karzoun-administrative-channel.svg'
 import systemComponents from '@/assets/karzoun-system-components.svg'
+import insightsDashboard from '@/assets/karzoun-insights.svg'
 import {
   ClosingThumbs,
   DelayedSectionNav,
@@ -577,6 +578,61 @@ const BATCH1 = {
   },
 } as const
 
+/* Insights spotlight (Ashrqat, 2026-12-31: «عايزة اضيف سكشن
+   مخصوص لدي انها اصعب نقطة اشتغلنا عليها»): a dedicated section
+   after Solution for the hardest point the team worked on.
+   Documented scope only — 4 analytics dashboards, 11 data
+   visualizations, and the flexible Insights layout for switching
+   analytics views by customer segment. No outcome metrics. */
+const INSIGHTS = {
+  en: {
+    navLabel: 'Insights',
+    eyebrow: '06 · Insights — the hardest point',
+    title: ['The hardest point', 'we worked on.'],
+    intro:
+      'Insights had to turn dense, segment-by-segment analytics into views teams could scan and decide from — without turning every new question into a new dashboard.',
+    alt: 'Karzoun Insights Inbox Overview dashboard in a mockup frame: conversations by status, message volume, response time trend and total messages charts, with the dashboards list beside them',
+    caption: 'Karzoun Insights — Inbox Overview, one of four analytics dashboards',
+    cards: [
+      [
+        'Why it was hard',
+        'Data density, multiple customer segments, and several ways of reading the same performance all competed on one surface. The layout had to stay scannable while the questions kept changing.',
+      ],
+      [
+        'The decision',
+        'A flexible Insights layout that lets analytics views switch by customer segment — the structure stays familiar while the data lens changes.',
+      ],
+      [
+        'What it covered',
+        '4 analytics dashboards and 11 data visualizations: Inbox Overview, Contact Analytics, Sales Performance, and Automation Insights.',
+      ],
+    ],
+  },
+  ar: {
+    navLabel: 'Insights',
+    eyebrow: '06 · Insights — أصعب نقطة',
+    title: ['أصعب نقطة', 'اشتغلنا عليها.'],
+    intro:
+      'Insights كان لازم يحوّل تحليلات كثيفة، شريحة ورا شريحة، لعروض يقدر الفريق يمسحها بعينه ويقرر منها — من غير ما كل سؤال جديد يتحول لـ dashboard جديد.',
+    alt: 'لوحة Inbox Overview في Karzoun Insights داخل إطار موكب: رسوم المحادثات حسب الحالة وحجم الرسائل واتجاه زمن الرد وإجمالي الرسائل، وقائمة اللوحات جنبها',
+    caption: 'Karzoun Insights — Inbox Overview، واحدة من أربع لوحات تحليلات',
+    cards: [
+      [
+        'ليه كانت صعبة',
+        'كثافة بيانات، وشرائح عملاء متعددة، وطرق مختلفة لقراءة نفس الأداء، كلها بتتنافس على سطح واحد. التخطيط كان لازم يفضل قابل للمسح بسرعة بينما الأسئلة بتتغير.',
+      ],
+      [
+        'القرار',
+        'تخطيط Insights مرن يخلي عروض التحليلات تتبدل حسب شريحة العميل — البنية تفضل مألوفة بينما عدسة البيانات تتغير.',
+      ],
+      [
+        'غطت إيه',
+        '4 لوحات تحليلات و11 تصورًا للبيانات: Inbox Overview وContact Analytics وSales Performance وAutomation Insights.',
+      ],
+    ],
+  },
+} as const
+
 /* Real Karzoun screens in Ashrqat's chosen mockup frame (dark
    rounded frame on a soft blue backdrop, baked into the images),
    published without blur at her direction, 2026-12-31. The
@@ -801,6 +857,7 @@ export default function KarzounCaseStudy({
   const isBatch1 = true
   const c = { ...CONTENT[lang], ...BATCH1[lang] } as unknown as typeof CONTENT.en
   const eb = STRUCTURE_EYEBROWS[lang]
+  const ins = INSIGHTS[lang]
   const navLabels = STRUCTURE_NAV[lang]
   const navItems = (
     [
@@ -809,6 +866,7 @@ export default function KarzounCaseStudy({
       ['kz-thinking', navLabels[2]],
       ['kz-challenge', navLabels[3]],
       ['kz-solution', navLabels[4]],
+      ['kz-insights', ins.navLabel],
       ['kz-process', navLabels[5]],
     ] as const
   ).filter(([id]) => !isBatch1 || id !== 'kz-overview')
@@ -1043,10 +1101,41 @@ export default function KarzounCaseStudy({
         </div>
       </section>
 
-      {/* 06 Process — AI-assisted workflow steps on white. */}
+      {/* 06 Insights — dedicated spotlight on the hardest point the
+          team worked on (Ashrqat, 2026-12-31), between Solution and
+          Process; Process and Closing renumber to 07 and 08. */}
+      <section id="kz-insights" className="scroll-mt-36 border-t border-ink/10 bg-[#faf7ef]">
+        <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+          <SectionHead eyebrow={ins.eyebrow} title={ins.title} intro={ins.intro} />
+          <CaseReveal y={36} className="mt-12">
+            <ScreenImage src={insightsDashboard} alt={ins.alt} />
+            <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{ins.caption}</figcaption>
+          </CaseReveal>
+          <div className="mt-10 grid gap-3 md:grid-cols-3">
+            {ins.cards.map(([title, text], i) => (
+              <CaseReveal
+                key={title}
+                delay={i * 0.08}
+                y={24}
+                className="flex min-h-[220px] min-w-0 flex-col rounded-[24px] bg-white p-6 ring-1 ring-ink/10"
+              >
+                <span dir="ltr" className="mono-label font-medium text-electric">
+                  {pad(i + 1)}
+                </span>
+                <h4 className="mt-5 text-[clamp(1.25rem,1.8vw,1.55rem)] font-semibold leading-snug tracking-[-0.015em] [overflow-wrap:anywhere] rtl:leading-[1.55] rtl:tracking-normal">
+                  {title}
+                </h4>
+                <p className="mt-3 text-[15px] font-medium leading-[1.6] text-ink/70 rtl:leading-[1.9]">{text}</p>
+              </CaseReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 07 Process — AI-assisted workflow steps on white. */}
       <section id="kz-process" className="scroll-mt-32 border-t border-ink/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-          <SectionHead eyebrow={eb[5]} title={c.aiTitle} intro={c.aiIntro} />
+          <SectionHead eyebrow={`07${eb[5].slice(2)}`} title={c.aiTitle} intro={c.aiIntro} />
           <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
             {c.aiTools.map(([tool, text], i) => (
               <CaseReveal as="li" key={tool} delay={(i % 4) * 0.08} y={24} className="min-w-0 border-t border-ink/15 py-7">
@@ -1067,7 +1156,7 @@ export default function KarzounCaseStudy({
       {/* Closing — current status, outcomes, more work thumbnails. */}
       <section id="kz-closing" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <Eyebrow dark>{eb[6]}</Eyebrow>
+          <Eyebrow dark>{`08${eb[6].slice(2)}`}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
             {c.outcomeTitle.map((l) => (
               <span key={l} className="block">
