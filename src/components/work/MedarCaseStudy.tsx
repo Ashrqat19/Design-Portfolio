@@ -998,7 +998,6 @@ const V2 = {
       ['medar-v2-problem', 'Problem'],
       ['medar-v2-thinking', 'Thinking'],
       ['medar-v2-challenge', 'Challenge'],
-      ['medar-v2-decision', 'Decision'],
       ['medar-v2-solution', 'Solution'],
       ['medar-v2-system', 'System'],
       ['medar-v2-process', 'Process'],
@@ -1009,10 +1008,9 @@ const V2 = {
     s: [
       ['Overview', ['One system.', 'Six industries.'], 'Owned end to end — concept to live MVP.'],
       ['The problem', ['Six industries.', 'Different business rules.'], 'Workflows, roles and rules change per sector.'],
-      ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: workflows, architecture, and what stays shared versus unique.'],
-      ['The challenge', ['Consistency', 'vs. flexibility.'], 'Where shared stops and sector-specific begins.'],
-      ['The design decision', ['One foundation.', 'Different experiences.'], 'Patterns underneath; workflow and identity per sector.'],
-      ['The solution', ['A unified ERP ecosystem.'], ''],
+      ['Product thinking', ['Designed as a system,', 'not six products.'], 'Shared foundation and IA first — workflows and architecture before any screen.'],
+      ['The challenge & decision', ['Where consistency', 'stops.'], 'Shared where it helps teams learn once — roles, permissions and rules stay sector-specific.'],
+      ['The solution', ['A unified ERP ecosystem.'], 'Shared modules, navigation and Arabic RTL in one place; each workspace shaped around its workflow, roles and terms — learned once, native to its sector.'],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable patterns and one master brand, adapted per sector.'],
       ['The process', ['From concept', 'to product.'], 'Four steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
       ['Closing', ['Still building.'], 'Hotel next.'],
@@ -1057,7 +1055,6 @@ const V2 = {
       ['medar-v2-problem', 'المشكلة'],
       ['medar-v2-thinking', 'التفكير'],
       ['medar-v2-challenge', 'التحدي'],
-      ['medar-v2-decision', 'القرار'],
       ['medar-v2-solution', 'الحل'],
       ['medar-v2-system', 'النظام'],
       ['medar-v2-process', 'العملية'],
@@ -1068,10 +1065,9 @@ const V2 = {
     s: [
       ['نظرة عامة', ['نظام واحد.', 'ستة قطاعات.'], 'ملكية كاملة — من الفكرة إلى live MVP.'],
       ['المشكلة', ['ستة قطاعات.', 'قواعد أعمال مختلفة.'], 'الـ workflows والأدوار والقواعد تتغير لكل قطاع.'],
-      ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: workflows ومعمارية، وما يبقى مشتركًا مقابل ما يبقى خاصًا.'],
-      ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'أين ينتهي المشترك ويبدأ الخاص بالقطاع.'],
-      ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أنماط في الأسفل؛ وworkflow وهوية لكل قطاع.'],
-      ['الحل', ['منظومة ERP موحدة.'], ''],
+      ['التفكير في المنتج', ['مصمم كنظام،', 'لا ستة منتجات.'], 'الأساس المشترك والـ IA أولًا — workflows ومعمارية قبل أي شاشة.'],
+      ['التحدي والقرار', ['أين يتوقف', 'الاتساق.'], 'مشترك حيث يساعد الفرق تتعلم مرة واحدة — والأدوار والصلاحيات والقواعد تفضل خاصة بكل قطاع.'],
+      ['الحل', ['منظومة ERP موحدة.'], 'الـ modules المشتركة والتنقل وArabic RTL في مكان واحد؛ وكل مساحة تتشكل حول الـ workflow والأدوار والمصطلحات الخاصة بها — تُتعلم مرة وتبقى طبيعية لقطاعها.'],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط قابلة لإعادة الاستخدام وmaster brand واحد مكيَّف لكل قطاع.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'أربع خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
       ['الختام', ['ما زال يُبنى.'], 'الفندق تاليًا.'],
@@ -1592,7 +1588,7 @@ function SectorQuoteCards({ c, items, lang, label, cardBg }: { c: (typeof CONTEN
   )
 }
 
-function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+export function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
   return <SectorQuoteCards c={c} items={v.problemQuotes} lang={lang} label={lang === 'ar' ? 'المشكلة' : 'Problem'} />
 }
 
@@ -1600,7 +1596,7 @@ function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof
    style as Problem, one answer card per sector mirroring its problem
    card. Hotel answers in the same voice with its Soon badge — the
    workspace itself is not built yet. */
-function SolutionQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+export function SolutionQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
   return <SectorQuoteCards c={c} items={v.solutionCards} lang={lang} label={lang === 'ar' ? 'الحل' : 'Solution'} cardBg="bg-[#fdfbf3]" />
 }
 
@@ -1775,7 +1771,7 @@ function ProblemTabsVariant({ c, v, lang, reducedMotion }: { c: (typeof CONTENT)
    version added earlier). Same column tablist, continuous loader,
    image panel with glass descriptor/challenge/solution overlay and
    next-sector button; Hotel disabled/always closed. */
-function SameSystemSectorTabs({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar' }) {
+export function SameSystemSectorTabs({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar' }) {
   const [sector, setSector] = useState(0)
   const sectorAuto = useAutoAdvance(sector, c.sectors.length, (i) => !!c.sectors[i].disabled, setSector)
   const active = c.sectors[sector]
@@ -1993,7 +1989,10 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </CaseReveal>
       </div>
 
-      {/* 02 Problem — statement + six sector quote cards. */}
+      {/* 02 Problem — statement only (restructure 2026-12-31: the six
+          sector quote cards left the flag so sectors appear once, in
+          the hero tabs; ProblemQuoteCards stays in code, exported
+          above, ready to restore). */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
           <div>
@@ -2005,7 +2004,6 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             <p className="text-ink">{v.problemStatement[3]}</p>
           </div>
         </CaseReveal>
-        <ProblemQuoteCards c={c} v={v} lang={lang} />
         {/* Parked 2026-12-31 at Ashrqat's direction: the expanding
             cards + Variant B tabs moved to the hidden internal
             ?draft=medar-problem-parked page, not worked on this phase. */}
@@ -2018,7 +2016,10 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         <IADiagram c={c} lang={lang} />
       </V2Section>
 
-      {/* 04 Challenge — consistency vs flexibility */}
+      {/* 04 Challenge + Decision merged (restructure 2026-12-31):
+          where consistency stops — the four challenge cards, the
+          layered diagram, then the decision alternatives in a white
+          panel so the rejected cards keep their contrast. */}
       <V2Section id="medar-v2-challenge" head={v.s[3]} noDivider>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.challengeItems.map(([title, text], i) => {
@@ -2058,35 +2059,33 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           })}
         </div>
         <LayeredDiagram c={c} v={v} lang={lang} />
+        <div className="mt-10 rounded-[28px] bg-white p-6 md:p-8 [&>div]:mt-0">
+          <DecisionAlternatives lang={lang} />
+        </div>
       </V2Section>
 
-      {/* 05 Design decision */}
-      <V2Section id="medar-v2-decision" head={v.s[4]} white>
-        <DecisionAlternatives lang={lang} />
-      </V2Section>
-
-      {/* 06 Solution — statement + six sector solution cards, then
-          the existing product experience + sector tabs unchanged. */}
-      <V2Section id="medar-v2-solution" head={v.s[5]} oneLine>
-        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
-          <div>
-            <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{v.solutionStatement[0]}</p>
-            <h3 className="mt-3 max-w-[24ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.solutionStatement[1]}</h3>
-          </div>
-          <div className="max-w-[42ch] space-y-4 self-end text-[14px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.8]">
-            <p>{v.solutionStatement[2]}</p>
-            <p className="text-ink">{v.solutionStatement[3]}</p>
-          </div>
+      {/* 05 Solution — one title only (Ashrqat, 2026-12-31: «A unified
+          ERP ecosystem.»; the statement block and its divider are
+          gone, its explanation moved into the header intro).
+          Restructure 2026-12-31: accordion only — the six solution
+          cards and Same System tabs left the flag (sectors already
+          appear in the hero tabs); SolutionQuoteCards and
+          SameSystemSectorTabs stay in code, exported above. */}
+      <V2Section id="medar-v2-solution" head={v.s[4]} oneLine>
+        <CaseReveal y={24} className="mt-12">
+          <h4 className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-[650] leading-[1.15] tracking-[-0.02em] rtl:tracking-normal">
+            {lang === 'ar' ? 'واجهات مضبوطة للعمل اليومي' : 'Interfaces tuned for daily work'}
+          </h4>
         </CaseReveal>
-        <SolutionQuoteCards c={c} v={v} lang={lang} />
-        <SolutionAccordion c={c} v={v} />
-        <SameSystemSectorTabs c={c} lang={lang} />
+        <div className="[&>*]:mt-6">
+          <SolutionAccordion c={c} v={v} />
+        </div>
       
       </V2Section>
 
-      {/* 07 Shared patterns & master brand — temporarily hidden, see SHOW_V2_SYSTEM */}
+      {/* 06 Shared patterns & master brand — temporarily hidden, see SHOW_V2_SYSTEM */}
       {SHOW_V2_SYSTEM && (
-      <V2Section id="medar-v2-system" head={v.s[6]} white>
+      <V2Section id="medar-v2-system" head={v.s[5]} white>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.patterns.map((p, i) => (
             <CaseReveal key={p} delay={(i % 4) * 0.07} y={24} className="rounded-[24px] bg-paper p-6 ring-1 ring-ink/10">
@@ -2110,12 +2109,12 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       </V2Section>
       )}
 
-      {/* 08 Process — circular dial, 4 merged steps in v2 (live keeps 6) */}
+      {/* 07 Process — circular dial, 4 merged steps in v2 (live keeps 6) */}
       <section id="medar-v2-process" className="scroll-mt-32 border-t border-ink/10 bg-white">
         {reducedMotion ? (
           <>
           <div className="mx-auto max-w-[1440px] px-6 pt-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-            <SectionHead eyebrow={v.s[7][0]} title={v.s[7][1]} intro={v.s[7][2]} />
+            <SectionHead eyebrow={v.s[6][0]} title={v.s[6][1]} intro={v.s[6][2]} />
           </div>
           <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
             <ol className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -2130,7 +2129,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           </div>
           </>
         ) : (
-          <ProcessDial c={c} dir={dir} minimal stepsOverride={v.processSteps} heading={[v.s[7][0], v.s[7][1].join(' '), v.s[7][2]]} />
+          <ProcessDial c={c} dir={dir} minimal stepsOverride={v.processSteps} heading={[v.s[6][0], v.s[6][1].join(' '), v.s[6][2]]} />
         )}
         <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <CaseReveal y={20} className="mt-8 flex flex-wrap gap-2">
@@ -2145,11 +2144,11 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* Closing */}
       <section id="medar-v2-closing" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
-          <Eyebrow dark>{v.s[8][0]}</Eyebrow>
+          <Eyebrow dark>{v.s[7][0]}</Eyebrow>
           <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
-            {v.s[8][1].map((l) => <span key={l} className="block">{l}</span>)}
+            {v.s[7][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
-          <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[8][2]}</p>
+          <p className="mt-8 max-w-[62ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[7][2]}</p>
 
           {/* Live projects as thumbnails (Ashrqat, 2026-12-31): only the
               three open case studies — MEDAR, Karzoun, IDSC App — in Work
