@@ -803,12 +803,15 @@ export default function KarzounCaseStudy({
           </>
         )}
         <p className="mono-label mt-14 font-medium text-electric">{c.iaLabel}</p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
           {c.ia.map(([title, text], i) => (
-            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#fffdf7] p-6">
-              <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: CARD_ICON_COLORS[i] }} />
-              <h4 className="mt-8 text-[1.2rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
-              <p className="mt-3 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[148px] min-w-0 flex-col rounded-[20px] bg-[#fffdf7] p-4 sm:min-h-[160px] sm:p-5">
+              <span className="flex items-center justify-between">
+                <span dir="ltr" className="text-[13px] font-[700] tracking-[0.08em] text-electric">{pad(i + 1)}</span>
+                <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: CARD_ICON_COLORS[i] }} />
+              </span>
+              <h4 className="mt-5 text-[1.02rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
+              <p className="mt-2 text-[13.5px] font-medium leading-[1.5] text-ink/65 rtl:leading-[1.8]">{text}</p>
             </CaseReveal>
           ))}
         </div>
