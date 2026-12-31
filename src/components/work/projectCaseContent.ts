@@ -1207,11 +1207,12 @@ export const CTP_CONTENT = {
 
 /* IDSC App — content from Ashrqat's own Behance project page
    (published June 2026; Government, app design, RTL, Arabic,
-   economy, UI/UX, visual identity, mobile app; tool: Figma)
-   and the eight real app screens she supplied (home, sectors,
-   capital markets, commodities, prices, indicators, state
-   budget, settings).
-   Nothing beyond that: no launch or outcome claims. */
+   economy, UI/UX, visual identity, mobile app; tool: Figma),
+   integrated 2026-12-31 at her direction, and the eight real
+   app screens she supplied (home, sectors, capital markets,
+   commodities, prices, indicators, state budget, settings).
+   Behance "real-time indicators" softened to indicators at a
+   glance — no live-data, launch, or outcome claims. */
 export const IDSC_CONTENT = {
   en: en({
     heroEyebrow: 'Case study · Government mobile app · Arabic RTL',
@@ -1231,23 +1232,23 @@ export const IDSC_CONTENT = {
     overviewEyebrow: '01 · Project overview',
     overviewTitle: ['Complex data,', 'clear decisions.'],
     overviewIntro:
-      "IDSC is Egypt's Information and Decision Support Center. Its economic data, reports, indicators, and multimedia content serve the people who shape policy — policymakers, researchers, consultants, and decision-makers.",
+      "IDSC — Egypt's Information and Decision Support Center — is one of the country's established think tanks, working where data, policy, and governance meet. Its economic data, reports, indicators, and multimedia content serve the people who shape policy — policymakers, researchers, consultants, and decision-makers.",
     overviewBody1:
-      'The app brings that material into one mobile experience: economic indicators with their movement over time, sector entry points, news, and reports and publications.',
+      'The app is the mobile extension of that mission: authoritative data and publications in one always-accessible platform — personalized by sector, indicators at a glance with their context, news, reports and publications, a multimedia hub, and search across all of it.',
     overviewBody2:
       'Arabic RTL throughout, designed so dense economic content stays scannable on a phone — charts, percentages, and headlines each readable at a glance. A real project, designed end to end: as the sole UI/UX designer, I turned dense economic data — sectors, capital markets, commodities, prices, indicators, and the state budget — into a clear Arabic RTL mobile experience for decision-makers and researchers.',
     responsibilities: [
       'End-to-end UI/UX design — sole designer',
       'Arabic RTL interface design',
       'Economic indicators presentation',
-      'News and reports experience',
-      'Sector-based navigation',
+      'News, reports & multimedia experience',
+      'Personalization & sector navigation',
       'Visual identity application',
     ],
     challengeEyebrow: '02 · The challenge',
     challengeTitle: 'Density without confusion.',
     challengeIntro:
-      'Economic data is inherently dense — indicators, percentages, charts, reports. The challenge was making it accessible and intuitive on mobile without flattening what decision-makers actually need.',
+      "IDSC produces national economic data, official publications, and market indicators — but scattered across sources, so users had to know where to look. And its experts don't browse: they scan for signal, assess context, then decide whether to go deeper. The challenge was one place that supports that, on mobile, without flattening what decision-makers need.",
     story: [
       {
         metric: 'IDSC',
@@ -1272,6 +1273,7 @@ export const IDSC_CONTENT = {
       },
     ],
     challengePoints: [
+      ['Fragmented sources', 'Data, reports, and indicators hunted across separate places.'],
       ['Complex economic data', 'Indicators and percentages that must read instantly.'],
       ['Reports & publications', 'Long-form content that still belongs on a phone.'],
       ['Multimedia content', 'News and media alongside the numbers.'],
@@ -1281,16 +1283,20 @@ export const IDSC_CONTENT = {
     strategyEyebrow: '03 · Strategy & structure',
     strategyTitle: ['Sectors first,', 'depth on tap.'],
     strategyIntro:
-      'The home screen opens with the sectors that matter to the user, then news, then reports and publications — the app organized the way its audience thinks.',
+      'It starts with personalization: choosing sectors at onboarding acts as a professional brief — the first decision defines the feed, reports, and alerts that follow. Then home opens with those sectors, then news, then reports and publications — organized the way its audience thinks.',
     flow: ['Home', 'Sectors', 'Indicators', 'News', 'Reports', 'Article'],
     ia: [
       ['Home', 'Sectors that matter to you, news, reports and publications.'],
       ['Indicators', 'Economic indicators with change percentage and trend chart.'],
-      ['News', 'Headlines with imagery, dates, and save/share actions.'],
-      ['Reports', 'Publications reachable from the same home flow.'],
+      ['News', 'Headlines with imagery, dates, and save/share — opening into article detail.'],
+      ['Reports', 'Reports and publications with document detail, from the same home flow.'],
+      ['Personalization', 'Sector selection at onboarding shapes feed, reports, and alerts.'],
+      ['Multimedia hub', 'Podcast, video, and infographics, with an audio news brief.'],
+      ['Search', 'One search across news, reports, and indicators.'],
+      ['Settings', 'Profile, notifications, language, light and dark appearance, sector preferences.'],
     ],
     decisions: [
-      ['Sector entry points', 'Economy, agriculture, and more as direct doors from home.'],
+      ['Personalization first', 'Sector tiles at onboarding — economy, politics, agriculture, health, environment, transport, and more — so the feed belongs to the specialist.'],
       ['Trend at a glance', 'Change percentage and a six-month chart on the markets screen.'],
       ['Calm purple system', 'A government-credible palette that keeps data the hero.'],
     ],
@@ -1303,19 +1309,19 @@ export const IDSC_CONTENT = {
         name: 'Home — sectors, news, reports',
         purpose: 'One entry point for everything IDSC publishes.',
         problem: 'Data, news, and reports competing for the same first screen.',
-        decision: 'Sectors first, then news, then reports and publications — clear hierarchy, Arabic RTL.',
+        decision: 'A personalized feed: sectors first, then news, then reports and publications — clear hierarchy, Arabic RTL.',
       },
       {
         name: 'Sectors — pick what matters',
         purpose: 'Personal entry points across twelve sectors.',
         problem: 'A government center covering everything from economy to environment to transport.',
-        decision: 'Visual sector tiles with a clear selected state, so users follow only their sectors.',
+        decision: 'Onboarding sector selection — اختر القطاعات التي تهمك — with visual tiles and a clear selected state; chosen sectors shape the feed, reports, and alerts.',
       },
       {
         name: 'Capital markets',
         purpose: 'Market movement readable in seconds.',
         problem: 'Indices, percentages, and charts that overwhelm on mobile.',
-        decision: 'Change percentage up front, six-month trend chart below, market and range filters within reach.',
+        decision: 'Tabs for international, Egyptian, and emerging markets and deposit certificates; change percentage up front, six-month trend chart below.',
       },
       {
         name: 'Commodities',
@@ -1345,17 +1351,17 @@ export const IDSC_CONTENT = {
         name: 'Settings',
         purpose: 'Account and app preferences in one calm place.',
         problem: 'Notifications, language, and appearance scattered across the app.',
-        decision: 'Grouped account and app sections — notifications, Arabic language, night mode, sources, privacy, and support.',
+        decision: 'Your settings, your control: profile, notifications, language, light and dark appearance, and sector preferences, grouped in one place.',
       },
     ],
     systemEyebrow: '05 · Building the system',
     systemTitle: ['One system,', 'every sector.'],
-    systemIntro: 'A consistent Arabic RTL interface system across indicators, news, and reports — same cards, same navigation, same calm.',
+    systemIntro: 'A consistent Arabic RTL interface system across indicators, news, and reports — article and publication detail, a multimedia hub, and mixed search results in the same patterns: same cards, same navigation, same calm.',
     systemItems: [
       ['Arabic RTL', 'Right-to-left layout across every screen.'],
       ['Data cards', 'Percentages and charts in consistent, scannable cards.'],
       ['Sector tiles', 'Visual entry points per sector.'],
-      ['News cards', 'Imagery, headline, date — one repeatable pattern.'],
+      ['News & report detail', 'Imagery, headline, date — opening into article and document views.'],
       ['Bottom navigation', 'Home, favorites, search, settings.'],
       ['Visual identity', 'Purple-led identity applied across the app.'],
     ],
@@ -1400,23 +1406,23 @@ export const IDSC_CONTENT = {
     overviewEyebrow: '01 · نظرة عامة على المشروع',
     overviewTitle: ['بيانات معقدة،', 'قرارات واضحة.'],
     overviewIntro:
-      'IDSC هو مركز المعلومات ودعم اتخاذ القرار في مصر. بياناته وتقاريره ومؤشراته الاقتصادية ومحتواه متعدد الوسائط بيخدموا اللي بيشكّلوا السياسات — صناع السياسات والباحثين والمستشارين وصناع القرار.',
+      'IDSC — مركز المعلومات ودعم اتخاذ القرار في مصر — واحد من مراكز الفكر الراسخة في البلد، بيشتغل عند تقاطع البيانات والسياسات والحوكمة. بياناته وتقاريره ومؤشراته الاقتصادية ومحتواه متعدد الوسائط بيخدموا اللي بيشكّلوا السياسات — صناع السياسات والباحثين والمستشارين وصناع القرار.',
     overviewBody1:
-      'التطبيق بيجمع المادة دي في تجربة موبايل واحدة: مؤشرات اقتصادية بحركتها عبر الزمن، ومداخل للقطاعات، وأخبار، وتقارير وإصدارات.',
+      'التطبيق هو الامتداد المحمول للرسالة دي: بيانات وإصدارات موثوقة في منصة واحدة متاحة دايمًا — مخصصة حسب القطاع، مؤشرات من نظرة واحدة مع سياقها، أخبار، تقارير وإصدارات، مركز وسائط متعددة، وبحث عبر كل ده.',
     overviewBody2:
       'عربي RTL بالكامل، مصمم بحيث المحتوى الاقتصادي الكثيف يفضل سهل المسح على الموبايل — الرسوم والنسب والعناوين كلها تتقري من نظرة واحدة. مشروع حقيقي، صممته من البداية للنهاية كـ UI/UX designer وحيدة، وحولت بيانات اقتصادية كثيفة — قطاعات وأسواق مال وسلع وأسعار ومؤشرات وموازنة الدولة — لتجربة موبايل عربية RTL واضحة لصناع القرار والباحثين.',
     responsibilities: [
       'تصميم UI/UX من البداية للنهاية — المصممة الوحيدة',
       'تصميم واجهة عربية RTL',
       'عرض المؤشرات الاقتصادية',
-      'تجربة الأخبار والتقارير',
-      'تنقل حسب القطاعات',
+      'تجربة الأخبار والتقارير والوسائط المتعددة',
+      'التخصيص والتنقل حسب القطاعات',
       'تطبيق الهوية البصرية',
     ],
     challengeEyebrow: '02 · التحدي',
     challengeTitle: 'كثافة من غير ارتباك.',
     challengeIntro:
-      'البيانات الاقتصادية كثيفة بطبيعتها — مؤشرات ونسب ورسوم وتقارير. التحدي كان جعلها سهلة وبديهية على الموبايل من غير تسطيح اللي صناع القرار محتاجينه فعلًا.',
+      'IDSC بينتج بيانات اقتصادية وطنية وإصدارات رسمية ومؤشرات سوق — بس متفرقة عبر مصادر، فالمستخدم كان لازم يعرف يدور فين. وخبراؤه مش بيتصفحوا: بيمسحوا بحثًا عن الإشارة، يقيّموا السياق، وبعدين يقرروا يتعمقوا ولا لا. التحدي كان مكان واحد يدعم ده، على الموبايل، من غير تسطيح اللي صناع القرار محتاجينه.',
     story: [
       {
         metric: 'IDSC',
@@ -1441,6 +1447,7 @@ export const IDSC_CONTENT = {
       },
     ],
     challengePoints: [
+      ['مصادر متفرقة', 'بيانات وتقارير ومؤشرات بتتفتش عبر أماكن منفصلة.'],
       ['بيانات اقتصادية معقدة', 'مؤشرات ونسب لازم تتقري فورًا.'],
       ['تقارير وإصدارات', 'محتوى طويل لسه مكانه على الموبايل.'],
       ['محتوى متعدد الوسائط', 'أخبار ووسائط جنب الأرقام.'],
@@ -1450,16 +1457,20 @@ export const IDSC_CONTENT = {
     strategyEyebrow: '03 · الاستراتيجية والهيكل',
     strategyTitle: ['القطاعات الأول،', 'والعمق بلمسة.'],
     strategyIntro:
-      'الشاشة الرئيسية بتفتح بالقطاعات اللي تهم المستخدم، وبعدين الأخبار، وبعدين التقارير والإصدارات — التطبيق منظم زي ما جمهوره بيفكر.',
+      'بيبدأ بالتخصيص: اختيار القطاعات عند البداية بيشتغل كملخص مهني — أول قرار بيحدد الخلاصة والتقارير والتنبيهات اللي بعده. وبعدين الرئيسية بتفتح بالقطاعات دي، وبعدين الأخبار، وبعدين التقارير والإصدارات — منظم زي ما جمهوره بيفكر.',
     flow: ['الرئيسية', 'القطاعات', 'المؤشرات', 'الأخبار', 'التقارير', 'المقال'],
     ia: [
       ['الرئيسية', 'القطاعات اللي تهمك، أخبار، تقارير وإصدارات.'],
       ['المؤشرات', 'مؤشرات اقتصادية بنسبة التغير ورسم الاتجاه.'],
-      ['الأخبار', 'عناوين بصور وتواريخ وإجراءات حفظ ومشاركة.'],
-      ['التقارير', 'إصدارات توصلها من نفس تدفق الرئيسية.'],
+      ['الأخبار', 'عناوين بصور وتواريخ وحفظ ومشاركة — بتفتح على تفاصيل المقال.'],
+      ['التقارير', 'تقارير وإصدارات بتفاصيل المستند، من نفس تدفق الرئيسية.'],
+      ['التخصيص', 'اختيار القطاعات عند البداية بيشكّل الخلاصة والتقارير والتنبيهات.'],
+      ['مركز الوسائط المتعددة', 'بودكاست وفيديو وإنفوجرافيك، مع موجز أخبار صوتي.'],
+      ['البحث', 'بحث واحد عبر الأخبار والتقارير والمؤشرات.'],
+      ['الإعدادات', 'الملف الشخصي والإشعارات واللغة والمظهر الفاتح والداكن وتفضيلات القطاعات.'],
     ],
     decisions: [
-      ['مداخل القطاعات', 'الاقتصاد والزراعة وغيرها كأبواب مباشرة من الرئيسية.'],
+      ['التخصيص أولًا', 'بلاطات قطاعات عند البداية — اقتصاد وسياسة وزراعة وصحة وبيئة ونقل وغيرها — عشان الخلاصة تبقى بتاعة المتخصص.'],
       ['الاتجاه من نظرة', 'نسبة التغير ورسم ستة أشهر في شاشة أسواق المال.'],
       ['نظام بنفسجي هادي', 'لوحة موثوقة حكوميًا بتخلي البيانات هي البطل.'],
     ],
@@ -1472,19 +1483,19 @@ export const IDSC_CONTENT = {
         name: 'الرئيسية — قطاعات وأخبار وتقارير',
         purpose: 'نقطة دخول واحدة لكل اللي IDSC بينشره.',
         problem: 'بيانات وأخبار وتقارير بتتنافس على نفس الشاشة الأولى.',
-        decision: 'القطاعات الأول، وبعدين الأخبار، وبعدين التقارير والإصدارات — تسلسل واضح، عربي RTL.',
+        decision: 'خلاصة مخصصة: القطاعات الأول، وبعدين الأخبار، وبعدين التقارير والإصدارات — تسلسل واضح، عربي RTL.',
       },
       {
         name: 'القطاعات — اختر ما يهمك',
         purpose: 'مداخل شخصية عبر اتناشر قطاعًا.',
         problem: 'مركز حكومي بيغطي كل حاجة من الاقتصاد للبيئة للنقل.',
-        decision: 'بلاطات قطاعات بصرية بحالة اختيار واضحة، فالمستخدم يتابع قطاعاته بس.',
+        decision: 'اختيار القطاعات عند البداية — اختر القطاعات التي تهمك — ببلاطات بصرية وحالة اختيار واضحة؛ والقطاعات المختارة بتشكّل الخلاصة والتقارير والتنبيهات.',
       },
       {
         name: 'أسواق المال',
         purpose: 'حركة السوق تتقري في ثواني.',
         problem: 'مؤشرات ونسب ورسوم بترهق على الموبايل.',
-        decision: 'نسبة التغير في المقدمة، ورسم اتجاه ستة أشهر تحتها، وفلاتر السوق والمدى في المتناول.',
+        decision: 'تبويبات للأسواق الدولية والمصرية والناشئة وشهادات الإيداع؛ نسبة التغير في المقدمة، ورسم اتجاه ستة أشهر تحتها.',
       },
       {
         name: 'السلع',
@@ -1514,17 +1525,17 @@ export const IDSC_CONTENT = {
         name: 'الإعدادات',
         purpose: 'تفضيلات الحساب والتطبيق في مكان واحد هادي.',
         problem: 'الإشعارات واللغة والمظهر متفرقة في التطبيق.',
-        decision: 'أقسام مجمعة للحساب والتطبيق — إشعارات، لغة عربية، وضع ليلي، مصادر، خصوصية، ودعم.',
+        decision: 'إعداداتك، تحكمك: الملف الشخصي والإشعارات واللغة والمظهر الفاتح والداكن وتفضيلات القطاعات، مجمعة في مكان واحد.',
       },
     ],
     systemEyebrow: '05 · بناء النظام',
     systemTitle: ['نظام واحد،', 'كل القطاعات.'],
-    systemIntro: 'نظام واجهة عربي RTL متسق عبر المؤشرات والأخبار والتقارير — نفس الكروت، نفس التنقل، نفس الهدوء.',
+    systemIntro: 'نظام واجهة عربي RTL متسق عبر المؤشرات والأخبار والتقارير — تفاصيل المقالات والإصدارات ومركز الوسائط المتعددة ونتائج البحث المختلطة بنفس الأنماط: نفس الكروت، نفس التنقل، نفس الهدوء.',
     systemItems: [
       ['عربي RTL', 'تخطيط من اليمين لليسار في كل شاشة.'],
       ['كروت البيانات', 'نسب ورسوم في كروت متسقة سهلة المسح.'],
       ['بلاطات القطاعات', 'مداخل بصرية لكل قطاع.'],
-      ['كروت الأخبار', 'صورة وعنوان وتاريخ — نمط واحد قابل للتكرار.'],
+      ['تفاصيل الأخبار والتقارير', 'صورة وعنوان وتاريخ — بتفتح على عرض المقال والمستند.'],
       ['تنقل سفلي', 'الرئيسية، المفضلة، بحث، الإعدادات.'],
       ['الهوية البصرية', 'هوية بقيادة البنفسجي مطبقة عبر التطبيق.'],
     ],
