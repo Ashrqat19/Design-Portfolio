@@ -1095,39 +1095,29 @@ export default function KarzounCaseStudy({
       {/* Project nav appears only after Overview + hero visual. */}
       <DelayedSectionNav label="Karzoun sections" items={navItems} />
 
-      {/* 02 Problem — statement + story cards in the IDSC colour
-          style (electric / lime / black) at Ashrqat's direction
-          (2026-12-31), this section only. */}
+      {/* 02 Problem — statement + story as a MEDAR-style stats bar
+          at Ashrqat's direction (2026-12-31), this section only. */}
       <section id="kz-problem" className="scroll-mt-32 border-t border-ink/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[1]} title={c.challengeTitle} intro={c.challengeIntro} />
-          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Problem story as a MEDAR-style stats bar at Ashrqat's
+              direction (2026-12-31): one white rounded container,
+              hairline-divided cells, big electric number per cell. */}
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-ink/10 ring-1 ring-ink/10 lg:grid-cols-3">
             {c.story.map((card, i) => (
               <CaseReveal
                 key={card.num}
                 delay={i * 0.08}
-                className={cn('flex min-h-[320px] min-w-0 flex-col rounded-[24px] p-7 sm:min-h-[360px] lg:min-h-[420px]', card.cls)}
+                className="flex min-w-0 flex-col bg-white p-7 sm:p-8 lg:min-h-[300px]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="flex min-w-0 items-center gap-2.5 text-[15px] font-medium">
-                    <span aria-hidden="true" className={cn('size-3 shrink-0 rounded-full', i === 1 ? 'bg-electric' : 'bg-lime')} />
-                    <span dir="ltr" className={cn('mono-label font-medium', card.numCls)}>
-                      {card.num}
-                    </span>
-                  </p>
-                  <span className={cn('mono-label max-w-full rounded-full px-3 py-1.5 text-center font-medium leading-snug', card.badgeCls)}>
-                    {card.badge}
-                  </span>
-                </div>
-                <div className="mt-auto pt-14 lg:pt-20">
-                  <span dir="ltr" className="block text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em]">
-                    {card.metric}
-                  </span>
-                  <h4 className="mt-4 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.35] tracking-[-0.01em] [overflow-wrap:anywhere] rtl:leading-[1.7] rtl:tracking-normal">
-                    {card.title}
-                  </h4>
-                  <p className={cn('mt-3 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', card.textCls)}>{card.text}</p>
-                </div>
+                <span dir="ltr" className="block text-start text-[clamp(3rem,5vw,4.5rem)] font-[850] leading-none tracking-[-0.03em] text-electric">
+                  {card.metric}
+                </span>
+                <span className="mono-label mt-4 font-medium text-ink/55">{card.badge}</span>
+                <h4 className="mt-3 text-[clamp(1.2rem,1.6vw,1.45rem)] font-medium leading-[1.35] tracking-[-0.01em] [overflow-wrap:anywhere] rtl:leading-[1.7] rtl:tracking-normal">
+                  {card.title}
+                </h4>
+                <p className="mt-2.5 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{card.text}</p>
               </CaseReveal>
             ))}
           </div>
