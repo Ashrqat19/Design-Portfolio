@@ -1016,6 +1016,7 @@ const V2 = {
       ['Closing', ['Still building.'], 'Hotel next.'],
     ],
     problemStatement: ['Problem statement', 'Each industry operates differently.', 'Different workflows, user roles, operational rules, and data structures make it difficult to create one ERP experience that works naturally across every sector.', "The challenge wasn't simply supporting six industries. It was building one scalable foundation without forcing them into the same experience."],
+    problemIntro: 'Workflows, roles, rules and data structures change per sector — so one ERP has to share a foundation without forcing the same experience on everyone.',
     problemShort: ['Recipes, production, kitchen orders.', 'POS, stock, daily sales.', 'Students, fees, schedules.', 'Batches, expiry, dispensing.', 'Patients, appointments, departments.', 'Reservations, rooms, housekeeping — next.'],
     problemQuotes: [
       ['food', 'Food & Kitchens', 'Kitchen operations', [['Recipes, stock and ', 0], ['kitchen orders', 1], [' live apart — ', 0], ['every order means checking twice.', 1]]],
@@ -1073,6 +1074,7 @@ const V2 = {
       ['الختام', ['ما زال يُبنى.'], 'الفندق تاليًا.'],
     ],
     problemStatement: ['بيان المشكلة', 'كل قطاع يعمل بطريقة مختلفة.', 'تختلف الـ workflows وأدوار المستخدمين وقواعد التشغيل وبنى البيانات، مما يجعل بناء تجربة ERP واحدة تعمل بطبيعية عبر كل القطاعات أمرًا صعبًا.', 'لم يكن التحدي مجرد دعم ستة قطاعات، بل بناء أساس واحد قابل للتوسع دون فرض التجربة نفسها عليها.'],
+    problemIntro: 'الـ workflows والأدوار والقواعد وبنى البيانات تتغير لكل قطاع — فالأساس يبقى واحد من غير ما يفرض التجربة نفسها على الكل.',
     problemShort: ['وصفات وإنتاج وطلبات مطبخ.', 'POS ومخزون ومبيعات يومية.', 'طلاب ورسوم وجداول.', 'دفعات وصلاحية وصرف.', 'مرضى ومواعيد وأقسام.', 'حجوزات وغرف وhousekeeping — تاليًا.'],
     problemQuotes: [
       ['food', 'Food & Kitchens', 'تشغيل المطابخ', [['الوصفات والمخزون و', 0], ['طلبات المطبخ', 1], [' في أماكن منفصلة — ', 0], ['كل طلب يعني مراجعة مرتين.', 1]]],
@@ -1107,11 +1109,11 @@ const V2 = {
   },
 } as const
 
-function V2Section({ id, head, children, dark, white, oneLine, noDivider }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean; oneLine?: boolean; noDivider?: boolean }) {
+function V2Section({ id, head, children, dark, white, oneLine, noDivider, hideHead }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean; oneLine?: boolean; noDivider?: boolean; hideHead?: boolean }) {
   return (
     <section id={id} className={cn(dark ? 'mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink text-white md:mx-6' : white ? 'scroll-mt-32 border-t border-ink/10 bg-white' : noDivider ? 'scroll-mt-36' : 'scroll-mt-36 border-t border-ink/10')}>
       <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-        <SectionHead eyebrow={head[0]} title={head[1]} intro={head[2]} dark={dark} oneLine={oneLine} />
+        {!hideHead && <SectionHead eyebrow={head[0]} title={head[1]} intro={head[2]} dark={dark} oneLine={oneLine} />}
         {children}
       </div>
     </section>
@@ -2016,16 +2018,13 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       {/* 02 Problem — statement + the six sector quote cards
           (restored 2026-12-31 at Ashrqat's direction: she never
           asked for the Problem cards to leave). */}
-      <V2Section id="medar-v2-problem" head={v.s[1]} white>
-        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
+      <V2Section id="medar-v2-problem" head={v.s[1]} white hideHead>
+        <CaseReveal className="grid items-end gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
           <div>
-            <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{v.problemStatement[0]}</p>
-            <h3 className="mt-3 max-w-[24ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.problemStatement[1]}</h3>
+            <Eyebrow>{v.s[1][0]}</Eyebrow>
+            <h3 className="mt-5 max-w-[24ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.problemStatement[1]}</h3>
           </div>
-          <div className="max-w-[42ch] space-y-4 self-end text-[14px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.8]">
-            <p>{v.problemStatement[2]}</p>
-            <p className="text-ink">{v.problemStatement[3]}</p>
-          </div>
+          <p className="max-w-[42ch] text-[14px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.8]">{v.problemIntro}</p>
         </CaseReveal>
         <ProblemQuoteCards c={c} v={v} lang={lang} />
         {/* Parked 2026-12-31 at Ashrqat's direction: the expanding
