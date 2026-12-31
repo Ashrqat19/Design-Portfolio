@@ -646,15 +646,17 @@ function RespList({ items }: { items: readonly string[] }) {
 }
 
 /* Solution tabs in the old MEDAR sector-row style (Ashrqat,
-   2026-12-31: «بدل دا» + «و العرض للي تحتها ابيض»): straight
-   cream cells with hairline dividers, small number over title and
-   short purpose, selected cell white with electric number and a
-   thick electric bottom rule — no rounded container and no
-   lavender selected fill. The display panel below is white and
-   carries the selected item's Purpose / UX problem / Design
-   decision beside its real mockup screen. Full keyboard tabs
-   pattern; mobile tabs scroll horizontally and the panel stacks
-   text then image. Scoped to Karzoun only. */
+   2026-12-31: «بدل دا» + «و العرض للي تحتها ابيض» + «شيل الجاب
+   و الحواف»): straight cream cells with hairline dividers, small
+   number over title and short purpose, selected cell white with
+   electric number and a thick electric bottom rule — no full
+   electric border, no rounded container and no lavender selected
+   fill. The white display panel attaches directly below the row
+   with no gap, ring, border or rounded corners, and carries the
+   selected item's Purpose / UX problem / Design decision beside
+   its real mockup screen. Full keyboard tabs pattern; mobile tabs
+   scroll horizontally and the panel stacks text then image.
+   Scoped to Karzoun only. */
 
 function KarzounSolutionTabs({
   items,
@@ -708,7 +710,7 @@ function KarzounSolutionTabs({
               onClick={() => setOpen(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                'group relative min-w-[260px] flex-1 snap-start px-6 pb-6 pt-5 text-start transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-electric motion-reduce:transition-none md:min-w-0',
+                'group relative min-w-[260px] flex-1 snap-start px-6 pb-6 pt-5 text-start transition-colors duration-300 focus:outline-none focus-visible:outline-none motion-reduce:transition-none md:min-w-0',
                 i > 0 && 'border-s border-ink/15',
                 isOpen ? 'bg-white text-ink' : 'bg-[#faf7ef] text-ink/60 hover:bg-white hover:text-ink',
               )}
@@ -755,7 +757,7 @@ function KarzounSolutionTabs({
         role="tabpanel"
         id={`kz-solution-panel-${open}`}
         aria-labelledby={`kz-solution-tab-${open}`}
-        className="mt-8 grid gap-10 overflow-hidden rounded-[28px] bg-white p-6 ring-1 ring-ink/10 sm:p-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-14"
+        className="grid gap-10 overflow-hidden bg-white p-6 sm:p-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-14"
       >
           <div className="min-w-0 self-center">
             <span className="mono-label font-medium text-electric">
