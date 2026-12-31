@@ -1549,7 +1549,7 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
 }
 
 /* Problem quote cards (medar-v2 flag, 2026-12-31): reference style —
-   cream card, coloured dot + Problem label, pain quote with strong /
+   white card, coloured dot + Problem label, pain quote with strong /
    muted words, generic role at the bottom. No fake people or
    testimonials: sector icon instead of an avatar, role labels only. */
 function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; items: readonly (readonly [string, string, string, readonly (readonly [string, number])[]])[]; lang: 'en' | 'ar'; label: string }) {
@@ -1558,7 +1558,7 @@ function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en']
       {items.map(([sectorId, sectorName, role, quote], i) => {
         const sec = c.sectors.find((s) => s.id === sectorId)
         return (
-          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className={cn('flex min-h-[340px] flex-col rounded-[24px] p-7 lg:min-h-[420px]', sectorId === 'hotel' ? 'bg-[#fbfaf6]' : 'bg-[#faf7ef]')}>
+          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className="flex min-h-[340px] flex-col rounded-[24px] bg-[#fbfaf6] p-7 lg:min-h-[420px]">
             <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: sec?.accent ?? '#4f10fd' }} />
               {label}
@@ -1591,7 +1591,7 @@ function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof
   return <SectorQuoteCards c={c} items={v.problemQuotes} lang={lang} label={lang === 'ar' ? 'المشكلة' : 'Problem'} />
 }
 
-/* Solution cards (medar-v2 flag, 2026-12-31): same cream quote-card
+/* Solution cards (medar-v2 flag, 2026-12-31): same white quote-card
    style as Problem, one answer card per sector mirroring its problem
    card. Hotel answers in the same voice with its Soon badge — the
    workspace itself is not built yet. */
@@ -2042,7 +2042,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
                  so the card hugs its content with no empty tail; the
                  grid stretch keeps all four the same height, and the
                  Arabic copy still fits without clipping. */
-              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] flex-col rounded-[24px] bg-[#faf7ef] p-6 lg:min-h-[260px]">
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] flex-col rounded-[24px] bg-[#fbfaf6] p-6 lg:min-h-[260px]">
                 <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
                   <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white [&>svg]:size-6" style={{ color: colors[i] }}>{icons[i]}</span>
                   {labels[i]}
