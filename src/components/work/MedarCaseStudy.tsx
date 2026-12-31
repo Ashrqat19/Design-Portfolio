@@ -560,11 +560,13 @@ function SectionHead({
   title,
   intro,
   dark,
+  oneLine,
 }: {
   eyebrow: string
   title: string | readonly string[]
   intro: string
   dark?: boolean
+  oneLine?: boolean
 }) {
   const lines = Array.isArray(title) ? title : [title]
   return (
@@ -572,7 +574,7 @@ function SectionHead({
     <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
       <div>
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        <h3 className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.25]">
+        <h3 className={cn('mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.25]', oneLine && 'lg:whitespace-nowrap')}>
           {lines.map((l) => (
             <span key={l} className="block">
               {l}
@@ -580,9 +582,11 @@ function SectionHead({
           ))}
         </h3>
       </div>
-      <p className={cn('max-w-[42ch] self-end text-[14px] font-medium leading-[1.55] rtl:leading-[1.8] lg:pb-[0.35em]', dark ? 'text-white/65' : 'text-ink/60')}>
-        {intro}
-      </p>
+      {intro ? (
+        <p className={cn('max-w-[42ch] self-end text-[14px] font-medium leading-[1.55] rtl:leading-[1.8] lg:pb-[0.35em]', dark ? 'text-white/65' : 'text-ink/60')}>
+          {intro}
+        </p>
+      ) : null}
     </div>
     </CaseReveal>
   )
@@ -1006,7 +1010,7 @@ const V2 = {
       ['Product thinking', ['Thinking beyond', 'individual screens.'], 'Before any screen: workflows, architecture, and what stays shared versus unique.'],
       ['The challenge', ['Consistency', 'vs. flexibility.'], 'Where shared stops and sector-specific begins.'],
       ['The design decision', ['One foundation.', 'Different experiences.'], 'Patterns underneath; workflow and identity per sector.'],
-      ['The solution', ['A unified', 'ERP ecosystem.'], 'Real MEDAR screens.'],
+      ['The solution', ['A unified ERP ecosystem.'], ''],
       ['Shared patterns & master brand', ['Built once.', 'Used everywhere.'], 'Reusable patterns and one master brand, adapted per sector.'],
       ['The process', ['From concept', 'to product.'], 'Four steps, repeated sector by sector. AI accelerated the building; design thinking stayed in charge.'],
       ['Closing', ['Still building.'], 'Hotel next.'],
@@ -1064,7 +1068,7 @@ const V2 = {
       ['التفكير في المنتج', ['التفكير أبعد من', 'الشاشات الفردية.'], 'قبل أي شاشة: workflows ومعمارية، وما يبقى مشتركًا مقابل ما يبقى خاصًا.'],
       ['التحدي', ['الاتساق', 'مقابل المرونة.'], 'أين ينتهي المشترك ويبدأ الخاص بالقطاع.'],
       ['قرار التصميم', ['أساس واحد.', 'تجارب مختلفة.'], 'أنماط في الأسفل؛ وworkflow وهوية لكل قطاع.'],
-      ['الحل', ['منظومة ERP', 'موحدة.'], 'شاشات MEDAR حقيقية.'],
+      ['الحل', ['منظومة ERP موحدة.'], ''],
       ['أنماط مشتركة وmaster brand', ['يُبنى مرة.', 'يُستخدم في كل مكان.'], 'أنماط قابلة لإعادة الاستخدام وmaster brand واحد مكيَّف لكل قطاع.'],
       ['العملية', ['من الفكرة', 'إلى منتج.'], 'أربع خطوات تتكرر قطاعًا بقطاع. الـ AI سرّع البناء؛ والتفكير التصميمي بقى المسؤول.'],
       ['الختام', ['ما زال يُبنى.'], 'الفندق تاليًا.'],
@@ -1103,11 +1107,11 @@ const V2 = {
   },
 } as const
 
-function V2Section({ id, head, children, dark, white }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean }) {
+function V2Section({ id, head, children, dark, white, oneLine }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean; oneLine?: boolean }) {
   return (
     <section id={id} className={cn(dark ? 'mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink text-white md:mx-6' : white ? 'scroll-mt-32 border-t border-ink/10 bg-white' : 'scroll-mt-36 border-t border-ink/10')}>
       <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
-        <SectionHead eyebrow={head[0]} title={head[1]} intro={head[2]} dark={dark} />
+        <SectionHead eyebrow={head[0]} title={head[1]} intro={head[2]} dark={dark} oneLine={oneLine} />
         {children}
       </div>
     </section>
@@ -2048,13 +2052,13 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
 
       {/* 06 Solution — statement + six sector solution cards, then
           the existing product experience + sector tabs unchanged. */}
-      <V2Section id="medar-v2-solution" head={v.s[5]}>
-        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <V2Section id="medar-v2-solution" head={v.s[5]} oneLine>
+        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
           <div>
             <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{v.solutionStatement[0]}</p>
-            <h3 className="mt-3 max-w-[18ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.solutionStatement[1]}</h3>
+            <h3 className="mt-3 max-w-[24ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.solutionStatement[1]}</h3>
           </div>
-          <div className="space-y-4 text-[15px] font-medium leading-[1.7] text-ink/70 rtl:leading-[1.9]">
+          <div className="max-w-[42ch] space-y-4 self-end text-[14px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.8]">
             <p>{v.solutionStatement[2]}</p>
             <p className="text-ink">{v.solutionStatement[3]}</p>
           </div>
