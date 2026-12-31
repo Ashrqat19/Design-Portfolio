@@ -1371,13 +1371,16 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   const auto = useAutoAdvance(open, v.exp.length, () => false, setOpen)
   return (
     <CaseReveal delay={0.1} y={32} className="mt-12">
-      <div ref={auto.ref} {...auto.pauseProps} className="grid gap-10 lg:grid-cols-[minmax(340px,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-        <div>
+      <div ref={auto.ref} {...auto.pauseProps} className="grid gap-10 lg:min-h-[440px] lg:grid-cols-[minmax(320px,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+        {/* Text column stretches to the image height (her direction,
+            2026-12-31): items distribute over the full height, the
+            open item taking double share so its note/chips fit. */}
+        <div className="flex flex-col">
           {v.exp.map(([title, note], i) => {
             const isOpen = i === open
             const chips = c.variety[i === 3 ? 1 : i].chips
             return (
-              <div key={title} className={cn('relative border-t border-ink/15', i === v.exp.length - 1 && 'border-b')}>
+              <div key={title} className={cn('relative flex flex-col justify-center border-t border-ink/15 transition-[flex-grow] duration-500 ease-expo lg:flex-1', i === v.exp.length - 1 && 'border-b')} style={{ flexGrow: isOpen ? 2 : 1 }}>
                 <button type="button" aria-expanded={isOpen} onClick={() => auto.select(i)} className="flex w-full items-center gap-4 py-3.5 text-start">
                   <span dir="ltr" className={cn('flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium', isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60')}>{pad(i + 1)}</span>
                   <span dir="ltr" className={cn('text-start text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em] rtl:tracking-normal', isOpen ? 'text-ink' : 'text-ink/55')}>{title}</span>
@@ -1389,7 +1392,7 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {chips.map((chip) => <li key={chip} className="rounded-full bg-white px-3 py-1 text-[12.5px] font-medium ring-1 ring-ink/10">{chip}</li>)}
                       </ul>
-                      <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
+                      <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-[20px] ring-1 ring-ink/10 lg:hidden">
                         <img src={images[i]} alt={c.variety[i === 3 ? 1 : i].alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
                       </div>
                     </div>
@@ -1404,9 +1407,9 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
             )
           })}
         </div>
-        <div className="relative hidden aspect-[16/11] self-start overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block">
+        <div className="relative hidden overflow-hidden rounded-[28px] ring-1 ring-ink/10 lg:block lg:h-full">
           {v.exp.map(([title], i) => (
-            <img key={title} src={images[i]} alt={c.variety[i === 3 ? 1 : i].alt} loading="lazy" className={cn('absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700', i === open ? 'opacity-100' : 'opacity-0')} />
+            <img key={title} src={images[i]} alt={c.variety[i === 3 ? 1 : i].alt} loading="lazy" className={cn('absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700', i === open ? 'opacity-100' : 'opacity-0')} />
           ))}
           <span dir="ltr" className="mono-label absolute bottom-5 start-5 rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">{pad(open + 1)} · {v.exp[open][0]}</span>
         </div>
