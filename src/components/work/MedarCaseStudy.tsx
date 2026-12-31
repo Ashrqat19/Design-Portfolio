@@ -1557,13 +1557,13 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
    cream card, coloured dot + Problem label, pain quote with strong /
    muted words, generic role at the bottom. No fake people or
    testimonials: sector icon instead of an avatar, role labels only. */
-function SectorQuoteCards({ c, items, lang, label }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; items: readonly (readonly [string, string, string, readonly (readonly [string, number])[]])[]; lang: 'en' | 'ar'; label: string }) {
+function SectorQuoteCards({ c, items, lang, label, cardBg }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; items: readonly (readonly [string, string, string, readonly (readonly [string, number])[]])[]; lang: 'en' | 'ar'; label: string; cardBg?: string }) {
   return (
     <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(([sectorId, sectorName, role, quote], i) => {
         const sec = c.sectors.find((s) => s.id === sectorId)
         return (
-          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className={cn('flex min-h-[300px] flex-col rounded-[24px] p-7 sm:min-h-[340px] lg:min-h-[420px]', sectorId === 'hotel' ? 'bg-[#fbfaf6]' : 'bg-[#faf7ef]')}>
+          <CaseReveal key={sectorId} delay={i * 0.08} y={24} className={cn('flex min-h-[300px] flex-col rounded-[24px] p-7 sm:min-h-[340px] lg:min-h-[420px]', cardBg ?? (sectorId === 'hotel' ? 'bg-[#fbfaf6]' : 'bg-[#faf7ef]'))}>
             <p className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
               <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: sec?.accent ?? '#4f10fd' }} />
               {label}
@@ -1601,7 +1601,7 @@ function ProblemQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof
    card. Hotel answers in the same voice with its Soon badge — the
    workspace itself is not built yet. */
 function SolutionQuoteCards({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
-  return <SectorQuoteCards c={c} items={v.solutionCards} lang={lang} label={lang === 'ar' ? 'الحل' : 'Solution'} />
+  return <SectorQuoteCards c={c} items={v.solutionCards} lang={lang} label={lang === 'ar' ? 'الحل' : 'Solution'} cardBg="bg-[#fdfbf3]" />
 }
 
 /* Problem expanding cards (medar-v2 flag, 2026-12-30): implemented
