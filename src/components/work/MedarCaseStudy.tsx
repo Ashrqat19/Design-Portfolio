@@ -726,19 +726,46 @@ function KeyDecisionDraft({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
    generic ProjectCaseStudy + Karzoun nav Ashrqat praised on IDSC —
    sticks under the case-study top bar, pill labels jump to sections.
    Never wrap in CaseReveal (sticky ancestor rule). */
-function SectionNav({ items }: { items: readonly (readonly [string, string])[] }) {
+function SectionNav({ items, delayed }: { items: readonly (readonly [string, string])[]; delayed?: boolean }) {
   const jump = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  /* Delayed (medar-v2, Ashrqat 2026-12-31: «خلي الناف بتاع المشروع
+     يظهر بعد الاوفرفيو»): the v2 nav sits in the flow after the
+     hero, so it only arrives once Overview + hero are scrolled
+     past, sticks from there, and scrolls away again on the way
+     back up. It fades/slides in as it enters the viewport. */
+  const navRef = useRef<HTMLElement>(null)
+  const [shown, setShown] = useState(!delayed)
+  useEffect(() => {
+    if (!delayed) return
+    const el = navRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => setShown(entry.isIntersecting),
+      { threshold: 0.1 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [delayed])
   return (
     <nav
+      ref={navRef}
       aria-label="MEDAR sections"
-      className="sticky top-[68px] z-20 mt-14 border-y border-ink/10 bg-paper/90 backdrop-blur-md md:top-[76px]"
+      aria-hidden={delayed && !shown}
+      className={cn(
+        'sticky top-[68px] z-20 border-y border-ink/10 bg-paper/90 backdrop-blur-md md:top-[76px]',
+        delayed
+          ? 'transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none'
+          : 'mt-14',
+        delayed && !shown && 'pointer-events-none translate-y-3 opacity-0',
+      )}
     >
       <div className="scrollbar-none mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-6 py-2.5 md:px-14 lg:px-20">
         {items.map(([id, label]) => (
           <button
             key={id}
             type="button"
+            tabIndex={delayed && !shown ? -1 : undefined}
             onClick={() => jump(id)}
             className="mono-label min-h-10 shrink-0 rounded-full px-4 font-medium text-ink/60 transition-colors hover:bg-ink hover:text-white"
           >
@@ -1989,8 +2016,6 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </dl>
       </header>
 
-      <SectionNav items={SHOW_V2_SYSTEM ? v.nav : v.nav.filter(([id]) => id !== 'medar-v2-system')} />
-
       {/* 01 Overview — text first, stats below it (2026-12-30:
           Ashrqat crossed out the "What it is" label and arrowed the
           stats block down under the two-column text, EN/AR). */}
@@ -2018,6 +2043,11 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           <HeroBrowserTabs c={c} lang={lang} reducedMotion={reducedMotion} />
         </CaseReveal>
       </div>
+
+      {/* Project nav appears only after Overview + hero (Ashrqat,
+          2026-12-31), then sticks; scrolling back above the hero
+          takes it away again. */}
+      <SectionNav delayed items={SHOW_V2_SYSTEM ? v.nav : v.nav.filter(([id]) => id !== 'medar-v2-system')} />
 
       {/* 02 Problem — statement + the six sector quote cards
           (restored 2026-12-31 at Ashrqat's direction: she never
