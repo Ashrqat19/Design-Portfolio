@@ -2027,15 +2027,18 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
               /* Icon sits where the coloured dot was (her direction,
                  2026-12-31): icon in the dot's colour on a white
                  circle beside the label, and the old bottom
-                 icon+label row is gone so nothing repeats. Height
-                 trimmed by that row so no dead space is left. */
-              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[300px] flex-col rounded-[24px] bg-[#faf7ef] p-7 lg:min-h-[360px]">
+                 icon+label row is gone so nothing repeats. Titles
+                 align to the top on one line (her direction,
+                 2026-12-31): no mt-auto pushing title+text to the
+                 card bottom, so all four titles and body texts
+                 start at the same point whatever their length. */
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[280px] flex-col rounded-[24px] bg-[#faf7ef] p-7 lg:min-h-[320px]">
                 <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
                   <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white [&>svg]:size-6" style={{ color: colors[i] }}>{icons[i]}</span>
                   {labels[i]}
                 </p>
-                <div className="mt-auto pt-12">
-                  <h4 className="text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.4] tracking-[-0.01em] rtl:leading-[1.8] rtl:tracking-normal">{title}</h4>
+                <div className="mt-10">
+                  <h4 className="text-[clamp(1.15rem,1.5vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] rtl:leading-[1.8] rtl:tracking-normal xl:whitespace-nowrap">{title}</h4>
                   <p className="mt-3 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
                 </div>
               </CaseReveal>
