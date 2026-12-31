@@ -603,6 +603,43 @@ function ScreenPlaceholder({
   )
 }
 
+
+/* MEDAR live card system, applied to Karzoun at Ashrqat's direction
+   (2026-12-31: «خلي كرزون بنظام كروت زي مدار»): Problem cream
+   #faf7ef, Challenge lighter #fdfbf3 with a coloured icon on a white
+   circle, Decision paper cards with a hairline ring, responsibilities
+   as divider columns — all rounded-[24px], gap-3, no border/shadow
+   except where MEDAR itself uses a ring. Scoped to this file only;
+   the shared CaseStructure template and the other studies are
+   untouched. Content is unchanged. */
+const CARD_ICON_COLORS = ['#4f10fd', '#2a9d8f', '#ff8a3d', '#e94f7a', '#4f10fd']
+const CARD_ICONS = [
+  <svg key="w" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><circle cx="5" cy="6" r="2.2" /><circle cx="19" cy="12" r="2.2" /><circle cx="5" cy="18" r="2.2" /><path d="M7.2 6h6a3.8 3.8 0 0 1 3.8 3.8M7.2 18h6a3.8 3.8 0 0 0 3.8-3.8" /></svg>,
+  <svg key="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.6 2.5 1.9 2.9 4" /></svg>,
+  <svg key="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="m8.5 10 1.6 1.6 3-3.2M8.5 16.5h7" /></svg>,
+  <svg key="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><path d="M12 4v13M6 20h12M12 6H5m7 0h7M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z" /></svg>,
+  <svg key="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6"><path d="M4 20V10m8 10V4m8 16v-8" /><path d="M2.5 20h19" /></svg>,
+]
+
+/* Responsibilities as MEDAR divider columns: side rule, electric
+   number, medium title-size text, hover turns electric. */
+function RespList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((r, i) => (
+        <CaseReveal as="li" key={r} delay={(i % 3) * 0.08} y={24} className="group min-w-0 border-s border-ink/20 ps-6">
+          <span dir="ltr" className="mono-label font-medium text-electric">
+            {pad(i + 1)}
+          </span>
+          <p className="mt-4 text-[clamp(1.1rem,1.4vw,1.3rem)] font-medium leading-[1.3] tracking-[-0.015em] transition-colors duration-500 group-hover:text-electric motion-reduce:transition-none rtl:leading-[1.7] rtl:tracking-normal">
+            {r}
+          </p>
+        </CaseReveal>
+      ))}
+    </ul>
+  )
+}
+
 export default function KarzounCaseStudy({
   onNavigate,
 }: {
@@ -722,41 +759,35 @@ export default function KarzounCaseStudy({
             <div className="mt-12">
               {overviewBodies}
               <p className="mono-label mt-12 font-medium text-electric">{c.respLabel}</p>
-              <ul className="mt-5 grid gap-x-10 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-3">
-                {c.responsibilities.map((r, i) => (
-                  <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-ink/15 py-3.5">
-                    <span dir="ltr" className="mono-label shrink-0 font-medium text-electric">
-                      {pad(i + 1)}
-                    </span>
-                    <span className="min-w-0 text-[15.5px] font-medium leading-snug rtl:leading-[1.8]">{r}</span>
-                  </li>
-                ))}
-              </ul>
+              <RespList items={c.responsibilities} />
             </div>
           )}
-          <div className="mt-14 grid gap-4 lg:grid-cols-3">
+          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {c.story.map((card, i) => (
               <CaseReveal
                 key={card.num}
                 delay={i * 0.08}
-                className={cn('flex min-h-[360px] min-w-0 flex-col rounded-[36px] p-7 sm:p-8 lg:min-h-[440px]', card.cls)}
+                className="flex min-h-[320px] min-w-0 flex-col rounded-[24px] bg-[#faf7ef] p-7 text-ink sm:min-h-[360px] lg:min-h-[420px]"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <span dir="ltr" className="text-[clamp(3rem,4.4vw,4.25rem)] font-[650] leading-[1] tracking-[-0.045em]">
-                    {card.metric}
-                  </span>
-                  <span className={cn('mono-label mt-2 max-w-full rounded-full px-3.5 py-2 text-center font-medium leading-snug', card.badgeCls)}>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="flex min-w-0 items-center gap-2.5 text-[15px] font-medium text-ink">
+                    <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: CARD_ICON_COLORS[i] }} />
+                    <span dir="ltr" className="mono-label font-medium text-ink/70">
+                      {card.num}
+                    </span>
+                  </p>
+                  <span className="mono-label max-w-full rounded-full bg-white px-3 py-1.5 text-center font-medium leading-snug text-ink/70">
                     {card.badge}
                   </span>
                 </div>
-                <div className="mt-auto pt-16 lg:pt-24">
-                  <p dir="ltr" className={cn('mono-label text-start font-medium', card.numCls)}>
-                    {card.num}
-                  </p>
-                  <h4 className="mt-3.5 flex min-h-[2.2em] items-end text-[clamp(1.2rem,1.7vw,1.55rem)] font-bold uppercase leading-[1.14] tracking-[-0.018em] [overflow-wrap:anywhere] rtl:leading-[1.4]">
+                <div className="mt-auto pt-14 lg:pt-20">
+                  <span dir="ltr" className="block text-start text-[clamp(2.6rem,4vw,3.8rem)] font-[700] leading-none tracking-[-0.03em] text-electric">
+                    {card.metric}
+                  </span>
+                  <h4 className="mt-4 text-[clamp(1.35rem,1.8vw,1.65rem)] font-medium leading-[1.35] tracking-[-0.01em] [overflow-wrap:anywhere] rtl:leading-[1.7] rtl:tracking-normal">
                     {card.title}
                   </h4>
-                  <p className={cn('mt-3.5 text-[15px] font-medium leading-[1.55] rtl:leading-[1.85]', card.textCls)}>{card.text}</p>
+                  <p className="mt-3 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{card.text}</p>
                 </div>
               </CaseReveal>
             ))}
@@ -772,16 +803,7 @@ export default function KarzounCaseStudy({
         {!isBatch1 && (
           <>
             <p className="mono-label mt-14 font-medium text-electric">{c.respLabel}</p>
-            <ul className="mt-5 grid gap-x-10 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-3">
-              {c.responsibilities.map((r, i) => (
-                <li key={r} className="flex min-w-0 items-baseline gap-4 border-b border-ink/15 py-3.5">
-                  <span dir="ltr" className="mono-label shrink-0 font-medium text-electric">
-                    {pad(i + 1)}
-                  </span>
-                  <span className="min-w-0 text-[15.5px] font-medium leading-snug rtl:leading-[1.8]">{r}</span>
-                </li>
-              ))}
-            </ul>
+            <RespList items={c.responsibilities} />
           </>
         )}
         <p className="mono-label mt-14 font-medium text-electric">{c.flowLabel}</p>
@@ -790,8 +812,8 @@ export default function KarzounCaseStudy({
             <li key={step} className="flex min-w-0 items-stretch gap-2.5">
               <span
                 className={cn(
-                  'flex min-h-[64px] items-center rounded-[18px] px-5 py-3 text-[15px] font-medium leading-snug ring-1',
-                  i === c.flow.length - 1 ? 'bg-electric text-white ring-electric' : 'bg-white text-ink ring-ink/10',
+                  'flex min-h-[64px] items-center rounded-[24px] px-5 py-3 text-[15px] font-medium leading-snug',
+                  i === c.flow.length - 1 ? 'bg-electric text-white' : 'bg-[#fdfbf3] text-ink',
                 )}
               >
                 {step}
@@ -805,12 +827,13 @@ export default function KarzounCaseStudy({
           ))}
         </ol>
         <p className="mono-label mt-14 font-medium text-electric">{c.iaLabel}</p>
-        <div className="mt-5 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
-          {c.ia.map(([title, text]) => (
-            <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
-              <h4 className="text-[1.2rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {c.ia.map(([title, text], i) => (
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#faf7ef] p-6">
+              <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: CARD_ICON_COLORS[i] }} />
+              <h4 className="mt-8 text-[1.2rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
               <p className="mt-3 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
-            </div>
+            </CaseReveal>
           ))}
         </div>
       </section>
@@ -820,26 +843,31 @@ export default function KarzounCaseStudy({
         <SectionHead eyebrow={eb[3]} title={c.decisionsLabel} />
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.challengePoints.map(([title, text], i) => (
-            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#fdfbf3] p-6 ring-1 ring-ink/5">
-              <span dir="ltr" className="mono-label font-medium text-electric">
-                {pad(i + 1)}
-              </span>
-              <h4 className="mt-5 text-[clamp(1.15rem,1.5vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.8]">
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[240px] min-w-0 flex-col rounded-[24px] bg-[#fdfbf3] p-6 lg:min-h-[260px]">
+              <p className="flex items-center gap-3 text-[15px] font-medium text-ink">
+                <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white" style={{ color: CARD_ICON_COLORS[i] }}>
+                  {CARD_ICONS[i]}
+                </span>
+                <span dir="ltr" className="mono-label font-medium text-ink/70">
+                  {pad(i + 1)}
+                </span>
+              </p>
+              <h4 className="mt-6 text-[clamp(1.15rem,1.5vw,1.4rem)] font-medium leading-[1.4] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.8]">
                 {title}
               </h4>
               <p className="mt-3 text-[14px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{text}</p>
             </CaseReveal>
           ))}
         </div>
-        <div className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.decisions.map(([title, text], i) => (
-            <div key={title} className="min-w-0 border-t border-ink/15 py-7">
-              <span dir="ltr" className="mono-label font-medium text-electric">
+            <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-w-0 flex-col rounded-[24px] bg-paper p-6 text-ink ring-1 ring-ink/15">
+              <span dir="ltr" className="mono-label self-start rounded-full bg-ink/8 px-3 py-1 font-medium text-ink/65">
                 {pad(i + 1)}
               </span>
-              <h4 className="mt-4 text-[1.35rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
-              <p className="mt-2 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
-            </div>
+              <h4 className="mt-5 min-h-[3.4rem] text-[1.45rem] font-extrabold leading-[1.15] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.5] rtl:tracking-normal">{title}</h4>
+              <p className="mt-2 text-[14.5px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
+            </CaseReveal>
           ))}
         </div>
       </section>
@@ -866,15 +894,15 @@ export default function KarzounCaseStudy({
             </h4>
             <p className="mt-3 max-w-[72ch] text-[15px] font-medium leading-[1.6] text-ink/65 rtl:leading-[1.85]">{c.systemIntro}</p>
           </CaseReveal>
-          <div className="mt-8 grid gap-px overflow-hidden rounded-[28px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {c.systemItems.map(([title, text], i) => (
-              <div key={title} className="min-w-0 bg-paper p-6 sm:p-8">
+              <CaseReveal key={title} delay={(i % 3) * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-[#fdfbf3] p-6">
                 <span dir="ltr" className="mono-label font-medium text-electric">
                   {pad(i + 1)}
                 </span>
                 <h4 className="mt-4 text-[1.25rem] font-medium leading-snug tracking-[-0.015em] [overflow-wrap:anywhere]">{title}</h4>
                 <p className="mt-2.5 text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85]">{text}</p>
-              </div>
+              </CaseReveal>
             ))}
           </div>
           <CaseReveal className="mt-4">
@@ -916,14 +944,14 @@ export default function KarzounCaseStudy({
             ))}
           </h3>
           <p className="mt-8 max-w-[60ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{c.outcomeIntro}</p>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-white/15 ring-1 ring-white/15 sm:grid-cols-2 lg:grid-cols-4">
-            {c.outcomes.map(([title, text]) => (
-              <div key={title} className="min-w-0 bg-ink p-6 sm:p-8">
+          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {c.outcomes.map(([title, text], i) => (
+              <CaseReveal key={title} delay={i * 0.08} y={24} className="flex min-h-[200px] min-w-0 flex-col rounded-[24px] bg-white/5 p-6 ring-1 ring-white/15">
                 <h4 className="text-[clamp(1.25rem,1.8vw,1.6rem)] font-medium leading-snug tracking-[-0.02em] text-lime [overflow-wrap:anywhere]">
                   {title}
                 </h4>
                 <p className="mt-4 text-[15px] font-medium leading-[1.55] text-white/70 rtl:leading-[1.85]">{text}</p>
-              </div>
+              </CaseReveal>
             ))}
           </div>
           <p className="mt-12 max-w-[60ch] text-[clamp(1.25rem,2vw,1.7rem)] font-medium leading-[1.35] tracking-[-0.015em] text-white/90 rtl:leading-[1.7]">
