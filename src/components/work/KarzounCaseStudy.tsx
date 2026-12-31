@@ -672,31 +672,40 @@ function KarzounSolutionAccordion({
               <div
                 key={item.name}
                 className={cn(
-                  'relative flex flex-col justify-center transition-[flex-grow] duration-500 ease-expo motion-reduce:transition-none lg:flex-1',
+                  'relative flex flex-col justify-center transition-[flex-grow] duration-500 ease-expo motion-reduce:transition-none',
                   i > 0 && 'border-t border-ink/15',
+                  // Ashrqat, 2026-12-31: «صغر المسافات وزود مساحة
+                  // المفتوح عشان يشد العين للقراية» — closed items
+                  // hug their titles, the open item absorbs the
+                  // column's extra height and breathes.
+                  isOpen && 'rounded-[20px] bg-electric/[0.045] px-5 lg:flex-1',
                 )}
-                style={{ flexGrow: isOpen ? 2 : 1 }}
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`kz-solution-panel-${i}`}
                   onClick={() => setOpen(i)}
-                  className="flex w-full items-center gap-4 rounded-[8px] py-3.5 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
+                  className={cn(
+                    'flex w-full items-center gap-4 rounded-[8px] text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric',
+                    isOpen ? 'pb-2 pt-6' : 'py-2.5',
+                  )}
                 >
                   <span
                     dir="ltr"
                     className={cn(
-                      'flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium',
-                      isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60',
+                      'flex shrink-0 items-center justify-center rounded-full font-medium transition-all duration-500 motion-reduce:transition-none',
+                      isOpen ? 'size-7 bg-electric text-[11.5px] text-white' : 'size-6 bg-ink/10 text-[10.5px] text-ink/60',
                     )}
                   >
                     {pad(i + 1)}
                   </span>
                   <span
                     className={cn(
-                      'min-w-0 text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium leading-tight tracking-[-0.015em] [overflow-wrap:anywhere] rtl:leading-[1.5] rtl:tracking-normal',
-                      isOpen ? 'text-ink' : 'text-ink/55',
+                      'min-w-0 leading-tight tracking-[-0.015em] [overflow-wrap:anywhere] rtl:leading-[1.5] rtl:tracking-normal',
+                      isOpen
+                        ? 'text-[clamp(1.35rem,2.2vw,1.8rem)] font-semibold text-ink'
+                        : 'text-[clamp(1.05rem,1.6vw,1.3rem)] font-medium text-ink/55',
                     )}
                   >
                     {item.name}
@@ -709,12 +718,12 @@ function KarzounSolutionAccordion({
                   style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="pb-5 ps-10">
-                      <dl className="space-y-4">
+                    <div className="pb-7 ps-11 pt-1">
+                      <dl className="space-y-5">
                         {item.rows.map(([label, text]) => (
                           <div key={label} className="min-w-0">
-                            <dt className="mono-label font-medium text-ink/50">{label}</dt>
-                            <dd className="mt-1.5 max-w-[52ch] text-[14.5px] font-medium leading-[1.55] text-ink/70 rtl:leading-[1.85]">
+                            <dt className="mono-label font-medium text-electric">{label}</dt>
+                            <dd className="mt-1.5 max-w-[52ch] text-[15.5px] font-medium leading-[1.6] text-ink/80 rtl:leading-[1.9]">
                               {text}
                             </dd>
                           </div>
@@ -727,7 +736,7 @@ function KarzounSolutionAccordion({
                   </div>
                 </div>
                 {isOpen && (
-                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-electric" />
+                  <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-[3px] rounded-full bg-electric" />
                 )}
               </div>
             )
