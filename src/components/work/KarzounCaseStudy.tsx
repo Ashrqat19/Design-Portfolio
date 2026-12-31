@@ -5,7 +5,7 @@ import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import CaseReveal from './CaseReveal'
 import heroInbox from '@/assets/karzoun-hero-inbox.svg'
-import dashboardContacts from '@/assets/karzoun-dashboard-contacts.svg'
+import dashboardInbox from '@/assets/karzoun-dashboard-inbox.svg'
 import complexWorkflows from '@/assets/karzoun-complex-workflows.svg'
 import administrativeChannel from '@/assets/karzoun-administrative-channel.svg'
 import insightsDashboard from '@/assets/karzoun-insights.svg'
@@ -64,9 +64,9 @@ const CONTENT = {
     heroCaption: 'Karzoun Inbox — unified conversations across channels',
     heroAlt: 'Karzoun Inbox screen in a dark rounded mockup frame: conversation list, open chat, and customer details panel',
     screenAlts: [
-      'Karzoun Contacts screen in a mockup frame: contacts table with channel, segment, brand and tag filters',
-      'Karzoun Broadcast setup screen in a mockup frame: new campaign steps and channel choices',
-      'Karzoun Edit Channel screen in a mockup frame: channel and bot setup controls',
+      'Karzoun Inbox screen in a mockup frame: unified conversations list, open chat, and customer details panel with a Copilot tab',
+      'Karzoun Broadcast screen in a mockup frame: new campaign setup steps and broadcast channel choices',
+      'Karzoun Edit Channel screen in a mockup frame: bot setup, welcome message and WhatsApp commerce controls',
     ],
     overviewEyebrow: '01 · Project overview',
     overviewTitle: ['From requirements', 'to a product foundation.'],
@@ -240,9 +240,9 @@ const CONTENT = {
     heroCaption: 'Inbox في Karzoun — محادثات موحدة عبر القنوات',
     heroAlt: 'شاشة Inbox في Karzoun داخل إطار موكب غامق مدوّر: قائمة المحادثات والمحادثة المفتوحة وبانل تفاصيل العميل',
     screenAlts: [
-      'شاشة Contacts في Karzoun داخل إطار موكب: جدول جهات الاتصال بفلاتر القنوات والشرائح والبراندات والوسوم',
-      'شاشة إعداد Broadcast في Karzoun داخل إطار موكب: خطوات حملة جديدة واختيارات القنوات',
-      'شاشة Edit Channel في Karzoun داخل إطار موكب: تحكمات إعداد القناة والبوت',
+      'شاشة Inbox في Karzoun داخل إطار موكب: قائمة محادثات موحدة ومحادثة مفتوحة ولوحة تفاصيل العميل مع تبويب Copilot',
+      'شاشة Broadcast في Karzoun داخل إطار موكب: خطوات إعداد حملة جديدة واختيارات قنوات البث',
+      'شاشة Edit Channel في Karzoun داخل إطار موكب: إعداد البوت ورسالة الترحيب وتحكمات WhatsApp Commerce',
     ],
     overviewEyebrow: '01 · نظرة عامة على المشروع',
     overviewTitle: ['من المتطلبات', 'لأساس منتج.'],
@@ -707,10 +707,10 @@ const INSIGHTS = {
 
 /* Real Karzoun screens in Ashrqat's chosen mockup frame (dark
    rounded frame on a soft blue backdrop, baked into the images),
-   published without blur at her direction, 2026-12-31. The
-   Dashboard slot is a single image reference so the Lovable
-   Insights screen can replace it in a follow-up batch. */
-const SOLUTION_IMAGES = [dashboardContacts, complexWorkflows, administrativeChannel]
+   published without blur at her direction, 2026-12-31, and
+   replaced with her supplied mockups the same day («استخدم دول
+   بدل الموجودين»): Inbox, Broadcast, Edit Channel. */
+const SOLUTION_IMAGES = [dashboardInbox, complexWorkflows, administrativeChannel]
 
 /* Supporting numbers under each Solution item (Ashrqat, 2026-12-31:
    «عايزين نضيف ارقام تدعم المشروع مكان البلوكات اللي ضفتها»).
