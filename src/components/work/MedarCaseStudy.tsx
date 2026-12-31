@@ -1379,8 +1379,10 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
           {v.exp.map(([title, note], i) => {
             const isOpen = i === open
             const chips = c.variety[i === 3 ? 1 : i].chips
+            // Dividers only between items (her direction, 2026-12-31):
+            // no line above 01 and none below 04.
             return (
-              <div key={title} className={cn('relative flex flex-col justify-center border-t border-ink/15 transition-[flex-grow] duration-500 ease-expo lg:flex-1', i === v.exp.length - 1 && 'border-b')} style={{ flexGrow: isOpen ? 2 : 1 }}>
+              <div key={title} className={cn('relative flex flex-col justify-center transition-[flex-grow] duration-500 ease-expo lg:flex-1', i > 0 && 'border-t border-ink/15')} style={{ flexGrow: isOpen ? 2 : 1 }}>
                 <button type="button" aria-expanded={isOpen} onClick={() => auto.select(i)} className="flex w-full items-center gap-4 py-3.5 text-start">
                   <span dir="ltr" className={cn('flex size-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-medium', isOpen ? 'bg-electric text-white' : 'bg-ink/10 text-ink/60')}>{pad(i + 1)}</span>
                   <span dir="ltr" className={cn('text-start text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium tracking-[-0.015em] rtl:tracking-normal', isOpen ? 'text-ink' : 'text-ink/55')}>{title}</span>
