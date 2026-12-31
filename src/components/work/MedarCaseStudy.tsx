@@ -2120,7 +2120,12 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             الاركتشتر»): the shared foundation is now marked in
             the IA, so the diagram repeated it. Component stays
             in code, exported above, to restore on her word. */}
-        <div className="mt-10 rounded-[28px] bg-white p-6 md:p-8 [&>div]:mt-0">
+        <CaseReveal y={24} className="mt-14">
+          <h4 className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-[650] leading-[1.15] tracking-[-0.02em] rtl:tracking-normal">
+            {lang === 'ar' ? 'قرار التصميم' : 'The design decision'}
+          </h4>
+        </CaseReveal>
+        <div className="mt-6 rounded-[28px] bg-white p-6 md:p-8 [&>div]:mt-0">
           <DecisionAlternatives lang={lang} />
         </div>
       </V2Section>
