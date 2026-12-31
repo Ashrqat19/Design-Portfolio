@@ -1383,6 +1383,98 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   )
 }
 
+
+/* Hero browser tabs (medar-v2 flag, 2026-12-31): Ashrqat's idea —
+   the six sectors as browser tabs on top of the hero frame, from her
+   reference screenshot (black browser bar, dots, MEDAR · Live MVP,
+   soft sector background, dashboard inset). Clicking a sector swaps
+   the dashboard image and the frame background to that sector's soft
+   colour; the active tab merges into the panel with the small curved
+   fillets, like a real browser tab. Hotel stays disabled/Soon. Sits
+   below Overview at her direction; title/meta stay in the header. */
+function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
+  const [active, setActive] = useState(0)
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const sec = c.sectors[active]
+  const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
+  const fade = reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none'
+  const select = (i: number, focus = false) => {
+    if (c.sectors[i].disabled) return
+    setActive(i)
+    if (focus) tabRefs.current[i]?.focus()
+  }
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const rtl = lang === 'ar'
+    const nextKey = rtl ? 'ArrowLeft' : 'ArrowRight'
+    const prevKey = rtl ? 'ArrowRight' : 'ArrowLeft'
+    const enabled = c.sectors.map((s, i) => (s.disabled ? -1 : i)).filter((i) => i >= 0)
+    const pos = enabled.indexOf(active)
+    if (e.key === nextKey) { e.preventDefault(); select(enabled[(pos + 1) % enabled.length], true) }
+    else if (e.key === prevKey) { e.preventDefault(); select(enabled[(pos - 1 + enabled.length) % enabled.length], true) }
+    else if (e.key === 'Home') { e.preventDefault(); select(enabled[0], true) }
+    else if (e.key === 'End') { e.preventDefault(); select(enabled[enabled.length - 1], true) }
+  }
+  return (
+    <div className="overflow-hidden rounded-[28px] bg-ink ring-1 ring-ink/15">
+      <div className="flex items-center gap-2 px-4 pt-3.5" dir="ltr">
+        <span className="size-2.5 rounded-full bg-lime" /><span className="size-2.5 rounded-full bg-electric" /><span className="size-2.5 rounded-full bg-white/40" />
+        <span className="mono-label ms-3 font-medium text-white/60">MEDAR · Live MVP</span>
+      </div>
+      <div
+        role="tablist"
+        aria-label={lang === 'ar' ? 'قطاعات MEDAR' : 'MEDAR sectors'}
+        onKeyDown={onKeyDown}
+        className="mt-3 flex items-end gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden"
+      >
+        {c.sectors.map((s, i) => (
+          <button
+            key={s.id}
+            ref={(el) => { tabRefs.current[i] = el }}
+            type="button"
+            role="tab"
+            id={`medar-hero-tab-${s.id}`}
+            aria-selected={active === i}
+            aria-controls="medar-hero-panel"
+            aria-disabled={s.disabled || undefined}
+            disabled={s.disabled}
+            tabIndex={active === i ? 0 : -1}
+            onClick={() => select(i)}
+            style={active === i ? { backgroundColor: s.soft, ['--tab-bg' as string]: s.soft } : undefined}
+            className={cn(
+              'relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-t-[14px] px-3.5 py-2.5 text-[14px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric md:px-4',
+              fade,
+              active === i
+                ? "z-10 text-ink before:absolute before:bottom-0 before:-left-3 before:size-3 before:bg-[radial-gradient(circle_at_top_left,transparent_11px,var(--tab-bg)_12px)] before:content-[''] after:absolute after:bottom-0 after:-right-3 after:size-3 after:bg-[radial-gradient(circle_at_top_right,transparent_11px,var(--tab-bg)_12px)] after:content-['']"
+                : 'bg-white/[0.08] text-white/60 hover:bg-white/[0.14] hover:text-white',
+              s.disabled && 'cursor-not-allowed opacity-50 hover:bg-white/[0.08] hover:text-white/60',
+            )}
+          >
+            <img src={SECTOR_ICONS[s.id]} alt="" aria-hidden="true" className="size-5 shrink-0 rounded-[6px] object-cover" />
+            {s.name}
+            {s.disabled && (
+              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-white/70">{soon}</span>
+            )}
+          </button>
+        ))}
+      </div>
+      <div
+        role="tabpanel"
+        id="medar-hero-panel"
+        aria-labelledby={`medar-hero-tab-${sec.id}`}
+        className={cn('p-3 md:p-6', fade)}
+        style={{ backgroundColor: sec.soft }}
+      >
+        <img
+          key={sec.id}
+          src={sec.image}
+          alt={sec.alt}
+          className={cn('aspect-[16/9] w-full rounded-[20px] object-cover object-top', reducedMotion ? '' : 'transition-opacity duration-500 motion-reduce:transition-none')}
+        />
+      </div>
+    </div>
+  )
+}
+
 /* Problem quote cards (medar-v2 flag, 2026-12-31): reference style —
    cream card, coloured dot + Problem label, pain quote with strong /
    muted words, generic role at the bottom. No fake people or
@@ -1776,15 +1868,6 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             </div>
           ))}
         </dl>
-        <CaseReveal y={36} className="mt-12">
-          <div className="overflow-hidden rounded-[28px] bg-ink p-2 ring-1 ring-ink/15">
-            <div className="flex items-center gap-2 px-4 py-3" dir="ltr">
-              <span className="size-2.5 rounded-full bg-lime" /><span className="size-2.5 rounded-full bg-electric" /><span className="size-2.5 rounded-full bg-white/40" />
-              <span className="mono-label ms-3 font-medium text-white/60">MEDAR · Live MVP</span>
-            </div>
-            <img src={foodDashboard} alt={c.sectors[0].alt} className="aspect-[16/9] w-full rounded-[20px] object-cover object-top" />
-          </div>
-        </CaseReveal>
       </header>
 
       <SectionNav items={SHOW_V2_SYSTEM ? v.nav : v.nav.filter(([id]) => id !== 'medar-v2-system')} />
@@ -1809,8 +1892,15 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
         </div>
       </V2Section>
 
-      {/* 02 Problem — expanding sector cards (2026-12-30 GIF):
-          one expanded with its image, rest slim pills. */}
+      {/* Hero frame with sector browser tabs — below Overview at
+          Ashrqat's direction (2026-12-31). */}
+      <div className="mx-auto max-w-[1440px] px-6 pb-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+        <CaseReveal y={36}>
+          <HeroBrowserTabs c={c} lang={lang} reducedMotion={reducedMotion} />
+        </CaseReveal>
+      </div>
+
+      {/* 02 Problem — statement + six sector quote cards. */}
       <V2Section id="medar-v2-problem" head={v.s[1]} white>
         <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
