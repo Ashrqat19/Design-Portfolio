@@ -4,6 +4,11 @@ import type { ProjectId } from '@/content/types'
 import { cn, pad } from '@/lib/cn'
 import Arrow from '@/components/ui/Arrow'
 import CaseReveal from './CaseReveal'
+import heroInbox from '@/assets/karzoun-hero-inbox.svg'
+import dashboardContacts from '@/assets/karzoun-dashboard-contacts.svg'
+import complexWorkflows from '@/assets/karzoun-complex-workflows.svg'
+import administrativeChannel from '@/assets/karzoun-administrative-channel.svg'
+import systemComponents from '@/assets/karzoun-system-components.svg'
 import {
   ClosingThumbs,
   DelayedSectionNav,
@@ -26,8 +31,9 @@ import {
    SaaS web application, MVP design system from scratch, delivery
    roadmap accelerated from an estimated 12+ months to under 6 months
    as a broader product-delivery achievement (not design alone).
-   No real Karzoun screens in the repo yet — every screen slot is a
-   clearly labelled placeholder, never invented UI presented as real.
+   Real Karzoun screens from Ashrqat's Figma files (Portal +
+   Design System), published 2026-12-31 at her direction without
+   blur, in the mockup frame she chose.
    No invented metrics, research, or testimonials. "Closer to launch"
    only — no launch claim. */
 
@@ -54,9 +60,14 @@ const CONTENT = {
       ['Product', 'SaaS web application'],
       ['Tools', 'Figma · ChatGPT · Claude · Lovable · Figma Make AI'],
     ],
-    screenPlaceholder: 'Actual product screens to be added',
-    screenNote: 'Placeholder — real Karzoun interface, coming',
-    heroCaption: 'Karzoun product interface — actual screens to be added',
+    heroCaption: 'Karzoun Inbox — unified conversations across channels',
+    heroAlt: 'Karzoun Inbox screen in a dark rounded mockup frame: conversation list, open chat, and customer details panel',
+    screenAlts: [
+      'Karzoun Contacts screen in a mockup frame: contacts table with channel, segment, brand and tag filters',
+      'Karzoun Broadcast setup screen in a mockup frame: new campaign steps and channel choices',
+      'Karzoun Edit Channel screen in a mockup frame: channel and bot setup controls',
+    ],
+    systemAlt: 'Karzoun design system components: modules grid, navigation states, table component and button states',
     overviewEyebrow: '01 · Project overview',
     overviewTitle: ['From requirements', 'to a product foundation.'],
     overviewIntro:
@@ -143,7 +154,7 @@ const CONTENT = {
     productEyebrow: '04 · Designing the product',
     productTitle: ['The interface', 'is the evidence.'],
     productIntro:
-      'Dashboards, workflows, and administrative interfaces — designed as one product, not a set of separate screens. Actual Karzoun screens will sit in these frames.',
+      'Dashboards, workflows, and administrative interfaces — designed as one product, not a set of separate screens. Actual Karzoun screens sit in these frames.',
     purposeLabel: 'Purpose',
     problemLabel: 'UX problem',
     decisionLabel: 'Design decision',
@@ -179,7 +190,7 @@ const CONTENT = {
       ['Components', 'Reusable UI elements with their states, ready to compose.'],
       ['Responsive patterns', 'Layouts that adapt cleanly instead of breaking at smaller widths.'],
     ],
-    systemCaption: 'Figma component library — actual screenshots to be added',
+    systemCaption: 'Karzoun design system — modules, navigation states, table and button components',
     aiEyebrow: '06 · AI-assisted product workflow',
     aiTitle: ['AI as accelerator.', 'Design as the driver.'],
     aiIntro:
@@ -232,9 +243,14 @@ const CONTENT = {
       ['المنتج', 'تطبيق SaaS ويب'],
       ['الأدوات', 'Figma · ChatGPT · Claude · Lovable · Figma Make AI'],
     ],
-    screenPlaceholder: 'شاشات المنتج الحقيقية هتتضاف هنا',
-    screenNote: 'مكان مخصص — واجهة Karzoun الحقيقية جاية',
-    heroCaption: 'واجهة منتج Karzoun — الشاشات الحقيقية هتتضاف',
+    heroCaption: 'Inbox في Karzoun — محادثات موحدة عبر القنوات',
+    heroAlt: 'شاشة Inbox في Karzoun داخل إطار موكب غامق مدوّر: قائمة المحادثات والمحادثة المفتوحة وبانل تفاصيل العميل',
+    screenAlts: [
+      'شاشة Contacts في Karzoun داخل إطار موكب: جدول جهات الاتصال بفلاتر القنوات والشرائح والبراندات والوسوم',
+      'شاشة إعداد Broadcast في Karzoun داخل إطار موكب: خطوات حملة جديدة واختيارات القنوات',
+      'شاشة Edit Channel في Karzoun داخل إطار موكب: تحكمات إعداد القناة والبوت',
+    ],
+    systemAlt: 'مكونات نظام تصميم Karzoun: شبكة الوحدات وحالات التنقل ومكوّن الجدول وحالات الأزرار',
     overviewEyebrow: '01 · نظرة عامة على المشروع',
     overviewTitle: ['من المتطلبات', 'لأساس منتج.'],
     overviewIntro:
@@ -321,7 +337,7 @@ const CONTENT = {
     productEyebrow: '04 · تصميم المنتج',
     productTitle: ['الواجهة', 'هي الدليل.'],
     productIntro:
-      'لوحات وسير عمل وواجهات إدارية — اتصممت كمنتج واحد، مش مجموعة شاشات منفصلة. شاشات Karzoun الحقيقية هتقعد في الإطارات دي.',
+      'لوحات وسير عمل وواجهات إدارية — اتصممت كمنتج واحد، مش مجموعة شاشات منفصلة. شاشات Karzoun الحقيقية قاعدة في الإطارات دي.',
     purposeLabel: 'الهدف',
     problemLabel: 'مشكلة UX',
     decisionLabel: 'قرار التصميم',
@@ -357,7 +373,7 @@ const CONTENT = {
       ['المكونات', 'عناصر واجهة قابلة لإعادة الاستخدام بحالاتها، جاهزة للتركيب.'],
       ['أنماط responsive', 'تخطيطات بتتكيف بنظافة بدل ما تتكسر عند العروض الأصغر.'],
     ],
-    systemCaption: 'مكتبة مكونات Figma — لقطات حقيقية هتتضاف',
+    systemCaption: 'نظام تصميم Karzoun — الوحدات وحالات التنقل ومكوّن الجدول والأزرار',
     aiEyebrow: '06 · سير عمل منتج مدعوم بالذكاء الاصطناعي',
     aiTitle: ['الذكاء الاصطناعي مسرّع.', 'والتصميم هو السائق.'],
     aiIntro:
@@ -560,41 +576,33 @@ const BATCH1 = {
   },
 } as const
 
-/* Honest placeholder frame for real Karzoun screens — labelled, never
-   invented UI presented as the product. */
-function ScreenPlaceholder({
-  label,
-  note,
-  dark,
+/* Real Karzoun screens in Ashrqat's chosen mockup frame (dark
+   rounded frame on a soft blue backdrop, baked into the images),
+   published without blur at her direction, 2026-12-31. The
+   Dashboard slot is a single image reference so the Lovable
+   Insights screen can replace it in a follow-up batch. */
+const SOLUTION_IMAGES = [dashboardContacts, complexWorkflows, administrativeChannel]
+
+function ScreenImage({
+  src,
+  alt,
   className,
+  eager,
 }: {
-  label: string
-  note: string
-  dark?: boolean
+  src: string
+  alt: string
   className?: string
+  eager?: boolean
 }) {
   return (
-    <figure className={cn('min-w-0 overflow-hidden rounded-[28px] ring-1', dark ? 'bg-white/5 ring-white/15' : 'bg-white ring-ink/10', className)}>
-      <div aria-hidden="true" className={cn('flex items-center gap-2 border-b px-5 py-3.5', dark ? 'border-white/10' : 'border-ink/10')}>
-        <span className="size-2.5 rounded-full bg-electric" />
-        <span className={cn('size-2.5 rounded-full', dark ? 'bg-white/25' : 'bg-ink/15')} />
-        <span className={cn('size-2.5 rounded-full', dark ? 'bg-white/25' : 'bg-ink/15')} />
-        <span dir="ltr" className={cn('mono-label ms-3 truncate font-medium', dark ? 'text-white/40' : 'text-ink/40')}>
-          karzoun — product interface
-        </span>
-      </div>
-      <div
-        className={cn(
-          'flex aspect-[16/10] flex-col items-center justify-center gap-3 border border-dashed p-6 text-center',
-          dark ? 'border-white/20' : 'border-ink/20',
-        )}
-      >
-        <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-electric text-[18px] text-white">
-          ✦
-        </span>
-        <span className={cn('max-w-[34ch] text-[16px] font-medium leading-snug', dark ? 'text-white/85' : 'text-ink/75')}>{label}</span>
-        <span className={cn('mono-label font-medium leading-relaxed', dark ? 'text-white/40' : 'text-ink/45')}>{note}</span>
-      </div>
+    <figure className={cn('min-w-0 overflow-hidden rounded-[28px] ring-1 ring-ink/10', className)}>
+      <img
+        src={src}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        className="block h-auto w-full"
+      />
     </figure>
   )
 }
@@ -650,15 +658,13 @@ const SOLUTION_PANEL_TINTS = ['#e6e0fd', '#eef7d6', '#fdeee3']
 
 function KarzounSolutionAccordion({
   items,
-  placeholderLabel,
-  placeholderNote,
 }: {
   items: readonly {
     name: string
     rows: readonly (readonly [string, string])[]
+    image: string
+    alt: string
   }[]
-  placeholderLabel: string
-  placeholderNote: string
 }) {
   const [open, setOpen] = useState(0)
   const active = items[open]
@@ -730,7 +736,7 @@ function KarzounSolutionAccordion({
                         ))}
                       </dl>
                       <div className="mt-5 lg:hidden">
-                        <ScreenPlaceholder label={placeholderLabel} note={placeholderNote} className="bg-paper" />
+                        <ScreenImage src={item.image} alt={item.alt} />
                       </div>
                     </div>
                   </div>
@@ -746,7 +752,7 @@ function KarzounSolutionAccordion({
           className="relative hidden min-w-0 flex-col overflow-hidden rounded-[28px] p-6 ring-1 ring-ink/10 transition-colors duration-700 motion-reduce:transition-none lg:flex"
           style={{ backgroundColor: SOLUTION_PANEL_TINTS[open % SOLUTION_PANEL_TINTS.length] }}
         >
-          <ScreenPlaceholder label={placeholderLabel} note={placeholderNote} className="bg-paper" />
+          <ScreenImage src={active.image} alt={active.alt} />
           <div aria-hidden="true" className="min-h-5 flex-1" />
           <span className="mono-label self-start rounded-full bg-ink/85 px-4 py-2 font-medium text-white backdrop-blur-sm">
             <span dir="ltr">{pad(open + 1)}</span> · {active.name}
@@ -791,7 +797,7 @@ export default function KarzounCaseStudy({
   )
   const heroVisual = (
     <CaseReveal y={36}>
-      <ScreenPlaceholder label={c.screenPlaceholder} note={c.screenNote} />
+      <ScreenImage src={heroInbox} alt={c.heroAlt} eager />
       <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{c.heroCaption}</figcaption>
     </CaseReveal>
   )
@@ -974,16 +980,16 @@ export default function KarzounCaseStudy({
         </div>
       </section>
 
-      {/* 05 Solution — screen placeholders accordion (real screens
-          still to come), design-system foundation under it. */}
+      {/* 05 Solution — real-screen accordion, design-system
+          foundation under it. */}
       <section id="kz-solution" className="scroll-mt-36 border-t border-ink/10">
         <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[4]} title={c.productTitle} intro={c.productIntro} />
           <KarzounSolutionAccordion
-            placeholderLabel={c.screenPlaceholder}
-            placeholderNote={c.screenNote}
-            items={c.screens.map((screen) => ({
+            items={c.screens.map((screen, i) => ({
               name: screen.name,
+              image: SOLUTION_IMAGES[i % SOLUTION_IMAGES.length],
+              alt: c.screenAlts[i % c.screenAlts.length],
               rows: [
                 [c.purposeLabel, screen.purpose],
                 [c.problemLabel, screen.problem],
@@ -1009,7 +1015,8 @@ export default function KarzounCaseStudy({
             ))}
           </div>
           <CaseReveal className="mt-4">
-            <ScreenPlaceholder label={c.screenPlaceholder} note={c.systemCaption} />
+            <ScreenImage src={systemComponents} alt={c.systemAlt} />
+            <figcaption className="mono-label mt-4 font-medium leading-relaxed text-ink/45">{c.systemCaption}</figcaption>
           </CaseReveal>
         </div>
       </section>
