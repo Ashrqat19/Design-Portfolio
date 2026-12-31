@@ -1191,37 +1191,41 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
     retail: ['لوحة القيادة', 'كاشير POS', 'الأصناف والفروع', 'المشتريات', 'التقارير', 'المستخدمون', 'الإعدادات'],
     education: ['لوحة القيادة', 'الطلاب', 'الفصول', 'الحضور', 'الرسوم', 'التقارير', 'المستخدمون', 'الإعدادات'],
     pharmacy: ['لوحة القيادة', 'POS', 'الأدوية والصلاحية', 'الوصفات', 'المشتريات', 'التقارير', 'المستخدمون', 'الإعدادات'],
-    hospital: ['نظرة عامة',
+    hospital: ['لوحة القيادة',
       { group: 'إكلينيكي', items: ['المرضى', 'الأطباء', 'التمريض', 'المواعيد', 'التنويم', 'الطوارئ', 'الملف الطبي EMR'] },
       { group: 'التشخيص', items: ['المختبر', 'الأشعة'] },
       { group: 'التشغيل', items: ['الصيدلية', 'المخزون', 'غرف العمليات', 'المعدات'] },
       { group: 'الإدارة', items: ['الفوترة', 'التأمين', 'الموارد البشرية', 'الأقسام', 'المرافق'] },
-      'التحليلات', 'النظام'],
+      'التقارير والتحليلات', 'النظام · الإعدادات'],
     hotel: [],
   } : {
     food: ['Dashboard', 'Sales & Orders', 'Items', 'Production', 'Warehouse — Raw / Frozen', 'Purchases', 'Expenses', 'Reports', 'Users', 'Settings'],
     retail: ['Dashboard', 'POS Cashier', 'Items & Branches', 'Purchases', 'Reports', 'Users', 'Settings'],
     education: ['Dashboard', 'Students', 'Classes', 'Attendance', 'Fees', 'Reports', 'Users', 'Settings'],
     pharmacy: ['Dashboard', 'POS', 'Drugs & Expiry', 'Prescriptions', 'Purchases', 'Reports', 'Users', 'Settings'],
-    hospital: ['Overview',
+    hospital: ['Dashboard',
       { group: 'Clinical', items: ['Patients', 'Doctors', 'Nursing', 'Appointments', 'Inpatient', 'Emergency', 'EMR'] },
       { group: 'Diagnostics', items: ['Lab', 'Radiology'] },
       { group: 'Operations', items: ['Pharmacy', 'Inventory', 'OR', 'Equipment'] },
       { group: 'Admin', items: ['Billing', 'Insurance', 'HR', 'Departments', 'Facilities'] },
-      'Analytics', 'System'],
+      'Reports & Analytics', 'System · Settings'],
     hotel: [],
   }
   /* Shared foundation, from the real IA names only: Dashboard, Reports,
      Users and Settings repeat across Food, Retail, Education and
      Pharmacy; Purchases repeats in Food, Retail and Pharmacy; POS in
-     Retail and Pharmacy; Items in Food and Retail. Hospital uses its
-     own names (Overview, Analytics, System), so nothing there is
-     marked shared. */
+     Retail and Pharmacy; Items in Food and Retail. Hospital flow
+     aligned to the foundation at Ashrqat's direction (2026-12-31):
+     Overview shown as Dashboard, Analytics as Reports & Analytics,
+     System as System · Settings; Inventory and HR inside its groups
+     are foundation modules. Clinical/Diagnostics stay specific. */
   const shared = new Set([
     'Dashboard', 'Reports', 'Users', 'Settings', 'Purchases',
     'POS', 'POS Cashier', 'Items', 'Items & Branches',
+    'Reports & Analytics', 'System · Settings', 'Inventory', 'HR',
     'لوحة القيادة', 'التقارير', 'المستخدمون', 'الإعدادات', 'المشتريات',
     'كاشير POS', 'الأصناف', 'الأصناف والفروع',
+    'التقارير والتحليلات', 'النظام · الإعدادات', 'المخزون', 'الموارد البشرية',
   ])
   const legend = ar
     ? { shared: 'الأساس المشترك', specific: 'خاص بالقطاع' }
@@ -1287,9 +1291,9 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
                       </p>
                       <div className="ms-2.5 mt-1.5 space-y-1.5 border-s border-ink/15 ps-2.5">
                         {node.items.map((item) => (
-                          <p key={item} dir={ar ? 'rtl' : 'ltr'} className="relative flex items-center gap-2 rounded-[8px] bg-white px-2 py-1 text-[10.5px] font-medium leading-tight text-ink/75 ring-1 ring-ink/10">
+                          <p key={item} dir={ar ? 'rtl' : 'ltr'} title={shared.has(item) ? legend.shared : undefined} className={`relative flex items-center gap-2 rounded-[8px] px-2 py-1 text-[10.5px] leading-tight ring-1 ${shared.has(item) ? 'bg-[#f2edff] font-semibold text-ink ring-electric/25' : 'bg-white font-medium text-ink/75 ring-ink/10'}`}>
                             <span aria-hidden="true" className="absolute -start-2.5 top-1/2 h-px w-2.5 bg-ink/15" />
-                            <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[4px]" style={{ background: sec.soft }} />
+                            <span aria-hidden="true" className={`size-3.5 shrink-0 rounded-[4px] ${shared.has(item) ? 'bg-electric' : ''}`} style={shared.has(item) ? undefined : { background: sec.soft }} />
                             {item}
                           </p>
                         ))}
