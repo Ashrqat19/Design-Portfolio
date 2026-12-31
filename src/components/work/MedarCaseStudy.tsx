@@ -1136,10 +1136,10 @@ const V2 = {
   },
 } as const
 
-function V2Section({ id, head, children, dark, white, oneLine, noDivider, hideHead }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean; oneLine?: boolean; noDivider?: boolean; hideHead?: boolean }) {
+function V2Section({ id, head, children, dark, white, oneLine, noDivider, hideHead, compactTop }: { id: string; head: readonly [string, readonly string[], string]; children: ReactNode; dark?: boolean; white?: boolean; oneLine?: boolean; noDivider?: boolean; hideHead?: boolean; compactTop?: boolean }) {
   return (
     <section id={id} className={cn(dark ? 'mx-2 scroll-mt-32 rounded-[clamp(28px,4vw,48px)] bg-ink text-white md:mx-6' : white ? 'scroll-mt-32 border-t border-ink/10 bg-white' : noDivider ? 'scroll-mt-36' : 'scroll-mt-36 border-t border-ink/10')}>
-      <div className="mx-auto max-w-[1440px] px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+      <div className={cn('mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20', compactTop ? 'pb-[clamp(72px,9vw,120px)] pt-[clamp(36px,4.5vw,56px)]' : 'py-[clamp(72px,9vw,120px)]')}>
         {!hideHead && <SectionHead eyebrow={head[0]} title={head[1]} intro={head[2]} dark={dark} oneLine={oneLine} />}
         {children}
       </div>
@@ -1994,7 +1994,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onNavigate }: { c: (typeof CONTE
             <p className="text-[clamp(1.2rem,1.9vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.015em] rtl:tracking-normal rtl:leading-[1.6]">{c.aboutLead}</p>
           </div>
         </div>
-        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_1.05fr_1.55fr_0.75fr]">
+        <dl className="mt-14 grid grid-cols-2 border-t border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_1.05fr_1.55fr_0.75fr]">
           {c.meta.map(([label, value], i) => (
             <div
               key={label}
@@ -2019,7 +2019,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onNavigate }: { c: (typeof CONTE
       {/* 01 Overview — text first, stats below it (2026-12-30:
           Ashrqat crossed out the "What it is" label and arrowed the
           stats block down under the two-column text, EN/AR). */}
-      <V2Section id="medar-v2-overview" head={v.s[0]}>
+      <V2Section id="medar-v2-overview" head={v.s[0]} noDivider compactTop>
         <CaseReveal className="mt-10">
           <div className="grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
             <p className="text-[clamp(1.05rem,1.35vw,1.2rem)] font-medium leading-[1.55] rtl:leading-[1.9]">{c.what1}</p>

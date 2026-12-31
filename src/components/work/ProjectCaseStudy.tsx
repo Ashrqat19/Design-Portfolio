@@ -269,7 +269,7 @@ export default function ProjectCaseStudy({
           </div>
         </div>
 
-        <dl className="mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]">
+        <dl className="mt-14 grid grid-cols-2 border-t border-ink/15 md:mt-[72px] lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]">
           {c.meta.map(([label, value], i) => (
             <div
               key={label}
@@ -289,7 +289,7 @@ export default function ProjectCaseStudy({
       </header>
 
       {/* 01 Overview — text first, hero visual below it (MEDAR order). */}
-      <section id={`${id}-overview`} className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+      <section id={`${id}-overview`} className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] pt-[clamp(36px,4.5vw,56px)] md:px-14 lg:px-20">
         <SectionHead eyebrow={eb[0]} title={c.overviewTitle} intro={c.overviewIntro} />
         <CaseReveal className="mt-10">
           <div className="grid gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">

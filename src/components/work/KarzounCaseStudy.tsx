@@ -708,7 +708,7 @@ export default function KarzounCaseStudy({
 
         <dl
           className={cn(
-            'mt-14 grid grid-cols-2 border-y border-ink/15 md:mt-[72px]',
+            'mt-14 grid grid-cols-2 border-t border-ink/15 md:mt-[72px]',
             isBatch1
               ? 'lg:grid-cols-[0.95fr_0.85fr_1fr_1.25fr_1.7fr_1.45fr]'
               : 'lg:grid-cols-[1fr_1.05fr_0.7fr_1.1fr_1.6fr]',
@@ -734,14 +734,14 @@ export default function KarzounCaseStudy({
         </dl>
         {/* Batch1 draft keeps its visual right after the hero, since
             its Overview is merged into the Problem section below. */}
-        {isBatch1 && <div className="mt-12 md:mt-14">{heroVisual}</div>}
+        {isBatch1 && <div className="mt-9 md:mt-12">{heroVisual}</div>}
       </header>
 
       {/* 01 Overview — text first, hero visual below it. Skipped on
           the batch1 draft, where the overview copy merges into the
           Problem section exactly as before. */}
       {!isBatch1 && (
-        <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 py-[clamp(72px,9vw,120px)] md:px-14 lg:px-20">
+        <section id="kz-overview" className="mx-auto max-w-[1440px] scroll-mt-36 px-6 pb-[clamp(72px,9vw,120px)] pt-[clamp(36px,4.5vw,56px)] md:px-14 lg:px-20">
           <SectionHead eyebrow={eb[0]} title={c.overviewTitle} intro={c.overviewIntro} />
           <CaseReveal className="mt-10">{overviewBodies}</CaseReveal>
           <div className="mt-12 md:mt-14">{heroVisual}</div>
