@@ -1709,6 +1709,33 @@ function SameSystemSectorTabs({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTE
   )
 }
 
+/* Parked internal page (?draft=medar-problem-parked, 2026-12-31):
+   both Problem variants (expanding cards + Variant B tabs with its
+   curved fillets) preserved exactly as they were in medar-v2.
+   Hidden: not in nav, sitemap, or any normal visitor path; link
+   shared with Ashrqat only. Not worked on this phase. */
+function MedarProblemParked({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
+  const v = V2[lang]
+  return (
+    <div className="bg-paper font-medium text-ink">
+      <V2Section id="medar-problem-parked" head={v.s[1]} white>
+        <CaseReveal className="mt-10 grid gap-6 border-t border-ink/10 pt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div>
+            <p className="mono-label font-medium uppercase tracking-[0.14em] text-electric">{v.problemStatement[0]}</p>
+            <h3 className="mt-3 max-w-[18ch] text-[clamp(1.7rem,3vw,2.6rem)] font-[650] leading-[1.12] tracking-[-0.02em] rtl:tracking-normal">{v.problemStatement[1]}</h3>
+          </div>
+          <div className="space-y-4 text-[15px] font-medium leading-[1.7] text-ink/70 rtl:leading-[1.9]">
+            <p>{v.problemStatement[2]}</p>
+            <p className="text-ink">{v.problemStatement[3]}</p>
+          </div>
+        </CaseReveal>
+        <ProblemExpanding c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
+        <ProblemTabsVariant c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
+      </V2Section>
+    </div>
+  )
+}
+
 function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; dir: string; reducedMotion: boolean; onClose: () => void; onNavigate: (id: ProjectId) => void }) {
   const v = V2[lang]
   const expImages = [hospitalDashboard, inventoryItems, retailDashboard, foodDashboard]
@@ -1796,8 +1823,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
           </div>
         </CaseReveal>
         <ProblemQuoteCards c={c} v={v} lang={lang} />
-        <ProblemExpanding c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
-        <ProblemTabsVariant c={c} v={v} lang={lang} reducedMotion={reducedMotion} />
+        {/* Parked 2026-12-31 at Ashrqat's direction: the expanding
+            cards + Variant B tabs moved to the hidden internal
+            ?draft=medar-problem-parked page, not worked on this phase. */}
       </V2Section>
 
       {/* 03 Product thinking — responsibilities + architecture */}
@@ -1947,6 +1975,7 @@ export default function MedarCaseStudy({
   const processDial = !reducedMotion
   const keyDecisionDraft = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'key-decision'
   const medarV2 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'medar-v2'
+  const problemParked = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('draft') === 'medar-problem-parked'
   const c = CONTENT[lang]
   const [sector, setSector] = useState(0)
   const [variety, setVariety] = useState(0)
@@ -1961,6 +1990,7 @@ export default function MedarCaseStudy({
     return i
   })()
 
+  if (problemParked) return <MedarProblemParked c={c} lang={lang} reducedMotion={reducedMotion} />
   if (medarV2) return <MedarV2 c={c} lang={lang} dir={dir} reducedMotion={reducedMotion} onClose={onClose} onNavigate={onNavigate} />
 
   return (
