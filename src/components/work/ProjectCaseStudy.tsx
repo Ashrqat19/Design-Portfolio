@@ -596,7 +596,7 @@ export default function ProjectCaseStudy({
       <section id={`${id}-closing`} className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{eb[6]}</Eyebrow>
-          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-[850] uppercase leading-[0.94] tracking-[-0.03em] [overflow-wrap:anywhere] rtl:leading-[1.3] rtl:tracking-normal">
             {c.outcomeTitle.map((l) => (
               <span key={l} className="block">
                 {l}

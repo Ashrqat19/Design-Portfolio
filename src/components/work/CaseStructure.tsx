@@ -46,7 +46,7 @@ export function SectionHead({
           <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
           <h3
             className={cn(
-              'mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.02em] [overflow-wrap:anywhere] rtl:leading-[1.25] rtl:tracking-normal',
+              'mt-5 text-[clamp(2.05rem,4.35vw,3.65rem)] font-[850] uppercase leading-[0.94] tracking-[-0.025em] [overflow-wrap:anywhere] rtl:leading-[1.25] rtl:tracking-normal',
               oneLine && 'lg:whitespace-nowrap',
             )}
           >

@@ -576,7 +576,7 @@ function SectionHead({
     <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.5fr)] lg:gap-10">
       <div>
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        <h3 className={cn('mt-5 text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.25]', oneLine && 'lg:whitespace-nowrap')}>
+        <h3 className={cn('mt-5 text-[clamp(2.05rem,4.35vw,3.65rem)] font-[850] uppercase leading-[0.94] tracking-[-0.025em] rtl:tracking-normal rtl:leading-[1.25]', oneLine && 'lg:whitespace-nowrap')}>
           {lines.map((l) => (
             <span key={l} className="block">
               {l}
@@ -649,7 +649,7 @@ function KeyDecisionDraft({ c }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)[
               <span className="grid size-28 shrink-0 place-items-center rounded-full bg-electric text-[3.4rem] font-[850] leading-none sm:size-36 sm:text-[4.4rem]">1</span>
               <div>
                 <p className="mono-label font-medium text-lime">{c.draftCoreLabel}</p>
-                <p className="mt-3 max-w-[16ch] text-[clamp(1.5rem,2.6vw,2.2rem)] font-extrabold leading-[1.05] rtl:leading-[1.4]">{c.draftCoreTitle}</p>
+                <p className="mt-3 max-w-[16ch] text-[clamp(1.5rem,2.6vw,2.2rem)] font-[850] leading-[1.05] rtl:leading-[1.4]">{c.draftCoreTitle}</p>
               </div>
             </div>
             <div>
@@ -867,7 +867,7 @@ function ProcessDial({ c, dir, heading, minimal, stepsOverride }: { c: (typeof C
           <div className="flex flex-col lg:h-full lg:justify-center lg:py-2">
             <div>
               <Eyebrow>{heading ? heading[0] : c.processEyebrow}</Eyebrow>
-              <h3 className="mt-4 text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.25] lg:mt-6">
+              <h3 className="mt-4 text-[clamp(2.2rem,4.6vw,4rem)] font-[850] uppercase leading-[0.96] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.25] lg:mt-6">
                 {heading ? heading[1] : c.processTitle}
               </h3>
               <p className="mt-3 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/60 rtl:leading-[1.85] lg:mt-5 lg:text-[16px]">
@@ -896,7 +896,7 @@ function ProcessDial({ c, dir, heading, minimal, stepsOverride }: { c: (typeof C
                       {pad(i + 1)} / {pad(steps.length)}
                     </p>
                   )}
-                  <h4 className="mt-2 text-[clamp(1.5rem,3vw,2.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.35] lg:mt-3">
+                  <h4 className="mt-2 text-[clamp(1.5rem,3vw,2.4rem)] font-[850] uppercase leading-[1.02] tracking-[-0.02em] rtl:tracking-normal rtl:leading-[1.35] lg:mt-3">
                     {title}
                   </h4>
                   <p className="mt-2 max-w-[46ch] text-[15px] font-medium leading-[1.55] text-ink/65 rtl:leading-[1.85] lg:mt-3 lg:text-[17px]">
@@ -2219,7 +2219,7 @@ function MedarV2({ c, lang, dir, reducedMotion, onNavigate }: { c: (typeof CONTE
               (Ashrqat, 2026-12-31): she found the live section clearer
               as a whole than a prominent Closing label. */}
           <Eyebrow dark>{v.s[7][0]}</Eyebrow>
-          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-[850] uppercase leading-[0.94] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
             {v.s[7][1].map((l) => <span key={l} className="block">{l}</span>)}
           </h3>
           <p className="mt-8 max-w-[60ch] text-[17px] font-medium leading-[1.6] text-white/75 rtl:leading-[1.9]">{v.s[7][2]}</p>
@@ -2703,7 +2703,7 @@ export default function MedarCaseStudy({
       <section id="medar-status" className="scroll-mt-32 bg-ink py-[clamp(72px,9vw,120px)] text-white">
         <CaseReveal y={30} className="mx-auto max-w-[1440px] px-6 md:px-14 lg:px-20">
           <Eyebrow dark>{c.statusEyebrow}</Eyebrow>
-          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
+          <h3 className="mt-5 text-[clamp(2.2rem,5.4vw,5rem)] font-[850] uppercase leading-[0.94] tracking-[-0.03em] rtl:tracking-normal rtl:leading-[1.3]">
             {c.statusTitle.map((l) => (
               <span key={l} className="block">
                 {l}
