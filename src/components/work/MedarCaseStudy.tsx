@@ -1313,7 +1313,7 @@ function IADiagram({ c, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['
 /* Pipeline diagram (2026-12-30, Ashrqat's Ingest-style reference):
    sector workflow inputs -> shared foundation/patterns container ->
    sector experience outputs, connector dots, soft purple/lime tints. */
-function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
+export function LayeredDiagram({ c, v, lang }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; v: (typeof V2)['en'] | (typeof V2)['ar']; lang: 'en' | 'ar' }) {
   const t = lang === 'ar' ? {
     inputs: 'مدخلات القطاعات', center: 'الأساس المشترك', outputs: 'تجارب القطاعات',
     base: 'Modules مشتركة 20+، أدوار وصلاحيات، Arabic RTL / English LTR.',
@@ -2044,9 +2044,9 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
       </V2Section>
 
       {/* 04 Challenge + Decision merged (restructure 2026-12-31):
-          where consistency stops — the four challenge cards, the
-          layered diagram, then the decision alternatives in a white
-          panel so the rejected cards keep their contrast. */}
+          where consistency stops — the four challenge cards, then
+          the decision alternatives in a white panel so the
+          rejected cards keep their contrast. */}
       <V2Section id="medar-v2-challenge" head={v.s[3]} noDivider>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {v.challengeItems.map(([title, text], i) => {
@@ -2085,7 +2085,11 @@ function MedarV2({ c, lang, dir, reducedMotion, onClose, onNavigate }: { c: (typ
             )
           })}
         </div>
-        <LayeredDiagram c={c} v={v} lang={lang} />
+        {/* LayeredDiagram removed from the flag 2026-12-31 at
+            Ashrqat's direction («شيل دي خلاص وضحنا هم في
+            الاركتشتر»): the shared foundation is now marked in
+            the IA, so the diagram repeated it. Component stays
+            in code, exported above, to restore on her word. */}
         <div className="mt-10 rounded-[28px] bg-white p-6 md:p-8 [&>div]:mt-0">
           <DecisionAlternatives lang={lang} />
         </div>
