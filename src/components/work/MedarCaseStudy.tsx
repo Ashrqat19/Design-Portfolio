@@ -1397,13 +1397,18 @@ function SolutionAccordion({ c, v }: { c: (typeof CONTENT)['en'] | (typeof CONTE
    the dashboard image and the frame background to that sector's soft
    colour; the active tab merges into the panel with the small curved
    fillets, like a real browser tab. Hotel stays disabled/Soon. Sits
-   below Overview at her direction; title/meta stay in the header. */
+   below Overview at her direction; title/meta stay in the header.
+   2026-12-31 follow-up at her direction: longer tabs (flex-1 with a
+   148/160px floor, strip scrolls on mobile) and a smooth switch —
+   dashboards stay mounted/preloaded and crossfade with a slight
+   scale settle, frame colour and tab/fillets ease over 700ms;
+   reduced motion switches instantly. */
 function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en'] | (typeof CONTENT)['ar']; lang: 'en' | 'ar'; reducedMotion: boolean }) {
   const [active, setActive] = useState(0)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const sec = c.sectors[active]
   const soon = lang === 'ar' ? 'قريبًا' : 'Soon'
-  const fade = reducedMotion ? '' : 'transition-colors duration-500 motion-reduce:transition-none'
+  const fade = reducedMotion ? '' : 'transition-colors duration-700 ease-out motion-reduce:transition-none'
   const select = (i: number, focus = false) => {
     if (c.sectors[i].disabled) return
     setActive(i)
@@ -1445,12 +1450,14 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
             disabled={s.disabled}
             tabIndex={active === i ? 0 : -1}
             onClick={() => select(i)}
-            style={active === i ? { backgroundColor: s.soft, ['--tab-bg' as string]: s.soft } : undefined}
+            style={{ ['--tab-bg' as string]: s.soft, ...(active === i ? { backgroundColor: s.soft } : {}) }}
             className={cn(
-              'relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-t-[14px] px-3.5 py-2.5 text-[14px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric md:px-4',
+              'relative flex min-w-[148px] flex-1 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-t-[14px] px-5 py-3 text-[14px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric md:min-w-[160px] md:px-6',
+              "before:pointer-events-none before:absolute before:bottom-0 before:-left-3 before:size-3 before:bg-[radial-gradient(circle_at_top_left,transparent_11px,var(--tab-bg)_12px)] before:opacity-0 before:content-[''] after:pointer-events-none after:absolute after:bottom-0 after:-right-3 after:size-3 after:bg-[radial-gradient(circle_at_top_right,transparent_11px,var(--tab-bg)_12px)] after:opacity-0 after:content-['']",
+              reducedMotion ? '' : 'before:transition-opacity before:duration-700 before:ease-out after:transition-opacity after:duration-700 after:ease-out motion-reduce:before:transition-none motion-reduce:after:transition-none',
               fade,
               active === i
-                ? "z-10 text-ink before:absolute before:bottom-0 before:-left-3 before:size-3 before:bg-[radial-gradient(circle_at_top_left,transparent_11px,var(--tab-bg)_12px)] before:content-[''] after:absolute after:bottom-0 after:-right-3 after:size-3 after:bg-[radial-gradient(circle_at_top_right,transparent_11px,var(--tab-bg)_12px)] after:content-['']"
+                ? 'z-10 text-ink before:opacity-100 after:opacity-100'
                 : 'bg-white/[0.08] text-white/60 hover:bg-white/[0.14] hover:text-white',
               s.disabled && 'cursor-not-allowed opacity-50 hover:bg-white/[0.08] hover:text-white/60',
             )}
@@ -1470,12 +1477,25 @@ function HeroBrowserTabs({ c, lang, reducedMotion }: { c: (typeof CONTENT)['en']
         className={cn('p-3 md:p-6', fade)}
         style={{ backgroundColor: sec.soft }}
       >
-        <img
-          key={sec.id}
-          src={sec.image}
-          alt={sec.alt}
-          className={cn('aspect-[16/9] w-full rounded-[20px] object-cover object-top', reducedMotion ? '' : 'transition-opacity duration-500 motion-reduce:transition-none')}
-        />
+        {/* All sector dashboards stay mounted (preloaded) and crossfade,
+            so switching never flashes empty or jumps in height. */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px]">
+          {c.sectors.map((s, i) => s.image && (
+            <img
+              key={s.id}
+              src={s.image}
+              alt={active === i ? s.alt : ''}
+              aria-hidden={active === i ? undefined : true}
+              loading="eager"
+              decoding="async"
+              className={cn(
+                'absolute inset-0 h-full w-full object-cover object-top',
+                reducedMotion ? '' : 'transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                active === i ? 'z-10 scale-100 opacity-100' : 'pointer-events-none scale-[1.02] opacity-0',
+              )}
+            />
+          ))}
+        </div>
       </div>
     </div>
   )
