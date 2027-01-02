@@ -20,6 +20,10 @@ import SiteFooter from '@/components/sections/SiteFooter'
 import CaseStudy from '@/components/work/CaseStudy'
 import LanguageCurtain from '@/components/LanguageCurtain'
 
+// Temporarily hidden 2027-01-02 until real testimonials are recovered.
+// Flip to true to restore; daily reminder runs alongside Shared Patterns.
+const SHOW_TESTIMONIALS = false
+
 function Site() {
   const caseStudy = useCaseRoute()
   // Draft hero variants, visible only behind their ?draft= flags.
@@ -64,7 +68,7 @@ function Site() {
         <Services />
         <About />
         <Approach />
-        <Testimonials />
+        {SHOW_TESTIMONIALS && <Testimonials />}
         <Contact />
       </main>
       <SiteFooter />
